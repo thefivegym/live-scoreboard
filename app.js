@@ -2315,7 +2315,131 @@
       box.innerHTML = `<article class="pulse-card" id="rankings-card">${rankingsCardHtml(rank, season)}</article>`;
     }
     openIds.forEach(id => { const d = document.getElementById(id); if (d) d.open = true; });
+    applyConfHash();
   }
+  const CONF_HEAD = ['SEC', 'Big Ten', 'Big 12', 'ACC'];
+  const CONF_LABELS = {
+    SEC: 'SEC',
+    'Big Ten': 'Big Ten',
+    'Big 12': 'Big 12',
+    ACC: 'ACC',
+    MAC: 'MAC',
+    GEC: 'GEC',
+    EAGL: 'EAGL',
+    MW: 'Mountain West',
+    MPSF: 'MPSF',
+    MIC: 'MIC',
+    'PAC-12': 'Pac-12',
+  };
+  function confLabel(conf) { return CONF_LABELS[conf] || conf || 'Independent'; }
+  function confSlug(conf) { return String(conf || 'other').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+  function confSortKey(conf) {
+    const i = CONF_HEAD.indexOf(conf);
+    return i >= 0 ? `0-${i}` : `1-${confLabel(conf)}`;
+  }
+  function isJunkRankRow(t, kind) {
+    if (!t) return true;
+    if (kind === 'preseason') return !(t.points > 0);
+    if (kind === 'final') {
+      const score = t.score != null ? t.score : (t.ncaa_final || t.ncaa || t.regional || t.nqs);
+      return !(Number(score) > 0);
+    }
+    return !(t.nqs > 0);
+  }
+  function teamConferenceOf(name, row) {
+    if (row && row.conference) return row.conference;
+    const t = teamByNameOrSlug(name);
+    return (t && t.conference) || '';
+  }
+  function prevFinalRankOf(name, season) {
+    const prev = state.rankings && state.rankings.seasons && state.rankings.seasons[season - 1];
+    const fin = asFinalRank(finalBlock(prev, season - 1));
+    const row = ((fin && fin.teams) || []).find(t => t.name === name);
+    if (!row || row.rank == null || isJunkRankRow(row, 'final')) return null;
+    return row.rank;
+  }
+  function conferenceRoster(rank, season) {
+    const kind = rank && rank.kind;
+    const byName = new Map();
+    for (const t of (rank && rank.teams) || []) {
+      if (t && t.name) byName.set(t.name, { ...t, listed: 'ranked' });
+    }
+    for (const t of (rank && rank.also) || []) {
+      if (t && t.name && !byName.has(t.name)) byName.set(t.name, { ...t, rank: null, listed: 'also' });
+    }
+    const d1 = (state.d1 && state.d1.teams) || [];
+    const groups = new Map();
+    const addTo = (conf, row) => {
+      if (!conf) return;
+      if (!groups.has(conf)) groups.set(conf, []);
+      groups.get(conf).push(row);
+    };
+    const seen = new Set();
+    for (const t of d1) {
+      const row = byName.get(t.name);
+      const conf = teamConferenceOf(t.name, row) || t.conference;
+      if (!conf) continue;
+      seen.add(t.name);
+      if (!row) addTo(conf, { name: t.name, listed: 'nr', rank: null, conference: conf });
+      else if (row.listed === 'also' || (kind && isJunkRankRow(row, kind))) {
+        addTo(conf, { ...row, listed: row.listed === 'also' ? 'also' : 'nr', rank: row.listed === 'also' ? null : row.rank, conference: conf });
+      } else {
+        addTo(conf, { ...row, listed: 'ranked', conference: conf });
+      }
+    }
+    // Rank rows whose names were not in the D1 file (shouldn't happen often).
+    for (const [name, row] of byName) {
+      if (seen.has(name)) continue;
+      const conf = teamConferenceOf(name, row);
+      if (!conf) continue;
+      const junk = kind && row.listed === 'ranked' && isJunkRankRow(row, kind);
+      addTo(conf, { ...row, listed: row.listed === 'also' || junk ? (row.listed === 'also' ? 'also' : 'nr') : 'ranked', conference: conf });
+    }
+    const conferences = [...groups.keys()].sort((a, b) => confSortKey(a).localeCompare(confSortKey(b), 'en'));
+    return conferences.map(conf => {
+      const rows = groups.get(conf);
+      const ranked = rows.filter(r => r.listed === 'ranked').sort((a, b) => {
+        if (kind === 'preseason') return (b.points || 0) - (a.points || 0) || (a.rank || 99) - (b.rank || 99);
+        if (kind === 'final') {
+          const sa = a.score != null ? a.score : (a.ncaa_final || a.ncaa || a.regional || a.nqs || 0);
+          const sb = b.score != null ? b.score : (b.ncaa_final || b.ncaa || b.regional || b.nqs || 0);
+          return (a.rank || 99) - (b.rank || 99) || sb - sa;
+        }
+        return (b.nqs || 0) - (a.nqs || 0) || (a.rank || 99) - (b.rank || 99);
+      }).map((r, i) => ({ ...r, confRank: i + 1 }));
+      const also = rows.filter(r => r.listed === 'also').sort((a, b) => (b.points || 0) - (a.points || 0) || a.name.localeCompare(b.name));
+      const nr = rows.filter(r => r.listed === 'nr').sort((a, b) => a.name.localeCompare(b.name));
+      return { conf, label: confLabel(conf), ranked, also, nr, total: ranked.length + also.length + nr.length };
+    });
+  }
+  function applyConfHash() {
+    const h = (location.hash || '').replace(/^#/, '');
+    if (!h.startsWith('conf')) return;
+    const wrap = document.getElementById('conf-standings');
+    if (wrap) wrap.open = true;
+    let panel = null;
+    if (h !== 'conf-standings') {
+      const slug = h.replace(/^conf-/, '');
+      panel = document.getElementById(`conf-panel-${slug}`);
+      if (panel) panel.open = true;
+    }
+    (panel || wrap)?.scrollIntoView({ block: 'start' });
+  }
+  function confSourceLine(rank) {
+    if (rank.kind === 'preseason') {
+      const when = rank.date ? `, released ${shortDate(rank.date)}` : '';
+      return `From the ${rank.source || 'WCGA / CGA preseason coaches poll'}${when}. Poll teams are ranked in conference; teams also receiving votes are noted; everyone else is unranked (NR).`;
+    }
+    if (rank.kind === 'rtn') {
+      const week = rank.week ? `Week ${rank.week}` : (rank.label || 'current week');
+      return `From Road to Nationals ${week}, ranked by NQS. Teams without a qualifying NQS are listed as unranked (NR).`;
+    }
+    if (rank.kind === 'final') {
+      return `From official NCAA championship standings via Road to Nationals. Conference order follows national championship finish; teams without a postseason or NQS score are unranked (NR).`;
+    }
+    return '';
+  }
+
   function rankingsCardHtml(rank, season) {
     const bits = [];
     if (rank.kind === 'preseason' && rank.date) bits.push(`Released ${esc(shortDate(rank.date))}`);
@@ -2327,11 +2451,12 @@
     }
     if (rank.kind === 'final' && rank.date) bits.push(esc(shortDate(rank.date)));
     const kicker = `<p class="pulse-kicker"><span>${esc(rank.label || 'National rankings')}</span>${bits.length ? ' · ' + bits.join(' · ') : ''}</p>`;
+    const confHtml = (rank.teams && rank.teams.length) ? conferenceStandingsHtml(rank, season) : '';
     if (rank.kind === 'upcoming' || (rank.message && !rank.teams.length)) {
-      return `<h2>Top 25</h2>${kicker}<p class="pulse-empty">${esc(rank.message || 'Preseason poll coming soon')}</p>`;
+      return `<h2>Top 25</h2>${kicker}<p class="pulse-empty">${esc(rank.message || 'Preseason poll coming soon')}</p>${confHtml}`;
     }
     if (!rank.teams.length) {
-      return `<h2>Top 25</h2>${kicker}<p class="pulse-empty">Rankings are not available yet.</p>`;
+      return `<h2>Top 25</h2>${kicker}<p class="pulse-empty">Rankings are not available yet.</p>${confHtml}`;
     }
     const top = rank.teams.filter(t => (t.rank || 99) <= 25).slice(0, 25);
     const rest = rank.teams.slice(top.length);
@@ -2341,7 +2466,14 @@
       const tm = state.d1 && state.d1.byName.get(t.name);
       const href = tm ? teamHref(tm.slug, linkSeason) : null;
       const name = href ? `<a class="team-link" href="${esc(href)}" data-team="${esc(tm.slug)}" data-team-season="${linkSeason}">${esc(t.name)}</a>` : esc(t.name);
-      const move = (rank.kind === 'rtn' || rank.kind === 'final') ? fmtMove(t.move) : (t.first_place ? `<span class="muted"> ${t.first_place} first-place</span>` : '');
+      let move = '';
+      if (rank.kind === 'rtn' || rank.kind === 'final') move = fmtMove(t.move);
+      else if (rank.kind === 'preseason') {
+        const prev = prevFinalRankOf(t.name, season);
+        const delta = prev != null && t.rank != null ? prev - t.rank : null;
+        const fp = t.first_place ? `<span class="muted"> ${t.first_place} first-place</span>` : '';
+        move = `${delta != null ? fmtMove(delta) : ''}${fp}`;
+      }
       const stage = rank.kind === 'final' && t.stage && t.stage !== 'nqs'
         ? `<span class="rank-stage">${t.stage === 'championship' ? 'final' : t.stage}</span>` : '';
       const col = rank.kind === 'final' ? 'score' : (rank.metric === 'points' ? 'points' : 'nqs');
@@ -2353,12 +2485,68 @@
           <table class="rank-table"><thead><tr><th>Rk</th><th>Team</th><th class="num">${esc(colLabel)}</th></tr></thead><tbody>${rows(rest)}</tbody></table>
         </details>`
       : '';
-    const note = rank.kind === 'final'
-      ? `<p class="rank-note">Official NCAA championship order of finish, via Road to Nationals. Scores are the championship final, semifinal, or regional final; teams that did not make postseason follow in final regular-season NQS order. Movement is versus the final regular-season NQS rank.${rank.source_url ? ` <a href="${esc(rank.source_url)}" target="_blank" rel="noopener">Source</a>` : ''}</p>`
+    const also = (rank.also || []).length
+      ? `<details id="rank-also"><summary>Also receiving votes (${rank.also.length})</summary>
+          <ul class="rank-also">${rank.also.map(t => {
+            const tm = state.d1 && state.d1.byName.get(t.name);
+            const href = tm ? teamHref(tm.slug, linkSeason) : null;
+            const name = href ? `<a class="team-link" href="${esc(href)}" data-team="${esc(tm.slug)}" data-team-season="${linkSeason}">${esc(t.name)}</a>` : esc(t.name);
+            const pts = t.points != null ? t.points.toLocaleString('en-US') : '—';
+            return `<li><span>${name}</span><span class="num">${esc(pts)}</span></li>`;
+          }).join('')}</ul>
+        </details>`
       : '';
+    let note = '';
+    if (rank.kind === 'final') {
+      note = `<p class="rank-note">Official NCAA championship order of finish, via Road to Nationals. Scores are the championship final, semifinal, or regional final; teams that did not make postseason follow in final regular-season NQS order. Movement is versus the final regular-season NQS rank.${rank.source_url ? ` <a href="${esc(rank.source_url)}" target="_blank" rel="noopener">Source</a>` : ''}</p>`;
+    } else if (rank.kind === 'preseason') {
+      note = `<p class="rank-note">${esc(rank.source || 'WCGA / CGA preseason coaches poll')}. Movement is versus last season’s official championship finish.${rank.source_url ? ` <a href="${esc(rank.source_url)}" target="_blank" rel="noopener">Source</a>` : ''}</p>`;
+    }
     return `<h2>Top 25</h2>${kicker}
       <table class="rank-table"><thead><tr><th>Rk</th><th>Team</th><th class="num">${esc(colLabel)}</th></tr></thead><tbody>${rows(top)}</tbody></table>
-      ${more}${note}`;
+      ${more}${also}${note}${confHtml}`;
+  }
+  function conferenceStandingsHtml(rank, season) {
+    const groups = conferenceRoster(rank, season);
+    if (!groups.length) return '';
+    const linkSeason = rank.kind === 'final' && rank.seasonYear ? rank.seasonYear : season;
+    const showSplit = rank.kind === 'rtn';
+    const head = rank.kind === 'preseason'
+      ? `<tr><th>Rk</th><th>Team</th><th>Nat.</th><th class="num">Pts</th></tr>`
+      : rank.kind === 'final'
+        ? `<tr><th>Rk</th><th>Team</th><th>Nat.</th><th class="num">Score</th></tr>`
+        : `<tr><th>Rk</th><th>Team</th><th>Nat.</th><th class="num">NQS</th>${showSplit ? '<th class="num extra">Avg</th><th class="num extra">High</th>' : ''}</tr>`;
+    const teamCell = (t) => {
+      const tm = state.d1 && state.d1.byName.get(t.name);
+      const href = tm ? teamHref(tm.slug, linkSeason) : null;
+      return href ? `<a class="team-link" href="${esc(href)}" data-team="${esc(tm.slug)}" data-team-season="${linkSeason}">${esc(t.name)}</a>` : esc(t.name);
+    };
+    const nat = t => t.rank != null ? t.rank : 'NR';
+    const metric = t => {
+      if (rank.kind === 'preseason') return t.points != null ? t.points.toLocaleString('en-US') : '—';
+      if (rank.kind === 'final') return esc(metricCell(t, 'score'));
+      return esc(metricCell(t, 'nqs'));
+    };
+    const extras = t => showSplit
+      ? `<td class="num extra">${t.avg != null ? esc(fmtScore(Number(t.avg))) : '—'}</td><td class="num extra">${t.high != null ? esc(fmtScore(Number(t.high))) : '—'}</td>`
+      : '';
+    const fp = t => (rank.kind === 'preseason' && t.first_place) ? `<span class="muted"> ${t.first_place} first-place</span>` : '';
+    const panels = groups.map(g => {
+      const rankedRows = g.ranked.map(t => `<tr><td class="rk">${t.confRank}</td><td>${teamCell(t)}${fp(t)}</td><td class="nat">${nat(t)}</td><td class="num">${metric(t)}</td>${extras(t)}</tr>`).join('');
+      const alsoRows = g.also.map(t => `<tr class="is-also"><td class="rk muted">ARV</td><td>${teamCell(t)} <span class="muted">also receiving votes</span></td><td class="nat">NR</td><td class="num">${t.points != null ? t.points.toLocaleString('en-US') : '—'}</td>${showSplit ? '<td class="num extra"></td><td class="num extra"></td>' : ''}</tr>`).join('');
+      const nrRows = g.nr.map(t => `<tr class="is-nr"><td class="rk muted">NR</td><td>${teamCell(t)}</td><td class="nat">NR</td><td class="num">—</td>${showSplit ? '<td class="num extra"></td><td class="num extra"></td>' : ''}</tr>`).join('');
+      const count = `${g.ranked.length} ranked${g.also.length ? ` · ${g.also.length} also receiving` : ''}${g.nr.length ? ` · ${g.nr.length} unranked` : ''}`;
+      return `<details class="conf-panel" id="conf-panel-${esc(confSlug(g.conf))}">
+        <summary><span>${esc(g.label)}</span><span class="conf-count">${esc(count)}</span></summary>
+        <table class="rank-table conf-table"><thead>${head}</thead><tbody>${rankedRows}${alsoRows}${nrRows}</tbody></table>
+      </details>`;
+    }).join('');
+    const src = confSourceLine(rank);
+    return `<details class="conf-standings" id="conf-standings">
+      <summary>Conference standings</summary>
+      ${src ? `<p class="rank-note">${esc(src)}</p>` : ''}
+      ${panels}
+    </details>`;
   }
   function personMeet(p) {
     const href = meetJumpHref(p.date, p.virtius);
@@ -2412,19 +2600,38 @@
   function teamRankHtml(team, season) {
     const block = state.rankings && state.rankings.seasons && state.rankings.seasons[season];
     const rank = pickRankings(block, season);
+    const groups = (rank.teams && rank.teams.length) ? conferenceRoster(rank, season) : [];
+    const confName = team.conference || '';
+    const grp = groups.find(g => g.conf === confName);
+    const inConf = grp && (grp.ranked.find(t => t.name === team.name) || grp.also.find(t => t.name === team.name) || grp.nr.find(t => t.name === team.name));
+    let confBit = '';
+    if (grp && inConf) {
+      const href = `${homePath()}${season && season !== defaultSeason() ? `?season=${season}` : ''}#conf-${confSlug(confName)}`;
+      if (inConf.listed === 'ranked' && inConf.confRank) {
+        const nth = inConf.confRank === 1 ? '1st' : inConf.confRank === 2 ? '2nd' : inConf.confRank === 3 ? '3rd' : `${inConf.confRank}th`;
+        confBit = `<a class="rk-conf" href="${esc(href)}" data-open-conf="${esc(confName)}">${esc(nth)} in the ${esc(confLabel(confName))}</a>`;
+      } else if (inConf.listed === 'also') {
+        confBit = `<a class="rk-conf" href="${esc(href)}" data-open-conf="${esc(confName)}">Also receiving votes · ${esc(confLabel(confName))}</a>`;
+      } else {
+        confBit = `<a class="rk-conf" href="${esc(href)}" data-open-conf="${esc(confName)}">Unranked in the ${esc(confLabel(confName))}</a>`;
+      }
+    }
     const row = (rank.teams || []).find(t => t.name === team.name);
-    if (!row) {
-      return `<div class="profile-rank"><span class="rk-src">${esc(rank.message || 'Rankings are not available yet.')}</span></div>`;
+    if (!row || isJunkRankRow(row, rank.kind)) {
+      return `<div class="profile-rank"><span class="rk-src">${esc((!row && rank.message) || 'Not ranked')}</span>${confBit}</div>`;
     }
     if (rank.kind === 'final') {
       const yr = rank.seasonYear || (rank.date ? seasonFor(rank.date) : season);
-      return `<div class="profile-rank"><span class="rk-num">No. ${row.rank}</span><span class="rk-src">${yr} final</span></div>`;
+      return `<div class="profile-rank"><span class="rk-num">No. ${row.rank}</span><span class="rk-src">${yr} final</span>${confBit}</div>`;
     }
-    const move = rank.kind === 'rtn' ? fmtMove(row.move) : '';
+    const move = rank.kind === 'rtn' ? fmtMove(row.move) : (rank.kind === 'preseason' ? (() => {
+      const prev = prevFinalRankOf(row.name, season);
+      return prev != null && row.rank != null ? fmtMove(prev - row.rank) : '';
+    })() : '');
     const src = rank.kind === 'preseason'
       ? (rank.label || 'Preseason Coaches Poll')
       : (rank.week ? `RTN Week ${rank.week}` : (rank.label || 'RTN National Rankings'));
-    return `<div class="profile-rank"><span class="rk-num">No. ${row.rank}</span>${move}<span class="rk-src">${esc(src)}${rank.date ? ' · ' + esc(shortDate(rank.date)) : ''}</span></div>`;
+    return `<div class="profile-rank"><span class="rk-num">No. ${row.rank}</span>${move}<span class="rk-src">${esc(src)}${rank.date ? ' · ' + esc(shortDate(rank.date)) : ''}</span>${confBit}</div>`;
   }
 
   // ---------- next meet ----------
@@ -2473,6 +2680,23 @@
       <a class="nm-go" href="${esc(href)}" data-nm-date="${day}" data-nm-key="${esc(meetKey(first))}">${live ? 'Watch scores' : 'Go to meet'} ›</a>`;
   }
   document.addEventListener('click', e => {
+    const confOpen = e.target.closest('[data-open-conf]');
+    if (confOpen) {
+      e.preventDefault();
+      const conf = confOpen.dataset.openConf;
+      const season = state.teamSeason || SEASON_OVERRIDE || defaultSeason();
+      closeChrome();
+      closeScoring();
+      closeTeam();
+      const qs = season && season !== defaultSeason() ? `?season=${season}` : '';
+      history.pushState(null, '', `${homePath()}${qs}#conf-${confSlug(conf)}`);
+      document.title = 'The Five That Score — Live D1 Scoreboard';
+      window.scrollTo(0, 0);
+      const go = () => { render(); renderSeasonPulse(); applyConfHash(); };
+      if (!state.date) setDate(todayChicago()).then(go);
+      else go();
+      return;
+    }
     const scoringDismiss = e.target.closest('[data-scoring-dismiss]');
     if (scoringDismiss) {
       e.preventDefault();

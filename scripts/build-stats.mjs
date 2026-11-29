@@ -157,6 +157,395 @@ function emptyPreseason(season, checkedOn) {
   };
 }
 
+
+const USAGYM_RANKINGS = 'https://usagym.org/college/national-rankings/';
+const WCGA_HOME = 'https://wcgagym.com/';
+const NAME_ALIASES = {
+  'nc state': 'North Carolina State',
+  'n c state': 'North Carolina State',
+  'nc st': 'North Carolina State',
+  'n c st': 'North Carolina State',
+  'north carolina st': 'North Carolina State',
+  'cal': 'California',
+  'uc berkeley': 'California',
+  'cal berkeley': 'California',
+  'penn': 'Pennsylvania',
+  'upenn': 'Pennsylvania',
+  'pitt': 'Pittsburgh',
+  'san jose st': 'San Jose State',
+  'san jose state': 'San Jose State',
+  'sjsu': 'San Jose State',
+  'texas womans': "Texas Woman's",
+  'texas womans university': "Texas Woman's",
+  'texas womans u': "Texas Woman's",
+  'twu': "Texas Woman's",
+  'central mich': 'Central Michigan',
+  'western mich': 'Western Michigan',
+  'southern utah': 'Southern Utah',
+  'suu': 'Southern Utah',
+  'byu': 'BYU',
+  'brigham young': 'BYU',
+  'lsu': 'LSU',
+  'louisiana state': 'LSU',
+  'louisiana st': 'LSU',
+  'ucla': 'UCLA',
+  'ohio st': 'Ohio State',
+  'penn st': 'Penn State',
+  'oregon st': 'Oregon State',
+  'arizona st': 'Arizona State',
+  'utah st': 'Utah State',
+  'iowa st': 'Iowa State',
+  'boise st': 'Boise State',
+  'illinois st': 'Illinois State',
+  'ball st': 'Ball State',
+  'kent st': 'Kent State',
+  'sac state': 'Sacramento State',
+  'sacramento st': 'Sacramento State',
+  'uc davis': 'UC Davis',
+  'george washington': 'George Washington',
+  'gwu': 'George Washington',
+  'west virginia': 'West Virginia',
+  'wvu': 'West Virginia',
+  'air force': 'Air Force',
+  'mich state': 'Michigan State',
+  'michigan st': 'Michigan State',
+};
+
+function nameKey(s) {
+  return String(s || '')
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/['\u2019]/g, '')
+    .replace(/&/g, ' and ')
+    .replace(/\./g, '')
+    .toLowerCase()
+    .replace(/\bst\b/g, 'state')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
+}
+
+function officialNameMap(officialNames) {
+  const map = new Map();
+  for (const n of officialNames || []) {
+    if (!n) continue;
+    map.set(nameKey(n), n);
+  }
+  return map;
+}
+
+function normalizeTeamName(raw, officialMap) {
+  const cleaned = String(raw || '').replace(/\s+/g, ' ').trim();
+  if (!cleaned) return '';
+  const k = nameKey(cleaned);
+  if (officialMap.has(k)) return officialMap.get(k);
+  if (NAME_ALIASES[k]) {
+    const alias = NAME_ALIASES[k];
+    return officialMap.get(nameKey(alias)) || alias;
+  }
+  // Unique substring / official starts-with match, only if one hit.
+  const hits = [...officialMap.entries()].filter(([ok, name]) => ok === k || ok.startsWith(k + ' ') || k.startsWith(ok + ' '));
+  if (hits.length === 1) return hits[0][1];
+  return cleaned;
+}
+
+function stripTags(html) {
+  return String(html || '')
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<br\s*\/?>/gi, '\n')
+    .replace(/<\/(p|div|li|h1|h2|h3|tr|section)>/gi, '\n')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&amp;/g, '&').replace(/&#39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/&nbsp;/g, ' ')
+    .replace(/[ \t]+\n/g, '\n')
+    .replace(/[ \t]{2,}/g, ' ')
+    .trim();
+}
+
+function extractPageMain(html) {
+  const m = String(html || '').match(/<div class="pageSectionText">([\s\S]*?)<\/div>/i)
+    || String(html || '').match(/<h1[^>]*class="pageTitle"[^>]*>[\s\S]*$/i)
+    || String(html || '').match(/<article[\s\S]*$/i);
+  return m ? m[0] : html;
+}
+
+function extractTitle(html) {
+  const h1 = String(html || '').match(/<h1[^>]*>([\s\S]*?)<\/h1>/i);
+  if (h1) return stripTags(h1[1]);
+  const t = String(html || '').match(/<title>([\s\S]*?)<\/title>/i);
+  return t ? stripTags(t[1]) : '';
+}
+
+function parsePollDate(text) {
+  const months = {
+    january: '01', february: '02', march: '03', april: '04', may: '05', june: '06',
+    july: '07', august: '08', september: '09', october: '10', november: '11', december: '12',
+  };
+  const m = String(text || '').match(/\b(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2}),\s*(20\d{2})\b/i);
+  if (!m) return null;
+  const y = Number(m[3]);
+  // WordPress templates sometimes leak stale 2023 dates; ignore implausible years.
+  if (y < 2024) return null;
+  return `${y}-${months[m[1].toLowerCase()]}-${String(m[2]).padStart(2, '0')}`;
+}
+
+function looksLikeOfficialWcgaPreseason(html, url, season) {
+  const title = extractTitle(html).toLowerCase();
+  const text = `${title}\n${stripTags(extractPageMain(html))}`.toLowerCase();
+  const host = (() => { try { return new URL(url).hostname; } catch { return ''; } })();
+  if (/collegegymnews\.com|college-gym-news/.test(host) || /college gym news staff|cgn preseason poll|our contributors|our editors ranked/.test(text)) {
+    return false;
+  }
+  if (!/preseason/.test(text)) return false;
+  const officialVoice = /wcga|women'?s collegiate gymnastics association|\bcga\b/.test(text)
+    && /coaches poll|preseason coaches|preseason poll/.test(text);
+  if (!officialVoice) return false;
+  // Season year must appear as the poll year, e.g. "2027 Collegiate ... Preseason"
+  // or "2026-27" / "2026–27" when asking for 2027.
+  const prev = season - 1;
+  const seasonMark = new RegExp(`\\b${season}\\b|${prev}\\s*[-–]\\s*${String(season).slice(2)}`);
+  const titleIsThisSeason = seasonMark.test(title);
+  const bodyHasSeason = seasonMark.test(text);
+  if (!titleIsThisSeason && !bodyHasSeason) return false;
+  // Reject an older season's page (e.g. "2026 Preseason Rankings" when looking for 2027).
+  if (new RegExp(`\\b${prev}\\b`).test(title) && !seasonMark.test(title) && !new RegExp(`\\b${season}\\b`).test(title)) return false;
+  if (/\bnqs\b/.test(text) && !/points?/.test(text)) return false;
+  return true;
+}
+
+function parseAlsoReceiving(text, officialMap) {
+  const m = String(text || '').match(/also receiving(?: votes)?[:\s]+([\s\S]+)$/i)
+    || String(text || '').match(/other teams receiving(?: points| votes)?[:\s]+([\s\S]+)$/i);
+  if (!m) return [];
+  const chunk = m[1].split(/\n(?:[A-Z][a-z]+ [–-]|\Z)/)[0];
+  const out = [];
+  const re = /([A-Za-z0-9.'’& -]+?)\s*\((\d+)\s*(?:points?|votes?)\)|([A-Za-z0-9.'’& -]+?)\s+[—(–-]?\s*(\d+)(?:\s*points?|\s*votes?)?/g;
+  // Simpler: "Iowa State (120)" or "Iowa State 120" separated by commas
+  const parts = chunk.replace(/\s+/g, ' ').split(/;|,|\n/).map(s => s.trim()).filter(Boolean);
+  for (const part of parts) {
+    const p = part.match(/^([A-Za-z0-9.'’& -]+?)\s*\((\d+)(?:\s*(?:points?|votes?))?\)\s*$/)
+      || part.match(/^([A-Za-z0-9.'’& -]+?)\s+(\d+)\s*(?:points?|votes?)?\s*$/);
+    if (!p) continue;
+    const name = normalizeTeamName(p[1], officialMap);
+    const points = Number(p[2]);
+    if (!name || !Number.isFinite(points)) continue;
+    out.push({ name, points });
+  }
+  return out;
+}
+
+function parsePollTeams(html, officialMap) {
+  const text = stripTags(extractPageMain(html));
+  const teams = [];
+  const seen = new Set();
+  const re = /^(\d+)\s*[.:)]\s+(.+?)\s*\((\d+)\s*points?\)(?:\s*\((\d+)\s*first[- ]place votes?\))?/gim;
+  let m;
+  while ((m = re.exec(text))) {
+    const rank = Number(m[1]);
+    const name = normalizeTeamName(m[2], officialMap);
+    const points = Number(m[3]);
+    const first = m[4] != null ? Number(m[4]) : 0;
+    if (!name || !Number.isFinite(rank) || !Number.isFinite(points)) continue;
+    if (seen.has(name)) continue;
+    seen.add(name);
+    teams.push({ rank, name, points, first_place: Number.isFinite(first) ? first : 0 });
+  }
+  teams.sort((a, b) => a.rank - b.rank || b.points - a.points);
+  const also = parseAlsoReceiving(text, officialMap).filter(t => !seen.has(t.name));
+  return { teams, also_receiving: also, date: parsePollDate(text) };
+}
+
+function attachConferences(poll, d1Teams) {
+  const byName = new Map((d1Teams || []).map(t => [t.name, t]));
+  const stamp = row => {
+    const t = byName.get(row.name);
+    if (t && t.conference) row.conference = t.conference;
+    return row;
+  };
+  return {
+    ...poll,
+    teams: (poll.teams || []).map(stamp),
+    also_receiving: (poll.also_receiving || []).map(stamp),
+  };
+}
+
+async function httpGetText(url, { timeoutMs = 15000 } = {}) {
+  log(`GET ${url}`);
+  try {
+    const res = await fetch(url, {
+      headers: { 'User-Agent': UA, Accept: 'text/html,application/xhtml+xml,application/json;q=0.9,*/*;q=0.8' },
+      redirect: 'follow',
+      signal: AbortSignal.timeout(timeoutMs),
+    });
+    const text = res.ok ? await res.text() : '';
+    return { status: res.status, url: res.url || url, text };
+  } catch (e) {
+    log(`  failed ${url}: ${e.message}`);
+    return { status: 0, url, text: '' };
+  }
+}
+
+function absoluteUrl(href, base) {
+  try { return new URL(href, base).href; } catch { return null; }
+}
+
+function extractPreseasonCandidates(indexHtml, indexUrl, season) {
+  const out = [];
+  const seen = new Set();
+  const add = (href, label = '') => {
+    const url = absoluteUrl(href, indexUrl);
+    if (!url || seen.has(url)) return;
+    if (!/usagym\.org|wcgagym\.com/i.test(url)) return;
+    if (/#|wp-content\/uploads|mailto:|javascript:/i.test(url)) return;
+    const text = stripTags(label);
+    const rankingsSlug = /\/college\/national-rankings\/[0-9A-Za-z-]+\/?$/i.test(url);
+    const preseasonish = /preseason/i.test(text) || (/coaches poll/i.test(text) && /wcga|cga|preseason/i.test(text));
+    if (!rankingsSlug && !preseasonish) return;
+    // Never treat the rankings index itself as a poll page candidate.
+    if (url.replace(/\/$/, '') === USAGYM_RANKINGS.replace(/\/$/, '')) return;
+    seen.add(url);
+    out.push({ url, label: text, fromIndex: true });
+  };
+  const html = String(indexHtml || '');
+  // Real <a> and the broken "<!a href=...>" placeholder on the 2027 USAG index.
+  const re = /<!?a\s+[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi;
+  let m;
+  while ((m = re.exec(html))) add(m[1], m[2]);
+  const hrefRe = /href=["']([^"']*national-rankings\/[^"']+)["']/gi;
+  while ((m = hrefRe.exec(html))) add(m[1]);
+  const yy = String(season).slice(2);
+  // Last year's official slug was /010126/ for the 2026 poll; the 2027 index already points at /010127/.
+  add(`${USAGYM_RANKINGS}${`0101${yy}`}/`, 'Preseason Women (slug guess 0101YY)');
+  return out;
+}
+
+function midDecemberSlugs(season, today) {
+  // Only spray date slugs once mid-December is plausible (Dec 1 of season-1 onward).
+  const open = `${season - 1}-12-01`;
+  if (today < open) return [];
+  const urls = [];
+  const add = (y, m, d) => {
+    const slug = `${String(m).padStart(2, '0')}${String(d).padStart(2, '0')}${String(y).slice(2)}`;
+    urls.push(`${USAGYM_RANKINGS}${slug}/`);
+  };
+  for (let d = 10; d <= 22; d++) add(season - 1, 12, d);
+  for (let d = 1; d <= 10; d++) add(season, 1, d);
+  return urls;
+}
+
+function pollFromHtml(html, url, season, officialMap, d1Teams) {
+  if (!html || !looksLikeOfficialWcgaPreseason(html, url, season)) return null;
+  const parsed = parsePollTeams(html, officialMap);
+  if (!parsed.teams || parsed.teams.length < 20) {
+    log(`  ${url} looked like a ${season} WCGA preseason page but parsed only ${parsed.teams?.length || 0} teams; ignoring.`);
+    return null;
+  }
+  const title = extractTitle(html);
+  const date = parsed.date || parsePollDate(stripTags(html));
+  return attachConferences({
+    status: 'published',
+    label: 'Preseason Coaches Poll',
+    source: 'WCGA / CGA preseason coaches poll',
+    source_url: url,
+    date: date || null,
+    title: title || null,
+    teams: parsed.teams,
+    also_receiving: parsed.also_receiving,
+  }, d1Teams);
+}
+
+async function discoverOfficialPreseason(season, today, d1Teams, { tryRtn = false } = {}) {
+  const officialMap = officialNameMap((d1Teams || []).map(t => t.name));
+  const tried = new Set();
+  const tryPage = async (url, label = '') => {
+    if (!url || tried.has(url)) return null;
+    tried.add(url);
+    const res = await httpGetText(url);
+    if (res.status !== 200 || !res.text) {
+      log(`  ${url} -> HTTP ${res.status || 'error'}`);
+      return null;
+    }
+    const poll = pollFromHtml(res.text, res.url || url, season, officialMap, d1Teams);
+    if (poll) log(`  official ${season} WCGA preseason poll found at ${poll.source_url} (${poll.teams.length} teams${poll.date ? `, dated ${poll.date}` : ''})${label ? ` [${label}]` : ''}`);
+    return poll;
+  };
+
+  const index = await httpGetText(USAGYM_RANKINGS);
+  if (index.status === 200 && index.text) {
+    const fromIndex = pollFromHtml(index.text, index.url || USAGYM_RANKINGS, season, officialMap, d1Teams);
+    if (fromIndex) return fromIndex;
+    const candidates = extractPreseasonCandidates(index.text, index.url || USAGYM_RANKINGS, season);
+    // Prefer anchors that mention preseason.
+    candidates.sort((a, b) => Number(/preseason/i.test(b.label)) - Number(/preseason/i.test(a.label)));
+    const toTry = candidates.filter(c => c.url.replace(/\/$/, '') !== USAGYM_RANKINGS.replace(/\/$/, ''));
+    log(`  ${toTry.length} USAG rankings candidate(s) to check`);
+    for (const c of toTry) {
+      const poll = await tryPage(c.url, c.label);
+      if (poll) return poll;
+    }
+  }
+
+  // Mid-December MMDDYY slugs if the index link is still a placeholder.
+  for (const url of midDecemberSlugs(season, today)) {
+    const poll = await tryPage(url, 'MMDDYY');
+    if (poll) return poll;
+  }
+
+  // WCGA homepage: follow a clearly labeled official preseason poll link only.
+  const wcga = await httpGetText(WCGA_HOME);
+  if (wcga.status === 200 && wcga.text) {
+    const fromHome = pollFromHtml(wcga.text, wcga.url || WCGA_HOME, season, officialMap, d1Teams);
+    if (fromHome) return fromHome;
+    const re = /<a\s+[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi;
+    let m;
+    while ((m = re.exec(wcga.text))) {
+      const label = stripTags(m[2]);
+      if (!/preseason/i.test(label) || !/poll|rankings|wcga/i.test(label)) continue;
+      const url = absoluteUrl(m[1], WCGA_HOME);
+      const poll = await tryPage(url, 'WCGA link');
+      if (poll) return poll;
+    }
+  }
+
+  if (tryRtn) {
+    // Some years RTN has mirrored the poll; never treat an NQS week as the coaches poll.
+    try {
+      const rows = await rtnGet(`/results/${season}/0/0/5`);
+      const data = Array.isArray(rows) ? rows : (rows?.data || []);
+      if (data.length && data.some(r => r.points != null || r.pts != null || r.first_place != null)) {
+        log(`  RTN week 0 for ${season} has ${data.length} rows; not used unless it is clearly a points poll (skipped — expect NQS or empty).`);
+      }
+    } catch (e) {
+      log(`  RTN preseason check for ${season} failed: ${e.message}`);
+    }
+  }
+
+  log(`  no official WCGA/CGA ${season} preseason coaches poll published yet`);
+  return null;
+}
+
+async function applyPreseasonPolls(seasons, today, { tryRtn = false } = {}) {
+  const d1 = (await readJson(join(DATA, 'd1-teams.json'), { teams: [] })) || { teams: [] };
+  const natural = seasonFor(today);
+  const want = new Set([natural]);
+  // After July 1 the "next" season is already `natural`; still check it.
+  for (const season of [...want]) {
+    const key = String(season);
+    const prev = seasons[key] || {};
+    if (season === 2026) {
+      seasons[key] = { ...prev, preseason: POLL_2026 };
+      continue;
+    }
+    if (prev.preseason?.status === 'published' && (prev.preseason.teams || []).length >= 20) {
+      // Keep a previously published official poll; do not demote it.
+      continue;
+    }
+    const found = await discoverOfficialPreseason(season, today, d1.teams || [], { tryRtn });
+    seasons[key] = { ...prev, preseason: found || emptyPreseason(season, today) };
+  }
+  if (seasons['2026']) seasons['2026'] = { ...seasons['2026'], preseason: POLL_2026 };
+}
+
+
 function mapRankRow(r) {
   const pick = (...keys) => {
     for (const k of keys) {
@@ -664,9 +1053,9 @@ async function buildRankings() {
   if (skipFetch) {
     log(`Rankings fetched ${Math.round(freshMs / 3600e3)}h ago; skipping weekly RTN until 20h have passed (use --force to refresh).`);
     seasons['2026'] = { ...(seasons['2026'] || {}), preseason: POLL_2026 };
-    if (!seasons['2027'] || seasons['2027'].preseason?.status !== 'published') {
-      seasons['2027'] = { ...(seasons['2027'] || {}), preseason: emptyPreseason(2027, today), current: null, weeks: [] };
-    }
+    // Still look for a newly published official preseason poll even when weekly RTN is skipped.
+    const tryRtnPoll = today >= `${seasonFor(today) - 1}-12-10`;
+    await applyPreseasonPolls(seasons, today, { tryRtn: tryRtnPoll });
     await dropUnstartedRtn(seasons, today);
     // If a completed season is missing official post-championship standings, fetch just that.
     for (const yr of Object.keys(seasons)) {
@@ -688,17 +1077,13 @@ async function buildRankings() {
     return;
   }
 
-  // Always keep the published 2026 poll; never invent a 2027 poll.
+  // Always keep the published 2026 poll. Auto-detect a later official WCGA poll;
+  // never invent ranks if it has not been released.
   seasons['2026'] = {
     ...(seasons['2026'] || {}),
     preseason: POLL_2026,
   };
-  if (!seasons['2027'] || seasons['2027'].preseason?.status !== 'published') {
-    seasons['2027'] = {
-      ...(seasons['2027'] || {}),
-      preseason: emptyPreseason(2027, today),
-    };
-  }
+  await applyPreseasonPolls(seasons, today, { tryRtn: true });
 
   const wantSeasons = new Set([natural, natural - 1]);
   if (args.season) wantSeasons.add(Number(args.season));

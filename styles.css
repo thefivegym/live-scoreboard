@@ -1065,3 +1065,43 @@ body.view-scoring #banner { display: none !important; }
   .sg-scores { gap: 5px; }
   .sg-score { min-width: 4.1rem; font-size: .82rem; padding: 5px 6px; }
 }
+
+/* Conference standings */
+.conf-standings { margin-top: 10px; padding-top: 4px; }
+.conf-standings > summary { font-weight: 800; }
+.conf-standings .rank-note { margin: 6px 0 8px; }
+.conf-panel {
+  margin: 6px 0;
+  padding: 0 10px 8px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--card) 92%, var(--bg));
+}
+.conf-panel > summary {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 0;
+  color: var(--ink);
+  font-weight: 800;
+  font-size: .9rem;
+}
+.conf-panel > summary::-webkit-details-marker { display: none; }
+.conf-count { color: var(--muted); font-weight: 600; font-size: .72rem; text-align: right; }
+.conf-table td.nat, .conf-table th:nth-child(3) { width: 3.2em; color: var(--muted); font-variant-numeric: tabular-nums; font-size: .85em; }
+.conf-table tr.is-also td, .conf-table tr.is-nr td { color: var(--muted); }
+.rank-also { list-style: none; margin: 4px 0 0; padding: 0; }
+.rank-also li { display: flex; justify-content: space-between; gap: 10px; padding: 4px 0; border-top: 1px solid var(--line); font-size: .9rem; font-variant-numeric: tabular-nums; }
+.profile-rank .rk-conf {
+  font-size: .8rem;
+  font-weight: 700;
+  color: var(--up);
+  text-decoration: none;
+}
+.profile-rank .rk-conf:hover { text-decoration: underline; }
+@media (max-width: 560px) {
+  .rank-table th.extra, .rank-table td.extra { display: none; }
+  .conf-panel { padding: 0 8px 6px; }
+  .conf-table td, .conf-table th { padding-right: 4px; }
+}
