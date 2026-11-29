@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-27T12:58:16.595Z",
+ "generated_at": "2026-11-29T13:18:24.937Z",
  "seasons": {
   "2026": {
    "meets": 342,
@@ -3254,7 +3254,7 @@
    ]
   },
   "2027": {
-   "meets": 313,
+   "meets": 314,
    "meets_with_virtius": 0,
    "meets_scored": 0,
    "meets_missing": [],

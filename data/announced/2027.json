@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-11-23T09:13:24.000Z",
+ "generated_at": "2026-11-29T13:15:34.000Z",
  "season": 2027,
- "source": "announced school athletics schedules (Sidearm / WMT official team sites), 2026-27 season",
+ "source": "announced school athletics schedules (Sidearm / WMT), scraped by scripts/scrape-announced-schedule",
  "meets": [
   {
    "id": "ann-2027-01-08-kentucky-ohiostate",
@@ -27,8 +27,8 @@
    "location": "Lexington, Ky. | Historic Memorial Coliseum",
    "venue": null,
    "sources": [
-    "https://ukathletics.com/",
-    "https://ohiostatebuckeyes.com/"
+    "https://ukathletics.com/sports/wgym/schedule/",
+    "https://ohiostatebuckeyes.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -56,7 +56,7 @@
    "location": null,
    "venue": "Maturi Pavilion",
    "sources": [
-    "https://gophersports.com/"
+    "https://gophersports.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -85,9 +85,9 @@
    "location": "Fayetteville, Ark.",
    "venue": "Bud Walton Arena",
    "sources": [
-    "https://arkansasrazorbacks.com/",
-    "https://semoredhawks.com/",
-    "https://wvusports.com/"
+    "https://arkansasrazorbacks.com/sport/w-gym/schedule/",
+    "https://semoredhawks.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://wvusports.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -114,8 +114,8 @@
    "location": "Auburn, Ala.",
    "venue": null,
    "sources": [
-    "https://arizonawildcats.com/",
-    "https://auburntigers.com/"
+    "https://arizonawildcats.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://auburntigers.com/sports/gymnastics/schedule"
    ]
   },
   {
@@ -145,9 +145,9 @@
    "location": "Tempe, Ariz. (Desert Financial Arena)",
    "venue": null,
    "sources": [
-    "https://goairforcefalcons.com/",
-    "https://thesundevils.com/",
-    "https://scarletknights.com/"
+    "https://goairforcefalcons.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://thesundevils.com/sports/gymnastics/schedule",
+    "https://scarletknights.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -174,7 +174,7 @@
    "location": "America First Event Center",
    "venue": null,
    "sources": [
-    "https://suutbirds.com/"
+    "https://suutbirds.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -205,10 +205,10 @@
    "location": "Berkeley, Calif.",
    "venue": "Haas Pavilion",
    "sources": [
-    "https://goseawolves.com/",
-    "https://calbears.com/",
-    "https://cmuchippewas.com/",
-    "https://sjsuspartans.com/"
+    "https://goseawolves.com/sports/womens-gymnastics/schedule",
+    "https://calbears.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://cmuchippewas.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://sjsuspartans.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -235,8 +235,8 @@
    "location": "Palo Alto, Calif.",
    "venue": null,
    "sources": [
-    "https://mgoblue.com/",
-    "https://gostanford.com/"
+    "https://mgoblue.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://gostanford.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -266,10 +266,10 @@
    "location": "St. Charles, Mo.",
    "venue": "Family Arena",
    "sources": [
-    "https://fightingillini.com/",
-    "https://hawkeyesports.com/",
-    "https://mutigers.com/",
-    "https://huskers.com/"
+    "https://fightingillini.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://hawkeyesports.com/sports/wgym/schedule",
+    "https://mutigers.com/sports/womens-gymnastics/schedule",
+    "https://huskers.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -299,9 +299,9 @@
    "location": "Greenville, S.C.",
    "venue": null,
    "sources": [
-    "https://floridagators.com/",
-    "https://soonersports.com/",
-    "https://uclabruins.com/"
+    "https://floridagators.com/sports/gymnastics/schedule/2026-27",
+    "https://soonersports.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://uclabruins.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -332,10 +332,10 @@
    "location": "Corvallis, Oregon",
    "venue": "Gill Coliseum",
    "sources": [
-    "https://rolltide.com/",
-    "https://byucougars.com/",
-    "https://osubeavers.com/",
-    "https://gohuskies.com/"
+    "https://rolltide.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://byucougars.com/sports/womens-gymnastics/schedule",
+    "https://osubeavers.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://gohuskies.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -346,16 +346,16 @@
    "desc": "",
    "home": [
     "Illinois State",
+    "Northern Illinois",
     "Western Michigan"
    ],
    "away": [
-    "Northern Illinois",
     "UW-Oshkosh"
    ],
    "d1_teams": [
     "Illinois State",
-    "Western Michigan",
-    "Northern Illinois"
+    "Northern Illinois",
+    "Western Michigan"
    ],
    "virtius": null,
    "stats_link": null,
@@ -365,8 +365,9 @@
    "location": "Battle Creek, Mich. (Kellogg Arena)",
    "venue": null,
    "sources": [
-    "https://goredbirds.com/",
-    "https://wmubroncos.com/"
+    "https://goredbirds.com/sports/womens-gymnastics/schedule",
+    "https://niuhuskies.com/sports/womens-gymnastics/schedule",
+    "https://wmubroncos.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -393,15 +394,15 @@
    "location": "East Lansing, Mich.",
    "venue": null,
    "sources": [
-    "https://msuspartans.com/",
-    "https://gopack.com/"
+    "https://msuspartans.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://gopack.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
    "id": "ann-2027-01-10-alaska-sacramentostate-ucdavis",
    "date": "2027-01-10",
-   "time_et": null,
-   "start_utc": null,
+   "time_et": "04:00:00",
+   "start_utc": "2027-01-10T09:00:00.000Z",
    "desc": "",
    "home": [
     "Sacramento State",
@@ -424,9 +425,9 @@
    "location": "Sacramento, Calif.",
    "venue": null,
    "sources": [
-    "https://goseawolves.com/",
-    "https://hornetsports.com/",
-    "https://ucdavisaggies.com/"
+    "https://goseawolves.com/sports/womens-gymnastics/schedule",
+    "https://hornetsports.com/sports/womens-gymnastics/schedule",
+    "https://ucdavisaggies.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -453,40 +454,7 @@
    "location": "Ithaca, NY",
    "venue": null,
    "sources": [
-    "https://yalebulldogs.com/"
-   ]
-  },
-  {
-   "id": "ann-2027-01-10-sprouts-farmers-market-collegiate-quad",
-   "date": "2027-01-10",
-   "time_et": "13:00:00",
-   "start_utc": "2027-01-10T18:00:00.000Z",
-   "desc": "Sprouts Farmers Market Collegiate Quad",
-   "home": [],
-   "away": [
-    "Clemson",
-    "Georgia",
-    "North Carolina",
-    "Utah"
-   ],
-   "d1_teams": [
-    "Clemson",
-    "Georgia",
-    "North Carolina",
-    "Utah"
-   ],
-   "virtius": null,
-   "stats_link": null,
-   "video_link": null,
-   "video_desc": null,
-   "rtn_url": null,
-   "location": "Greenville, S.C.",
-   "venue": "Bon Secours Wellness Arena",
-   "sources": [
-    "https://clemsontigers.com/",
-    "https://georgiadogs.com/",
-    "https://goheels.com/",
-    "https://utahutes.com/"
+    "https://yalebulldogs.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -513,8 +481,41 @@
    "location": "Ypsilanti, Mich.",
    "venue": "George Gervin GameAbove Center",
    "sources": [
-    "https://bgsufalcons.com/",
-    "https://emueagles.com/"
+    "https://bgsufalcons.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://emueagles.com/sports/womens-gymnastics/schedule/2026-27"
+   ]
+  },
+  {
+   "id": "ann-2027-01-10-sprouts-farmers-market-collegiate-quad",
+   "date": "2027-01-10",
+   "time_et": "13:00:00",
+   "start_utc": "2027-01-10T18:00:00.000Z",
+   "desc": "Sprouts Farmers Market Collegiate Quad",
+   "home": [],
+   "away": [
+    "Georgia",
+    "Clemson",
+    "North Carolina",
+    "Utah"
+   ],
+   "d1_teams": [
+    "Georgia",
+    "Clemson",
+    "North Carolina",
+    "Utah"
+   ],
+   "virtius": null,
+   "stats_link": null,
+   "video_link": null,
+   "video_desc": null,
+   "rtn_url": null,
+   "location": "Greenville, S.C.",
+   "venue": "Bon Secours Wellness Arena",
+   "sources": [
+    "https://georgiadogs.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://clemsontigers.com/sports/gymnastics/schedule",
+    "https://goheels.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://utahutes.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -543,9 +544,9 @@
    "location": "College Park, MD",
    "venue": "XFINITY Center",
    "sources": [
-    "https://liuathletics.com/",
-    "https://umterps.com/",
-    "https://owlsports.com/"
+    "https://www.liuathletics.com/sports/womens-gymnastics/schedule",
+    "https://umterps.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://owlsports.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -573,8 +574,36 @@
    "location": "Towson, Md.",
    "venue": "SECU Arena",
    "sources": [
-    "https://unhwildcats.com/",
-    "https://towsontigers.com/"
+    "https://unhwildcats.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://towsontigers.com/sports/womens-gymnastics/schedule"
+   ]
+  },
+  {
+   "id": "ann-2027-01-10-brown-quad-meet",
+   "date": "2027-01-10",
+   "time_et": "14:00:00",
+   "start_utc": "2027-01-10T19:00:00.000Z",
+   "desc": "Brown Quad Meet",
+   "home": [
+    "Brown"
+   ],
+   "away": [
+    "Cortland State",
+    "Rhode Island College",
+    "Springfield College"
+   ],
+   "d1_teams": [
+    "Brown"
+   ],
+   "virtius": null,
+   "stats_link": null,
+   "video_link": null,
+   "video_desc": null,
+   "rtn_url": null,
+   "location": "Providence, R.I.",
+   "venue": "Pizzitola Sports Center",
+   "sources": [
+    "https://brownbears.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -604,9 +633,9 @@
    "location": "University Park, Pa.",
    "venue": null,
    "sources": [
-    "https://gwsports.com/",
-    "https://gopsusports.com/",
-    "https://pittsburghpanthers.com/"
+    "https://gwsports.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://pittsburghpanthers.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://gopsusports.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -634,8 +663,8 @@
    "location": "Denver, Colo.",
    "venue": "Magness Arena",
    "sources": [
-    "https://broncosports.com/",
-    "https://denverpioneers.com/"
+    "https://broncosports.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://denverpioneers.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -664,8 +693,8 @@
    "location": "Bowling Green, Ohio",
    "venue": "Stroh Center",
    "sources": [
-    "https://ballstatesports.com/",
-    "https://bgsufalcons.com/"
+    "https://ballstatesports.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://bgsufalcons.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -692,8 +721,8 @@
    "location": "Columbia, Mo.",
    "venue": null,
    "sources": [
-    "https://georgiadogs.com/",
-    "https://mutigers.com/"
+    "https://georgiadogs.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://mutigers.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -720,8 +749,8 @@
    "location": "Norman, Okla.",
    "venue": "Lloyd Noble Center",
    "sources": [
-    "https://ukathletics.com/",
-    "https://soonersports.com/"
+    "https://ukathletics.com/sports/wgym/schedule/",
+    "https://soonersports.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -748,8 +777,8 @@
    "location": "Tuscaloosa, Ala.",
    "venue": "Coleman Coliseum",
    "sources": [
-    "https://rolltide.com/",
-    "https://auburntigers.com/"
+    "https://rolltide.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://auburntigers.com/sports/gymnastics/schedule"
    ]
   },
   {
@@ -776,8 +805,8 @@
    "location": "Fayetteville, Ark.",
    "venue": "Bud Walton Arena",
    "sources": [
-    "https://arkansasrazorbacks.com/",
-    "https://floridagators.com/"
+    "https://floridagators.com/sports/gymnastics/schedule/2026-27",
+    "https://arkansasrazorbacks.com/sport/w-gym/schedule/"
    ]
   },
   {
@@ -806,9 +835,9 @@
    "location": "Boise, Idaho",
    "venue": "ExtraMile Arena",
    "sources": [
-    "https://byucougars.com/",
-    "https://broncosports.com/",
-    "https://hornetsports.com/"
+    "https://broncosports.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://byucougars.com/sports/womens-gymnastics/schedule",
+    "https://hornetsports.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -835,7 +864,7 @@
    "location": "N Stadium Dr, Baton Rouge, LA 70802",
    "venue": null,
    "sources": [
-    "https://thesundevils.com/"
+    "https://thesundevils.com/sports/gymnastics/schedule"
    ]
   },
   {
@@ -862,8 +891,8 @@
    "location": "Minneapolis, Minn.",
    "venue": "Maturi Pavilion",
    "sources": [
-    "https://gophersports.com/",
-    "https://huskers.com/"
+    "https://gophersports.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://huskers.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -890,8 +919,8 @@
    "location": "Berkeley, Calif.",
    "venue": "Haas Pavilion",
    "sources": [
-    "https://calbears.com/",
-    "https://clemsontigers.com/"
+    "https://calbears.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://clemsontigers.com/sports/gymnastics/schedule"
    ]
   },
   {
@@ -918,8 +947,8 @@
    "location": "Iowa City, Iowa",
    "venue": null,
    "sources": [
-    "https://hawkeyesports.com/",
-    "https://gohuskies.com/"
+    "https://hawkeyesports.com/sports/wgym/schedule",
+    "https://gohuskies.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -946,8 +975,8 @@
    "location": "Columbus, Ohio",
    "venue": "Covelli Center",
    "sources": [
-    "https://msuspartans.com/",
-    "https://ohiostatebuckeyes.com/"
+    "https://msuspartans.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://ohiostatebuckeyes.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -974,8 +1003,8 @@
    "location": "Stanford, Calif.",
    "venue": null,
    "sources": [
-    "https://gopack.com/",
-    "https://gostanford.com/"
+    "https://gopack.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://gostanford.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -1004,9 +1033,9 @@
    "location": "Pratt Recreation Center",
    "venue": "McGonigle Hall",
    "sources": [
-    "https://liuathletics.com/",
-    "https://semoredhawks.com/",
-    "https://owlsports.com/"
+    "https://www.liuathletics.com/sports/womens-gymnastics/schedule",
+    "https://semoredhawks.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://owlsports.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -1033,8 +1062,8 @@
    "location": "University Park, Pa. (Rec Hall)",
    "venue": null,
    "sources": [
-    "https://gopsusports.com/",
-    "https://scarletknights.com/"
+    "https://scarletknights.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://gopsusports.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -1065,9 +1094,9 @@
    "location": "Ypsilanti, Mich.",
    "venue": "Gervin GameAbove Center",
    "sources": [
-    "https://ballstatesports.com/",
-    "https://cmuchippewas.com/",
-    "https://emueagles.com/"
+    "https://ballstatesports.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://cmuchippewas.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://emueagles.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -1096,7 +1125,34 @@
    "location": "Washington, DC",
    "venue": "Charles E. Smith Center",
    "sources": [
-    "https://gwsports.com/"
+    "https://gwsports.com/sports/womens-gymnastics/schedule/2026-27"
+   ]
+  },
+  {
+   "id": "ann-2027-01-17-scsu-quad-meet",
+   "date": "2027-01-17",
+   "time_et": "14:00:00",
+   "start_utc": "2027-01-17T19:00:00.000Z",
+   "desc": "SCSU Quad Meet",
+   "home": [],
+   "away": [
+    "Brown",
+    "Bridgeport",
+    "Southern Conn.",
+    "Utica"
+   ],
+   "d1_teams": [
+    "Brown"
+   ],
+   "virtius": null,
+   "stats_link": null,
+   "video_link": null,
+   "video_desc": null,
+   "rtn_url": null,
+   "location": "New Haven, Conn.",
+   "venue": null,
+   "sources": [
+    "https://brownbears.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -1127,10 +1183,10 @@
    "location": "Durham, N.H.",
    "venue": "Whittemore Center at Key Auto Group Complex",
    "sources": [
-    "https://unhwildcats.com/",
-    "https://pennathletics.com/",
-    "https://wmubroncos.com/",
-    "https://yalebulldogs.com/"
+    "https://unhwildcats.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://pennathletics.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://wmubroncos.com/sports/womens-gymnastics/schedule",
+    "https://yalebulldogs.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -1157,7 +1213,7 @@
    "location": "Morgantown, W.Va.",
    "venue": "Hope Coliseum",
    "sources": [
-    "https://wvusports.com/"
+    "https://wvusports.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -1183,7 +1239,7 @@
    "location": "Denton, Texas",
    "venue": null,
    "sources": [
-    "https://goairforcefalcons.com/"
+    "https://goairforcefalcons.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -1193,12 +1249,13 @@
    "start_utc": "2027-01-17T20:00:00.000Z",
    "desc": "",
    "home": [
-    "Illinois State"
+    "Illinois State",
+    "Northern Illinois"
    ],
    "away": [
     "West Chester",
-    "Northern Illinois",
-    "Greenville"
+    "Greenville",
+    "Greenville University"
    ],
    "d1_teams": [
     "Illinois State",
@@ -1212,7 +1269,8 @@
    "location": "Normal, Ill.",
    "venue": null,
    "sources": [
-    "https://goredbirds.com/"
+    "https://goredbirds.com/sports/womens-gymnastics/schedule",
+    "https://niuhuskies.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -1239,8 +1297,8 @@
    "location": "College Park, Md.",
    "venue": "XFINITY Center",
    "sources": [
-    "https://umterps.com/",
-    "https://mgoblue.com/"
+    "https://umterps.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://mgoblue.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -1267,8 +1325,8 @@
    "location": "Pittsburgh, Pa.",
    "venue": "Fitzgerald Field House",
    "sources": [
-    "https://goheels.com/",
-    "https://pittsburghpanthers.com/"
+    "https://goheels.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://pittsburghpanthers.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -1279,8 +1337,8 @@
    "desc": "",
    "home": [
     "UC Davis, San Jose State, Hamline",
-    "UC Davis, Denver, Hamline",
-    "UC Davis"
+    "UC Davis",
+    "UC Davis, Denver, Hamline"
    ],
    "away": [
     "Denver",
@@ -1300,9 +1358,9 @@
    "location": "University Credit Union Center",
    "venue": null,
    "sources": [
-    "https://denverpioneers.com/",
-    "https://sjsuspartans.com/",
-    "https://ucdavisaggies.com/"
+    "https://denverpioneers.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://ucdavisaggies.com/sports/womens-gymnastics/schedule",
+    "https://sjsuspartans.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -1329,8 +1387,8 @@
    "location": "Los Angeles, Calif.",
    "venue": "Pauley Pavilion",
    "sources": [
-    "https://fightingillini.com/",
-    "https://uclabruins.com/"
+    "https://fightingillini.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://uclabruins.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -1356,7 +1414,7 @@
    "location": "Denton, Texas",
    "venue": null,
    "sources": [
-    "https://arizonawildcats.com/"
+    "https://arizonawildcats.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -1383,8 +1441,8 @@
    "location": "Salt Lake City, Utah",
    "venue": "Jon M. Huntsman Center",
    "sources": [
-    "https://suutbirds.com/",
-    "https://utahutes.com/"
+    "https://suutbirds.com/sports/womens-gymnastics/schedule",
+    "https://utahutes.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -1411,7 +1469,7 @@
    "location": "SECU Arena",
    "venue": null,
    "sources": [
-    "https://towsontigers.com/"
+    "https://towsontigers.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -1438,8 +1496,8 @@
    "location": "Athens, Ga.",
    "venue": "Stegeman Coliseum",
    "sources": [
-    "https://georgiadogs.com/",
-    "https://soonersports.com/"
+    "https://georgiadogs.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://soonersports.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -1466,8 +1524,8 @@
    "location": "Gainesville, Fla.",
    "venue": "Tower Hill Arena",
    "sources": [
-    "https://floridagators.com/",
-    "https://mutigers.com/"
+    "https://floridagators.com/sports/gymnastics/schedule/2026-27",
+    "https://mutigers.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -1494,8 +1552,8 @@
    "location": "Philadelphia, Pa.",
    "venue": "McGonigle Hall",
    "sources": [
-    "https://gwsports.com/",
-    "https://owlsports.com/"
+    "https://gwsports.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://owlsports.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -1522,8 +1580,8 @@
    "location": "Clemson, S.C.",
    "venue": "Littlejohn Coliseum",
    "sources": [
-    "https://clemsontigers.com/",
-    "https://goheels.com/"
+    "https://clemsontigers.com/sports/gymnastics/schedule",
+    "https://goheels.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -1553,10 +1611,10 @@
    "location": "Tuscaloosa, Ala.",
    "venue": "Coleman Coliseum",
    "sources": [
-    "https://rolltide.com/",
-    "https://unhwildcats.com/",
-    "https://semoredhawks.com/",
-    "https://hornetsports.com/"
+    "https://rolltide.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://unhwildcats.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://semoredhawks.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://hornetsports.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -1583,7 +1641,7 @@
    "location": "Lexington, Ky. | Historic Memorial Coliseum",
    "venue": null,
    "sources": [
-    "https://ukathletics.com/"
+    "https://ukathletics.com/sports/wgym/schedule/"
    ]
   },
   {
@@ -1610,8 +1668,8 @@
    "location": "Tucson, Ariz.",
    "venue": null,
    "sources": [
-    "https://arizonawildcats.com/",
-    "https://denverpioneers.com/"
+    "https://arizonawildcats.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://denverpioneers.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -1638,8 +1696,8 @@
    "location": "600 E Veterans Way, Tempe, AZ 85281",
    "venue": "Desert Financial Arena",
    "sources": [
-    "https://thesundevils.com/",
-    "https://wvusports.com/"
+    "https://thesundevils.com/sports/gymnastics/schedule",
+    "https://wvusports.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -1666,8 +1724,8 @@
    "location": "Provo, Utah",
    "venue": null,
    "sources": [
-    "https://byucougars.com/",
-    "https://utahutes.com/"
+    "https://byucougars.com/sports/womens-gymnastics/schedule",
+    "https://utahutes.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -1694,8 +1752,8 @@
    "location": "Auburn, Ala.",
    "venue": null,
    "sources": [
-    "https://arkansasrazorbacks.com/",
-    "https://auburntigers.com/"
+    "https://arkansasrazorbacks.com/sport/w-gym/schedule/",
+    "https://auburntigers.com/sports/gymnastics/schedule"
    ]
   },
   {
@@ -1722,7 +1780,7 @@
    "location": "Alaska Airlines Center (aux gym)",
    "venue": null,
    "sources": [
-    "https://goseawolves.com/"
+    "https://goseawolves.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -1749,8 +1807,8 @@
    "location": "Seattle, Wash.",
    "venue": null,
    "sources": [
-    "https://ohiostatebuckeyes.com/",
-    "https://gohuskies.com/"
+    "https://ohiostatebuckeyes.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://gohuskies.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -1777,7 +1835,8 @@
    "location": "DeKalb, Ill.",
    "venue": "NIU Convocation Center",
    "sources": [
-    "https://bgsufalcons.com/"
+    "https://bgsufalcons.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://niuhuskies.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -1804,7 +1863,7 @@
    "location": "Logan, Utah",
    "venue": null,
    "sources": [
-    "https://broncosports.com/"
+    "https://broncosports.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -1831,8 +1890,8 @@
    "location": "Minneapolis, Minn.",
    "venue": "Maturi Pavilion",
    "sources": [
-    "https://gophersports.com/",
-    "https://gopsusports.com/"
+    "https://gophersports.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://gopsusports.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -1859,8 +1918,8 @@
    "location": "Raleigh, N.C.",
    "venue": "James T. Valvano Arena at William Neal Reynolds Coliseum",
    "sources": [
-    "https://calbears.com/",
-    "https://gopack.com/"
+    "https://calbears.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://gopack.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -1887,8 +1946,8 @@
    "location": "Corvallis, Ore.",
    "venue": "Gill Coliseum",
    "sources": [
-    "https://osubeavers.com/",
-    "https://suutbirds.com/"
+    "https://osubeavers.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://suutbirds.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -1915,8 +1974,8 @@
    "location": "Champaign, Ill.",
    "venue": "Huff Hall",
    "sources": [
-    "https://fightingillini.com/",
-    "https://hawkeyesports.com/"
+    "https://fightingillini.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://hawkeyesports.com/sports/wgym/schedule"
    ]
   },
   {
@@ -1943,8 +2002,8 @@
    "location": "East Lansing, Mich.",
    "venue": null,
    "sources": [
-    "https://msuspartans.com/",
-    "https://huskers.com/"
+    "https://msuspartans.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://huskers.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -1971,8 +2030,8 @@
    "location": "Muncie, Ind.",
    "venue": "Worthen Arena",
    "sources": [
-    "https://ballstatesports.com/",
-    "https://unhwildcats.com/"
+    "https://ballstatesports.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://unhwildcats.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -1999,8 +2058,8 @@
    "location": "Mount Pleasant, Mich.",
    "venue": "McGuirk Arena (GYM)",
    "sources": [
-    "https://cmuchippewas.com/",
-    "https://goredbirds.com/"
+    "https://cmuchippewas.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://goredbirds.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -2027,8 +2086,8 @@
    "location": "University Arena",
    "venue": null,
    "sources": [
-    "https://emueagles.com/",
-    "https://wmubroncos.com/"
+    "https://emueagles.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://wmubroncos.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -2052,7 +2111,7 @@
    "location": "Payne Whitney Gymnasium",
    "venue": null,
    "sources": [
-    "https://yalebulldogs.com/"
+    "https://yalebulldogs.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -2078,7 +2137,7 @@
    "location": "Wheeler Recreation Center",
    "venue": null,
    "sources": [
-    "https://liuathletics.com/"
+    "https://www.liuathletics.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -2109,8 +2168,8 @@
    "location": "Philadelphia, Pa.",
    "venue": null,
    "sources": [
-    "https://owlsports.com/",
-    "https://towsontigers.com/"
+    "https://owlsports.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://towsontigers.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -2137,8 +2196,8 @@
    "location": "Piscataway, N.J.",
    "venue": "Jersey Mike's Arena",
    "sources": [
-    "https://umterps.com/",
-    "https://scarletknights.com/"
+    "https://umterps.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://scarletknights.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -2165,7 +2224,7 @@
    "location": "Denton, Texas",
    "venue": null,
    "sources": [
-    "https://sjsuspartans.com/"
+    "https://sjsuspartans.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -2192,8 +2251,8 @@
    "location": "Ann Arbor, Mich.",
    "venue": null,
    "sources": [
-    "https://mgoblue.com/",
-    "https://uclabruins.com/"
+    "https://mgoblue.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://uclabruins.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -2220,16 +2279,16 @@
    "location": "PIttsburgh, Pa.",
    "venue": "Victory Heights Arena and Sports Performance Center",
    "sources": [
-    "https://pittsburghpanthers.com/",
-    "https://gostanford.com/"
+    "https://pittsburghpanthers.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://gostanford.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
-   "id": "ann-2027-01-24-airforce-brown-ucdavis",
+   "id": "ann-2027-01-24-uc-davis-tri-meet",
    "date": "2027-01-24",
    "time_et": "17:00:00",
    "start_utc": "2027-01-24T22:00:00.000Z",
-   "desc": "",
+   "desc": "UC Davis Tri-Meet",
    "home": [
     "UC Davis"
    ],
@@ -2250,8 +2309,9 @@
    "location": "University Credit Union Center",
    "venue": null,
    "sources": [
-    "https://goairforcefalcons.com/",
-    "https://ucdavisaggies.com/"
+    "https://goairforcefalcons.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://brownbears.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://ucdavisaggies.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -2278,7 +2338,7 @@
    "location": "Alaska Airlines Center (aux gym)",
    "venue": null,
    "sources": [
-    "https://goseawolves.com/"
+    "https://goseawolves.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -2304,7 +2364,7 @@
    "location": "Lincoln, Neb.",
    "venue": null,
    "sources": [
-    "https://huskers.com/"
+    "https://huskers.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -2330,7 +2390,7 @@
    "location": "University Arena",
    "venue": null,
    "sources": [
-    "https://wmubroncos.com/"
+    "https://wmubroncos.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -2357,8 +2417,8 @@
    "location": "Gainesville, Fla.",
    "venue": "Tower Hill Arena",
    "sources": [
-    "https://auburntigers.com/",
-    "https://floridagators.com/"
+    "https://floridagators.com/sports/gymnastics/schedule/2026-27",
+    "https://auburntigers.com/sports/gymnastics/schedule"
    ]
   },
   {
@@ -2388,9 +2448,9 @@
    "location": "Philadelphia, Pa.",
    "venue": "McGonigle Hall",
    "sources": [
-    "https://pennathletics.com/",
-    "https://owlsports.com/",
-    "https://towsontigers.com/"
+    "https://pennathletics.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://owlsports.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://towsontigers.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -2417,8 +2477,8 @@
    "location": "Ann Arbor, Mich.",
    "venue": null,
    "sources": [
-    "https://mgoblue.com/",
-    "https://ohiostatebuckeyes.com/"
+    "https://mgoblue.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://ohiostatebuckeyes.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -2445,8 +2505,8 @@
    "location": "Fayetteville, Ark.",
    "venue": "Bud Walton Arena",
    "sources": [
-    "https://rolltide.com/",
-    "https://arkansasrazorbacks.com/"
+    "https://rolltide.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://arkansasrazorbacks.com/sport/w-gym/schedule/"
    ]
   },
   {
@@ -2473,8 +2533,8 @@
    "location": "Iowa City, Iowa",
    "venue": null,
    "sources": [
-    "https://hawkeyesports.com/",
-    "https://gophersports.com/"
+    "https://gophersports.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://hawkeyesports.com/sports/wgym/schedule"
    ]
   },
   {
@@ -2502,7 +2562,7 @@
    "location": "Norman, Okla.",
    "venue": "Lloyd Noble Center",
    "sources": [
-    "https://soonersports.com/"
+    "https://soonersports.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -2529,8 +2589,8 @@
    "location": "Cape Girardeau, Mo.",
    "venue": "Show Me Center",
    "sources": [
-    "https://goredbirds.com/",
-    "https://semoredhawks.com/"
+    "https://goredbirds.com/sports/womens-gymnastics/schedule",
+    "https://semoredhawks.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -2557,8 +2617,8 @@
    "location": "USAF Academy, Colo.",
    "venue": "Cadet West Gym - Gymnastics",
    "sources": [
-    "https://goairforcefalcons.com/",
-    "https://ucdavisaggies.com/"
+    "https://goairforcefalcons.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://ucdavisaggies.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -2585,7 +2645,7 @@
    "location": "America First Event Center",
    "venue": null,
    "sources": [
-    "https://suutbirds.com/"
+    "https://suutbirds.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -2612,7 +2672,7 @@
    "location": "Baton Rouge, La.",
    "venue": null,
    "sources": [
-    "https://georgiadogs.com/"
+    "https://georgiadogs.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -2639,8 +2699,8 @@
    "location": "Salt Lake City, Utah",
    "venue": "Jon M. Huntsman Center",
    "sources": [
-    "https://broncosports.com/",
-    "https://utahutes.com/"
+    "https://broncosports.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://utahutes.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -2667,8 +2727,8 @@
    "location": "Columbia, Mo.",
    "venue": null,
    "sources": [
-    "https://ukathletics.com/",
-    "https://mutigers.com/"
+    "https://ukathletics.com/sports/wgym/schedule/",
+    "https://mutigers.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -2695,8 +2755,8 @@
    "location": "Los Angeles, Calif.",
    "venue": null,
    "sources": [
-    "https://msuspartans.com/",
-    "https://uclabruins.com/"
+    "https://msuspartans.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://uclabruins.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -2723,8 +2783,8 @@
    "location": "Champaign, Ill.",
    "venue": "Huff Hall",
    "sources": [
-    "https://fightingillini.com/",
-    "https://gohuskies.com/"
+    "https://fightingillini.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://gohuskies.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -2750,7 +2810,7 @@
    "location": "Pratt Recreation Center",
    "venue": null,
    "sources": [
-    "https://liuathletics.com/"
+    "https://www.liuathletics.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -2777,8 +2837,34 @@
    "location": "Denver, Colorado",
    "venue": "Magness Arena",
    "sources": [
-    "https://byucougars.com/",
-    "https://denverpioneers.com/"
+    "https://denverpioneers.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://byucougars.com/sports/womens-gymnastics/schedule"
+   ]
+  },
+  {
+   "id": "ann-2027-01-30-northernillinois",
+   "date": "2027-01-30",
+   "time_et": null,
+   "start_utc": null,
+   "desc": "",
+   "home": [
+    "Northern Illinois"
+   ],
+   "away": [
+    "University of Wisconsin-Eau Claire"
+   ],
+   "d1_teams": [
+    "Northern Illinois"
+   ],
+   "virtius": null,
+   "stats_link": null,
+   "video_link": null,
+   "video_desc": null,
+   "rtn_url": null,
+   "location": "DeKalb, IL",
+   "venue": null,
+   "sources": [
+    "https://niuhuskies.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -2805,8 +2891,8 @@
    "location": "Mount Pleasant, MI",
    "venue": "McGuirk Arena (GYM)",
    "sources": [
-    "https://cmuchippewas.com/",
-    "https://emueagles.com/"
+    "https://cmuchippewas.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://emueagles.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -2833,7 +2919,8 @@
    "location": "Payne Whitney Gymnasium",
    "venue": null,
    "sources": [
-    "https://yalebulldogs.com/"
+    "https://brownbears.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://yalebulldogs.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -2860,8 +2947,8 @@
    "location": "Bowling Green, Ohio",
    "venue": "Stroh Center",
    "sources": [
-    "https://ballstatesports.com/",
-    "https://bgsufalcons.com/"
+    "https://ballstatesports.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://bgsufalcons.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -2888,8 +2975,8 @@
    "location": "Durham, N.H.",
    "venue": "Lundholm Gymnasium",
    "sources": [
-    "https://gwsports.com/",
-    "https://unhwildcats.com/"
+    "https://gwsports.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://unhwildcats.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -2916,8 +3003,8 @@
    "location": "Morgantown, W.Va.",
    "venue": "Hope Coliseum",
    "sources": [
-    "https://arizonawildcats.com/",
-    "https://wvusports.com/"
+    "https://arizonawildcats.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://wvusports.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -2944,8 +3031,8 @@
    "location": "Lincoln, Neb. (Devaney Center)",
    "venue": null,
    "sources": [
-    "https://huskers.com/",
-    "https://scarletknights.com/"
+    "https://huskers.com/sports/womens-gymnastics/schedule",
+    "https://scarletknights.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -2972,8 +3059,8 @@
    "location": "Clemson, S.C.",
    "venue": null,
    "sources": [
-    "https://clemsontigers.com/",
-    "https://gopack.com/"
+    "https://clemsontigers.com/sports/gymnastics/schedule",
+    "https://gopack.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -3000,8 +3087,8 @@
    "location": "College Park, Md.",
    "venue": "XFINITY Center",
    "sources": [
-    "https://umterps.com/",
-    "https://gopsusports.com/"
+    "https://umterps.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://gopsusports.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -3028,8 +3115,8 @@
    "location": "Berkeley, CA",
    "venue": "Haas Pavilion",
    "sources": [
-    "https://calbears.com/",
-    "https://pittsburghpanthers.com/"
+    "https://calbears.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://pittsburghpanthers.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -3057,9 +3144,9 @@
    "location": "Moraga Way, Sacramento, CA 95819",
    "venue": null,
    "sources": [
-    "https://thesundevils.com/",
-    "https://hornetsports.com/",
-    "https://sjsuspartans.com/"
+    "https://thesundevils.com/sports/gymnastics/schedule",
+    "https://hornetsports.com/sports/womens-gymnastics/schedule",
+    "https://sjsuspartans.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -3086,8 +3173,8 @@
    "location": "Stanford, Calif.",
    "venue": "Maples Pavilion",
    "sources": [
-    "https://goheels.com/",
-    "https://gostanford.com/"
+    "https://goheels.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://gostanford.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -3112,10 +3199,10 @@
    "video_desc": null,
    "rtn_url": null,
    "location": "Raleigh, N.C.",
-   "venue": "James T. Valvano Arena at William Neal Reynolds Coliseum",
+   "venue": "Reynolds Coliseum",
    "sources": [
-    "https://gopack.com/",
-    "https://goheels.com/"
+    "https://goheels.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://gopack.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -3142,8 +3229,8 @@
    "location": "Columbus, Ohio",
    "venue": "Covelli Center",
    "sources": [
-    "https://huskers.com/",
-    "https://ohiostatebuckeyes.com/"
+    "https://ohiostatebuckeyes.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://huskers.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -3171,8 +3258,8 @@
    "location": "Philadelphia, Pa.",
    "venue": "McGonigle Hall",
    "sources": [
-    "https://unhwildcats.com/",
-    "https://owlsports.com/"
+    "https://unhwildcats.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://owlsports.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -3199,8 +3286,8 @@
    "location": "SECU Arena",
    "venue": null,
    "sources": [
-    "https://towsontigers.com/",
-    "https://yalebulldogs.com/"
+    "https://towsontigers.com/sports/womens-gymnastics/schedule",
+    "https://yalebulldogs.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -3227,8 +3314,8 @@
    "location": "Athens, Ga.",
    "venue": "Stegeman Coliseum",
    "sources": [
-    "https://arkansasrazorbacks.com/",
-    "https://georgiadogs.com/"
+    "https://georgiadogs.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://arkansasrazorbacks.com/sport/w-gym/schedule/"
    ]
   },
   {
@@ -3238,17 +3325,17 @@
    "start_utc": "2027-02-06T00:00:00.000Z",
    "desc": "Illinois State Tri",
    "home": [
-    "Illinois State"
+    "Illinois State",
+    "Northern Illinois"
    ],
    "away": [
     "Eastern Michigan",
-    "Centenary College",
-    "Northern Illinois"
+    "Centenary College"
    ],
    "d1_teams": [
     "Illinois State",
-    "Eastern Michigan",
-    "Northern Illinois"
+    "Northern Illinois",
+    "Eastern Michigan"
    ],
    "virtius": null,
    "stats_link": null,
@@ -3258,8 +3345,9 @@
    "location": "Normal, Ill.",
    "venue": null,
    "sources": [
-    "https://emueagles.com/",
-    "https://goredbirds.com/"
+    "https://emueagles.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://goredbirds.com/sports/womens-gymnastics/schedule",
+    "https://niuhuskies.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -3288,8 +3376,8 @@
    "location": "Cape Girardeau, Mo.",
    "venue": "Houck Field House",
    "sources": [
-    "https://goseawolves.com/",
-    "https://semoredhawks.com/"
+    "https://goseawolves.com/sports/womens-gymnastics/schedule",
+    "https://semoredhawks.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -3316,7 +3404,7 @@
    "location": "Auburn, AL",
    "venue": null,
    "sources": [
-    "https://auburntigers.com/"
+    "https://auburntigers.com/sports/gymnastics/schedule"
    ]
   },
   {
@@ -3345,9 +3433,9 @@
    "location": "USAF Academy, CO",
    "venue": "Cadet West Gym - Gymnastics",
    "sources": [
-    "https://goairforcefalcons.com/",
-    "https://pennathletics.com/",
-    "https://sjsuspartans.com/"
+    "https://goairforcefalcons.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://pennathletics.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://sjsuspartans.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -3374,7 +3462,7 @@
    "location": "Tucson, Ariz.",
    "venue": null,
    "sources": [
-    "https://arizonawildcats.com/"
+    "https://arizonawildcats.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -3401,8 +3489,8 @@
    "location": "Norman, Okla.",
    "venue": "Lloyd Noble Center",
    "sources": [
-    "https://mutigers.com/",
-    "https://soonersports.com/"
+    "https://soonersports.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://mutigers.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -3429,8 +3517,8 @@
    "location": "Tuscaloosa, Ala.",
    "venue": "Coleman Coliseum",
    "sources": [
-    "https://rolltide.com/",
-    "https://floridagators.com/"
+    "https://rolltide.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://floridagators.com/sports/gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -3457,8 +3545,8 @@
    "location": "Provo, Utah",
    "venue": "Marriott Center",
    "sources": [
-    "https://byucougars.com/",
-    "https://wvusports.com/"
+    "https://byucougars.com/sports/womens-gymnastics/schedule",
+    "https://wvusports.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -3485,7 +3573,7 @@
    "location": "Logan, UT",
    "venue": null,
    "sources": [
-    "https://suutbirds.com/"
+    "https://suutbirds.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -3512,8 +3600,8 @@
    "location": "Seattle, Wash.",
    "venue": null,
    "sources": [
-    "https://uclabruins.com/",
-    "https://gohuskies.com/"
+    "https://gohuskies.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://uclabruins.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -3540,8 +3628,8 @@
    "location": "Salt Lake City, Utah",
    "venue": null,
    "sources": [
-    "https://denverpioneers.com/",
-    "https://utahutes.com/"
+    "https://denverpioneers.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://utahutes.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -3568,8 +3656,8 @@
    "location": "Piscataway, N.J.",
    "venue": "Jersey Mike's Arena",
    "sources": [
-    "https://gophersports.com/",
-    "https://scarletknights.com/"
+    "https://gophersports.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://scarletknights.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -3596,8 +3684,8 @@
    "location": "Stanford, Calif.",
    "venue": null,
    "sources": [
-    "https://calbears.com/",
-    "https://gostanford.com/"
+    "https://calbears.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://gostanford.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -3624,8 +3712,8 @@
    "location": "College Park, Md.",
    "venue": "XFINITY Center",
    "sources": [
-    "https://hawkeyesports.com/",
-    "https://umterps.com/"
+    "https://umterps.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://hawkeyesports.com/sports/wgym/schedule"
    ]
   },
   {
@@ -3652,8 +3740,8 @@
    "location": "University Park, Pa.",
    "venue": "Rec Hall",
    "sources": [
-    "https://fightingillini.com/",
-    "https://gopsusports.com/"
+    "https://fightingillini.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://gopsusports.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -3683,10 +3771,10 @@
    "location": "Fort Worth, Texas",
    "venue": null,
    "sources": [
-    "https://thesundevils.com/",
-    "https://clemsontigers.com/",
-    "https://ukathletics.com/",
-    "https://pittsburghpanthers.com/"
+    "https://thesundevils.com/sports/gymnastics/schedule",
+    "https://clemsontigers.com/sports/gymnastics/schedule",
+    "https://ukathletics.com/sports/wgym/schedule/",
+    "https://pittsburghpanthers.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -3714,8 +3802,8 @@
    "location": "Muncie, IN.",
    "venue": "Worthen Arena",
    "sources": [
-    "https://ballstatesports.com/",
-    "https://cmuchippewas.com/"
+    "https://ballstatesports.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://cmuchippewas.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -3744,9 +3832,9 @@
    "location": "Charles E. Smith Center",
    "venue": "Charles E. Smith Center",
    "sources": [
-    "https://bgsufalcons.com/",
-    "https://gwsports.com/",
-    "https://liuathletics.com/"
+    "https://bgsufalcons.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://gwsports.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://www.liuathletics.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -3773,7 +3861,35 @@
    "location": "Kent, Ohio",
    "venue": null,
    "sources": [
-    "https://wmubroncos.com/"
+    "https://wmubroncos.com/sports/womens-gymnastics/schedule"
+   ]
+  },
+  {
+   "id": "ann-2027-02-07-brown-bears-quad-meet",
+   "date": "2027-02-07",
+   "time_et": "14:00:00",
+   "start_utc": "2027-02-07T19:00:00.000Z",
+   "desc": "Brown Bears Quad Meet",
+   "home": [
+    "Brown"
+   ],
+   "away": [
+    "Bridgeport",
+    "Rhode Island College",
+    "Southern Conn."
+   ],
+   "d1_teams": [
+    "Brown"
+   ],
+   "virtius": null,
+   "stats_link": null,
+   "video_link": null,
+   "video_desc": null,
+   "rtn_url": null,
+   "location": "Providence, R.I.",
+   "venue": "Pizzitola Sports Center",
+   "sources": [
+    "https://brownbears.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -3800,8 +3916,8 @@
    "location": "East Lansing, Mich.",
    "venue": null,
    "sources": [
-    "https://msuspartans.com/",
-    "https://mgoblue.com/"
+    "https://mgoblue.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://msuspartans.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -3828,8 +3944,8 @@
    "location": "Cape Girardeau, Mo.",
    "venue": "Houck Field House",
    "sources": [
-    "https://goseawolves.com/",
-    "https://semoredhawks.com/"
+    "https://goseawolves.com/sports/womens-gymnastics/schedule",
+    "https://semoredhawks.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -3859,10 +3975,10 @@
    "location": "Fort Worth, Texas",
    "venue": null,
    "sources": [
-    "https://georgiadogs.com/",
-    "https://mutigers.com/",
-    "https://gopack.com/",
-    "https://soonersports.com/"
+    "https://georgiadogs.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://gopack.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://soonersports.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://mutigers.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -3889,8 +4005,8 @@
    "location": "University Credit Union Center",
    "venue": null,
    "sources": [
-    "https://hornetsports.com/",
-    "https://ucdavisaggies.com/"
+    "https://hornetsports.com/sports/womens-gymnastics/schedule",
+    "https://ucdavisaggies.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -3917,8 +4033,8 @@
    "location": "America First Event Center",
    "venue": "America First Event Center",
    "sources": [
-    "https://suutbirds.com/",
-    "https://wvusports.com/"
+    "https://suutbirds.com/sports/womens-gymnastics/schedule",
+    "https://wvusports.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -3949,10 +4065,10 @@
    "location": "Denver, Colo.",
    "venue": "Magness Arena",
    "sources": [
-    "https://goairforcefalcons.com/",
-    "https://denverpioneers.com/",
-    "https://pennathletics.com/",
-    "https://sjsuspartans.com/"
+    "https://goairforcefalcons.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://denverpioneers.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://pennathletics.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://sjsuspartans.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -3979,8 +4095,8 @@
    "location": "University Park, Pa.",
    "venue": null,
    "sources": [
-    "https://gopsusports.com/",
-    "https://uclabruins.com/"
+    "https://gopsusports.com/sports/womens-gymnastics/schedule",
+    "https://uclabruins.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -4007,8 +4123,8 @@
    "location": "Gainesville, Fla.",
    "venue": "Tower Hill Arena",
    "sources": [
-    "https://floridagators.com/",
-    "https://georgiadogs.com/"
+    "https://floridagators.com/sports/gymnastics/schedule/2026-27",
+    "https://georgiadogs.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -4035,8 +4151,8 @@
    "location": "Champaign, Ill. (Huff Hall)",
    "venue": "Huff Hall",
    "sources": [
-    "https://fightingillini.com/",
-    "https://scarletknights.com/"
+    "https://fightingillini.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://scarletknights.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -4063,8 +4179,8 @@
    "location": "Lexington, Ky. | Historic Memorial Coliseum",
    "venue": null,
    "sources": [
-    "https://auburntigers.com/",
-    "https://ukathletics.com/"
+    "https://auburntigers.com/sports/gymnastics/schedule",
+    "https://ukathletics.com/sports/wgym/schedule/"
    ]
   },
   {
@@ -4091,8 +4207,8 @@
    "location": "Chapel Hill, N.C.",
    "venue": "Carmichael Arena",
    "sources": [
-    "https://gopack.com/",
-    "https://goheels.com/"
+    "https://goheels.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://gopack.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -4119,8 +4235,8 @@
    "location": "Morgantown, W.Va.",
    "venue": "Hope Coliseum",
    "sources": [
-    "https://utahutes.com/",
-    "https://wvusports.com/"
+    "https://utahutes.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://wvusports.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -4150,9 +4266,9 @@
    "location": "USAF Academy, CO",
    "venue": "Cadet West Gym - Gymnastics",
    "sources": [
-    "https://goairforcefalcons.com/",
-    "https://ballstatesports.com/",
-    "https://owlsports.com/"
+    "https://goairforcefalcons.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://ballstatesports.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://owlsports.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -4179,8 +4295,8 @@
    "location": "600 E Veterans Way, Tempe, AZ 85281",
    "venue": null,
    "sources": [
-    "https://thesundevils.com/",
-    "https://arizonawildcats.com/"
+    "https://arizonawildcats.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://thesundevils.com/sports/gymnastics/schedule"
    ]
   },
   {
@@ -4207,8 +4323,8 @@
    "location": "America First Event Center",
    "venue": null,
    "sources": [
-    "https://broncosports.com/",
-    "https://suutbirds.com/"
+    "https://broncosports.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://suutbirds.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -4235,8 +4351,8 @@
    "location": "Columbia, Mo.",
    "venue": "Mizzou Arena",
    "sources": [
-    "https://rolltide.com/",
-    "https://mutigers.com/"
+    "https://rolltide.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://mutigers.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -4263,7 +4379,7 @@
    "location": "Baton Rouge, LA",
    "venue": null,
    "sources": [
-    "https://soonersports.com/"
+    "https://soonersports.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -4290,8 +4406,8 @@
    "location": "Alaska Airlines Center (main gym)",
    "venue": null,
    "sources": [
-    "https://goseawolves.com/",
-    "https://byucougars.com/"
+    "https://goseawolves.com/sports/womens-gymnastics/schedule",
+    "https://byucougars.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -4319,9 +4435,9 @@
    "location": "San Jose, Calif.",
    "venue": null,
    "sources": [
-    "https://hornetsports.com/",
-    "https://sjsuspartans.com/",
-    "https://ucdavisaggies.com/"
+    "https://hornetsports.com/sports/womens-gymnastics/schedule",
+    "https://ucdavisaggies.com/sports/womens-gymnastics/schedule",
+    "https://sjsuspartans.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -4348,8 +4464,8 @@
    "location": "Berkeley, Calif.",
    "venue": "Haas Pavilion",
    "sources": [
-    "https://calbears.com/",
-    "https://gostanford.com/"
+    "https://calbears.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://gostanford.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -4375,7 +4491,7 @@
    "location": "Denton, Texas",
    "venue": null,
    "sources": [
-    "https://arkansasrazorbacks.com/"
+    "https://arkansasrazorbacks.com/sport/w-gym/schedule/"
    ]
   },
   {
@@ -4402,8 +4518,34 @@
    "location": "East Lansing, Mich.",
    "venue": null,
    "sources": [
-    "https://msuspartans.com/",
-    "https://gohuskies.com/"
+    "https://msuspartans.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://gohuskies.com/sports/womens-gymnastics/schedule/2026-27"
+   ]
+  },
+  {
+   "id": "ann-2027-02-13-brown",
+   "date": "2027-02-13",
+   "time_et": "14:00:00",
+   "start_utc": "2027-02-13T19:00:00.000Z",
+   "desc": "",
+   "home": [
+    "Southern Conn."
+   ],
+   "away": [
+    "Brown"
+   ],
+   "d1_teams": [
+    "Brown"
+   ],
+   "virtius": null,
+   "stats_link": null,
+   "video_link": null,
+   "video_desc": null,
+   "rtn_url": null,
+   "location": "New Haven, Conn.",
+   "venue": null,
+   "sources": [
+    "https://brownbears.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -4427,7 +4569,7 @@
    "location": "Brockport, N.Y. \u2013 Tuttle North Gymnastics Center",
    "venue": null,
    "sources": [
-    "https://liuathletics.com/"
+    "https://www.liuathletics.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -4454,8 +4596,8 @@
    "location": "Minneapolis, Minn.",
    "venue": "Maturi Pavilion",
    "sources": [
-    "https://gophersports.com/",
-    "https://ohiostatebuckeyes.com/"
+    "https://gophersports.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://ohiostatebuckeyes.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -4482,8 +4624,8 @@
    "location": "Pittsburgh, PA",
    "venue": "Victory Heights Arena and Sports Performance Center",
    "sources": [
-    "https://clemsontigers.com/",
-    "https://pittsburghpanthers.com/"
+    "https://clemsontigers.com/sports/gymnastics/schedule",
+    "https://pittsburghpanthers.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -4510,8 +4652,8 @@
    "location": "Lincoln, Neb.",
    "venue": null,
    "sources": [
-    "https://umterps.com/",
-    "https://huskers.com/"
+    "https://umterps.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://huskers.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -4538,8 +4680,8 @@
    "location": "Iowa City, Iowa",
    "venue": null,
    "sources": [
-    "https://hawkeyesports.com/",
-    "https://mgoblue.com/"
+    "https://mgoblue.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://hawkeyesports.com/sports/wgym/schedule"
    ]
   },
   {
@@ -4570,9 +4712,9 @@
    "location": "Ypisilanti, Mich.",
    "venue": "Gervin GameAbove Center",
    "sources": [
-    "https://emueagles.com/",
-    "https://goredbirds.com/",
-    "https://semoredhawks.com/"
+    "https://emueagles.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://goredbirds.com/sports/womens-gymnastics/schedule",
+    "https://semoredhawks.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -4603,9 +4745,9 @@
    "location": "Washington, D.C.",
    "venue": "Charles E. Smith Center",
    "sources": [
-    "https://gwsports.com/",
-    "https://pennathletics.com/",
-    "https://towsontigers.com/"
+    "https://gwsports.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://pennathletics.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://towsontigers.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -4631,7 +4773,7 @@
    "location": "Payne Whitney Gymnasium",
    "venue": null,
    "sources": [
-    "https://yalebulldogs.com/"
+    "https://yalebulldogs.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -4658,8 +4800,8 @@
    "location": "Bowling Green, Ohio",
    "venue": "Stroh Center",
    "sources": [
-    "https://bgsufalcons.com/",
-    "https://wmubroncos.com/"
+    "https://bgsufalcons.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://wmubroncos.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -4685,7 +4827,7 @@
    "location": "Durham, N.H.",
    "venue": "Lundholm Gymnasium",
    "sources": [
-    "https://unhwildcats.com/"
+    "https://unhwildcats.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -4715,10 +4857,10 @@
    "location": "Birmingham, Ala.",
    "venue": "Legacy Arena",
    "sources": [
-    "https://rolltide.com/",
-    "https://auburntigers.com/",
-    "https://fightingillini.com/",
-    "https://goheels.com/"
+    "https://rolltide.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://fightingillini.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://auburntigers.com/sports/gymnastics/schedule",
+    "https://goheels.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -4749,9 +4891,9 @@
    "location": "Denver, Colo.",
    "venue": "Magness Arena",
    "sources": [
-    "https://ballstatesports.com/",
-    "https://denverpioneers.com/",
-    "https://owlsports.com/"
+    "https://ballstatesports.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://denverpioneers.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://owlsports.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -4762,15 +4904,15 @@
    "desc": "Metroplex Challenge",
    "home": [],
    "away": [
-    "Arkansas",
     "Boise State",
     "Utah State",
+    "Arkansas",
     "Texas Woman's"
    ],
    "d1_teams": [
-    "Arkansas",
     "Boise State",
-    "Utah State"
+    "Utah State",
+    "Arkansas"
    ],
    "virtius": null,
    "stats_link": null,
@@ -4780,8 +4922,8 @@
    "location": "Fort Worth, Texas",
    "venue": null,
    "sources": [
-    "https://arkansasrazorbacks.com/",
-    "https://broncosports.com/"
+    "https://broncosports.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://arkansasrazorbacks.com/sport/w-gym/schedule/"
    ]
   },
   {
@@ -4810,8 +4952,9 @@
    "location": "DeKalb, Ill.",
    "venue": null,
    "sources": [
-    "https://goairforcefalcons.com/",
-    "https://cmuchippewas.com/"
+    "https://goairforcefalcons.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://cmuchippewas.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://niuhuskies.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -4838,8 +4981,8 @@
    "location": "Athens, Ga.",
    "venue": "Stegeman Coliseum",
    "sources": [
-    "https://georgiadogs.com/",
-    "https://ukathletics.com/"
+    "https://georgiadogs.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://ukathletics.com/sports/wgym/schedule/"
    ]
   },
   {
@@ -4866,8 +5009,8 @@
    "location": "Ann Arbor, Mich.",
    "venue": "Crisler Center",
    "sources": [
-    "https://fightingillini.com/",
-    "https://mgoblue.com/"
+    "https://fightingillini.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://mgoblue.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -4894,8 +5037,8 @@
    "location": "The Palestra",
    "venue": null,
    "sources": [
-    "https://liuathletics.com/",
-    "https://pennathletics.com/"
+    "https://www.liuathletics.com/sports/womens-gymnastics/schedule",
+    "https://pennathletics.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -4926,9 +5069,9 @@
    "location": "Philadelphia, Pa.",
    "venue": "McGonigle Hall",
    "sources": [
-    "https://owlsports.com/",
-    "https://towsontigers.com/",
-    "https://yalebulldogs.com/"
+    "https://owlsports.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://towsontigers.com/sports/womens-gymnastics/schedule",
+    "https://yalebulldogs.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -4955,8 +5098,8 @@
    "location": "Gainesville, Fla.",
    "venue": "Tower Hill Arena",
    "sources": [
-    "https://floridagators.com/",
-    "https://goheels.com/"
+    "https://floridagators.com/sports/gymnastics/schedule/2026-27",
+    "https://goheels.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -4983,8 +5126,8 @@
    "location": "Clemson, S.C.",
    "venue": null,
    "sources": [
-    "https://clemsontigers.com/",
-    "https://gostanford.com/"
+    "https://clemsontigers.com/sports/gymnastics/schedule",
+    "https://gostanford.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -5011,8 +5154,8 @@
    "location": "Normal, Ill.",
    "venue": null,
    "sources": [
-    "https://goredbirds.com/",
-    "https://semoredhawks.com/"
+    "https://goredbirds.com/sports/womens-gymnastics/schedule",
+    "https://semoredhawks.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -5039,8 +5182,8 @@
    "location": "Piscataway, N.J.",
    "venue": "Jersey Mike's Arena",
    "sources": [
-    "https://msuspartans.com/",
-    "https://scarletknights.com/"
+    "https://msuspartans.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://scarletknights.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -5050,20 +5193,20 @@
    "start_utc": "2027-02-20T00:30:00.000Z",
    "desc": "Arizona Tri",
    "home": [
-    "BYU",
     "Arizona",
+    "BYU",
     "Sacramento State"
    ],
    "away": [
-    "Arizona State",
-    "Eastern Michigan"
+    "Eastern Michigan",
+    "Arizona State"
    ],
    "d1_teams": [
-    "BYU",
     "Arizona",
+    "BYU",
     "Sacramento State",
-    "Arizona State",
-    "Eastern Michigan"
+    "Eastern Michigan",
+    "Arizona State"
    ],
    "virtius": null,
    "stats_link": null,
@@ -5073,11 +5216,11 @@
    "location": "E University Parkway &, Campus Dr, Provo, UT 84604",
    "venue": null,
    "sources": [
-    "https://thesundevils.com/",
-    "https://arizonawildcats.com/",
-    "https://byucougars.com/",
-    "https://emueagles.com/",
-    "https://hornetsports.com/"
+    "https://arizonawildcats.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://emueagles.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://thesundevils.com/sports/gymnastics/schedule",
+    "https://byucougars.com/sports/womens-gymnastics/schedule",
+    "https://hornetsports.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -5104,8 +5247,8 @@
    "location": "Auburn, AL",
    "venue": null,
    "sources": [
-    "https://auburntigers.com/",
-    "https://soonersports.com/"
+    "https://auburntigers.com/sports/gymnastics/schedule",
+    "https://soonersports.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -5132,8 +5275,8 @@
    "location": "Lincoln, Neb.",
    "venue": null,
    "sources": [
-    "https://hawkeyesports.com/",
-    "https://huskers.com/"
+    "https://hawkeyesports.com/sports/wgym/schedule",
+    "https://huskers.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -5160,7 +5303,7 @@
    "location": "Tuscaloosa, Ala.",
    "venue": "Coleman Coliseum",
    "sources": [
-    "https://rolltide.com/"
+    "https://rolltide.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -5187,8 +5330,8 @@
    "location": "Boise, Idaho",
    "venue": "ExtraMile Arena",
    "sources": [
-    "https://broncosports.com/",
-    "https://suutbirds.com/"
+    "https://broncosports.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://suutbirds.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -5215,8 +5358,8 @@
    "location": "Salt Lake City, UT",
    "venue": null,
    "sources": [
-    "https://calbears.com/",
-    "https://utahutes.com/"
+    "https://calbears.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://utahutes.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -5243,8 +5386,8 @@
    "location": "Fayetteville, Ark.",
    "venue": "Bud Walton Arena",
    "sources": [
-    "https://arkansasrazorbacks.com/",
-    "https://mutigers.com/"
+    "https://arkansasrazorbacks.com/sport/w-gym/schedule/",
+    "https://mutigers.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -5271,7 +5414,7 @@
    "location": "Corvallis, Ore.",
    "venue": "Gill Coliseum",
    "sources": [
-    "https://osubeavers.com/"
+    "https://osubeavers.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -5298,7 +5441,8 @@
    "location": "San Jose, Calif.",
    "venue": null,
    "sources": [
-    "https://sjsuspartans.com/"
+    "https://niuhuskies.com/sports/womens-gymnastics/schedule",
+    "https://sjsuspartans.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -5325,8 +5469,8 @@
    "location": "Los Angeles, Calif.",
    "venue": null,
    "sources": [
-    "https://gophersports.com/",
-    "https://uclabruins.com/"
+    "https://gophersports.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://uclabruins.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -5353,8 +5497,8 @@
    "location": "USAF Academy, CO",
    "venue": "Cadet West Gym - Gymnastics",
    "sources": [
-    "https://goairforcefalcons.com/",
-    "https://gwsports.com/"
+    "https://goairforcefalcons.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://gwsports.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -5382,8 +5526,8 @@
    "location": "Muncie, Ind.",
    "venue": "Worthen Arena",
    "sources": [
-    "https://ballstatesports.com/",
-    "https://goredbirds.com/"
+    "https://ballstatesports.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://goredbirds.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -5410,8 +5554,8 @@
    "location": "University Arena",
    "venue": null,
    "sources": [
-    "https://cmuchippewas.com/",
-    "https://wmubroncos.com/"
+    "https://cmuchippewas.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://wmubroncos.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -5438,7 +5582,7 @@
    "location": "Bowling Green, Ohio",
    "venue": "Stroh Center",
    "sources": [
-    "https://bgsufalcons.com/"
+    "https://bgsufalcons.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -5465,7 +5609,8 @@
    "location": "Providence, R.I.",
    "venue": "Pizzitola Sports Center",
    "sources": [
-    "https://unhwildcats.com/"
+    "https://brownbears.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://unhwildcats.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -5492,7 +5637,7 @@
    "location": "Pratt Recreation Center",
    "venue": null,
    "sources": [
-    "https://liuathletics.com/"
+    "https://www.liuathletics.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -5519,8 +5664,8 @@
    "location": "Columbus, Ohio",
    "venue": "Covelli Center",
    "sources": [
-    "https://ohiostatebuckeyes.com/",
-    "https://gopsusports.com/"
+    "https://ohiostatebuckeyes.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://gopsusports.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -5547,8 +5692,8 @@
    "location": "Athens, Ga.",
    "venue": "Stegeman Coliseum",
    "sources": [
-    "https://clemsontigers.com/",
-    "https://georgiadogs.com/"
+    "https://georgiadogs.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://clemsontigers.com/sports/gymnastics/schedule"
    ]
   },
   {
@@ -5575,8 +5720,8 @@
    "location": "Denver, Colo.",
    "venue": "Magness Arena",
    "sources": [
-    "https://denverpioneers.com/",
-    "https://wvusports.com/"
+    "https://denverpioneers.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://wvusports.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -5603,8 +5748,8 @@
    "location": "Raleigh, N.C.",
    "venue": "James T. Valvano Arena at William Neal Reynolds Coliseum",
    "sources": [
-    "https://gopack.com/",
-    "https://pittsburghpanthers.com/"
+    "https://gopack.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://pittsburghpanthers.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -5631,8 +5776,8 @@
    "location": "Seattle, Wash.",
    "venue": null,
    "sources": [
-    "https://umterps.com/",
-    "https://gohuskies.com/"
+    "https://umterps.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://gohuskies.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -5659,7 +5804,8 @@
    "location": "University Credit Union Center",
    "venue": null,
    "sources": [
-    "https://ucdavisaggies.com/"
+    "https://niuhuskies.com/sports/womens-gymnastics/schedule",
+    "https://ucdavisaggies.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -5688,9 +5834,9 @@
    "location": "Towson, Md.",
    "venue": "McGonigle Hall",
    "sources": [
-    "https://owlsports.com/",
-    "https://towsontigers.com/",
-    "https://wvusports.com/"
+    "https://owlsports.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://towsontigers.com/sports/womens-gymnastics/schedule",
+    "https://wvusports.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -5717,8 +5863,8 @@
    "location": "Lexington, Ky. | Historic Memorial Coliseum",
    "venue": "Historic Memorial Coliseum",
    "sources": [
-    "https://rolltide.com/",
-    "https://ukathletics.com/"
+    "https://rolltide.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://ukathletics.com/sports/wgym/schedule/"
    ]
   },
   {
@@ -5744,7 +5890,7 @@
    "location": "Shreveport, La.",
    "venue": "The Gold Dome",
    "sources": [
-    "https://bgsufalcons.com/"
+    "https://bgsufalcons.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -5775,10 +5921,10 @@
    "location": "Clemson, S.C.",
    "venue": null,
    "sources": [
-    "https://auburntigers.com/",
-    "https://clemsontigers.com/",
-    "https://georgiadogs.com/",
-    "https://pittsburghpanthers.com/"
+    "https://georgiadogs.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://auburntigers.com/sports/gymnastics/schedule",
+    "https://clemsontigers.com/sports/gymnastics/schedule",
+    "https://pittsburghpanthers.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -5805,8 +5951,8 @@
    "location": "Norman, Okla.",
    "venue": "Lloyd Noble Center",
    "sources": [
-    "https://arkansasrazorbacks.com/",
-    "https://soonersports.com/"
+    "https://arkansasrazorbacks.com/sport/w-gym/schedule/",
+    "https://soonersports.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -5833,8 +5979,8 @@
    "location": "Tucson, Arizona",
    "venue": null,
    "sources": [
-    "https://arizonawildcats.com/",
-    "https://byucougars.com/"
+    "https://arizonawildcats.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://byucougars.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -5861,8 +6007,8 @@
    "location": "America First Event Center",
    "venue": null,
    "sources": [
-    "https://suutbirds.com/",
-    "https://gostanford.com/"
+    "https://suutbirds.com/sports/womens-gymnastics/schedule",
+    "https://gostanford.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -5889,7 +6035,7 @@
    "location": "Boise, Idaho",
    "venue": "ExtraMile Arena",
    "sources": [
-    "https://broncosports.com/"
+    "https://broncosports.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -5916,7 +6062,7 @@
    "location": "Logan, Utah",
    "venue": null,
    "sources": [
-    "https://denverpioneers.com/"
+    "https://denverpioneers.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -5942,7 +6088,7 @@
    "location": "Alaska Airlines Center (aux gym)",
    "venue": null,
    "sources": [
-    "https://goseawolves.com/"
+    "https://goseawolves.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -5969,7 +6115,7 @@
    "location": "Baton Rouge, La.",
    "venue": null,
    "sources": [
-    "https://floridagators.com/"
+    "https://floridagators.com/sports/gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -5996,8 +6142,8 @@
    "location": "San Jose, Calif.",
    "venue": null,
    "sources": [
-    "https://goairforcefalcons.com/",
-    "https://sjsuspartans.com/"
+    "https://goairforcefalcons.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://sjsuspartans.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -6028,10 +6174,10 @@
    "location": "Seattle, Wash.",
    "venue": null,
    "sources": [
-    "https://mgoblue.com/",
-    "https://huskers.com/",
-    "https://gopsusports.com/",
-    "https://gohuskies.com/"
+    "https://mgoblue.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://huskers.com/sports/womens-gymnastics/schedule",
+    "https://gopsusports.com/sports/womens-gymnastics/schedule",
+    "https://gohuskies.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -6061,10 +6207,10 @@
    "location": "Piscataway, N.J.",
    "venue": "Jersey Mike's Arena",
    "sources": [
-    "https://hawkeyesports.com/",
-    "https://ohiostatebuckeyes.com/",
-    "https://scarletknights.com/",
-    "https://uclabruins.com/"
+    "https://hawkeyesports.com/sports/wgym/schedule",
+    "https://ohiostatebuckeyes.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://scarletknights.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://uclabruins.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -6091,8 +6237,8 @@
    "location": "Durham, N.H. \u2013 Lundholm Gymnasium",
    "venue": "Lundholm Gymnasium",
    "sources": [
-    "https://liuathletics.com/",
-    "https://unhwildcats.com/"
+    "https://www.liuathletics.com/sports/womens-gymnastics/schedule",
+    "https://unhwildcats.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -6119,8 +6265,40 @@
    "location": "Muncie, Ind.",
    "venue": "Worthen Arena",
    "sources": [
-    "https://ballstatesports.com/",
-    "https://wmubroncos.com/"
+    "https://ballstatesports.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://wmubroncos.com/sports/womens-gymnastics/schedule"
+   ]
+  },
+  {
+   "id": "ann-2027-02-28-ivy-classic",
+   "date": "2027-02-28",
+   "time_et": "13:00:00",
+   "start_utc": "2027-02-28T18:00:00.000Z",
+   "desc": "Ivy Classic",
+   "home": [],
+   "away": [
+    "Brown",
+    "Cornell",
+    "Pennsylvania",
+    "Yale"
+   ],
+   "d1_teams": [
+    "Brown",
+    "Cornell",
+    "Pennsylvania",
+    "Yale"
+   ],
+   "virtius": null,
+   "stats_link": null,
+   "video_link": null,
+   "video_desc": null,
+   "rtn_url": null,
+   "location": "Providence, R.I.",
+   "venue": "Pizzitola Sports Center",
+   "sources": [
+    "https://brownbears.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://pennathletics.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://yalebulldogs.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -6147,8 +6325,8 @@
    "location": "Washington, D.C.",
    "venue": "Charles E. Smith Center",
    "sources": [
-    "https://gwsports.com/",
-    "https://gopack.com/"
+    "https://gwsports.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://gopack.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -6175,34 +6353,7 @@
    "location": "Kent, OH",
    "venue": null,
    "sources": [
-    "https://cmuchippewas.com/"
-   ]
-  },
-  {
-   "id": "ann-2027-02-28-ivy-classic",
-   "date": "2027-02-28",
-   "time_et": "13:00:00",
-   "start_utc": "2027-02-28T18:00:00.000Z",
-   "desc": "Ivy Classic",
-   "home": [],
-   "away": [
-    "Pennsylvania",
-    "Yale"
-   ],
-   "d1_teams": [
-    "Pennsylvania",
-    "Yale"
-   ],
-   "virtius": null,
-   "stats_link": null,
-   "video_link": null,
-   "video_desc": null,
-   "rtn_url": null,
-   "location": "Providence, R.I.",
-   "venue": null,
-   "sources": [
-    "https://pennathletics.com/",
-    "https://yalebulldogs.com/"
+    "https://cmuchippewas.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -6229,7 +6380,8 @@
    "location": "DeKalb, Ill.",
    "venue": null,
    "sources": [
-    "https://goredbirds.com/"
+    "https://goredbirds.com/sports/womens-gymnastics/schedule",
+    "https://niuhuskies.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -6258,9 +6410,9 @@
    "location": "Morgantown, W.Va.",
    "venue": "McGonigle Hall",
    "sources": [
-    "https://emueagles.com/",
-    "https://owlsports.com/",
-    "https://wvusports.com/"
+    "https://emueagles.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://owlsports.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://wvusports.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -6288,8 +6440,8 @@
    "location": "Denton, Texas",
    "venue": "Kitty Magee Arena",
    "sources": [
-    "https://bgsufalcons.com/",
-    "https://semoredhawks.com/"
+    "https://bgsufalcons.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://semoredhawks.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -6316,8 +6468,8 @@
    "location": "Chapel Hill, N.C.",
    "venue": "Carmichael Arena",
    "sources": [
-    "https://calbears.com/",
-    "https://goheels.com/"
+    "https://calbears.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://goheels.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -6349,10 +6501,10 @@
    "location": "East Lansing, Mich.",
    "venue": "Breslin Center",
    "sources": [
-    "https://fightingillini.com/",
-    "https://umterps.com/",
-    "https://msuspartans.com/",
-    "https://gophersports.com/"
+    "https://fightingillini.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://umterps.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://msuspartans.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://gophersports.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -6379,8 +6531,8 @@
    "location": "Sacramento, Calif.",
    "venue": null,
    "sources": [
-    "https://hornetsports.com/",
-    "https://ucdavisaggies.com/"
+    "https://hornetsports.com/sports/womens-gymnastics/schedule",
+    "https://ucdavisaggies.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -6407,8 +6559,8 @@
    "location": "600 E Veterans Way, Tempe, AZ 85281",
    "venue": null,
    "sources": [
-    "https://thesundevils.com/",
-    "https://utahutes.com/"
+    "https://thesundevils.com/sports/gymnastics/schedule",
+    "https://utahutes.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -6435,8 +6587,8 @@
    "location": "Columbia, MO",
    "venue": null,
    "sources": [
-    "https://auburntigers.com/",
-    "https://mutigers.com/"
+    "https://auburntigers.com/sports/gymnastics/schedule",
+    "https://mutigers.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -6462,7 +6614,7 @@
    "location": "Alaska Airlines Center (aux gym)",
    "venue": null,
    "sources": [
-    "https://goseawolves.com/"
+    "https://goseawolves.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -6491,9 +6643,9 @@
    "location": "Raleigh, N.C.",
    "venue": "James T. Valvano Arena at William Neal Reynolds Coliseum",
    "sources": [
-    "https://gwsports.com/",
-    "https://gophersports.com/",
-    "https://gopack.com/"
+    "https://gwsports.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://gophersports.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://gopack.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -6520,8 +6672,8 @@
    "location": "Gainesville, Fla.",
    "venue": "Tower Hill Arena",
    "sources": [
-    "https://floridagators.com/",
-    "https://ukathletics.com/"
+    "https://floridagators.com/sports/gymnastics/schedule/2026-27",
+    "https://ukathletics.com/sports/wgym/schedule/"
    ]
   },
   {
@@ -6547,7 +6699,7 @@
    "location": "Chapel Hill, N.C.",
    "venue": "Carmichael Arena",
    "sources": [
-    "https://goheels.com/"
+    "https://goheels.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -6576,8 +6728,8 @@
    "location": "Piscataway, N.J.",
    "venue": "Jersey Mike's Arena",
    "sources": [
-    "https://scarletknights.com/",
-    "https://towsontigers.com/"
+    "https://scarletknights.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://towsontigers.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -6604,8 +6756,8 @@
    "location": "Morgantown, W.Va.",
    "venue": "Hope Coliseum",
    "sources": [
-    "https://gopsusports.com/",
-    "https://wvusports.com/"
+    "https://gopsusports.com/sports/womens-gymnastics/schedule",
+    "https://wvusports.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -6634,9 +6786,9 @@
    "location": "Kalamazoo, Mich.",
    "venue": null,
    "sources": [
-    "https://goairforcefalcons.com/",
-    "https://msuspartans.com/",
-    "https://wmubroncos.com/"
+    "https://goairforcefalcons.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://msuspartans.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://wmubroncos.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -6663,8 +6815,8 @@
    "location": "Iowa City, Iowa",
    "venue": null,
    "sources": [
-    "https://hawkeyesports.com/",
-    "https://mutigers.com/"
+    "https://hawkeyesports.com/sports/wgym/schedule",
+    "https://mutigers.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -6691,7 +6843,7 @@
    "location": "Bud Walton Arena",
    "venue": "Bud Walton Arena",
    "sources": [
-    "https://arkansasrazorbacks.com/"
+    "https://arkansasrazorbacks.com/sport/w-gym/schedule/"
    ]
   },
   {
@@ -6718,8 +6870,8 @@
    "location": "Auburn, Ala.",
    "venue": null,
    "sources": [
-    "https://auburntigers.com/",
-    "https://georgiadogs.com/"
+    "https://georgiadogs.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://auburntigers.com/sports/gymnastics/schedule"
    ]
   },
   {
@@ -6746,8 +6898,8 @@
    "location": "600 E Veterans Way, Tempe, AZ 85281",
    "venue": null,
    "sources": [
-    "https://thesundevils.com/",
-    "https://mgoblue.com/"
+    "https://thesundevils.com/sports/gymnastics/schedule",
+    "https://mgoblue.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -6774,8 +6926,8 @@
    "location": "Provo, Utah",
    "venue": null,
    "sources": [
-    "https://byucougars.com/",
-    "https://suutbirds.com/"
+    "https://byucougars.com/sports/womens-gymnastics/schedule",
+    "https://suutbirds.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -6802,7 +6954,7 @@
    "location": "Boise, Idaho",
    "venue": "ExtraMile Arena",
    "sources": [
-    "https://broncosports.com/"
+    "https://broncosports.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -6829,8 +6981,8 @@
    "location": "Salt Lake City, Utah",
    "venue": null,
    "sources": [
-    "https://arizonawildcats.com/",
-    "https://utahutes.com/"
+    "https://arizonawildcats.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://utahutes.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -6858,8 +7010,8 @@
    "location": "Sacramento, Calif.",
    "venue": null,
    "sources": [
-    "https://semoredhawks.com/",
-    "https://hornetsports.com/"
+    "https://semoredhawks.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://hornetsports.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -6870,14 +7022,14 @@
    "desc": "Cal Tri Meet 2027",
    "home": [
     "California",
-    "Washington",
-    "San Jose State"
+    "San Jose State",
+    "Washington"
    ],
    "away": [],
    "d1_teams": [
     "California",
-    "Washington",
-    "San Jose State"
+    "San Jose State",
+    "Washington"
    ],
    "virtius": null,
    "stats_link": null,
@@ -6887,9 +7039,9 @@
    "location": "Berkeley, Calif.",
    "venue": "Haas Pavilion",
    "sources": [
-    "https://calbears.com/",
-    "https://sjsuspartans.com/",
-    "https://gohuskies.com/"
+    "https://calbears.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://gohuskies.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://sjsuspartans.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -6917,8 +7069,8 @@
    "location": "Philadelphia, Pa.",
    "venue": "McGonigle Hall",
    "sources": [
-    "https://umterps.com/",
-    "https://owlsports.com/"
+    "https://umterps.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://owlsports.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -6945,8 +7097,8 @@
    "location": "University Arena",
    "venue": null,
    "sources": [
-    "https://pittsburghpanthers.com/",
-    "https://wmubroncos.com/"
+    "https://pittsburghpanthers.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://wmubroncos.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -6973,8 +7125,8 @@
    "location": "Mount Pleasant, Mich.",
    "venue": "McGuirk Arena",
    "sources": [
-    "https://bgsufalcons.com/",
-    "https://cmuchippewas.com/"
+    "https://bgsufalcons.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://cmuchippewas.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -7001,7 +7153,7 @@
    "location": "Kent, OH",
    "venue": null,
    "sources": [
-    "https://ballstatesports.com/"
+    "https://ballstatesports.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -7038,13 +7190,13 @@
    "location": "Columbus, Ohio \u2013 Covelli Center",
    "venue": "Covelli Center",
    "sources": [
-    "https://arizonawildcats.com/",
-    "https://goredbirds.com/",
-    "https://liuathletics.com/",
-    "https://ohiostatebuckeyes.com/",
-    "https://towsontigers.com/",
-    "https://gohuskies.com/",
-    "https://yalebulldogs.com/"
+    "https://arizonawildcats.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://goredbirds.com/sports/womens-gymnastics/schedule",
+    "https://www.liuathletics.com/sports/womens-gymnastics/schedule",
+    "https://ohiostatebuckeyes.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://towsontigers.com/sports/womens-gymnastics/schedule",
+    "https://gohuskies.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://yalebulldogs.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -7073,8 +7225,9 @@
    "location": "Durham, N.H. (Whittemore Center at Key Auto Group Complex)",
    "venue": "Whittemore Center at Key Auto Group Complex",
    "sources": [
-    "https://unhwildcats.com/",
-    "https://scarletknights.com/"
+    "https://brownbears.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://unhwildcats.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://scarletknights.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -7105,10 +7258,10 @@
    "location": "University Park, Pa.",
    "venue": "Rec Hall",
    "sources": [
-    "https://gopack.com/",
-    "https://gopsusports.com/",
-    "https://pennathletics.com/",
-    "https://wvusports.com/"
+    "https://gopack.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://pennathletics.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://gopsusports.com/sports/womens-gymnastics/schedule",
+    "https://wvusports.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -7135,7 +7288,8 @@
    "location": "Lincoln, Neb.",
    "venue": null,
    "sources": [
-    "https://huskers.com/"
+    "https://niuhuskies.com/sports/womens-gymnastics/schedule",
+    "https://huskers.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -7163,8 +7317,8 @@
    "location": "University Credit Union Center",
    "venue": null,
    "sources": [
-    "https://semoredhawks.com/",
-    "https://ucdavisaggies.com/"
+    "https://semoredhawks.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://ucdavisaggies.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -7191,8 +7345,8 @@
    "location": "Chapel Hill, N.C.",
    "venue": "Carmichael Arena",
    "sources": [
-    "https://clemsontigers.com/",
-    "https://goheels.com/"
+    "https://clemsontigers.com/sports/gymnastics/schedule",
+    "https://goheels.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -7219,8 +7373,8 @@
    "location": "Tuscaloosa, Ala.",
    "venue": "Coleman Coliseum",
    "sources": [
-    "https://rolltide.com/",
-    "https://soonersports.com/"
+    "https://rolltide.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://soonersports.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -7247,8 +7401,8 @@
    "location": "Los Angeles, Calif.",
    "venue": null,
    "sources": [
-    "https://gostanford.com/",
-    "https://uclabruins.com/"
+    "https://gostanford.com/sports/womens-gymnastics/schedule",
+    "https://uclabruins.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -7275,8 +7429,8 @@
    "location": "East Lansing, Mich.",
    "venue": null,
    "sources": [
-    "https://emueagles.com/",
-    "https://msuspartans.com/"
+    "https://emueagles.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://msuspartans.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -7303,8 +7457,8 @@
    "location": "2250 E Jewell Ave, Denver, CO 80208",
    "venue": "Magness Arena",
    "sources": [
-    "https://thesundevils.com/",
-    "https://denverpioneers.com/"
+    "https://denverpioneers.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://thesundevils.com/sports/gymnastics/schedule"
    ]
   },
   {
@@ -7335,9 +7489,9 @@
    "location": "Towson, MD",
    "venue": null,
    "sources": [
-    "https://gwsports.com/",
-    "https://umterps.com/",
-    "https://towsontigers.com/"
+    "https://gwsports.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://umterps.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://towsontigers.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -7368,10 +7522,10 @@
    "location": "Clemson, S.C.",
    "venue": "Littlejohn Coliseum",
    "sources": [
-    "https://clemsontigers.com/",
-    "https://msuspartans.com/",
-    "https://gopsusports.com/",
-    "https://wvusports.com/"
+    "https://clemsontigers.com/sports/gymnastics/schedule",
+    "https://msuspartans.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://gopsusports.com/sports/womens-gymnastics/schedule",
+    "https://wvusports.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -7398,8 +7552,8 @@
    "location": "Lexington, Ky. | Historic Memorial Coliseum",
    "venue": null,
    "sources": [
-    "https://arkansasrazorbacks.com/",
-    "https://ukathletics.com/"
+    "https://arkansasrazorbacks.com/sport/w-gym/schedule/",
+    "https://ukathletics.com/sports/wgym/schedule/"
    ]
   },
   {
@@ -7409,16 +7563,16 @@
    "start_utc": "2027-03-13T00:30:00.000Z",
    "desc": "Iowa Tri",
    "home": [
-    "Iowa"
+    "Iowa",
+    "Northern Illinois"
    ],
    "away": [
-    "Ball State",
-    "Northern Illinois"
+    "Ball State"
    ],
    "d1_teams": [
     "Iowa",
-    "Ball State",
-    "Northern Illinois"
+    "Northern Illinois",
+    "Ball State"
    ],
    "virtius": null,
    "stats_link": null,
@@ -7428,8 +7582,9 @@
    "location": "Iowa City, Iowa",
    "venue": null,
    "sources": [
-    "https://ballstatesports.com/",
-    "https://hawkeyesports.com/"
+    "https://ballstatesports.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://hawkeyesports.com/sports/wgym/schedule",
+    "https://niuhuskies.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -7456,8 +7611,8 @@
    "location": "Norman, Okla.",
    "venue": "Lloyd Noble Center",
    "sources": [
-    "https://floridagators.com/",
-    "https://soonersports.com/"
+    "https://floridagators.com/sports/gymnastics/schedule/2026-27",
+    "https://soonersports.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -7483,7 +7638,7 @@
    "location": "Cape Girardeau, Mo.",
    "venue": "Houck Field House",
    "sources": [
-    "https://semoredhawks.com/"
+    "https://semoredhawks.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -7510,7 +7665,7 @@
    "location": "Baton Rouge, La.",
    "venue": null,
    "sources": [
-    "https://mutigers.com/"
+    "https://mutigers.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -7537,8 +7692,8 @@
    "location": "San Jose, Calif.",
    "venue": null,
    "sources": [
-    "https://hornetsports.com/",
-    "https://sjsuspartans.com/"
+    "https://hornetsports.com/sports/womens-gymnastics/schedule",
+    "https://sjsuspartans.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -7565,8 +7720,8 @@
    "location": "Columbus, Ohio",
    "venue": "Covelli Center",
    "sources": [
-    "https://auburntigers.com/",
-    "https://ohiostatebuckeyes.com/"
+    "https://auburntigers.com/sports/gymnastics/schedule",
+    "https://ohiostatebuckeyes.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -7593,7 +7748,7 @@
    "location": "Ypsilanti, Mich.",
    "venue": "Gervin GameAbove Center",
    "sources": [
-    "https://emueagles.com/"
+    "https://emueagles.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -7624,9 +7779,9 @@
    "location": "West Valley City, Utah",
    "venue": null,
    "sources": [
-    "https://byucougars.com/",
-    "https://suutbirds.com/",
-    "https://utahutes.com/"
+    "https://byucougars.com/sports/womens-gymnastics/schedule",
+    "https://suutbirds.com/sports/womens-gymnastics/schedule",
+    "https://utahutes.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -7653,8 +7808,8 @@
    "location": "Urbana-Champaign, Ill.",
    "venue": "Huff Hall",
    "sources": [
-    "https://denverpioneers.com/",
-    "https://fightingillini.com/"
+    "https://denverpioneers.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://fightingillini.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -7681,8 +7836,8 @@
    "location": "Tucson, Ariz.",
    "venue": null,
    "sources": [
-    "https://arizonawildcats.com/",
-    "https://huskers.com/"
+    "https://arizonawildcats.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://huskers.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -7709,8 +7864,8 @@
    "location": "Ann Arbor, Mich.",
    "venue": "Crisler Center",
    "sources": [
-    "https://mgoblue.com/",
-    "https://unhwildcats.com/"
+    "https://mgoblue.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://unhwildcats.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -7741,9 +7896,9 @@
    "location": "Raleigh, N.C. (Reynolds Coliseum)",
    "venue": "James T. Valvano Arena at William Neal Reynolds Coliseum",
    "sources": [
-    "https://gopack.com/",
-    "https://scarletknights.com/",
-    "https://owlsports.com/"
+    "https://gopack.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://scarletknights.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://owlsports.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -7770,8 +7925,8 @@
    "location": "Pittsburgh, Pa,",
    "venue": "Victory Heights Arena and Sports Performance Center",
    "sources": [
-    "https://pittsburghpanthers.com/",
-    "https://wmubroncos.com/"
+    "https://pittsburghpanthers.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://wmubroncos.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -7802,10 +7957,10 @@
    "location": "Minneapolis, Minn.",
    "venue": "Maturi Pavilion",
    "sources": [
-    "https://goairforcefalcons.com/",
-    "https://cmuchippewas.com/",
-    "https://goredbirds.com/",
-    "https://gophersports.com/"
+    "https://goairforcefalcons.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://cmuchippewas.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://goredbirds.com/sports/womens-gymnastics/schedule",
+    "https://gophersports.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -7836,9 +7991,9 @@
    "location": "Corvallis, Ore.",
    "venue": "Gill Coliseum",
    "sources": [
-    "https://broncosports.com/",
-    "https://osubeavers.com/",
-    "https://ucdavisaggies.com/"
+    "https://broncosports.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://osubeavers.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://ucdavisaggies.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -7865,8 +8020,8 @@
    "location": "Pratt Recreation Center",
    "venue": null,
    "sources": [
-    "https://liuathletics.com/",
-    "https://yalebulldogs.com/"
+    "https://www.liuathletics.com/sports/womens-gymnastics/schedule",
+    "https://yalebulldogs.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -7893,8 +8048,8 @@
    "location": "Los Angeles, Calif.",
    "venue": null,
    "sources": [
-    "https://calbears.com/",
-    "https://uclabruins.com/"
+    "https://calbears.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://uclabruins.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -7925,10 +8080,37 @@
    "location": "College Park, Md.",
    "venue": "XFINITY Center",
    "sources": [
-    "https://bgsufalcons.com/",
-    "https://gwsports.com/",
-    "https://umterps.com/",
-    "https://towsontigers.com/"
+    "https://bgsufalcons.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://gwsports.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://umterps.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://towsontigers.com/sports/womens-gymnastics/schedule"
+   ]
+  },
+  {
+   "id": "ann-2027-03-14-bridgeport-tri-meet",
+   "date": "2027-03-14",
+   "time_et": "14:00:00",
+   "start_utc": "2027-03-14T18:00:00.000Z",
+   "desc": "Bridgeport Tri-Meet",
+   "home": [
+    "Bridgeport"
+   ],
+   "away": [
+    "Brown",
+    "Southern Conn."
+   ],
+   "d1_teams": [
+    "Brown"
+   ],
+   "virtius": null,
+   "stats_link": null,
+   "video_link": null,
+   "video_desc": null,
+   "rtn_url": null,
+   "location": "Bridgeport, Conn.",
+   "venue": null,
+   "sources": [
+    "https://brownbears.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -7955,8 +8137,8 @@
    "location": "Athens, Ga.",
    "venue": "Stegeman Coliseum",
    "sources": [
-    "https://rolltide.com/",
-    "https://georgiadogs.com/"
+    "https://rolltide.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://georgiadogs.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -7986,10 +8168,10 @@
    "location": "655 Campus Drive, Stanford, CA 94305",
    "venue": null,
    "sources": [
-    "https://thesundevils.com/",
-    "https://hornetsports.com/",
-    "https://gostanford.com/",
-    "https://gohuskies.com/"
+    "https://thesundevils.com/sports/gymnastics/schedule",
+    "https://hornetsports.com/sports/womens-gymnastics/schedule",
+    "https://gohuskies.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://gostanford.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -8001,13 +8183,13 @@
    "home": [],
    "away": [
     "Illinois",
-    "Iowa",
     "Maryland",
-    "Michigan State",
     "Michigan",
+    "Michigan State",
     "Minnesota",
-    "Nebraska",
+    "Iowa",
     "Ohio State",
+    "Nebraska",
     "Rutgers",
     "Washington",
     "UCLA",
@@ -8018,13 +8200,13 @@
    ],
    "d1_teams": [
     "Illinois",
-    "Iowa",
     "Maryland",
-    "Michigan State",
     "Michigan",
+    "Michigan State",
     "Minnesota",
-    "Nebraska",
+    "Iowa",
     "Ohio State",
+    "Nebraska",
     "Rutgers",
     "Washington",
     "UCLA",
@@ -8038,18 +8220,18 @@
    "location": "Columbus, Ohio (Covelli Center)",
    "venue": "Covelli Center",
    "sources": [
-    "https://fightingillini.com/",
-    "https://hawkeyesports.com/",
-    "https://umterps.com/",
-    "https://msuspartans.com/",
-    "https://mgoblue.com/",
-    "https://gophersports.com/",
-    "https://huskers.com/",
-    "https://ohiostatebuckeyes.com/",
-    "https://scarletknights.com/",
-    "https://gohuskies.com/",
-    "https://uclabruins.com/",
-    "https://gopsusports.com/"
+    "https://fightingillini.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://umterps.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://mgoblue.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://msuspartans.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://gophersports.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://hawkeyesports.com/sports/wgym/schedule",
+    "https://ohiostatebuckeyes.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://huskers.com/sports/womens-gymnastics/schedule",
+    "https://scarletknights.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://gohuskies.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://uclabruins.com/sports/womens-gymnastics/schedule",
+    "https://gopsusports.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -8075,29 +8257,57 @@
    "location": "Denton, Texas",
    "venue": null,
    "sources": [
-    "https://goredbirds.com/",
-    "https://semoredhawks.com/"
+    "https://goredbirds.com/sports/womens-gymnastics/schedule",
+    "https://semoredhawks.com/sports/womens-gymnastics/schedule/2026-27"
+   ]
+  },
+  {
+   "id": "ann-2027-03-19-northernillinois-ucdavis",
+   "date": "2027-03-19",
+   "time_et": null,
+   "start_utc": null,
+   "desc": "",
+   "home": [],
+   "away": [
+    "Northern Illinois",
+    "Mountain West Conference",
+    "UC Davis"
+   ],
+   "d1_teams": [
+    "Northern Illinois",
+    "UC Davis"
+   ],
+   "virtius": null,
+   "stats_link": null,
+   "video_link": null,
+   "video_desc": null,
+   "rtn_url": null,
+   "location": "Colorado Springs, Colo.",
+   "venue": null,
+   "sources": [
+    "https://niuhuskies.com/sports/womens-gymnastics/schedule",
+    "https://ucdavisaggies.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
    "id": "ann-2027-03-20-acc-championship",
    "date": "2027-03-20",
-   "time_et": null,
-   "start_utc": null,
+   "time_et": "03:00:00",
+   "start_utc": "2027-03-20T07:00:00.000Z",
    "desc": "ACC Championship",
    "home": [],
    "away": [
     "California",
-    "North Carolina State",
     "North Carolina",
+    "North Carolina State",
     "Pittsburgh",
     "Stanford",
     "Clemson"
    ],
    "d1_teams": [
     "California",
-    "North Carolina State",
     "North Carolina",
+    "North Carolina State",
     "Pittsburgh",
     "Stanford",
     "Clemson"
@@ -8110,12 +8320,36 @@
    "location": "Greensboro, N.C.",
    "venue": "First Horizon Coliseum",
    "sources": [
-    "https://calbears.com/",
-    "https://gopack.com/",
-    "https://goheels.com/",
-    "https://pittsburghpanthers.com/",
-    "https://gostanford.com/",
-    "https://clemsontigers.com/"
+    "https://calbears.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://goheels.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://gopack.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://pittsburghpanthers.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://gostanford.com/sports/womens-gymnastics/schedule",
+    "https://clemsontigers.com/sports/gymnastics/schedule"
+   ]
+  },
+  {
+   "id": "ann-2027-03-20-byu",
+   "date": "2027-03-20",
+   "time_et": "14:00:00",
+   "start_utc": "2027-03-20T18:00:00.000Z",
+   "desc": "",
+   "home": [],
+   "away": [
+    "BYU"
+   ],
+   "d1_teams": [
+    "BYU"
+   ],
+   "virtius": null,
+   "stats_link": null,
+   "video_link": null,
+   "video_desc": null,
+   "rtn_url": null,
+   "location": "West Valley City, Utah",
+   "venue": null,
+   "sources": [
+    "https://byucougars.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -8150,11 +8384,11 @@
    "location": "Ypsilanti, Mich.",
    "venue": "George Gervin GameAbove Center",
    "sources": [
-    "https://ballstatesports.com/",
-    "https://bgsufalcons.com/",
-    "https://cmuchippewas.com/",
-    "https://emueagles.com/",
-    "https://wmubroncos.com/"
+    "https://ballstatesports.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://bgsufalcons.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://cmuchippewas.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://emueagles.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://wmubroncos.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -8180,8 +8414,8 @@
    "location": "Sacramento, Calif.",
    "venue": null,
    "sources": [
-    "https://goseawolves.com/",
-    "https://hornetsports.com/"
+    "https://goseawolves.com/sports/womens-gymnastics/schedule",
+    "https://hornetsports.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -8213,11 +8447,11 @@
    "location": "Charles E. Smith Center",
    "venue": "Charles E. Smith Center",
    "sources": [
-    "https://gwsports.com/",
-    "https://liuathletics.com/",
-    "https://unhwildcats.com/",
-    "https://owlsports.com/",
-    "https://towsontigers.com/"
+    "https://gwsports.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://www.liuathletics.com/sports/womens-gymnastics/schedule",
+    "https://unhwildcats.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://owlsports.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://towsontigers.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -8243,8 +8477,8 @@
    "location": "USAFA, Colo.",
    "venue": "Cadet West Gym - Gymnastics",
    "sources": [
-    "https://goairforcefalcons.com/",
-    "https://sjsuspartans.com/"
+    "https://goairforcefalcons.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://sjsuspartans.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -8255,35 +8489,32 @@
    "desc": "Big 12 Championship",
    "home": [],
    "away": [
-    "Arizona State",
     "Arizona",
     "Denver",
+    "Arizona State",
     "West Virginia",
-    "Utah",
-    "BYU"
+    "Utah"
    ],
    "d1_teams": [
-    "Arizona State",
     "Arizona",
     "Denver",
+    "Arizona State",
     "West Virginia",
-    "Utah",
-    "BYU"
+    "Utah"
    ],
    "virtius": null,
    "stats_link": null,
    "video_link": null,
    "video_desc": null,
    "rtn_url": null,
-   "location": "West Valley City, Utah",
+   "location": "655 Campus Drive, Stanford, CA 94305",
    "venue": "Maverik Center",
    "sources": [
-    "https://thesundevils.com/",
-    "https://arizonawildcats.com/",
-    "https://denverpioneers.com/",
-    "https://wvusports.com/",
-    "https://utahutes.com/",
-    "https://byucougars.com/"
+    "https://arizonawildcats.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://denverpioneers.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://thesundevils.com/sports/gymnastics/schedule",
+    "https://wvusports.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://utahutes.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -8298,8 +8529,8 @@
     "Florida",
     "Georgia",
     "Kentucky",
-    "Missouri",
     "Oklahoma",
+    "Missouri",
     "Arkansas"
    ],
    "d1_teams": [
@@ -8307,8 +8538,8 @@
     "Florida",
     "Georgia",
     "Kentucky",
-    "Missouri",
     "Oklahoma",
+    "Missouri",
     "Arkansas"
    ],
    "virtius": null,
@@ -8319,13 +8550,51 @@
    "location": "Tampa, Fla.",
    "venue": "Benchmark International Arena",
    "sources": [
-    "https://rolltide.com/",
-    "https://floridagators.com/",
-    "https://georgiadogs.com/",
-    "https://ukathletics.com/",
-    "https://mutigers.com/",
-    "https://soonersports.com/",
-    "https://arkansasrazorbacks.com/"
+    "https://rolltide.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://floridagators.com/sports/gymnastics/schedule/2026-27",
+    "https://georgiadogs.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://ukathletics.com/sports/wgym/schedule/",
+    "https://soonersports.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://mutigers.com/sports/womens-gymnastics/schedule",
+    "https://arkansasrazorbacks.com/sport/w-gym/schedule/"
+   ]
+  },
+  {
+   "id": "ann-2027-03-20-gec-championship",
+   "date": "2027-03-20",
+   "time_et": null,
+   "start_utc": null,
+   "desc": "GEC Championship",
+   "home": [],
+   "away": [
+    "Brown",
+    "Bridgeport",
+    "Cornell",
+    "Pennsylvania",
+    "Southern Conn.",
+    "West Chester",
+    "William & Mary",
+    "Yale",
+    "Gymnastics East Conference"
+   ],
+   "d1_teams": [
+    "Brown",
+    "Cornell",
+    "Pennsylvania",
+    "William & Mary",
+    "Yale"
+   ],
+   "virtius": null,
+   "stats_link": null,
+   "video_link": null,
+   "video_desc": null,
+   "rtn_url": null,
+   "location": "New Haven, Conn.",
+   "venue": null,
+   "sources": [
+    "https://brownbears.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://pennathletics.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://yalebulldogs.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -8355,62 +8624,8 @@
    "location": "Corvallis, Ore.",
    "venue": "Gill Coliseum",
    "sources": [
-    "https://broncosports.com/",
-    "https://osubeavers.com/"
-   ]
-  },
-  {
-   "id": "ann-2027-03-20-gec-championship",
-   "date": "2027-03-20",
-   "time_et": null,
-   "start_utc": null,
-   "desc": "GEC Championship",
-   "home": [],
-   "away": [
-    "Pennsylvania",
-    "Yale",
-    "Gymnastics East Conference"
-   ],
-   "d1_teams": [
-    "Pennsylvania",
-    "Yale"
-   ],
-   "virtius": null,
-   "stats_link": null,
-   "video_link": null,
-   "video_desc": null,
-   "rtn_url": null,
-   "location": "New Haven, CT",
-   "venue": null,
-   "sources": [
-    "https://pennathletics.com/",
-    "https://yalebulldogs.com/"
-   ]
-  },
-  {
-   "id": "ann-2027-03-20-ucdavis",
-   "date": "2027-03-20",
-   "time_et": null,
-   "start_utc": null,
-   "desc": "",
-   "home": [
-    "UC Davis"
-   ],
-   "away": [
-    "Mountain West Conference"
-   ],
-   "d1_teams": [
-    "UC Davis"
-   ],
-   "virtius": null,
-   "stats_link": null,
-   "video_link": null,
-   "video_desc": null,
-   "rtn_url": null,
-   "location": "Colorado Springs, Colo.",
-   "venue": null,
-   "sources": [
-    "https://ucdavisaggies.com/"
+    "https://broncosports.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://osubeavers.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   }
  ]

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-27T17:00:29.994Z",
+ "generated_at": "2026-11-29T13:16:22.331Z",
  "season": 2027,
  "teams": {
   "air-force": {
@@ -15440,7 +15440,7 @@
     "error": "no roster parsed"
    }
   ],
-  "school_added": 50,
+  "school_added": 0,
   "school_parsed": 1192
  }
 }

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-29T11:57:50.826Z",
+ "generated_at": "2026-11-29T13:18:24.809Z",
  "today": "2026-11-29",
  "requested_season": 2027,
  "season": 2027,
@@ -7,7 +7,7 @@
  "note": null,
  "source": "https://www.roadtonationals.com/api/women/schedule/2027/1; plus announced school schedules in data/announced/2027.json for meets RTN does not yet list",
  "d1_team_source": "https://www.roadtonationals.com/api/women/results/2026/12/0/5 (Road to Nationals national team rankings, rows with div = \"Div I\")",
- "meet_count": 313,
+ "meet_count": 314,
  "first_date": "2027-01-08",
  "last_date": "2027-04-10",
  "next_date": "2027-01-08",
@@ -516,7 +516,9 @@
    "stats_link": null,
    "video_link": null,
    "video_desc": null,
-   "rtn_url": "https://www.roadtonationals.com/results/schedule/women/meet/32908"
+   "rtn_url": "https://www.roadtonationals.com/results/schedule/women/meet/32908",
+   "location": "Providence, R.I.",
+   "venue": "Pizzitola Sports Center"
   },
   {
    "id": 32915,
@@ -1036,7 +1038,9 @@
    "stats_link": null,
    "video_link": null,
    "video_desc": null,
-   "rtn_url": "https://www.roadtonationals.com/results/schedule/women/meet/32978"
+   "rtn_url": "https://www.roadtonationals.com/results/schedule/women/meet/32978",
+   "location": "New Haven, Conn.",
+   "venue": null
   },
   {
    "id": 32989,
@@ -1629,8 +1633,8 @@
    "location": "Seattle, Wash.",
    "venue": null,
    "sources": [
-    "https://ohiostatebuckeyes.com/",
-    "https://gohuskies.com/"
+    "https://ohiostatebuckeyes.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://gohuskies.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -2523,7 +2527,9 @@
    "stats_link": null,
    "video_link": null,
    "video_desc": null,
-   "rtn_url": "https://www.roadtonationals.com/results/schedule/women/meet/33144"
+   "rtn_url": "https://www.roadtonationals.com/results/schedule/women/meet/33144",
+   "location": "DeKalb, IL",
+   "venue": null
   },
   {
    "id": 33150,
@@ -2837,7 +2843,7 @@
    "video_desc": null,
    "rtn_url": "https://www.roadtonationals.com/results/schedule/women/meet/33191",
    "location": "Raleigh, N.C.",
-   "venue": "James T. Valvano Arena at William Neal Reynolds Coliseum"
+   "venue": "Reynolds Coliseum"
   },
   {
    "id": 33193,
@@ -3473,7 +3479,9 @@
    "stats_link": null,
    "video_link": null,
    "video_desc": null,
-   "rtn_url": "https://www.roadtonationals.com/results/schedule/women/meet/33260"
+   "rtn_url": "https://www.roadtonationals.com/results/schedule/women/meet/33260",
+   "location": "Providence, R.I.",
+   "venue": "Pizzitola Sports Center"
   },
   {
    "id": 33262,
@@ -4011,7 +4019,9 @@
    "stats_link": null,
    "video_link": null,
    "video_desc": null,
-   "rtn_url": "https://www.roadtonationals.com/results/schedule/women/meet/33325"
+   "rtn_url": "https://www.roadtonationals.com/results/schedule/women/meet/33325",
+   "location": "New Haven, Conn.",
+   "venue": null
   },
   {
    "id": 33331,
@@ -5639,7 +5649,7 @@
    "video_desc": null,
    "rtn_url": "https://www.roadtonationals.com/results/schedule/women/meet/33538",
    "location": "Providence, R.I.",
-   "venue": null
+   "venue": "Pizzitola Sports Center"
   },
   {
    "id": 33531,
@@ -7152,7 +7162,9 @@
    "stats_link": null,
    "video_link": null,
    "video_desc": null,
-   "rtn_url": "https://www.roadtonationals.com/results/schedule/women/meet/33716"
+   "rtn_url": "https://www.roadtonationals.com/results/schedule/women/meet/33716",
+   "location": "Bridgeport, Conn.",
+   "venue": null
   },
   {
    "id": 33720,
@@ -7205,6 +7217,34 @@
    "rtn_url": "https://www.roadtonationals.com/results/schedule/women/meet/33722",
    "location": "Athens, Ga.",
    "venue": "Stegeman Coliseum"
+  },
+  {
+   "id": "ann-2027-03-19-northernillinois-ucdavis",
+   "date": "2027-03-19",
+   "time_et": null,
+   "start_utc": null,
+   "desc": "",
+   "home": [],
+   "away": [
+    "Northern Illinois",
+    "Mountain West Conference",
+    "UC Davis"
+   ],
+   "d1_teams": [
+    "Northern Illinois",
+    "UC Davis"
+   ],
+   "virtius": null,
+   "stats_link": null,
+   "video_link": null,
+   "video_desc": null,
+   "rtn_url": null,
+   "location": "Colorado Springs, Colo.",
+   "venue": null,
+   "sources": [
+    "https://niuhuskies.com/sports/womens-gymnastics/schedule",
+    "https://ucdavisaggies.com/sports/womens-gymnastics/schedule"
+   ]
   },
   {
    "id": 33751,
@@ -7274,32 +7314,6 @@
    "venue": null
   },
   {
-   "id": "ann-2027-03-20-ucdavis",
-   "date": "2027-03-20",
-   "time_et": null,
-   "start_utc": null,
-   "desc": "",
-   "home": [
-    "UC Davis"
-   ],
-   "away": [
-    "Mountain West Conference"
-   ],
-   "d1_teams": [
-    "UC Davis"
-   ],
-   "virtius": null,
-   "stats_link": null,
-   "video_link": null,
-   "video_desc": null,
-   "rtn_url": null,
-   "location": "Colorado Springs, Colo.",
-   "venue": null,
-   "sources": [
-    "https://ucdavisaggies.com/"
-   ]
-  },
-  {
    "id": 33762,
    "date": "2027-03-20",
    "time_et": "12:00:00",
@@ -7328,7 +7342,7 @@
    "video_link": null,
    "video_desc": null,
    "rtn_url": "https://www.roadtonationals.com/results/schedule/women/meet/33762",
-   "location": "New Haven, CT",
+   "location": "New Haven, Conn.",
    "venue": null
   },
   {
@@ -7402,6 +7416,30 @@
    "rtn_url": "https://www.roadtonationals.com/results/schedule/women/meet/33786",
    "location": "Ypsilanti, Mich.",
    "venue": "George Gervin GameAbove Center"
+  },
+  {
+   "id": "ann-2027-03-20-byu",
+   "date": "2027-03-20",
+   "time_et": "14:00:00",
+   "start_utc": "2027-03-20T18:00:00.000Z",
+   "desc": "",
+   "home": [],
+   "away": [
+    "BYU"
+   ],
+   "d1_teams": [
+    "BYU"
+   ],
+   "virtius": null,
+   "stats_link": null,
+   "video_link": null,
+   "video_desc": null,
+   "rtn_url": null,
+   "location": "West Valley City, Utah",
+   "venue": null,
+   "sources": [
+    "https://byucougars.com/sports/womens-gymnastics/schedule"
+   ]
   },
   {
    "id": 33792,
@@ -7499,7 +7537,7 @@
    "video_link": null,
    "video_desc": null,
    "rtn_url": "https://www.roadtonationals.com/results/schedule/women/meet/33780",
-   "location": "West Valley City, Utah",
+   "location": "655 Campus Drive, Stanford, CA 94305",
    "venue": "Maverik Center"
   },
   {
@@ -7531,7 +7569,7 @@
    "video_link": null,
    "video_desc": null,
    "rtn_url": "https://www.roadtonationals.com/results/schedule/women/meet/33815",
-   "location": "New Haven, CT",
+   "location": "New Haven, Conn.",
    "venue": null
   },
   {
@@ -7777,7 +7815,7 @@
    "video_link": null,
    "video_desc": null,
    "rtn_url": "https://www.roadtonationals.com/results/schedule/women/meet/33842",
-   "location": "West Valley City, Utah",
+   "location": "655 Campus Drive, Stanford, CA 94305",
    "venue": "Maverik Center"
   },
   {
