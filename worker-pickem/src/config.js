@@ -63,7 +63,8 @@ export const SLATE = {
 // Verified Nov 30, 2026 against the Pac-12 (pac-12.com, 2026-27 gymnastics:
 // Boise State, Oregon State, Southern Utah, Utah State), the Mountain West
 // (themw.com 2027 standings: Air Force, NIU, San Jose State, UC Davis) and
-// Balance Beam Situation's 2027 conference table (Nov 23, 2026). Only D1
+// Balance Beam Situation's 2027 conference table (Nov 23, 2026). Iowa State
+// discontinued its program in March 2026 and is not in the 2027 Big 12. Only D1
 // members are listed (the GEC and MIC also have D2 members, and the Ivy
 // Classic is a GEC-member meet, not a conference). Team names match
 // data/d1-teams.json (Road to Nationals spelling).
@@ -71,7 +72,7 @@ export const CONFERENCES = {
   2027: [
     { key: 'SEC', name: 'SEC', teams: ['Alabama', 'Arkansas', 'Auburn', 'Florida', 'Georgia', 'Kentucky', 'LSU', 'Missouri', 'Oklahoma'] },
     { key: 'Big Ten', name: 'Big Ten', teams: ['Illinois', 'Iowa', 'Maryland', 'Michigan', 'Michigan State', 'Minnesota', 'Nebraska', 'Ohio State', 'Penn State', 'Rutgers', 'UCLA', 'Washington'] },
-    { key: 'Big 12', name: 'Big 12', teams: ['Arizona', 'Arizona State', 'BYU', 'Denver', 'Iowa State', 'Utah', 'West Virginia'] },
+    { key: 'Big 12', name: 'Big 12', teams: ['Arizona', 'Arizona State', 'BYU', 'Denver', 'Utah', 'West Virginia'] },
     { key: 'ACC', name: 'ACC', teams: ['California', 'Clemson', 'North Carolina', 'North Carolina State', 'Pittsburgh', 'Stanford'] },
     { key: 'Pac-12', name: 'Pac-12', teams: ['Boise State', 'Oregon State', 'Southern Utah', 'Utah State'] },
     { key: 'MW', name: 'Mountain West', teams: ['Air Force', 'Northern Illinois', 'San Jose State', 'UC Davis'] },

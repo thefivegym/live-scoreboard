@@ -14,6 +14,7 @@ test('2027 conference list: 11 D1 conferences in slate order', () => {
   assert.equal(m.get('southern utah'), 'Pac-12');
   assert.equal(m.get('uc davis'), 'MW');
   assert.equal(m.get('northern illinois'), 'MW');
+  assert.equal(m.has('iowa state'), false, 'Iowa State discontinued March 2026');
   // No team is in two conferences.
   const all = confs.flatMap(c => c.teams);
   assert.equal(new Set(all).size, all.length);
