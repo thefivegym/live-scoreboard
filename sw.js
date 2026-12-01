@@ -42,7 +42,9 @@ self.addEventListener('fetch', event => {
   event.respondWith((async () => {
     try {
       const res = await fresh(req);
-      if (res && res.ok) {
+      // Giveaway tallies are hand-edited and should never be served from Cache
+      // Storage if the network is available; skip putting them in the SW cache.
+      if (res && res.ok && !url.pathname.endsWith('/data/giveaway.json')) {
         const cache = await caches.open(CACHE);
         cache.put(req, res.clone()).catch(() => {});
       }

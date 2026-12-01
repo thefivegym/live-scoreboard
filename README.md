@@ -79,6 +79,7 @@ data/d1-overrides.json             manual include/exclude corrections
 data/rankings.json                 preseason poll + weekly RTN NQS rankings
 data/season-stats.json             perfect 10s, highest all-around, and weekend 197+ / event highs
 data/virtius-score-cache.json      extracted Virtius scores so stats can update incrementally
+data/giveaway.json                hand-edited Guess the 10s giveaway tallies (not overwritten by the data refresh workflow)
 pickem.html, pickem.js, pickem.css  The Pick'em Challenge page (API: worker-pickem/)
 manifest.webmanifest, sw.js, icons/  PWA install + network-first service worker
 screenshots/                       preview screenshots (not needed for the site)
