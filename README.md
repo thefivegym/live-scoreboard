@@ -15,6 +15,7 @@ A static, no-build live scoreboard for NCAA Division I women's gymnastics, by
 - **Weekend Highs & 197+ Watch** sits under the Perfect 10s / AA hero: the latest weekend’s 197+ team scores and event highs (VT/UB/BB/FX), clickable to the meet. `?season=2026` previews last season; the 2027 preseason shows a clean empty state.
 - **Fan Polls** sits under Weekend Highs on the home page (hidden on team profiles): in-page **NCAA Champions** and **AA Champion** ballots with live tallies. One locked vote per poll (your pick is final). A later Championships poll can be added in `worker/src/catalog.js`. The API is a Cloudflare Worker + D1 database at `https://live-scoreboard-polls.thefivegym.workers.dev`.
 - **The Pick'em Challenge** (`pickem.html`, linked from the header as “Play the Pick'em Challenge”): pick the winner of one meet from every D1 conference each weekend (100 points a week), guess the winning team score and the weekend's official 10.0 count, and climb a season leaderboard. Email magic-link sign-in. Organizer-approved slates; weekly shoutout for the top scorer (no prizes). The API is a sibling Cloudflare Worker + D1 in `worker-pickem/` (see its README for local dev and deploy steps).
+- **2027 tickets & camps** (`tickets-camps.html`, linked from the home page as “Sign up for college camps & season tickets”): season-ticket and college-camp sign-up links for all 61 NCAA D1 women’s programs, with conference filters. The header stays fixed while the school list scrolls.
 - **Every D1 meet for a day** (defaults to today in America/Chicago) as a card: teams, running team
   scores, LIVE / FINAL / UPCOMING badge, local start time, TV/stream badges when known, and stats links.
 - **Expand a meet** for rotation-by-rotation team event scores, each athlete's score on vault, bars,
@@ -80,6 +81,7 @@ data/rankings.json                 preseason poll + weekly RTN NQS rankings
 data/season-stats.json             perfect 10s, highest all-around, and weekend 197+ / event highs
 data/virtius-score-cache.json      extracted Virtius scores so stats can update incrementally
 pickem.html, pickem.js, pickem.css  The Pick'em Challenge page (API: worker-pickem/)
+tickets-camps.html, tickets-camps.js, tickets-camps.css  2027 season tickets and camp sign-up links
 manifest.webmanifest, sw.js, icons/  PWA install + network-first service worker
 screenshots/                       preview screenshots (not needed for the site)
 ```
