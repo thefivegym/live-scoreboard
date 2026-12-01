@@ -44,7 +44,7 @@ ok('CORS refuses other origins', (await call('/api/health', { origin: 'https://e
 console.log('config (game decisions)');
 const cfg = await call('/api/config');
 ok("game name is The Pick'em Challenge", cfg.json.game.name === "The Pick'em Challenge");
-ok('100-point weeks: 80 split equally across meets, 10.0 count base 20 + leftovers', cfg.json.points.weekTotal === 100 && cfg.json.points.meetPool === 80 && cfg.json.points.ten.exact === 20);
+ok('1 point per correct winner, +10 perfect week, no score bonus or 10.0 count', cfg.json.points.perMeet === 1 && cfg.json.points.perfectWeek === 10 && cfg.json.points.ten === undefined && cfg.json.scoreBonusWindow === undefined);
 ok('11 D1 conferences for 2027', cfg.json.conferences.map(c => c.key).join() === 'SEC,Big Ten,Big 12,ACC,Pac-12,MW,MAC,EAGL,GEC,MIC,MPSF');
 ok('prize note is shoutout only', /shoutout/i.test(cfg.json.game.prizeNote) && /no prizes/i.test(cfg.json.game.prizeNote));
 ok('config has no links to other games', !/fantasy/i.test(JSON.stringify(cfg.json)));
@@ -58,7 +58,7 @@ console.log('publish replay week (2026, Jan 16-18) with lock in the future');
 const sug = await call('/api/admin/suggest?date=2026-01-16', { admin: ADMIN });
 ok(`suggest helper: one meet per conference (${sug.json.meets.length} meets)`, sug.status === 200 && sug.json.meets.length === 11
   && new Set(sug.json.meets.filter(m => m.slot !== 'wildcard').map(m => m.slot)).size === sug.json.meets.filter(m => m.slot !== 'wildcard').length
-  && sug.json.perfect === 100);
+  && sug.json.perfect === sug.json.meets.length + 10);
 console.log(`  suggested: ${sug.json.meets.map(m => `${m.slot}: ${m.teams.join('/')}`).join(' | ')}`);
 // The organizer edits the suggestion: two suggested meets have no final in the
 // repo's 2026 data, so the approved replay slate is the other nine.
@@ -72,10 +72,10 @@ ok('publishing without approved meetIds is refused', autoPub.status === 400 && a
 const WEEK = '2026-W03';
 const future = new Date(Date.now() + 3600e3).toISOString();
 const pub = await call('/api/admin/slate', { method: 'POST', admin: ADMIN, body: { date: '2026-01-16', season: 2026, weekId: WEEK, meetIds, lockAt: future } });
-ok('9-meet slate published, perfect week 100', pub.status === 200 && pub.json.meets.length === 9 && !pub.json.week.locked && pub.json.week.maxPoints === 100);
-ok('slots follow conference order, each meet carries its points', pub.json.meets.every(m => m.slot && m.slotName && m.points)
-  && pub.json.meets.every(m => m.points.winner === 5 && m.points.bonus === 3));
-ok('9 meets: every meet 5+3, 10.0 count 28/14/6 (leftovers)', JSON.stringify(pub.json.week.tenPoints) === JSON.stringify({ exact: 28, offBy1: 14, offBy2: 6 }));
+ok('9-meet slate published, max 19 points', pub.status === 200 && pub.json.meets.length === 9 && !pub.json.week.locked && pub.json.week.maxPoints === 19);
+ok('slots follow conference order, each meet is worth 1 point', pub.json.meets.every(m => m.slot && m.slotName && m.points)
+  && pub.json.meets.every(m => m.points.winner === 1 && m.points.bonus === undefined));
+ok('week view has no ten-count points', pub.json.week.tenPoints === undefined && pub.json.week.tenCount === undefined);
 
 console.log(`auth (mail provider: ${process.env.EXPECT_PROVIDER || 'any'})`);
 const a = await signIn('ace@example.com', 'StickIt');
@@ -125,8 +125,8 @@ console.log(`  (truth: winners ${truth.map(t => `${t.winner} ${t.score}`).join('
 
 console.log('picks');
 ok('picks need auth', (await call('/api/picks', { method: 'PUT', body: { weekId: WEEK } })).status === 401);
-const perfect = { weekId: WEEK, tenCountGuess: tenCount, firstTenGuess: null, meets: truth.map(t => ({ meetId: t.id, winner: t.winner, scoreGuess: t.score + 0.1 })) };
-const wrong = { weekId: WEEK, tenCountGuess: tenCount + 2, meets: truth.map(t => ({ meetId: t.id, winner: t.teams.find(x => x !== t.winner), scoreGuess: 190 })) };
+const perfect = { weekId: WEEK, meets: truth.map(t => ({ meetId: t.id, winner: t.winner })) };
+const wrong = { weekId: WEEK, meets: truth.map(t => ({ meetId: t.id, winner: t.teams.find(x => x !== t.winner) })) };
 const bad = await call('/api/picks', { method: 'PUT', token: a.token, body: { ...perfect, meets: [{ ...perfect.meets[0], winner: 'Not A Team' }, ...perfect.meets.slice(1)] } });
 ok('unknown team rejected (400)', bad.status === 400 && bad.json.error === 'bad_team');
 ok('missing meet rejected (400)', (await call('/api/picks', { method: 'PUT', token: a.token, body: { ...perfect, meets: perfect.meets.slice(1) } })).json.error === 'missing_pick');
@@ -134,7 +134,7 @@ ok('A saves picks', (await call('/api/picks', { method: 'PUT', token: a.token, b
 ok('A edits picks before lock', (await call('/api/picks', { method: 'PUT', token: a.token, body: perfect })).status === 200);
 ok('B saves picks', (await call('/api/picks', { method: 'PUT', token: b.token, body: wrong })).status === 200);
 const mine = await call(`/api/slate?week=${WEEK}`, { token: a.token });
-ok('slate returns my saved picks', mine.json.picks.meets.length === 9 && mine.json.picks.tenCountGuess === tenCount);
+ok('slate returns my saved winner picks', mine.json.picks.meets.length === 9 && mine.json.picks.meets.every(m => m.winner) && mine.json.picks.tenCountGuess === undefined);
 ok('slate players count = 2', mine.json.week.players === 2);
 
 console.log('lock');
@@ -148,41 +148,33 @@ ok('picks after lock rejected (409)', late.status === 409 && late.json.error ===
 console.log('grade from published finals');
 const g = await call('/api/admin/score', { method: 'POST', admin: ADMIN, body: { weekId: WEEK } });
 ok('graded 9 meets', g.status === 200 && g.json.graded[0].meetsGraded === 9);
-ok('ten count settled from season-stats', g.json.graded[0].ten === tenCount);
-ok('week final', g.json.graded[0].final === true);
+ok('week final once every meet has a unique winner or is voided', g.json.graded[0].final === true);
 let wk = await call(`/api/leaderboard?week=${WEEK}`);
 const rowA = wk.json.rows.find(r => r.displayName === 'StickIt');
 const rowB = wk.json.rows.find(r => r.displayName === 'BeamQueen');
-ok(`perfect week: A scores exactly 100 (got ${rowA.total})`, rowA.total === 100 && rowA.rank === 1);
-ok(`B scores 0 winners, 0 bonus, 6 for ten off by 2 (got ${rowB.total})`, rowB.total === 6);
+ok(`perfect week: A scores 19 (got ${rowA.total})`, rowA.total === 19 && rowA.rank === 1 && rowA.perfect === true && rowA.bonusPoints === 10);
+ok(`B scores 0 (got ${rowB.total})`, rowB.total === 0);
 let season = await call('/api/leaderboard?season=2026', { token: a.token });
 ok('season leaderboard ranks A first, marks me', season.json.rows[0].displayName === 'StickIt' && season.json.rows[0].me && season.json.rows[0].weeksWon === 1);
 
 console.log('void + manual override');
 ok('void meet', (await call('/api/admin/void', { method: 'POST', admin: ADMIN, body: { weekId: WEEK, meetId: meetIds[0] } })).status === 200);
 wk = await call(`/api/leaderboard?week=${WEEK}`);
-ok('voiding a meet removes its 8 pts from A (92)', wk.json.rows.find(r => r.displayName === 'StickIt').total === 92);
+ok('voiding a meet still leaves A perfect at 18', wk.json.rows.find(r => r.displayName === 'StickIt').total === 18);
 await call('/api/admin/void', { method: 'POST', admin: ADMIN, body: { weekId: WEEK, meetId: meetIds[0], voided: false } });
-await call('/api/admin/ten-count', { method: 'POST', admin: ADMIN, body: { weekId: WEEK, count: tenCount + 1 } });
 wk = await call(`/api/leaderboard?week=${WEEK}`);
-ok('manual ten-count override regrades (A 86: off by one = 14 of 28)', wk.json.rows.find(r => r.displayName === 'StickIt').total === 86);
-await call('/api/admin/ten-count', { method: 'POST', admin: ADMIN, body: { weekId: WEEK, clear: true } });
-await call('/api/admin/score', { method: 'POST', admin: ADMIN, body: { weekId: WEEK } });
-wk = await call(`/api/leaderboard?week=${WEEK}`);
-ok('clearing override restores auto count (A 100)', wk.json.rows.find(r => r.displayName === 'StickIt').total === 100);
+ok('un-voiding restores A to 19', wk.json.rows.find(r => r.displayName === 'StickIt').total === 19);
 
 // ---- 2027 opening weekend (open, for the page) ----
 console.log('publish 2027 Week 1 (organizer approves the suggested meets, default lock)');
 const sug1 = await call('/api/admin/suggest?date=2027-01-08', { admin: ADMIN });
 const w1 = await call('/api/admin/slate', { method: 'POST', admin: ADMIN, body: { date: '2027-01-08', meetIds: sug1.json.meetIds, slots: sug1.json.slots } });
-ok(`2027-W01 open with ${sug1.json.meets.length} meets, one per conference, max 100`, w1.status === 200 && w1.json.week.id === '2027-W01'
-  && w1.json.meets.length === sug1.json.meets.length && !w1.json.week.locked && w1.json.week.maxPoints === 100);
+ok(`2027-W01 open with ${sug1.json.meets.length} meets, one per conference, max ${sug1.json.meets.length + 10}`, w1.status === 200 && w1.json.week.id === '2027-W01'
+  && w1.json.meets.length === sug1.json.meets.length && !w1.json.week.locked && w1.json.week.maxPoints === sug1.json.meets.length + 10);
 ok('published meets and slots match the approved suggestion', w1.json.meets.map(m => `${m.meetId}:${m.slot}`).join() === sug1.json.meets.map(m => `${m.id}:${m.slot}`).join());
 const reslot = await call('/api/admin/slate', { method: 'POST', admin: ADMIN, body: { date: '2027-01-08', meetIds: sug1.json.meetIds, slots: { [sug1.json.meetIds[0]]: 'Nope' } } });
 ok('unknown conference slot refused', reslot.status === 400 && reslot.json.error === 'bad_slot');
-const sumPts = w1.json.week.tenPoints.exact + w1.json.meets.reduce((a, m) => a + m.points.winner + m.points.bonus, 0);
-ok(`per-meet points + 10.0 count = 100 (got ${sumPts})`, sumPts === 100);
-ok('11 meets: all equal 5+2, 10.0 count 23', w1.json.meets.every(m => m.points.winner === 5 && m.points.bonus === 2) && w1.json.week.tenPoints.exact === 23);
+ok('every 2027-W01 meet is worth 1 point', w1.json.meets.every(m => m.points.winner === 1));
 const badSlot = await call('/api/admin/slate', { method: 'POST', admin: ADMIN, body: { date: '2027-01-15', meetIds: [], slots: {} } });
 ok('empty slate refused', badSlot.status === 400);
 console.log(`  lock_at ${w1.json.week.lockAt}; meets: ${w1.json.meets.map(m => `${m.slotName}: ${m.title}`).join(' | ')}`);

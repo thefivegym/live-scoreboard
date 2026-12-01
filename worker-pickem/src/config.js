@@ -1,8 +1,8 @@
 // The Pick'em Challenge configuration.
 //
 // Game decisions (Nov 30, 2026): name "The Pick'em Challenge"; one meet per D1
-// conference each weekend (wildcards fill empty conferences); every week worth
-// exactly 100 points; shoutout-only prizes; fully separate from other games (no
+// conference each weekend (wildcards fill empty conferences), plus every quad;
+// 1 point per correct winner; shoutout-only prizes; fully separate from other games (no
 // cross-links); organizer-approved slates. Remaining values are plan defaults.
 // Change them here (or override the env-backed ones
 // in wrangler.jsonc `vars` / .dev.vars) without touching game logic.
@@ -17,32 +17,15 @@ export const GAME = {
   prizeNote: "No prizes: each week's top scorer gets a shoutout from @TheFiveGym, plus bragging rights.",
 };
 
-// Decided (Nov 30, 2026): every week is worth exactly 100 points, whatever the
-// slate size, and every meet on a slate is worth the same. The structure is
-// unchanged (winner pick, winning-score bonus, weekend 10.0 count with partial
-// credit); only the values scale.
-//   - Each meet gets floor(80 / N) points: bonus = round(meet / 3), winner =
-//     the rest (keeps the original 10 : 5 = 2 : 1 ratio).
-//   - The weekend 10.0 count gets the rest: 100 - N * floor(80 / N), so a
-//     base of 20 plus all rounding leftovers (20-28 for N = 1-16). Off by one
-//     = half of that (rounded), off by two = 20% (rounded).
-// scoring.js pointTable(N) turns this into values; tests assert every N from
-// 1 to SLATE.maxSize totals exactly 100 with all meets equal.
+// Decided (Dec 1, 2026): a true pick'em. Players pick only the winner of each
+// meet. A correct unique winner is worth POINTS.perMeet (1). Tied meets and
+// voided meets score 0 and do not count. A player who gets every counted
+// meet right that week also gets POINTS.perfectWeek (10). There is no
+// team-score bonus and no weekend 10.0-count pick.
 export const POINTS = {
-  weekTotal: 100,
-  // Base 10.0-count value (and its value with no slate); the real value per
-  // week is 20 + the leftovers, see pointTable().
-  ten: { exact: 20, offBy1: 10, offBy2: 4 },
-  tenPartial: { offBy1: 0.5, offBy2: 0.2 },
-  bonusShare: 1 / 3,
-  // The score bonus stands on its own (you can earn it even if you picked the
-  // other team). Flip to true to require a correct winner.
-  bonusRequiresCorrectWinner: false,
+  perMeet: 1,
+  perfectWeek: 10,
 };
-
-// Inclusive window for the score bonus (per-meet guess of the *winning*
-// team's score). Compared in thousandths to avoid float drift.
-export const SCORE_BONUS_WINDOW = 0.1;
 
 // Decided (Nov 30, 2026): one meet from EVERY D1 conference each weekend. A
 // conference with no meet that weekend gets a wildcard slot (the next-best
@@ -63,7 +46,8 @@ export const SLATE = {
 // Verified Nov 30, 2026 against the Pac-12 (pac-12.com, 2026-27 gymnastics:
 // Boise State, Oregon State, Southern Utah, Utah State), the Mountain West
 // (themw.com 2027 standings: Air Force, NIU, San Jose State, UC Davis) and
-// Balance Beam Situation's 2027 conference table (Nov 23, 2026). Only D1
+// Balance Beam Situation's 2027 conference table (Nov 23, 2026). Iowa State
+// discontinued its program in March 2026 and is not in the 2027 Big 12. Only D1
 // members are listed (the GEC and MIC also have D2 members, and the Ivy
 // Classic is a GEC-member meet, not a conference). Team names match
 // data/d1-teams.json (Road to Nationals spelling).
@@ -71,7 +55,7 @@ export const CONFERENCES = {
   2027: [
     { key: 'SEC', name: 'SEC', teams: ['Alabama', 'Arkansas', 'Auburn', 'Florida', 'Georgia', 'Kentucky', 'LSU', 'Missouri', 'Oklahoma'] },
     { key: 'Big Ten', name: 'Big Ten', teams: ['Illinois', 'Iowa', 'Maryland', 'Michigan', 'Michigan State', 'Minnesota', 'Nebraska', 'Ohio State', 'Penn State', 'Rutgers', 'UCLA', 'Washington'] },
-    { key: 'Big 12', name: 'Big 12', teams: ['Arizona', 'Arizona State', 'BYU', 'Denver', 'Iowa State', 'Utah', 'West Virginia'] },
+    { key: 'Big 12', name: 'Big 12', teams: ['Arizona', 'Arizona State', 'BYU', 'Denver', 'Utah', 'West Virginia'] },
     { key: 'ACC', name: 'ACC', teams: ['California', 'Clemson', 'North Carolina', 'North Carolina State', 'Pittsburgh', 'Stanford'] },
     { key: 'Pac-12', name: 'Pac-12', teams: ['Boise State', 'Oregon State', 'Southern Utah', 'Utah State'] },
     { key: 'MW', name: 'Mountain West', teams: ['Air Force', 'Northern Illinois', 'San Jose State', 'UC Davis'] },

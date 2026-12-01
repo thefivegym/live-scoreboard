@@ -19,8 +19,9 @@
   const VIRTIUS_KEY = /^[A-Za-z0-9_-]{6,32}$/;
   const $ = sel => document.querySelector(sel);
   const el = {
-    meets: $('#meets'), date: $('#date'), dateText: $('#date-text'), prev: $('#prev'), next: $('#next'),
-    today: $('#today'), banner: $('#banner'), status: $('#status-line'), pulse: $('#season-pulse'), hero: $('#season-hero'), filters: $('#meet-filters'), scoring: $('#scoring-guide'),
+    meets: $('#meets'), dateText: $('#date-text'), dateBtn: $('#date-btn'), calPop: $('#calendar-pop'), calBody: $('#calendar-body'),
+    prev: $('#prev'), next: $('#next'),
+    today: $('#today'), banner: $('#banner'), status: $('#status-line'), pulse: $('#season-pulse'), hero: $('#season-hero'), filters: $('#meet-filters'), scoring: $('#scoring-guide'), meetPage: $('#meet-page'), dayPage: $('#day-page'),
   };
 
   const params = new URLSearchParams(location.search);
@@ -53,7 +54,9 @@
     athlete: null,        // athlete slug highlighted on a team profile
     athletePendingScroll: false,
     filter: 'all',        // all | live | favorites | top25 | SEC | Big Ten | Big 12 | ACC | Other
-    view: null,           // null | 'scoring'
+    view: null,           // null | 'scoring' | 'meet' | 'day'
+    meetKey: null,        // meet page key (virtius or rtn-id)
+    meet: null,           // meet object when view === 'meet'
     polling: false,
   };
 
@@ -67,6 +70,8 @@
   const precisionOf = d => (d && d.teams && d.teams.some(t => needs4(t.score) || t.rotations.some(r => needs4(r.score) || r.gymnasts.some(g => needs4(g.score))))) ? 4 : 3;
   let NOW_OVERRIDE = (() => { const v = new URLSearchParams(location.search).get('now'); return /^\d{4}-\d{2}-\d{2}$/.test(v || '') ? v : null; })();
   let SEASON_OVERRIDE = (() => { const v = new URLSearchParams(location.search).get('season'); return /^\d{4}$/.test(v || '') ? Number(v) : null; })();
+  // ?giveaway=open|closed previews the CTA vs. closed copy without changing the scoreboard clock.
+  let GIVEAWAY_PREVIEW = (() => { const v = new URLSearchParams(location.search).get('giveaway'); return v === 'closed' || v === 'open' ? v : null; })();
   const todayChicago = () => NOW_OVERRIDE || new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
   const addDays = (ymd, n) => { const d = new Date(ymd + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
   const seasonFor = ymd => { const [y, m] = ymd.split('-').map(Number); return m >= 7 ? y + 1 : y; };
@@ -370,7 +375,7 @@
       return new Date(t).toISOString();
     } catch { return null; }
   };
-  // ?now=YYYY-MM-DD is a preview clock (noon CT that day) so next-meet and status can be tested.
+  // ?now=YYYY-MM-DD is a preview clock (noon CT that day) so status and the calendar can be tested.
   const nowMs = () => {
     if (!NOW_OVERRIDE) return Date.now();
     const iso = zonedToUtcIso(NOW_OVERRIDE, '12:00', TZ);
@@ -388,17 +393,76 @@
     const m = location.hash.match(/meet=([A-Za-z0-9_-]+)/);
     return m && m[1].length <= 40 ? m[1] : null;
   }
+  function readMeetParam() {
+    const v = (new URLSearchParams(location.search).get('meet') || '').trim();
+    return v && v.length <= 40 && /^[A-Za-z0-9_-]+$/.test(v) ? v : null;
+  }
+  function isMeetUrl() { return !!readMeetParam(); }
+  function meetPagePath(meetOrKey, date) {
+    const key = typeof meetOrKey === 'string' ? meetOrKey : meetKey(meetOrKey);
+    const ymd = date || (meetOrKey && typeof meetOrKey === 'object' ? meetOrKey.date : null);
+    const p = new URLSearchParams();
+    if (demo) p.set('demo', '');
+    if (NOW_OVERRIDE) p.set('now', NOW_OVERRIDE);
+    p.set('meet', key);
+    if (isYmd(ymd)) p.set('date', ymd);
+    const qs = p.toString().replace(/^demo=&?/, 'demo&').replace(/demo=$/, 'demo');
+    return `${homePath()}?${qs}`;
+  }
+  function meetReturnHref(meet) {
+    const ymd = (meet && meet.date) || state.date;
+    return isYmd(ymd) ? dayPagePath(ymd) : homePath();
+  }
+  function readDayParam() {
+    const p = new URLSearchParams(location.search);
+    const day = (p.get('day') || '').trim();
+    if (isYmd(day)) return day;
+    const date = (p.get('date') || '').trim();
+    return isYmd(date) ? date : null;
+  }
+  function dayPagePath(ymd) {
+    const p = new URLSearchParams();
+    if (demo) p.set('demo', '');
+    if (NOW_OVERRIDE) p.set('now', NOW_OVERRIDE);
+    p.set('day', ymd);
+    const qs = p.toString().replace(/^demo=&?/, 'demo&').replace(/demo=$/, 'demo');
+    return `${homePath()}?${qs}`;
+  }
+  function isDayUrl() {
+    const p = new URLSearchParams(location.search);
+    return isYmd((p.get('day') || '').trim()) || (isYmd((p.get('date') || '').trim()) && !readMeetParam() && !readHashMeet());
+  }
+  function demoBannerHtml() {
+    return `<strong>Demo mode</strong> — real 2026 data, so you can preview the scoreboard in the offseason.
+      <a href="${esc(meetPagePath(DEMO.meet, DEMO.date))}">2026 NCAA final</a> ·
+      <a href="${esc(dayPagePath(DEMO.regular))}">Regular season (Feb 13)</a> ·
+      <a href="${esc(dayPagePath(DEMO.conf))}">Conference championships (Mar 21)</a> ·
+      <a href="./">Exit demo</a>`;
+  }
   const isVirtiusKey = k => VIRTIUS_KEY.test(k || '') && !/^(rtn|iq|adhoc)-/.test(k);
   function syncUrl() {
     const p = new URLSearchParams();
+    if (state.view === 'meet' && state.meetKey) {
+      const ymd = (state.meet && state.meet.date) || state.date;
+      const prev = history.state && history.state.tfts === 'meet' ? history.state : { tfts: 'meet', fromApp: false, meet: state.meetKey, date: ymd || null };
+      history.replaceState(prev, '', meetPagePath(state.meetKey, ymd));
+      return;
+    }
+    if (state.view === 'day' && isYmd(state.date)) {
+      const prev = history.state && history.state.tfts === 'day' ? history.state : { tfts: 'day', fromApp: false, date: state.date };
+      history.replaceState(prev, '', dayPagePath(state.date));
+      return;
+    }
     if (state.view === 'scoring') {
       p.set('view', 'scoring');
+      if (GIVEAWAY_PREVIEW) p.set('giveaway', GIVEAWAY_PREVIEW);
       const qs = p.toString();
       history.replaceState(null, '', `${location.pathname}?${qs}`);
       return;
     }
     if (demo) p.set('demo', '');
     if (NOW_OVERRIDE) p.set('now', NOW_OVERRIDE);
+    if (GIVEAWAY_PREVIEW) p.set('giveaway', GIVEAWAY_PREVIEW);
     if (SEASON_OVERRIDE && !(state.team && state.teamSeason && state.teamSeason !== defaultSeason())) p.set('season', String(SEASON_OVERRIDE));
     if (state.team) {
       p.set('team', state.team);
@@ -408,11 +472,8 @@
       history.replaceState(null, '', `${location.pathname}?${qs}`);
       return;
     }
-    const last = [...state.open].pop();
-    const isDefaultHome = !demo && !NOW_OVERRIDE && !SEASON_OVERRIDE && !state.team && !last && state.date === todayChicago();
-    if (state.date && !isDefaultHome) p.set('date', state.date);
     const qs = p.toString().replace(/^demo=&?/, 'demo&').replace(/demo=$/, 'demo');
-    const url = `${location.pathname}${qs ? `?${qs}` : ''}${last ? `#meet=${last}` : ''}`;
+    const url = `${location.pathname}${qs ? `?${qs}` : ''}`;
     history.replaceState(null, '', url);
   }
 
@@ -681,7 +742,7 @@
       <li><span class="ord">${g.place ?? ''}</span><span class="gname">${esc(g.name)} <span class="muted">${hideTeam ? '' : esc(g.team || '')}</span></span><span class="gscore">${fmtScore(g.score)}</span></li>`).join('')}</ol></div>`;
   }
 
-  function detailHtml(meet) {
+  function detailHtml(meet, { skipLoc } = {}) {
     const key = meetKey(meet);
     const d = state.details[key];
     const links = [
@@ -698,7 +759,7 @@
     const tab = state.tab[key] || defaultTab(d);
     const tabs = [...EVENTS, { key: 'aa', abbr: 'AA', label: 'All-around' }];
     return `<div class="detail">
-      ${d.location ? `<p class="muted loc">${esc(d.location)}</p>` : ''}
+      ${!skipLoc && d.location ? `<p class="muted loc">${esc(d.location)}</p>` : ''}
       <h3>${d.teams.some(t => t.rotations.some(r => r.rotation)) ? 'Rotations' : 'Event totals'}</h3>
       ${rotationTable(d)}
       <div class="tabs" role="tablist">${tabs.map(t => `<button role="tab" class="tab ${t.key === tab ? 'on' : ''}" data-tab="${t.key}" data-meet="${esc(key)}" aria-selected="${t.key === tab}">${t.abbr}<span class="tl"> ${t.label}</span></button>`).join('')}</div>
@@ -722,22 +783,22 @@
     const key = meetKey(meet);
     const d = state.details[key];
     const status = statusOf(meet);
-    const open = state.open.has(key);
     prec = precisionOf(d);
     const fav = meetHasFav(meet);
-    return `<article class="card ${status.toLowerCase()} ${open ? 'open' : ''}${fav ? ' is-fav' : ''}${state.flashKey === key ? ' flash' : ''}" id="meet-${esc(key)}" data-key="${esc(key)}">
-      <button class="card-head" aria-expanded="${open}" data-toggle="${esc(key)}">
+    const href = meetPagePath(meet);
+    const label = (d && d.name && meet.desc) ? meet.desc : meetTitle(meet);
+    return `<article class="card ${status.toLowerCase()}${fav ? ' is-fav' : ''}${state.flashKey === key ? ' flash' : ''}" id="meet-${esc(key)}" data-key="${esc(key)}">
+      <div class="card-head" data-open-meet="${esc(key)}" data-meet-date="${esc(meet.date || '')}" role="link" tabindex="0">
         <div class="meta">
           <span class="time">${esc(formatMeetTime(meet.start_utc))}</span>
           ${badge(status, d && d.rotation)}
           ${tvBadgeHtml(meet)}
           ${fav ? '<span class="fav-flag" title="Favorite team in this meet">★ Favorite</span>' : ''}
         </div>
-        <h2 class="mtitle">${esc(d && d.name && meet.desc ? meet.desc : meetTitle(meet))}</h2>
+        <h2 class="mtitle">${esc(label)}</h2>
         <ul class="teams">${teamRows(meet, d)}</ul>
-        <span class="chev" aria-hidden="true">${open ? '▴' : '▾'} ${open ? 'Hide' : 'Rotations & athletes'}</span>
-      </button>
-      ${open ? detailHtml(meet) : ''}
+        <a class="chev open-meet-cta" href="${esc(href)}" data-open-meet="${esc(key)}" data-meet-date="${esc(meet.date || '')}">Open meet <span aria-hidden="true">→</span></a>
+      </div>
       <button type="button" class="share" data-share="${esc(key)}" title="Share this meet" aria-label="Share this meet">Share</button>
     </article>`;
   }
@@ -753,27 +814,36 @@
   function scoringPath() {
     return `${homePath()}?view=scoring`;
   }
-  const SCORING_BANNER_KEY = 'tfts-scoring-banner-v1';
-  function scoringBannerDismissed() {
-    try { return localStorage.getItem(SCORING_BANNER_KEY) === '1'; } catch { return false; }
-  }
-  function dismissScoringBanner() {
-    try { localStorage.setItem(SCORING_BANNER_KEY, '1'); } catch { /* private mode */ }
-    document.documentElement.classList.add('scoring-banner-off');
-    const entry = document.getElementById('scoring-entry');
-    if (entry) entry.hidden = true;
+  function placeScoringEntry(entry) {
+    entry = entry || document.getElementById('scoring-entry');
+    if (!entry || !el.hero) return;
+    // Sit directly under the Perfect 10s / AA banner. If that block is missing,
+    // keep the card visible at the top of the hero so it is not lost off-season.
+    const banner = el.hero.querySelector('.hero-banner');
+    if (banner) banner.after(entry);
+    else if (el.hero.firstChild !== entry) el.hero.prepend(entry);
   }
   function applyViewChrome() {
     const scoring = state.view === 'scoring';
+    const meetView = state.view === 'meet';
+    const dayView = state.view === 'day';
+    const hideHome = scoring || meetView || dayView;
     document.body.classList.toggle('view-scoring', scoring);
+    document.body.classList.toggle('view-meet', meetView);
+    document.body.classList.toggle('view-day', dayView);
+    if (hideHome) closeCalendar();
     if (el.scoring) el.scoring.hidden = !scoring;
-    if (el.meets) el.meets.hidden = scoring;
+    if (el.meetPage) el.meetPage.hidden = !meetView;
+    if (el.dayPage) el.dayPage.hidden = !dayView;
+    if (el.meets) el.meets.hidden = hideHome;
     const entry = document.getElementById('scoring-entry');
-    if (entry) entry.hidden = scoring || !!state.team || scoringBannerDismissed();
+    if (entry) entry.hidden = hideHome || !!state.team;
     const pickem = document.getElementById('pickem-entry');
-    if (pickem) pickem.hidden = scoring || !!state.team;
+    if (pickem) pickem.hidden = hideHome || !!state.team;
     const camps = document.getElementById('camps-entry');
-    if (camps) camps.hidden = scoring || !!state.team;
+    if (camps) camps.hidden = hideHome || !!state.team;
+    const newsletter = document.getElementById('newsletter');
+    if (newsletter) newsletter.hidden = hideHome || !!state.team;
     document.querySelectorAll('a[data-view="scoring"]').forEach(a => {
       a.setAttribute('aria-current', scoring ? 'page' : 'false');
     });
@@ -781,6 +851,8 @@
   function openScoring({ push = false } = {}) {
     closeChrome();
     closeTeam();
+    closeMeetView();
+    closeDayView();
     state.view = 'scoring';
     state.open.clear();
     document.title = 'How Scoring Works — The Five That Score';
@@ -798,6 +870,240 @@
     state.view = null;
     if (el.scoring) { el.scoring.hidden = true; }
     document.body.classList.remove('view-scoring');
+  }
+  function closeMeetView() {
+    if (state.view !== 'meet') return;
+    state.view = null;
+    state.meetKey = null;
+    state.meet = null;
+    if (el.meetPage) { el.meetPage.hidden = true; el.meetPage.innerHTML = ''; }
+    document.body.classList.remove('view-meet');
+    document.title = 'The Five That Score — Live D1 Scoreboard';
+  }
+  function closeDayView() {
+    if (state.view !== 'day') return;
+    state.view = null;
+    if (el.dayPage) { el.dayPage.hidden = true; el.dayPage.innerHTML = ''; }
+    document.body.classList.remove('view-day');
+  }
+  function meetKeyMatches(m, key) {
+    if (!m || !key) return false;
+    const k = meetKey(m);
+    return k === key || String(m.id) === key || m.virtius === key || k === `rtn-${key}`;
+  }
+  async function findMeetByKey(key, dateHint) {
+    const search = list => (list || []).find(m => meetKeyMatches(m, key));
+    if (isYmd(dateHint)) {
+      await scheduleFor(seasonFor(dateHint));
+      const sched = state.schedules[seasonFor(dateHint)];
+      const hit = search((sched && sched.meets || []).filter(m => m.date === dateHint)) || search(state.adhoc[dateHint]);
+      if (hit) return hit;
+    }
+    await loadMain();
+    let hit = search(state.main && state.main.meets) || search(Object.values(state.adhoc).flat());
+    if (hit) return hit;
+    for (const s of Object.values(state.schedules)) {
+      hit = search(s && s.meets);
+      if (hit) return hit;
+    }
+    const years = new Set([defaultSeason(), 2027, 2026, seasonFor(todayChicago())]);
+    if (isYmd(dateHint)) years.add(seasonFor(dateHint));
+    for (const yr of years) {
+      const sch = await scheduleFor(yr);
+      hit = search(sch && sch.meets);
+      if (hit) return hit;
+    }
+    if (isVirtiusKey(key)) {
+      try { return await adhocMeet(key); } catch { return null; }
+    }
+    return null;
+  }
+  function meetPageTitle(meet) {
+    if (!meet) return 'Meet not found — The Five That Score';
+    const d = state.details[meetKey(meet)];
+    const title = (d && d.name && meet.desc) ? meet.desc : (d && d.name) || meetTitle(meet);
+    return `${title} — The Five That Score`;
+  }
+  async function openMeetPage(key, { date, push = true } = {}) {
+    if (!key) return;
+    closeChrome();
+    closeScoring();
+    closeTeam();
+    closeDayView();
+    const token = ++state.renderToken;
+    state.view = 'meet';
+    state.meetKey = key;
+    state.meet = null;
+    state.open.clear();
+    const url = meetPagePath(key, date);
+    const hist = { tfts: 'meet', fromApp: !!push, meet: key, date: date || null };
+    if (push) history.pushState(hist, '', url);
+    else history.replaceState(hist, '', url);
+    window.scrollTo(0, 0);
+    document.title = 'Meet — The Five That Score';
+    render();
+    const meet = await findMeetByKey(key, date);
+    if (token !== state.renderToken) return;
+    if (!meet) {
+      state.meet = null;
+      document.title = meetPageTitle(null);
+      render();
+      return;
+    }
+    state.meet = meet;
+    state.meetKey = meetKey(meet);
+    state.date = meet.date;
+    state.meets = [meet];
+    if ((!date || date !== meet.date) && meet.date) {
+      const st = history.state && history.state.tfts === 'meet' ? history.state : hist;
+      history.replaceState({ ...st, meet: state.meetKey, date: meet.date }, '', meetPagePath(meet));
+    }
+    document.title = meetPageTitle(meet);
+    render();
+    await loadDetail(meet);
+    if (token !== state.renderToken) return;
+    prec = precisionOf(state.details[meetKey(meet)]);
+    document.title = meetPageTitle(meet);
+    render();
+    schedulePoll();
+  }
+  function backFromMeet(ev) {
+    if (ev) ev.preventDefault();
+    const st = history.state;
+    if (st && st.tfts === 'meet' && st.fromApp && window.history.length > 1) {
+      history.back();
+      return;
+    }
+    const href = meetReturnHref(state.meet);
+    history.pushState(null, '', href);
+    closeMeetView();
+    applyFromUrl();
+  }
+  function renderMeetPage() {
+    applyViewChrome();
+    if (!el.meetPage) return;
+    const meet = state.meet;
+    if (!meet) {
+      el.meetPage.innerHTML = `<div class="meet-page-missing">
+        <button type="button" class="meet-back" data-meet-back>‹ All meets</button>
+        <h1>Meet not found</h1>
+        <p>That meet link isn’t in the current schedule.</p>
+      </div>`;
+      return;
+    }
+    const key = meetKey(meet);
+    const d = state.details[key];
+    prec = precisionOf(d);
+    const status = statusOf(meet);
+    const title = (d && d.name && meet.desc) ? meet.desc : meetTitle(meet);
+    const venue = (d && d.location) || meet.location || meet.venue || meet.school || '';
+    const liveBit = state.polling && state.lastUpdate ? `<span class="live-ago" id="live-ago">${esc(agoText(state.lastUpdate))}</span>` : '';
+    const backLabel = isYmd(meet.date) ? `‹ ${shortDate(meet.date)}` : '‹ All meets';
+    el.meetPage.innerHTML = `
+      <button type="button" class="meet-back" data-meet-back>${esc(backLabel)}</button>
+      <article class="meet-page-card card ${status.toLowerCase()}">
+        <header class="meet-page-head">
+          <div class="meta">
+            <span class="time">${esc(formatMeetTime(meet.start_utc))}</span>
+            ${badge(status, d && d.rotation)}
+            ${tvBadgeHtml(meet)}
+            ${liveBit}
+          </div>
+          <h1 class="mtitle">${esc(title)}</h1>
+          ${venue ? `<p class="meet-venue">${esc(venue)}</p>` : ''}
+          <ul class="teams">${teamRows(meet, d)}</ul>
+        </header>
+        ${detailHtml(meet, { skipLoc: true })}
+        <button type="button" class="share meet-page-share" data-share="${esc(key)}" title="Share this meet" aria-label="Share this meet">Share</button>
+      </article>`;
+  }
+  async function loadMeetsForDate(ymd, token) {
+    await loadMain();
+    const sched = await scheduleFor(seasonFor(ymd));
+    if (token !== state.renderToken) return false;
+    state.currentSchedule = sched;
+    const regular = sched ? sched.meets.filter(m => m.date === ymd) : [];
+    const keys = new Set(regular.map(m => m.virtius).filter(Boolean));
+    const extra = (state.adhoc[ymd] || []).filter(m => m.date === ymd && !(m.virtius && keys.has(m.virtius)));
+    state.meets = [...regular, ...extra];
+    return true;
+  }
+  async function openDayPage(ymd, { push = true } = {}) {
+    if (!isYmd(ymd)) return;
+    closeChrome();
+    closeScoring();
+    closeTeam();
+    closeMeetView();
+    const token = ++state.renderToken;
+    state.view = 'day';
+    state.date = ymd;
+    const url = dayPagePath(ymd);
+    const hist = { tfts: 'day', fromApp: !!push, date: ymd };
+    if (push) history.pushState(hist, '', url);
+    else history.replaceState(hist, '', url);
+    window.scrollTo(0, 0);
+    document.title = `${longDate(ymd)} — The Five That Score`;
+    render();
+    if (!(await loadMeetsForDate(ymd, token))) return;
+    render();
+    await pool(state.meets, 4, loadDetail);
+    if (token !== state.renderToken) return;
+    state.lastUpdate = new Date();
+    render();
+    schedulePoll();
+  }
+  function backFromDay(ev) {
+    if (ev) ev.preventDefault();
+    const st = history.state;
+    if (st && st.tfts === 'day' && st.fromApp && window.history.length > 1) {
+      history.back();
+      return;
+    }
+    history.pushState(null, '', homePath());
+    closeDayView();
+    applyFromUrl();
+  }
+  async function copyDayLink(btn) {
+    const url = `${location.origin}${dayPagePath(state.date)}`;
+    try {
+      await navigator.clipboard.writeText(url);
+      if (btn) {
+        const prev = btn.textContent;
+        btn.textContent = 'Copied';
+        setTimeout(() => { if (btn.textContent === 'Copied') btn.textContent = prev; }, 1600);
+      }
+    } catch {
+      if (btn) btn.textContent = 'Copy failed';
+    }
+  }
+  function renderDayPage() {
+    applyViewChrome();
+    if (!el.dayPage) return;
+    const ymd = state.date;
+    const total = state.meets.length;
+    const live = state.meets.filter(m => statusOf(m) === 'LIVE').length;
+    const finals = state.meets.filter(m => statusOf(m) === 'FINAL' || statusOf(m) === 'PAST').length;
+    let sub = total ? `${total} D1 meet${total === 1 ? '' : 's'}` : 'No D1 meets';
+    if (live) sub += ` · <span class="livecount">${live} live</span>`;
+    else if (finals && finals === total && total) sub += ' · Final';
+    const liveBit = state.polling && state.lastUpdate ? ` · <span class="live-ago" id="live-ago">${esc(agoText(state.lastUpdate))}</span>` : '';
+    const list = total
+      ? `<div class="day-page-list">${state.meets.map(cardHtml).join('')}</div>`
+      : `<div class="day-page-empty"><h2>No D1 meets</h2><p>No Division I meets are on the schedule for ${esc(longDate(ymd))}.</p></div>`;
+    el.dayPage.innerHTML = `
+      <button type="button" class="meet-back" data-day-back>‹ Home</button>
+      <header class="day-page-head">
+        <div class="day-page-nav">
+          <button type="button" class="day-page-shift" data-day-prev aria-label="Previous day">‹</button>
+          <h1>${esc(longDate(ymd))}</h1>
+          <button type="button" class="day-page-shift" data-day-next aria-label="Next day">›</button>
+        </div>
+        <p class="day-page-sub">${sub}${liveBit}</p>
+        <div class="day-page-actions">
+          <button type="button" class="day-page-copy" data-day-copy>Copy link</button>
+        </div>
+      </header>
+      ${list}`;
   }
   function scoringGuideHtml() {
     return `
@@ -962,11 +1268,19 @@
       renderScoringGuide();
       return;
     }
-    applyViewChrome();
-    if (state.date) {
-      el.dateText.textContent = matchMedia('(max-width: 430px)').matches ? shortDate(state.date) + ', ' + state.date.slice(0, 4) : longDate(state.date);
-      el.date.value = state.date;
+    if (state.view === 'meet') {
+      renderMeetPage();
+      return;
     }
+    if (state.view === 'day') {
+      renderDayPage();
+      return;
+    }
+    applyViewChrome();
+    if (state.date && el.dateText) {
+      el.dateText.textContent = matchMedia('(max-width: 430px)').matches ? shortDate(state.date) + ', ' + state.date.slice(0, 4) : longDate(state.date);
+    }
+    if (isCalendarOpen()) renderCalendar();
     const t = todayChicago();
     el.today.hidden = !state.team && state.date === t && !demo;
     if (state.team) {
@@ -1084,7 +1398,7 @@
     return html + '</div>';
   }
 
-  function dateHref(ymd) { return `?${demo ? 'demo&' : ''}${NOW_OVERRIDE ? `now=${NOW_OVERRIDE}&` : ''}${SEASON_OVERRIDE ? `season=${SEASON_OVERRIDE}&` : ''}date=${ymd}`; }
+  function dateHref(ymd) { return dayPagePath(ymd); }
 
   // ---------- teams ----------
   const teamSlug = name => String(name || '').toLowerCase().replace(/&/g, 'and').replace(/s\.e\./g, 'se').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -1144,8 +1458,7 @@
     return [...(m.home || []), ...(m.away || [])].filter(t => t !== name);
   }
   function meetHref(m) {
-    const key = meetKey(m);
-    return `${dateHref(m.date)}${m.virtius || m.id ? `#meet=${encodeURIComponent(key)}` : ''}`;
+    return meetPagePath(m);
   }
   function teamScoreRow(meet, name) {
     const d = state.details[meetKey(meet)];
@@ -1161,6 +1474,8 @@
   async function openTeam(slug, season, athlete) {
     closePollModal();
     closeFavPicker();
+    closeMeetView();
+    closeDayView();
     const teamSearch = document.getElementById('team-search');
     const teamList = document.getElementById('team-list');
     if (teamList) teamList.hidden = true;
@@ -1195,7 +1510,6 @@
     state.teamLists = lists;
     syncUrl();
     render();
-    renderNextMeet();
     scheduleAthleteScroll();
     const { upcoming, past } = state.teamLists;
     await pool([...past, ...upcoming.slice(0, 6)], 4, loadDetail);
@@ -1819,7 +2133,7 @@
   }
   function meetJumpHref(date, key) {
     if (!date) return null;
-    return `${dateHref(date)}${key ? `#meet=${encodeURIComponent(key)}` : ''}`;
+    return key ? meetPagePath(key, date) : dateHref(date);
   }
   function sundayOf(ymd) {
     const d = new Date(ymd + 'T12:00:00Z');
@@ -1945,6 +2259,94 @@
     const n = poll.totalVotes;
     return `${lead} · ${n} vote${n === 1 ? '' : 's'}`;
   }
+
+  const GIVEAWAY_URL = 'data/giveaway.json';
+  const GIVEAWAY_POST = 'https://www.instagram.com/p/DgQxY-Cs0AE/';
+  // Entries close at the end of Jan 1, 2027, 11:59 PM CT (= 2027-01-02T06:00:00Z).
+  const GIVEAWAY_CLOSE_MS = Date.parse('2027-01-02T06:00:00.000Z');
+  const IG_FIVE = 'https://www.instagram.com/thefivethatscore/';
+  const IG_LEO = 'https://www.instagram.com/compressionleotard/';
+
+  function giveawayPreviewMode() {
+    return GIVEAWAY_PREVIEW === 'closed' || GIVEAWAY_PREVIEW === 'open' ? GIVEAWAY_PREVIEW : null;
+  }
+  function isGiveawayClosed(data) {
+    const preview = giveawayPreviewMode();
+    if (preview === 'closed') return true;
+    if (preview === 'open') return false;
+    if (data && (data.closed === true || data.closed === 'true' || data.closed === 1)) return true;
+    return Date.now() >= GIVEAWAY_CLOSE_MS;
+  }
+  function formatGiveawayTally(data) {
+    if (!data) return '';
+    const min = Number(data.min);
+    const max = Number(data.max);
+    if (!Number.isFinite(min) || !Number.isFinite(max)) return '';
+    if (min === max) return `Guesses so far: ${min}`;
+    const lo = Math.min(min, max);
+    const hi = Math.max(min, max);
+    return `Guesses so far range from ${lo} to ${hi}`;
+  }
+  function igHandle(handle, href) {
+    return `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(handle)}</a>`;
+  }
+  function giveawayHtml() {
+    const data = state.giveaway;
+    const closed = isGiveawayClosed(data);
+    const tally = formatGiveawayTally(data);
+    const tallyTitle = data && data.updated ? ` title="Tallies updated ${esc(String(data.updated))}"` : '';
+    const cta = closed
+      ? `<p class="giveaway-closed" role="status">Entries closed, winner drawn in April</p>`
+      : `<a class="giveaway-cta" href="${esc(GIVEAWAY_POST)}" target="_blank" rel="noopener">Enter on Instagram <span aria-hidden="true">→</span></a>`;
+    return `<section class="giveaway-card" id="giveaway-card" aria-label="Guess the 10s Giveaway">
+      <h2 class="giveaway-title">GUESS THE 10s GIVEAWAY</h2>
+      <p class="giveaway-sub">${igHandle('@thefivethatscore', IG_FIVE)} x ${igHandle('@compressionleotard', IG_LEO)}, win a free Compression Leo of your choice from KoreLeo (winner pays shipping)</p>
+      <p class="giveaway-q">How many perfect 10s will there be in 2027 NCAA D1 women’s gymnastics, championships included?</p>
+      <details class="giveaway-rules" id="giveaway-rules">
+        <summary>Rules</summary>
+        <ol>
+          <li>Comment a numeric guess on the pinned Instagram post.</li>
+          <li>Tag at least 3 friends in that comment.</li>
+          <li>One guess per person.</li>
+          <li>Enter by Jan 1, 2027, 11:59 PM CT.</li>
+          <li>Follow both ${igHandle('@thefivethatscore', IG_FIVE)} and ${igHandle('@compressionleotard', IG_LEO)}.</li>
+        </ol>
+        <p class="giveaway-draw">All exact-match guesses go into a random drawing after the NCAA Championships in April 2027.</p>
+      </details>
+      <p class="giveaway-tally"${tallyTitle}>${esc(tally)}</p>
+      ${cta}
+    </section>`;
+  }
+  function paintGiveaway() {
+    if (el.hero && el.hero.hidden) return;
+    const card = document.getElementById('giveaway-card');
+    const html = giveawayHtml();
+    if (card) {
+      const rulesOpen = document.getElementById('giveaway-rules')?.open;
+      card.outerHTML = html;
+      if (rulesOpen) {
+        const next = document.getElementById('giveaway-rules');
+        if (next) next.open = true;
+      }
+    } else if (el.hero && !el.hero.hidden && el.hero.innerHTML) {
+      const polls = document.getElementById('fan-polls');
+      if (polls) polls.insertAdjacentHTML('beforebegin', html);
+      else el.hero.insertAdjacentHTML('beforeend', html);
+    }
+  }
+  async function loadGiveaway() {
+    if (state.giveawayLoading) return;
+    state.giveawayLoading = true;
+    try {
+      state.giveaway = await getJson(GIVEAWAY_URL);
+    } catch {
+      if (!state.giveaway) state.giveaway = null;
+    } finally {
+      state.giveawayLoading = false;
+      paintGiveaway();
+    }
+  }
+
   function fanPollsHtml() {
     let rows;
     if (state.pollError && !state.polls) {
@@ -2311,7 +2713,11 @@
       : '';
     if (el.hero && !el.hero.hidden) {
       state.heroTens = tens;
-      el.hero.innerHTML = `${preview}${viewLast}${seasonHeroHtml(tens, aa, season)}${weekendWatchHtml(blockS, asOf, season)}${fanPollsHtml()}`;
+      const scoringEntry = document.getElementById('scoring-entry');
+      if (scoringEntry) scoringEntry.remove();
+      el.hero.innerHTML = `${preview}${viewLast}${seasonHeroHtml(tens, aa, season)}${weekendWatchHtml(blockS, asOf, season)}${giveawayHtml()}${fanPollsHtml()}`;
+      if (scoringEntry) placeScoringEntry(scoringEntry);
+      loadGiveaway();
       if (!state.polls && !state.pollLoading) loadFanPolls();
     }
     const box = el.pulse;
@@ -2638,51 +3044,6 @@
     return `<div class="profile-rank"><span class="rk-num">No. ${row.rank}</span>${move}<span class="rk-src">${esc(src)}${rank.date ? ' · ' + esc(shortDate(rank.date)) : ''}</span>${confBit}</div>`;
   }
 
-  // ---------- next meet ----------
-  async function renderNextMeet() {
-    const box = document.getElementById('next-meet');
-    if (!box) return;
-    if (state.view === 'scoring') { box.hidden = true; return; }
-    const today = todayChicago();
-    const season = seasonFor(today);
-    const [main, cur] = await Promise.all([loadMain(), scheduleFor(season)]);
-    const pool = [...((cur && cur.meets) || []), ...((main && main.meets) || [])];
-    const seen = new Set();
-    const stillOn = m => {
-      if (m.date > today) return true;
-      if (m.date < today) return false;
-      const st = statusOf(m);
-      if (st === 'FINAL' || st === 'PAST') return false;
-      if (st === 'LIVE') return true;
-      const start = m.start_utc ? Date.parse(m.start_utc) : null;
-      return !start || nowMs() - start <= 6 * 3600e3;
-    };
-    const meets = pool.filter(m => { const k = meetKey(m); if (seen.has(k)) return false; seen.add(k); return stillOn(m); })
-      .sort((a, b) => (a.date + (a.start_utc || '')).localeCompare(b.date + (b.start_utc || '')) || a.id - b.id);
-    if (!meets.length) {
-      const yr = (main && main.requested_season) || (main && main.season_published === false && main.season + 1) || seasonFor(addDays(today, 1));
-      box.innerHTML = `<span class="nm-label">Next meet</span><span class="nm-body"><strong>${esc(yr)} schedule coming soon</strong> <span class="muted">· season starts in January</span></span>`;
-      box.className = 'next-meet soon';
-      return;
-    }
-    const day = meets[0].date;
-    const sameDay = meets.filter(m => m.date === day);
-    const first = sameDay[0];
-    const isToday = day === today;
-    const live = sameDay.some(m => statusOf(m) === 'LIVE');
-    const more = sameDay.length - 1;
-    const loc = (state.details[meetKey(first)] || {}).location || first.location || first.venue || '';
-    const href = `${dateHref(day)}#meet=${encodeURIComponent(meetKey(first))}`;
-    const label = live ? '<span class="badge live"><i class="dot"></i>LIVE NOW</span>' : `<span class="nm-label">${isToday ? 'Today' : 'Next meet'}</span>`;
-    const when = `${isToday ? 'Today' : shortDate(day)} · ${esc(timeCT(first.start_utc))}`;
-    box.className = `next-meet${live ? ' is-live' : ''}`;
-    box.innerHTML = `${label}
-      <a class="nm-body" href="${esc(href)}" data-nm-date="${day}" data-nm-key="${esc(meetKey(first))}">
-        <strong>${esc(meetTitle(first))}</strong>
-        <span class="nm-when">${when}${loc ? ` · ${esc(loc)}` : ''}</span>${more > 0 ? `<span class="nm-more">+${more} more that day</span>` : ''}
-      </a>
-      <a class="nm-go" href="${esc(href)}" data-nm-date="${day}" data-nm-key="${esc(meetKey(first))}">${live ? 'Watch scores' : 'Go to meet'} ›</a>`;
-  }
   document.addEventListener('click', e => {
     const confOpen = e.target.closest('[data-open-conf]');
     if (confOpen) {
@@ -2699,13 +3060,6 @@
       const go = () => { render(); renderSeasonPulse(); applyConfHash(); };
       if (!state.date) setDate(todayChicago()).then(go);
       else go();
-      return;
-    }
-    const scoringDismiss = e.target.closest('[data-scoring-dismiss]');
-    if (scoringDismiss) {
-      e.preventDefault();
-      e.stopPropagation();
-      dismissScoringBanner();
       return;
     }
     const scoringLink = e.target.closest('[data-view="scoring"]');
@@ -2801,55 +3155,35 @@
     if (pulseJump) {
       e.preventDefault();
       const key = pulseJump.dataset.meet;
-      if (key) state.open.add(key);
-      if (pulseJump.dataset.date) setDate(pulseJump.dataset.date, { keepOpen: true }).then(() => {
-        if (key) {
-          flashMeet(key);
-          document.getElementById(`meet-${key}`)?.scrollIntoView({ block: 'start', behavior: 'smooth' });
-        }
-      });
+      if (key) openMeetPage(key, { date: pulseJump.dataset.date, push: true });
+      else if (pulseJump.dataset.date) openDayPage(pulseJump.dataset.date, { push: true });
       return;
     }
     const a = e.target.closest('[data-nm-date]');
     if (!a) return;
     e.preventDefault();
     const key = a.dataset.nmKey;
-    if (key) state.open.add(key);
-    setDate(a.dataset.nmDate, { keepOpen: true }).then(() => {
-      if (key) {
-        flashMeet(key);
-        const card = document.getElementById(`meet-${key}`);
-        if (card) card.scrollIntoView({ block: 'start', behavior: 'smooth' });
-      }
-    });
+    if (key) openMeetPage(key, { date: a.dataset.nmDate, push: true });
+    else if (a.dataset.nmDate) setDate(a.dataset.nmDate);
   });
 
   // ---------- flow ----------
   async function setDate(ymd, { keepOpen = false } = {}) {
     const token = ++state.renderToken;
     if (state.team) closeTeam();
+    if (state.view === 'meet') closeMeetView();
+    if (state.view === 'day') closeDayView();
     state.date = ymd;
     if (!keepOpen) state.open.clear();
-    await loadMain();
-    const season = seasonFor(ymd);
-    const sched = await scheduleFor(season);
-    if (token !== state.renderToken) return;
-    state.currentSchedule = sched;
-    const regular = sched ? sched.meets.filter(m => m.date === ymd) : [];
-    // Deep-linked sessions for this date (skip any already in the schedule).
-    const keys = new Set(regular.map(m => m.virtius).filter(Boolean));
-    const extra = (state.adhoc[ymd] || []).filter(m => m.date === ymd && !(m.virtius && keys.has(m.virtius)));
-    state.meets = [...regular, ...extra];
+    if (!(await loadMeetsForDate(ymd, token))) return;
     syncUrl();
     render();
-    renderNextMeet();
-    loadSeasonData().then(() => { if (token === state.renderToken) renderSeasonPulse(); });
-    el.status.textContent = state.meets.length ? 'Loading scores…' : '';
+    loadSeasonData().then(() => { if (token === state.renderToken && state.view !== 'meet' && state.view !== 'day' && state.view !== 'scoring') renderSeasonPulse(); });
+    if (el.status) el.status.textContent = state.meets.length ? 'Loading scores…' : '';
     await pool(state.meets, 4, loadDetail);
     if (token !== state.renderToken) return;
     state.lastUpdate = new Date();
     render();
-    renderNextMeet();
     schedulePoll();
   }
 
@@ -2872,31 +3206,30 @@
     if (token !== state.renderToken) return;
     state.lastUpdate = new Date();
     render();
-    renderNextMeet();
-    renderSeasonPulse();
+    if (state.view !== 'meet' && state.view !== 'day' && state.view !== 'scoring') {
+      renderSeasonPulse();
+    }
     schedulePoll();
   }
-  document.addEventListener('visibilitychange', () => { if (!document.hidden && state.date) poll(); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && (state.date || state.view === 'meet')) poll(); });
 
   // ---------- share cards ----------
   const SHARE_SITE = 'thefivegym.github.io/live-scoreboard';
   let sharePayload = null;
   function meetShareUrl(meet) {
     const p = new URLSearchParams();
-    if (SEASON_OVERRIDE) p.set('season', String(SEASON_OVERRIDE));
+    const key = meet ? meetKey(meet) : '';
+    if (key) p.set('meet', key);
     if (meet && meet.date) p.set('date', meet.date);
     const qs = p.toString();
-    const key = meet ? meetKey(meet) : '';
-    return `${location.origin}${location.pathname}${qs ? `?${qs}` : ''}${key ? `#meet=${encodeURIComponent(key)}` : ''}`;
+    return `${location.origin}${location.pathname}${qs ? `?${qs}` : ''}`;
   }
   function tenShareUrl(p) {
     const params = new URLSearchParams();
-    const season = p.date ? seasonFor(p.date) : (SEASON_OVERRIDE || defaultSeason());
-    if (season) params.set('season', String(season));
+    if (p.virtius) params.set('meet', p.virtius);
     if (p.date) params.set('date', p.date);
     const qs = params.toString();
-    const hash = p.virtius ? `#meet=${encodeURIComponent(p.virtius)}` : '';
-    return `${location.origin}${location.pathname}${qs ? `?${qs}` : ''}${hash}`;
+    return `${location.origin}${location.pathname}${qs ? `?${qs}` : ''}`;
   }
   function roundedRect(ctx, x, y, w, h, r) {
     const rad = Math.min(r, w / 2, h / 2);
@@ -3106,11 +3439,322 @@
     if (ok && btn) { btn.textContent = 'Copied!'; setTimeout(() => { if (btn.isConnected) btn.textContent = 'Copy link'; }, 1600); }
   }
 
+
+  // ---------- calendar popover (custom month grid with meet-day dots) ----------
+  const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  let calYear = null;
+  let calMonth = null; // 1–12
+  let calFocus = null; // focused YYYY-MM-DD in the grid
+  let calPicked = null; // date whose meet list is shown in the popover
+  let calDetailToken = 0;
+
+  function isCalendarOpen() {
+    return !!(el.calPop && !el.calPop.hidden);
+  }
+  function closeCalendar({ restoreFocus = false } = {}) {
+    if (!el.calPop || el.calPop.hidden) return;
+    el.calPop.hidden = true;
+    if (el.dateBtn) el.dateBtn.setAttribute('aria-expanded', 'false');
+    if (restoreFocus && el.dateBtn) el.dateBtn.focus();
+  }
+  function eachUniqueMeet(fn) {
+    const seen = new Set();
+    const add = m => {
+      if (!m || !isYmd(m.date)) return;
+      const key = m.id != null ? `id:${m.id}` : (m.virtius ? `v:${m.virtius}` : `x:${m.date}|${(m.d1_teams || []).join(',')}|${m.start_utc || ''}|${m.desc || ''}`);
+      if (seen.has(key)) return;
+      seen.add(key);
+      fn(m);
+    };
+    Object.values(state.schedules).forEach(s => {
+      if (s && Array.isArray(s.meets)) s.meets.forEach(add);
+    });
+    if (state.main && Array.isArray(state.main.meets)) state.main.meets.forEach(add);
+    if (state.currentSchedule && Array.isArray(state.currentSchedule.meets)) state.currentSchedule.meets.forEach(add);
+    Object.values(state.adhoc).flat().forEach(add);
+  }
+  function meetDateCounts() {
+    const counts = new Map();
+    eachUniqueMeet(m => counts.set(m.date, (counts.get(m.date) || 0) + 1));
+    return counts;
+  }
+  function meetsForDate(ymd) {
+    const list = [];
+    eachUniqueMeet(m => { if (m.date === ymd) list.push(m); });
+    return list.sort((a, b) => (a.start_utc || '').localeCompare(b.start_utc || '') || meetTitle(a).localeCompare(meetTitle(b)));
+  }
+  function calStatusKind(meet) {
+    const s = statusOf(meet);
+    if (s === 'LIVE') return 'live';
+    if (s === 'UPCOMING') return 'upcoming';
+    return 'final';
+  }
+  function calStatusLabel(meet) {
+    const kind = calStatusKind(meet);
+    return kind === 'live' ? 'Live' : kind === 'upcoming' ? 'Upcoming' : 'Final';
+  }
+  function calScoreLine(meet) {
+    const d = state.details[meetKey(meet)];
+    if (!d || d.error || !Array.isArray(d.teams)) return '';
+    const scored = d.teams.filter(t => t.score != null);
+    if (!scored.length) return '';
+    return scored.map(t => `${t.tricode || t.name} ${fmtScore(t.score)}`).join(' · ');
+  }
+  function calMeetHtml(meet) {
+    const key = meetKey(meet);
+    const kind = calStatusKind(meet);
+    const title = meetTitle(meet);
+    const time = formatMeetTime(meet.start_utc);
+    const scores = calScoreLine(meet);
+    const meta = scores
+      ? `<span class="cal-meet-time">${esc(time)}</span> · <span class="cal-meet-scores">${esc(scores)}</span>`
+      : `<span class="cal-meet-time">${esc(time)}</span>`;
+    return `<li>
+      <button type="button" class="cal-meet" role="option" data-cal-meet="${esc(key)}" data-cal-meet-date="${esc(meet.date)}" aria-label="${esc(`${title}, ${time}, ${calStatusLabel(meet)}${scores ? `, ${scores}` : ''}`)}">
+        <span class="cal-meet-title">${esc(title)}</span>
+        <span class="cal-meet-status is-${kind}">${esc(calStatusLabel(meet))}</span>
+        <span class="cal-meet-meta">${meta}</span>
+      </button>
+    </li>`;
+  }
+  function calDayPanelHtml(ymd) {
+    if (!isYmd(ymd)) return '';
+    const meets = meetsForDate(ymd);
+    const n = meets.length;
+    const heading = n
+      ? `${longDate(ymd)} · ${n} meet${n === 1 ? '' : 's'}`
+      : longDate(ymd);
+    const body = n
+      ? `<ul class="cal-meet-list" role="listbox" aria-label="Meets on ${esc(longDate(ymd))}">${meets.map(calMeetHtml).join('')}</ul>`
+      : `<p class="cal-day-empty">No D1 meets</p>`;
+    return `<div class="cal-day-panel" id="cal-day-panel">
+      <h3 class="cal-day-heading">${esc(heading)}</h3>
+      ${body}
+      <button type="button" class="cal-view-day" data-cal-view-day="${esc(ymd)}">View whole day <span aria-hidden="true">→</span></button>
+    </div>`;
+  }
+  async function loadCalDayDetails(ymd) {
+    const meets = meetsForDate(ymd);
+    if (!meets.length) return;
+    const token = ++calDetailToken;
+    await pool(meets, 4, loadDetail);
+    if (token !== calDetailToken || calPicked !== ymd || !isCalendarOpen()) return;
+    const list = el.calPop?.querySelector('.cal-meet-list');
+    const scroll = list ? list.scrollTop : 0;
+    const focusKey = document.activeElement?.getAttribute?.('data-cal-meet') || null;
+    renderCalendar();
+    const nextList = el.calPop?.querySelector('.cal-meet-list');
+    if (nextList) nextList.scrollTop = scroll;
+    if (focusKey) el.calPop?.querySelector(`[data-cal-meet="${focusKey}"]`)?.focus();
+  }
+  function calKind(ymd, today) {
+    if (ymd === today && state.date === ymd && state.meets.some(m => statusOf(m) === 'LIVE')) return 'live';
+    if (ymd < today) return 'final';
+    return 'upcoming';
+  }
+  async function ensureCalSchedules(year, month) {
+    await loadMain();
+    const mid = `${year}-${String(month).padStart(2, '0')}-15`;
+    await scheduleFor(seasonFor(mid));
+    if (month === 6) await scheduleFor(seasonFor(mid) + 1);
+    if (month === 7) await scheduleFor(seasonFor(mid) - 1);
+  }
+  function defaultCalMonth(counts, selected) {
+    const [y, m] = selected.split('-').map(Number);
+    const prefix = `${y}-${String(m).padStart(2, '0')}`;
+    if ([...counts.keys()].some(d => d.startsWith(prefix))) return { year: y, month: m };
+    const dates = [...counts.keys()].sort();
+    const next = dates.find(d => d > selected);
+    const prev = [...dates].reverse().find(d => d < selected);
+    const jump = next || prev;
+    if (jump) return { year: Number(jump.slice(0, 4)), month: Number(jump.slice(5, 7)) };
+    return { year: y, month: m };
+  }
+  async function openCalendar() {
+    if (!el.calPop) return;
+    await loadMain();
+    const selected = state.date || todayChicago();
+    await scheduleFor(seasonFor(selected));
+    const natural = defaultSeason();
+    if (natural) await scheduleFor(natural);
+    const counts = meetDateCounts();
+    const start = defaultCalMonth(counts, selected);
+    calYear = start.year;
+    calMonth = start.month;
+    calFocus = selected;
+    const prefix = `${calYear}-${String(calMonth).padStart(2, '0')}`;
+    if (!calFocus.startsWith(prefix)) {
+      const inMonth = [...counts.keys()].filter(d => d.startsWith(prefix)).sort();
+      calFocus = inMonth[0] || `${prefix}-01`;
+    }
+    await ensureCalSchedules(calYear, calMonth);
+    const openCounts = meetDateCounts();
+    if (openCounts.get(calFocus) || calFocus === selected) calPicked = calFocus;
+    else calPicked = null;
+    el.calPop.hidden = false;
+    if (el.dateBtn) el.dateBtn.setAttribute('aria-expanded', 'true');
+    renderCalendar();
+    (el.calPop.querySelector(`[data-cal-day="${calFocus}"]`) || el.calPop.querySelector('[data-cal-day]'))?.focus();
+    if (calPicked) loadCalDayDetails(calPicked);
+  }
+  function toggleCalendar() {
+    if (isCalendarOpen()) closeCalendar({ restoreFocus: true });
+    else openCalendar();
+  }
+  function shiftCalMonth(delta) {
+    let y = calYear, m = calMonth + delta;
+    while (m < 1) { m += 12; y -= 1; }
+    while (m > 12) { m -= 12; y += 1; }
+    calYear = y;
+    calMonth = m;
+    const prefix = `${y}-${String(m).padStart(2, '0')}`;
+    if (!calFocus || !calFocus.startsWith(prefix)) {
+      const day = Math.min(Number((calFocus || '01').slice(8, 10)) || 1, new Date(Date.UTC(y, m, 0)).getUTCDate());
+      calFocus = `${prefix}-${String(day).padStart(2, '0')}`;
+    }
+    if (calPicked && !calPicked.startsWith(prefix)) calPicked = null;
+    ensureCalSchedules(y, m).then(() => {
+      renderCalendar();
+      el.calPop?.querySelector(`[data-cal-day="${calFocus}"]`)?.focus();
+      if (calPicked) loadCalDayDetails(calPicked);
+    });
+  }
+  function calDayHtml(ymd, { outside, counts, today, selected }) {
+    const n = Number(ymd.slice(8, 10));
+    const count = counts.get(ymd) || 0;
+    const kind = count ? calKind(ymd, today) : '';
+    const isToday = ymd === today;
+    const isSelected = ymd === (calPicked || selected);
+    const isFocus = ymd === calFocus;
+    const label = `${longDate(ymd)}${count ? `, ${count} meet${count === 1 ? '' : 's'}` : ', no scheduled meets'}`;
+    const mark = count
+      ? `<span class="cal-mark cal-mark-${esc(kind)}" aria-hidden="true">${count > 1 ? `<span class="cal-count">${count}</span>` : ''}</span>`
+      : `<span class="cal-mark cal-mark-none" aria-hidden="true"></span>`;
+    const cls = [
+      'cal-day',
+      outside ? 'is-outside' : '',
+      isToday ? 'is-today' : '',
+      isSelected ? 'is-selected' : '',
+      count ? `has-meets is-${kind}` : '',
+    ].filter(Boolean).join(' ');
+    return `<button type="button" class="${cls}" role="gridcell" data-cal-day="${esc(ymd)}" aria-label="${esc(label)}" aria-selected="${isSelected}" tabindex="${isFocus ? '0' : '-1'}">${n}${mark}</button>`;
+  }
+  function sizeCalPop() {
+    const wrap = el.calPop?.querySelector('.wrap');
+    const bar = document.querySelector('.datebar');
+    if (!wrap || !bar || !isCalendarOpen()) return;
+    const room = Math.floor(window.innerHeight - bar.getBoundingClientRect().bottom - 10);
+    wrap.style.maxHeight = `${Math.max(280, room)}px`;
+  }
+  function renderCalendar() {
+    if (!el.calBody || !calYear || !calMonth) return;
+    const counts = meetDateCounts();
+    const today = todayChicago();
+    const selected = state.date;
+    const first = `${calYear}-${String(calMonth).padStart(2, '0')}-01`;
+    const daysInMonth = new Date(Date.UTC(calYear, calMonth, 0)).getUTCDate();
+    const leading = new Date(first + 'T12:00:00Z').getUTCDay();
+    const last = `${calYear}-${String(calMonth).padStart(2, '0')}-${String(daysInMonth).padStart(2, '0')}`;
+    const cells = [];
+    for (let i = 0; i < leading; i++) cells.push(calDayHtml(addDays(first, i - leading), { outside: true, counts, today, selected }));
+    for (let d = 1; d <= daysInMonth; d++) {
+      const ymd = `${calYear}-${String(calMonth).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+      cells.push(calDayHtml(ymd, { outside: false, counts, today, selected }));
+    }
+    const trailing = (7 - (cells.length % 7)) % 7;
+    for (let i = 1; i <= trailing; i++) cells.push(calDayHtml(addDays(last, i), { outside: true, counts, today, selected }));
+    const weeks = [];
+    for (let i = 0; i < cells.length; i += 7) weeks.push(`<div class="cal-row" role="row">${cells.slice(i, i + 7).join('')}</div>`);
+    const dates = [...counts.keys()].sort();
+    const prefix = `${calYear}-${String(calMonth).padStart(2, '0')}`;
+    const monthHas = dates.some(d => d.startsWith(prefix));
+    const next = dates.find(d => d > last);
+    const prev = [...dates].reverse().find(d => d < first);
+    let hint = '';
+    if (!monthHas && next) hint = `<button type="button" class="cal-hint" data-cal-jump="${esc(next)}">Next meet day: ${esc(longDate(next))}</button>`;
+    else if (!monthHas && prev) hint = `<button type="button" class="cal-hint" data-cal-jump="${esc(prev)}">Previous meet day: ${esc(longDate(prev))}</button>`;
+    el.calBody.innerHTML = `
+      <p class="cal-lead" id="cal-lead">Pick a date to see meets &amp; scores</p>
+      <div class="cal-head">
+        <button type="button" class="cal-nav" data-cal-month="-1" aria-label="Previous month">‹</button>
+        <h2 class="cal-month" id="cal-month-label">${esc(MONTHS[calMonth - 1])} ${calYear}</h2>
+        <button type="button" class="cal-nav" data-cal-month="1" aria-label="Next month">›</button>
+      </div>
+      <div class="cal-grid" role="grid" aria-labelledby="cal-month-label">
+        <div class="cal-row cal-wdays" role="row">
+          ${WEEKDAYS.map(w => `<div class="cal-wday" role="columnheader" aria-label="${esc(w)}">${esc(w.slice(0, 2))}</div>`).join('')}
+        </div>
+        ${weeks.join('')}
+      </div>
+      ${calPicked ? calDayPanelHtml(calPicked) : ''}
+      <div class="cal-foot">
+        <button type="button" class="cal-today" data-cal-today>Today</button>
+        ${hint}
+        <ul class="cal-legend" aria-label="Meet day markers">
+          <li class="is-upcoming">Upcoming</li>
+          <li class="is-final">Final</li>
+          <li class="is-live">Live</li>
+        </ul>
+      </div>`;
+    sizeCalPop();
+  }
+  function moveCalFocus(ymd) {
+    if (!isYmd(ymd)) return;
+    const y = Number(ymd.slice(0, 4)), m = Number(ymd.slice(5, 7));
+    calFocus = ymd;
+    if (y !== calYear || m !== calMonth) {
+      calYear = y;
+      calMonth = m;
+      ensureCalSchedules(y, m).then(() => {
+        renderCalendar();
+        el.calPop?.querySelector(`[data-cal-day="${ymd}"]`)?.focus();
+      });
+      return;
+    }
+    renderCalendar();
+    el.calPop?.querySelector(`[data-cal-day="${ymd}"]`)?.focus();
+  }
+  function pickCalDate(ymd) {
+    if (!isYmd(ymd)) return;
+    const y = Number(ymd.slice(0, 4)), m = Number(ymd.slice(5, 7));
+    calPicked = ymd;
+    calFocus = ymd;
+    if (y !== calYear || m !== calMonth) {
+      calYear = y;
+      calMonth = m;
+      ensureCalSchedules(y, m).then(() => {
+        renderCalendar();
+        el.calPop?.querySelector(`[data-cal-day="${ymd}"]`)?.focus();
+        loadCalDayDetails(ymd);
+      });
+      return;
+    }
+    renderCalendar();
+    el.calPop?.querySelector(`[data-cal-day="${ymd}"]`)?.focus();
+    loadCalDayDetails(ymd);
+  }
+  function viewCalWholeDay(ymd) {
+    if (!isYmd(ymd)) return;
+    closeCalendar({ restoreFocus: true });
+    openDayPage(ymd, { push: true });
+  }
+  function openCalMeet(ymd, key) {
+    if (!isYmd(ymd) || !key) return;
+    closeCalendar();
+    openMeetPage(key, { date: ymd, push: true });
+  }
+
   // ---------- events ----------
   el.meets.addEventListener('click', async e => {
     if (e.target.closest('[data-team], [data-fav-toggle], [data-fav-athlete], a.tv-badge')) return;
     const jump = e.target.closest('a.jump[data-date]');
-    if (jump) { e.preventDefault(); setDate(jump.dataset.date); return; }
+    if (jump) {
+      e.preventDefault();
+      if (jump.dataset.meet) openMeetPage(jump.dataset.meet, { date: jump.dataset.date, push: true });
+      else openDayPage(jump.dataset.date, { push: true });
+      return;
+    }
     const tab = e.target.closest('[data-tab]');
     if (tab) { state.tab[tab.dataset.meet] = tab.dataset.tab; render(); return; }
     const share = e.target.closest('[data-share]');
@@ -3122,22 +3766,120 @@
       if (meet) shareMeet(meet);
       return;
     }
-    const tog = e.target.closest('[data-toggle]');
-    if (tog) {
-      const key = tog.dataset.toggle;
-      if (state.open.has(key)) state.open.delete(key); else state.open.add(key);
-      syncUrl(); render();
+    const openMeet = e.target.closest('[data-open-meet]');
+    if (openMeet) {
+      e.preventDefault();
+      openMeetPage(openMeet.dataset.openMeet, { date: openMeet.dataset.meetDate, push: true });
     }
   });
-  el.prev.addEventListener('click', () => setDate(addDays(state.date, -1)));
-  el.next.addEventListener('click', () => setDate(addDays(state.date, 1)));
+  function handleMeetOrDayClicks(e) {
+    if (e.target.closest('[data-team], [data-fav-toggle], [data-fav-athlete], a.tv-badge')) return;
+    const dayBack = e.target.closest('[data-day-back]');
+    if (dayBack) { backFromDay(e); return; }
+    const dayPrev = e.target.closest('[data-day-prev]');
+    if (dayPrev) { e.preventDefault(); openDayPage(addDays(state.date, -1), { push: true }); return; }
+    const dayNext = e.target.closest('[data-day-next]');
+    if (dayNext) { e.preventDefault(); openDayPage(addDays(state.date, 1), { push: true }); return; }
+    const dayCopy = e.target.closest('[data-day-copy]');
+    if (dayCopy) { e.preventDefault(); copyDayLink(dayCopy); return; }
+    const meetBack = e.target.closest('[data-meet-back]');
+    if (meetBack) { backFromMeet(e); return; }
+    const tab = e.target.closest('[data-tab]');
+    if (tab) { state.tab[tab.dataset.meet] = tab.dataset.tab; render(); return; }
+    const share = e.target.closest('[data-share]');
+    if (share) {
+      e.preventDefault();
+      e.stopPropagation();
+      const key = share.dataset.share;
+      const meet = (state.meet && meetKey(state.meet) === key) ? state.meet : state.meets.find(m => meetKey(m) === key);
+      if (meet) shareMeet(meet);
+      return;
+    }
+    const openMeet = e.target.closest('[data-open-meet]');
+    if (openMeet) {
+      e.preventDefault();
+      openMeetPage(openMeet.dataset.openMeet, { date: openMeet.dataset.meetDate, push: true });
+    }
+  }
+  el.meetPage?.addEventListener('click', handleMeetOrDayClicks);
+  el.dayPage?.addEventListener('click', handleMeetOrDayClicks);
+  el.prev.addEventListener('click', () => openDayPage(addDays(state.date, -1), { push: true }));
+  el.next.addEventListener('click', () => openDayPage(addDays(state.date, 1), { push: true }));
   el.today.addEventListener('click', () => {
     if (demo) { goHome(); return; }
+    closeCalendar();
+    if (state.view === 'day' || state.view === 'meet') { goHome(); return; }
     setDate(todayChicago());
   });
-  el.date.addEventListener('change', () => { if (isYmd(el.date.value)) setDate(el.date.value); });
+  el.dateBtn?.addEventListener('click', () => toggleCalendar());
+  el.calPop?.addEventListener('click', e => {
+    const monthBtn = e.target.closest('[data-cal-month]');
+    if (monthBtn) { shiftCalMonth(Number(monthBtn.dataset.calMonth)); return; }
+    const jump = e.target.closest('[data-cal-jump]');
+    if (jump) { pickCalDate(jump.dataset.calJump); return; }
+    if (e.target.closest('[data-cal-today]')) {
+      const today = todayChicago();
+      if (demo) { closeCalendar({ restoreFocus: true }); goHome(); return; }
+      pickCalDate(today);
+      return;
+    }
+    const viewDay = e.target.closest('[data-cal-view-day]');
+    if (viewDay) { viewCalWholeDay(viewDay.dataset.calViewDay); return; }
+    const meetBtn = e.target.closest('[data-cal-meet]');
+    if (meetBtn) { openCalMeet(meetBtn.dataset.calMeetDate, meetBtn.dataset.calMeet); return; }
+    const day = e.target.closest('[data-cal-day]');
+    if (day) pickCalDate(day.dataset.calDay);
+  });
+  el.calPop?.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      closeCalendar({ restoreFocus: true });
+      return;
+    }
+    const meetBtn = e.target.closest('[data-cal-meet]');
+    if (meetBtn) {
+      const buttons = [...(el.calPop?.querySelectorAll('[data-cal-meet]') || [])];
+      const i = buttons.indexOf(meetBtn);
+      let ni = i;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') ni = Math.min(i + 1, buttons.length - 1);
+      else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') ni = Math.max(i - 1, 0);
+      else if (e.key === 'Home') ni = 0;
+      else if (e.key === 'End') ni = buttons.length - 1;
+      else if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openCalMeet(meetBtn.dataset.calMeetDate, meetBtn.dataset.calMeet);
+        return;
+      } else return;
+      if (ni !== i && buttons[ni]) { e.preventDefault(); buttons[ni].focus(); }
+      return;
+    }
+    const day = e.target.closest('[data-cal-day]');
+    if (!day) return;
+    const ymd = day.dataset.calDay;
+    let next = null;
+    if (e.key === 'ArrowLeft') next = addDays(ymd, -1);
+    else if (e.key === 'ArrowRight') next = addDays(ymd, 1);
+    else if (e.key === 'ArrowUp') next = addDays(ymd, -7);
+    else if (e.key === 'ArrowDown') next = addDays(ymd, 7);
+    else if (e.key === 'Home') next = addDays(ymd, -new Date(ymd + 'T12:00:00Z').getUTCDay());
+    else if (e.key === 'End') next = addDays(ymd, 6 - new Date(ymd + 'T12:00:00Z').getUTCDay());
+    else if (e.key === 'PageUp') { e.preventDefault(); shiftCalMonth(e.shiftKey ? -12 : -1); return; }
+    else if (e.key === 'PageDown') { e.preventDefault(); shiftCalMonth(e.shiftKey ? 12 : 1); return; }
+    else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pickCalDate(ymd); return; }
+    if (next) { e.preventDefault(); moveCalFocus(next); }
+  });
+  window.addEventListener('resize', sizeCalPop);
+  window.addEventListener('scroll', sizeCalPop, { passive: true });
+  document.addEventListener('pointerdown', e => {
+    if (!isCalendarOpen()) return;
+    if (e.target.closest('#calendar-pop, #date-btn')) return;
+    closeCalendar();
+  });
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') closeShareModal();
+    if (e.key === 'Escape') {
+      if (isCalendarOpen()) { closeCalendar({ restoreFocus: true }); return; }
+      closeShareModal();
+    }
     const athStar = e.target.closest && e.target.closest('[data-fav-athlete]');
     if (athStar && (e.key === 'Enter' || e.key === ' ')) {
       e.preventDefault();
@@ -3145,6 +3887,12 @@
         name: athStar.dataset.favName,
         athleteId: athStar.dataset.favId || null,
       });
+      return;
+    }
+    const openMeet = e.target.closest && e.target.closest('.card-head[data-open-meet]');
+    if (openMeet && (e.key === 'Enter' || e.key === ' ') && !e.target.closest('a, button, [data-team], [data-share]')) {
+      e.preventDefault();
+      openMeetPage(openMeet.dataset.openMeet, { date: openMeet.dataset.meetDate, push: true });
       return;
     }
     const star = e.target.closest && e.target.closest('[data-fav-toggle]');
@@ -3157,35 +3905,22 @@
     if (isScoringUrl()) { openScoring({ push: false }); return; }
     const k = readHashMeet();
     if (!k) return;
-    if (state.meets.some(m => meetKey(m) === k)) {
-      if (!state.open.has(k)) { state.open.add(k); render(); }
-      document.getElementById(`meet-${k}`)?.scrollIntoView({ block: 'start' });
-      return;
-    }
-    await openDeepLink(k);
+    if (readMeetParam() === k) return;
+    const p = new URLSearchParams(location.search);
+    const date = isYmd(p.get('date')) ? p.get('date') : (isYmd(p.get('day')) ? p.get('day') : (state.meet && state.meet.date) || state.date);
+    history.replaceState({ tfts: 'meet', fromApp: false, meet: k, date: date || null }, '', meetPagePath(k, date));
+    await openMeetPage(k, { date, push: false });
   });
 
-  // #meet=KEY for a meet that is not on the current date: find its date in the schedule,
-  // else load the Virtius session directly and show it on its own date.
+  // Legacy #meet=KEY: resolve the date if needed and open the dedicated meet page.
   async function openDeepLink(key) {
-    await loadMain();
-    const known = [...((state.main && state.main.meets) || []), ...Object.values(state.adhoc).flat()]
-      .find(m => meetKey(m) === key);
-    let date = known ? known.date : null;
-    if (!date && isVirtiusKey(key)) {
-      try { const m = await adhocMeet(key); if (m) date = m.date; } catch { /* handled below */ }
-      if (!date) el.status.textContent = 'Could not load that Virtius session.';
-    } else if (!date) {
-      el.status.textContent = 'That meet link is not a valid Virtius session key.';
-    }
-    if (!date) return;
-    state.open.add(key);
-    flashMeet(key);
-    await setDate(date, { keepOpen: true });
-    document.getElementById(`meet-${key}`)?.scrollIntoView({ block: 'start' });
+    const p = new URLSearchParams(location.search);
+    const hint = isYmd(p.get('date')) ? p.get('date') : (isYmd(p.get('day')) ? p.get('day') : state.date);
+    await openMeetPage(key, { date: hint, push: false });
   }
 
-  function closeChrome() {
+    function closeChrome() {
+    closeCalendar();
     closeShareModal();
     closePollModal();
     const favBox = document.getElementById('fav-picker');
@@ -3208,7 +3943,7 @@
   }
   async function goHome(ev) {
     if (ev) ev.preventDefault();
-    const already = isCleanHomeUrl() && !demo && !NOW_OVERRIDE && !SEASON_OVERRIDE && !state.team && !state.view && (state.filter || 'all') === 'all' && !state.open.size && state.date === todayChicago();
+    const already = isCleanHomeUrl() && !demo && !NOW_OVERRIDE && !SEASON_OVERRIDE && !GIVEAWAY_PREVIEW && !state.team && !state.view && (state.filter || 'all') === 'all' && !state.open.size && state.date === todayChicago();
     if (!already) history.pushState(null, '', homePath());
     await resetToDefaultHome();
   }
@@ -3216,6 +3951,7 @@
     demo = false;
     NOW_OVERRIDE = null;
     SEASON_OVERRIDE = null;
+    GIVEAWAY_PREVIEW = null;
     if (el.banner) { el.banner.hidden = true; el.banner.innerHTML = ''; }
     closeChrome();
     state.filter = 'all';
@@ -3224,6 +3960,8 @@
     state.flashKey = null;
     closeScoring();
     closeTeam();
+    closeMeetView();
+    closeDayView();
     document.title = 'The Five That Score — Live D1 Scoreboard';
     window.scrollTo(0, 0);
     await setDate(todayChicago());
@@ -3235,13 +3973,11 @@
     NOW_OVERRIDE = /^\d{4}-\d{2}-\d{2}$/.test(now || '') ? now : null;
     const s = p.get('season');
     SEASON_OVERRIDE = /^\d{4}$/.test(s || '') ? Number(s) : null;
+    const giveaway = p.get('giveaway');
+    GIVEAWAY_PREVIEW = giveaway === 'closed' || giveaway === 'open' ? giveaway : null;
     if (demo) {
       el.banner.hidden = false;
-      el.banner.innerHTML = `<strong>Demo mode</strong> — real 2026 data, so you can preview the scoreboard in the offseason.
-      <a href="?demo&date=${DEMO.date}#meet=${DEMO.meet}">2026 NCAA final</a> ·
-      <a href="?demo&date=${DEMO.regular}">Regular season (Feb 13)</a> ·
-      <a href="?demo&date=${DEMO.conf}">Conference championships (Mar 21)</a> ·
-      <a href="./">Exit demo</a>`;
+      el.banner.innerHTML = demoBannerHtml();
     } else if (el.banner) {
       el.banner.hidden = true;
       el.banner.innerHTML = '';
@@ -3251,33 +3987,49 @@
     state.open.clear();
     state.flashKey = null;
     if (isScoringUrl()) {
+      closeMeetView();
+      closeDayView();
       openScoring({ push: false });
       return;
     }
     closeScoring();
     const qDate = p.get('date');
+    const qDay = (p.get('day') || '').trim();
     const qTeam = (p.get('team') || '').toLowerCase();
     const qAthlete = (p.get('athlete') || '').toLowerCase();
     const qSeason = p.get('season');
     const seasonArg = qSeason && /^\d{4}$/.test(qSeason) ? Number(qSeason) : null;
-    const start = isYmd(qDate) ? qDate : (demo ? DEMO.date : todayChicago());
-    const hashMeet = readHashMeet() || (demo && !qDate && !qTeam ? DEMO.meet : null);
-    if (hashMeet) state.open.add(hashMeet);
-    if (qTeam) {
-      await openTeam(qTeam, seasonArg, qAthlete || undefined);
-    } else {
-      closeTeam();
-      await setDate(start, { keepOpen: !!hashMeet });
-      if (hashMeet) {
-        if (state.meets.some(m => meetKey(m) === hashMeet)) {
-          flashMeet(hashMeet);
-          document.getElementById(`meet-${hashMeet}`)?.scrollIntoView({ block: 'start' });
-        } else {
-          state.open.delete(hashMeet);
-          await openDeepLink(hashMeet);
-        }
+    const qMeet = readMeetParam();
+    const hashMeet = readHashMeet() || (demo && !qDate && !qDay && !qTeam && !qMeet ? DEMO.meet : null);
+    if (qMeet || hashMeet) {
+      const key = qMeet || hashMeet;
+      const date = isYmd(qDate) ? qDate : (isYmd(qDay) ? qDay : null);
+      if (!qMeet || location.hash) {
+        history.replaceState({ tfts: 'meet', fromApp: false, meet: key, date: date || null }, '', meetPagePath(key, date));
       }
+      closeTeam();
+      await openMeetPage(key, { date, push: false });
+      return;
     }
+    if (qTeam) {
+      closeMeetView();
+      closeDayView();
+      await openTeam(qTeam, seasonArg, qAthlete || undefined);
+      return;
+    }
+    closeTeam();
+    if (isYmd(qDay) || isYmd(qDate)) {
+      const ymd = isYmd(qDay) ? qDay : qDate;
+      if (!isYmd(qDay) || location.hash) {
+        history.replaceState({ tfts: 'day', fromApp: false, date: ymd }, '', dayPagePath(ymd));
+      }
+      await openDayPage(ymd, { push: false });
+      return;
+    }
+    closeMeetView();
+    closeDayView();
+    const start = demo ? DEMO.date : todayChicago();
+    await setDate(start);
   }
   document.getElementById('home-btn')?.addEventListener('click', goHome);
   document.getElementById('title-home')?.addEventListener('click', goHome);
@@ -3302,33 +4054,38 @@
   setInterval(tickAgo, 1000);
   if (demo) {
     el.banner.hidden = false;
-    el.banner.innerHTML = `<strong>Demo mode</strong> — real 2026 data, so you can preview the scoreboard in the offseason.
-      <a href="?demo&date=${DEMO.date}#meet=${DEMO.meet}">2026 NCAA final</a> ·
-      <a href="?demo&date=${DEMO.regular}">Regular season (Feb 13)</a> ·
-      <a href="?demo&date=${DEMO.conf}">Conference championships (Mar 21)</a> ·
-      <a href="./">Exit demo</a>`;
+    el.banner.innerHTML = demoBannerHtml();
   }
   const qDate = params.get('date');
+  const qDay = (params.get('day') || '').trim();
   const qTeam = (params.get('team') || '').toLowerCase();
   const qAthlete = (params.get('athlete') || '').toLowerCase();
   const qSeason = params.get('season');
   const seasonArg = qSeason && /^\d{4}$/.test(qSeason) ? Number(qSeason) : null;
-  const start = isYmd(qDate) ? qDate : (demo ? DEMO.date : todayChicago());
-  const hashMeet = readHashMeet() || (demo && !qDate && !qTeam && !isScoringUrl() ? DEMO.meet : null);
-  if (hashMeet) state.open.add(hashMeet);
+  const qMeet = readMeetParam();
+  const hashMeet = readHashMeet() || (demo && !qDate && !qDay && !qTeam && !qMeet && !isScoringUrl() ? DEMO.meet : null);
   loadTeams().then(() => { initTeamPicker(); initFavPicker(); if (state.date && !state.team && state.view !== 'scoring') render(); }).catch(() => { initTeamPicker(); initFavPicker(); });
-  loadSeasonData().then(() => { if (state.view !== 'scoring') renderSeasonPulse(); if (state.team && state.view !== 'scoring') render(); });
+  loadSeasonData().then(() => { if (state.view !== 'scoring' && state.view !== 'meet' && state.view !== 'day') renderSeasonPulse(); if (state.team && state.view !== 'scoring') render(); });
   if (isScoringUrl()) {
     openScoring({ push: false });
     setDate(todayChicago());
+  } else if (qMeet || hashMeet) {
+    const key = qMeet || hashMeet;
+    const date = isYmd(qDate) ? qDate : (isYmd(qDay) ? qDay : null);
+    if (!qMeet || location.hash) {
+      history.replaceState({ tfts: 'meet', fromApp: false, meet: key, date: date || null }, '', meetPagePath(key, date));
+    }
+    openMeetPage(key, { date, push: false });
   } else if (qTeam) {
     openTeam(qTeam, seasonArg, qAthlete || undefined);
+  } else if (isYmd(qDay) || isYmd(qDate)) {
+    const ymd = isYmd(qDay) ? qDay : qDate;
+    if (!isYmd(qDay) || location.hash) {
+      history.replaceState({ tfts: 'day', fromApp: false, date: ymd }, '', dayPagePath(ymd));
+    }
+    openDayPage(ymd, { push: false });
   } else {
-    setDate(start, { keepOpen: true }).then(async () => {
-      if (!hashMeet) return;
-      if (state.meets.some(m => meetKey(m) === hashMeet)) { flashMeet(hashMeet); document.getElementById(`meet-${hashMeet}`)?.scrollIntoView({ block: 'start' }); }
-      else { state.open.delete(hashMeet); await openDeepLink(hashMeet); }
-    });
+    setDate(demo ? DEMO.date : todayChicago());
   }
 
   // Visit counter: show a number immediately (never hide it), then refresh from

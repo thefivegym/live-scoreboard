@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { matchFirstTen, meetWinners, pointTable, rankSeason, rankWeek, scorePick, tenPoints, withinBonus, MAX_WEEK_POINTS } from '../src/scoring.js';
-import { SLATE } from '../src/config.js';
+import { meetWinners, rankSeason, rankWeek, scorePick, MAX_WEEK_POINTS } from '../src/scoring.js';
+import { POINTS, SLATE } from '../src/config.js';
 import { computeLockAt, weekWindow } from '../src/game.js';
 import { zonedToUtcIso } from '../src/time.js';
 
@@ -12,108 +12,137 @@ test('meet winner uses only listed D1 teams and keeps ties', () => {
   assert.equal(meetWinners(['A', 'B'], []), null);
 });
 
-test('score bonus window is inclusive at 0.1', () => {
-  assert.equal(withinBonus(197.8, 197.9), true);
-  assert.equal(withinBonus(198.0, 197.9), true);
-  assert.equal(withinBonus(197.775, 197.9), false);
-  assert.equal(withinBonus(null, 197.9), false);
-});
-
-test('ten-count points 20/10/4', () => {
-  assert.deepEqual(tenPoints(3, 3), { points: 20, diff: 0 });
-  assert.equal(tenPoints(2, 3).points, 10);
-  assert.equal(tenPoints(5, 3).points, 4);
-  assert.equal(tenPoints(6, 3).points, 0);
-  assert.equal(tenPoints(3, null).points, 0);
-});
-
-test('a perfect week is exactly 100 for every slate size', () => {
+test('a correct unique winner is worth 1 point, plus 10 for a perfect week', () => {
+  assert.equal(POINTS.perMeet, 1);
+  assert.equal(POINTS.perfectWeek, 10);
   for (let n = 1; n <= SLATE.maxSize; n++) {
-    const t = pointTable(n);
-    assert.equal(t.perfect, 100, `n=${n}`);
-    assert.equal(MAX_WEEK_POINTS(n), 100, `n=${n}`);
-    assert.equal(t.ten.exact + t.meets.reduce((a, m) => a + m.winner + m.bonus, 0), 100, `n=${n} sum`);
-    for (const m of t.meets) {
-      assert.ok(Number.isInteger(m.winner) && Number.isInteger(m.bonus) && m.winner >= m.bonus && m.bonus >= 1, `n=${n} whole, winner >= bonus >= 1`);
-    }
-    // Every meet is worth the same; all leftovers go to the 10.0 count.
-    assert.equal(new Set(t.meets.map(m => `${m.winner}+${m.bonus}`)).size, 1, `n=${n} all meets equal`);
-    assert.equal(t.meets[0].total, Math.floor(80 / n), `n=${n} floor(80/N) per meet`);
-    assert.equal(t.ten.exact, 100 - n * Math.floor(80 / n), `n=${n} leftovers to the 10.0 count`);
-    assert.ok(t.ten.exact >= 20, `n=${n} 10.0 count >= 20`);
-    assert.equal(t.ten.offBy1, Math.round(t.ten.exact / 2), `n=${n} off by one = half`);
-    assert.equal(t.ten.offBy2, Math.round(t.ten.exact * 0.2), `n=${n} off by two = 20%`);
+    assert.equal(MAX_WEEK_POINTS(n), n + POINTS.perfectWeek, `n=${n}`);
   }
+  assert.equal(MAX_WEEK_POINTS(11, 2), 19);
+  assert.equal(MAX_WEEK_POINTS(11, 11), 0);
+  assert.equal(MAX_WEEK_POINTS(0), 0);
 });
 
-test('documented splits for 5, 7, 9 and 11 meets', () => {
-  const row = n => { const t = pointTable(n); return [`${t.meets[0].winner}+${t.meets[0].bonus}`, t.ten.exact, t.ten.offBy1, t.ten.offBy2]; };
-  assert.deepEqual(row(5), ['11+5', 20, 10, 4]);
-  assert.deepEqual(row(7), ['7+4', 23, 12, 5]);
-  assert.deepEqual(row(9), ['5+3', 28, 14, 6]);
-  assert.deepEqual(row(11), ['5+2', 23, 12, 5]);
-});
-
-test('scorePick: per-meet values by slate position, voided meets, ten count', () => {
-  // 4-meet slate: 80 / 4 = 20 per meet -> winner 13, bonus 7.
+test('scorePick: 1 point per unique winner; ties, voids and pending score 0', () => {
   const slate = [
-    { meet_id: 1, sort_order: 1, winners: ['Oklahoma'], winner_score: 197.9 },
-    { meet_id: 2, sort_order: 2, winners: ['LSU', 'Florida'], winner_score: 197.5 },
-    { meet_id: 3, sort_order: 3, winners: ['Utah'], winner_score: 197.0, voided: 1 },
-    { meet_id: 4, sort_order: 4, winners: null, winner_score: null },
+    { meet_id: 1, winners: ['Oklahoma'] },
+    { meet_id: 2, winners: ['LSU', 'Florida'] }, // tie: 0, does not count
+    { meet_id: 3, winners: ['Utah'], voided: 1 },
+    { meet_id: 4, winners: null },
   ];
   const pick = {
-    ten_count_guess: 2, first_ten_guess: 'Jordan Chiles — floor',
     meets: {
-      1: { winner_team: 'Oklahoma', score_guess: 197.85 }, // 13 + 7
-      2: { winner_team: 'Florida', score_guess: 196.0 },   // tie counts: 13
-      3: { winner_team: 'Utah', score_guess: 197.0 },      // void: 0
-      4: { winner_team: 'Alabama', score_guess: 197.0 },   // pending: 0
+      1: { winner_team: 'Oklahoma' },
+      2: { winner_team: 'Florida' },
+      3: { winner_team: 'Utah' },
+      4: { winner_team: 'Alabama' },
     },
   };
-  const r = scorePick(pick, slate, { ten_count: 3, first_ten_athlete: 'Jordan Chiles', first_ten_event: 'floor' });
-  assert.equal(r.winner_points, 26);
-  assert.equal(r.bonus_points, 7);
-  assert.equal(r.ten_points, 10);
-  assert.equal(r.total, 43);
-  assert.equal(r.tiebreak_first_ten, 1);
-  const strict = scorePick({ ...pick, meets: { 1: { winner_team: 'Kentucky', score_guess: 197.9 } } }, slate, { ten_count: null }, { bonusRequiresCorrectWinner: true });
-  assert.equal(strict.bonus_points, 0);
-  const loose = scorePick({ ...pick, meets: { 1: { winner_team: 'Kentucky', score_guess: 197.9 } } }, slate, { ten_count: null }, { bonusRequiresCorrectWinner: false });
-  assert.equal(loose.bonus_points, 7);
+  const r = scorePick(pick, slate);
+  assert.equal(r.winner_points, 1);
+  assert.equal(r.winner_hits, 1);
+  assert.equal(r.bonus_points, 0);
+  assert.equal(r.bonus_hits, 0);
+  assert.equal(r.ten_points, 0);
+  assert.equal(r.total, 1);
+
+  const miss = scorePick({ meets: { 1: { winner_team: 'Kentucky' } } }, slate);
+  assert.equal(miss.total, 0);
+
+  const leftover = scorePick({
+    ten_count_guess: 0, first_ten_guess: 'someone',
+    meets: { 1: { winner_team: 'Oklahoma', score_guess: 197.9 } },
+  }, slate);
+  assert.equal(leftover.total, 1, 'old score / 10.0 fields must not affect grading');
 });
 
-test('a perfect 7-meet week scores exactly 100', () => {
-  const slate = Array.from({ length: 7 }, (_, i) => ({ meet_id: i + 1, sort_order: i + 1, winners: [`T${i}`], winner_score: 197 }));
-  const pick = { ten_count_guess: 4, meets: Object.fromEntries(slate.map((m, i) => [m.meet_id, { winner_team: `T${i}`, score_guess: 197 }])) };
-  assert.equal(scorePick(pick, slate, { ten_count: 4 }).total, 100);
-  // Every meet is worth the same (7 + 4); the 10.0 count is worth 23 / 12 / 5.
-  const one = { ten_count_guess: 3, meets: { 1: { winner_team: 'T0', score_guess: 197 }, 7: { winner_team: 'T6', score_guess: 197 } } };
-  assert.equal(scorePick(one, slate, { ten_count: 4 }).total, 11 + 11 + 12);
+test('a perfect 7-meet week scores 17 (7 + 10 bonus)', () => {
+  const slate = Array.from({ length: 7 }, (_, i) => ({ meet_id: i + 1, winners: [`T${i}`] }));
+  const pick = { meets: Object.fromEntries(slate.map((m, i) => [m.meet_id, { winner_team: `T${i}` }])) };
+  const r = scorePick(pick, slate);
+  assert.equal(r.winner_points, 7);
+  assert.equal(r.bonus_points, 10);
+  assert.equal(r.bonus_hits, 1);
+  assert.equal(r.total, 17);
+  const two = { meets: { 1: { winner_team: 'T0' }, 7: { winner_team: 'T6' } } };
+  const miss = scorePick(two, slate);
+  assert.equal(miss.total, 2);
+  assert.equal(miss.bonus_points, 0);
 });
 
-test('first-10 matching', () => {
-  assert.equal(matchFirstTen('Chiles FX', 'Jordan Chiles', 'floor'), true);
-  assert.equal(matchFirstTen('jordan chiles vault', 'Jordan Chiles', 'floor'), false);
-  assert.equal(matchFirstTen('Aleah Finnegan beam', 'Jordan Chiles', 'beam'), false);
+test('pending counted meets block the perfect-week bonus', () => {
+  const slate = [
+    { meet_id: 1, winners: ['A'] },
+    { meet_id: 2, winners: ['B'] },
+    { meet_id: 3, winners: null },
+  ];
+  const pick = { meets: { 1: { winner_team: 'A' }, 2: { winner_team: 'B' }, 3: { winner_team: 'C' } } };
+  const r = scorePick(pick, slate);
+  assert.equal(r.winner_points, 2);
+  assert.equal(r.bonus_points, 0);
+  assert.equal(r.total, 2);
 });
 
-test('weekly tie-breaks: total, ten diff, first ten, earlier submit', () => {
+test('skipping a counted meet is not a perfect week', () => {
+  const slate = [
+    { meet_id: 1, winners: ['A'] },
+    { meet_id: 2, winners: ['B'] },
+  ];
+  const r = scorePick({ meets: { 1: { winner_team: 'A' } } }, slate);
+  assert.equal(r.winner_hits, 1);
+  assert.equal(r.bonus_points, 0);
+  assert.equal(r.total, 1);
+});
+
+test('tied and voided meets are excluded; remaining perfect still gets +10', () => {
+  const slate = [
+    { meet_id: 1, winners: ['Oklahoma'] },
+    { meet_id: 2, winners: ['LSU', 'Florida'] },
+    { meet_id: 3, winners: ['Utah'], voided: 1 },
+    { meet_id: 4, winners: ['Alabama'] },
+  ];
+  const pick = {
+    meets: {
+      1: { winner_team: 'Oklahoma' },
+      2: { winner_team: 'Florida' },
+      3: { winner_team: 'Utah' },
+      4: { winner_team: 'Alabama' },
+    },
+  };
+  const r = scorePick(pick, slate);
+  assert.equal(r.winner_points, 2);
+  assert.equal(r.bonus_points, 10);
+  assert.equal(r.bonus_hits, 1);
+  assert.equal(r.total, 12);
+});
+
+test('if every meet is voided or tied, there is no bonus', () => {
+  const slate = [
+    { meet_id: 1, winners: ['A', 'B'] },
+    { meet_id: 2, winners: ['C'], voided: 1 },
+  ];
+  const pick = { meets: { 1: { winner_team: 'A' }, 2: { winner_team: 'C' } } };
+  const r = scorePick(pick, slate);
+  assert.equal(r.winner_points, 0);
+  assert.equal(r.bonus_points, 0);
+  assert.equal(r.total, 0);
+  assert.equal(MAX_WEEK_POINTS(2, 2), 0);
+});
+
+test('weekly tie-breaks: total, then earlier first submission', () => {
   const ranked = rankWeek([
-    { user_id: 'a', total: 40, tiebreak_ten_diff: 1, tiebreak_first_ten: 0, submitted_at: '2027-01-14T10:00:00Z' },
-    { user_id: 'b', total: 40, tiebreak_ten_diff: 0, tiebreak_first_ten: 0, submitted_at: '2027-01-14T11:00:00Z' },
-    { user_id: 'c', total: 40, tiebreak_ten_diff: 1, tiebreak_first_ten: 1, submitted_at: '2027-01-14T12:00:00Z' },
-    { user_id: 'd', total: 40, tiebreak_ten_diff: 1, tiebreak_first_ten: 0, submitted_at: '2027-01-14T09:00:00Z' },
-    { user_id: 'e', total: 55, tiebreak_ten_diff: 5, tiebreak_first_ten: 0, submitted_at: '2027-01-14T13:00:00Z' },
+    { user_id: 'a', total: 4, submitted_at: '2027-01-14T10:00:00Z' },
+    { user_id: 'b', total: 5, submitted_at: '2027-01-14T11:00:00Z' },
+    { user_id: 'c', total: 4, submitted_at: '2027-01-14T09:00:00Z' },
   ]);
-  assert.deepEqual(ranked.map(r => r.user_id), ['e', 'b', 'c', 'd', 'a']);
+  assert.deepEqual(ranked.map(r => r.user_id), ['b', 'c', 'a']);
 });
 
-test('season ranks share ties on all four keys', () => {
+test('season ranks share ties on total and weeks won', () => {
   const r = rankSeason([
-    { user_id: 'a', display_name: 'a', total: 100, weeks_won: 1, exact_tens: 0, bonus_hits: 2 },
-    { user_id: 'b', display_name: 'b', total: 100, weeks_won: 1, exact_tens: 0, bonus_hits: 2 },
-    { user_id: 'c', display_name: 'c', total: 100, weeks_won: 2, exact_tens: 0, bonus_hits: 0 },
+    { user_id: 'a', display_name: 'a', total: 20, weeks_won: 1 },
+    { user_id: 'b', display_name: 'b', total: 20, weeks_won: 1 },
+    { user_id: 'c', display_name: 'c', total: 20, weeks_won: 2 },
   ]);
   assert.deepEqual(r.map(x => [x.user_id, x.rank]), [['c', 1], ['a', 2], ['b', 2]]);
 });

@@ -40,10 +40,7 @@
 </style>
 <!-- Asset URLs carry ?v=: bump it whenever styles.css / app.js / newsletter.js change,
      so a new index.html never pairs with a cached older file. -->
-<link rel="stylesheet" href="styles.css?v=20261201b">
-<script>
-try { if (localStorage.getItem('tfts-scoring-banner-v1') === '1') document.documentElement.classList.add('scoring-banner-off'); } catch (e) {}
-</script>
+<link rel="stylesheet" href="styles.css?v=20261201i">
 </head>
 <body>
 <header class="site-header">
@@ -64,29 +61,21 @@ try { if (localStorage.getItem('tfts-scoring-banner-v1') === '1') document.docum
   </div>
 </header>
 
-<section class="newsletter-band" id="newsletter" aria-labelledby="newsletter-title">
-  <div class="wrap nl-inner">
-    <h2 id="newsletter-title" class="nl-title"><span class="nl-brand">The Five That Score Weekly Newsletter</span><span class="nl-tag"> — get it every Monday</span></h2>
-    <form class="nl-form" id="nl-form" action="https://api.thefivethatscore.com/subscribe" method="post" novalidate>
-      <label for="nl-email" class="nl-sr">Email address</label>
-      <input id="nl-email" class="nl-email" type="email" name="email" placeholder="Your email" autocomplete="email" inputmode="email" required>
-      <div class="nl-hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-      <input type="hidden" name="source" value="scoreboard">
-      <button type="submit" class="nl-btn">Subscribe</button>
-    </form>
-    <p class="nl-msg" id="nl-msg" role="status" aria-live="polite"></p>
-  </div>
-</section>
-
-<nav class="datebar" aria-label="Choose date">
+<nav class="datebar" aria-label="Find meets and scores">
   <div class="wrap">
     <button id="prev" class="nav-btn" aria-label="Previous day">‹</button>
-    <label class="date-label">
+    <button type="button" id="date-btn" class="date-label" aria-haspopup="dialog" aria-expanded="false" aria-controls="calendar-pop" aria-label="Find meets and scores">
+      <svg class="date-cal-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+        <path fill="currentColor" d="M7 3a1 1 0 0 1 1 1v1h8V4a1 1 0 1 1 2 0v1h1.5A1.5 1.5 0 0 1 21 6.5v13A1.5 1.5 0 0 1 19.5 21h-15A1.5 1.5 0 0 1 3 19.5v-13A1.5 1.5 0 0 1 4.5 5H6V4a1 1 0 0 1 1-1Zm12 8H5v8.5a.5.5 0 0 0 .5.5h13a.5.5 0 0 0 .5-.5V11Zm-1.5-4h-13a.5.5 0 0 0-.5.5V9h14V7.5a.5.5 0 0 0-.5-.5Z"/>
+      </svg>
+      <span class="date-find">Find meets &amp; scores</span>
       <span id="date-text" class="date-text"></span>
-      <input id="date" type="date" aria-label="Pick a date">
-    </label>
+    </button>
     <button id="next" class="nav-btn" aria-label="Next day">›</button>
     <button id="today" class="today-btn">Today</button>
+  </div>
+  <div id="calendar-pop" class="cal-pop" hidden role="dialog" aria-labelledby="cal-lead" aria-label="Pick a date to see meets and scores">
+    <div class="wrap" id="calendar-body"></div>
   </div>
 </nav>
 
@@ -119,24 +108,37 @@ try { if (localStorage.getItem('tfts-scoring-banner-v1') === '1') document.docum
     </span>
     <span class="pickem-cta">Play the Pick'em Challenge <span aria-hidden="true">→</span></span>
   </a>
-  <div id="scoring-entry" class="scoring-entry">
-    <a href="?view=scoring" data-view="scoring" class="scoring-banner">
-      <span class="scoring-banner-icon" aria-hidden="true">ⓘ</span>
-      <span class="scoring-banner-text">New to college gymnastics? <strong>Learn how scoring works</strong> <span class="scoring-banner-arrow" aria-hidden="true">→</span></span>
-    </a>
-    <button type="button" class="scoring-banner-dismiss" data-scoring-dismiss aria-label="Dismiss scoring guide banner">×</button>
-  </div>
   <a id="camps-entry" class="camps-entry" href="tickets-camps.html">
     <span class="camps-entry-text">Sign up for college camps &amp; season tickets</span>
     <span class="camps-entry-go" aria-hidden="true">→</span>
   </a>
   <section id="season-hero" class="hero" aria-label="Perfect 10s and highest all-around"></section>
-  <div id="next-meet" class="next-meet" aria-live="polite"></div>
+  <div id="scoring-entry" class="scoring-entry">
+    <a href="?view=scoring" data-view="scoring" class="scoring-banner">
+      <span class="scoring-banner-icon" aria-hidden="true">ⓘ</span>
+      <span class="scoring-banner-text">New to college gymnastics? <strong>Learn how scoring works</strong> <span class="scoring-banner-arrow" aria-hidden="true">→</span></span>
+    </a>
+  </div>
   <section id="season-pulse" class="pulse" aria-label="National rankings"></section>
+<section class="newsletter-band" id="newsletter" aria-labelledby="newsletter-title">
+    <div class="nl-inner">
+      <h2 id="newsletter-title" class="nl-title"><span class="nl-brand">The Five That Score Weekly Newsletter</span><span class="nl-tag"> — get it every Monday</span></h2>
+      <form class="nl-form" id="nl-form" action="https://api.thefivethatscore.com/subscribe" method="post" novalidate>
+        <label for="nl-email" class="nl-sr">Email address</label>
+        <input id="nl-email" class="nl-email" type="email" name="email" placeholder="Your email" autocomplete="email" inputmode="email" required>
+        <div class="nl-hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <input type="hidden" name="source" value="scoreboard">
+        <button type="submit" class="nl-btn">Subscribe</button>
+      </form>
+      <p class="nl-msg" id="nl-msg" role="status" aria-live="polite"></p>
+    </div>
+  </section>
   <div id="banner" class="banner" hidden></div>
   <div id="status-line" class="status-line" aria-live="polite"></div>
   <div id="meet-filters" class="filters" hidden role="tablist" aria-label="Filter meets"></div>
   <section id="scoring-guide" class="scoring-guide" hidden></section>
+  <section id="meet-page" class="meet-page" hidden></section>
+  <section id="day-page" class="day-page" hidden></section>
   <section id="meets" class="meets" aria-live="polite"></section>
 </main>
 
@@ -171,7 +173,7 @@ try { if (localStorage.getItem('tfts-scoring-banner-v1') === '1') document.docum
     <div id="poll-modal-body"></div>
   </div>
 </div>
-<script src="app.js?v=20261201b" defer></script>
+<script src="app.js?v=20261201i" defer></script>
 <script src="newsletter.js?v=20261201a" defer></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-// Guards for the Nov 30, 2026 game decisions: name, 100-point weeks,
+// Guards for the game decisions: name, 1 point per correct winner,
 // shoutout-only prizes, no links to other games, organizer-approved slates.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -22,9 +22,11 @@ test('scoreboard entry: one full-width bar linking to pickem.html, CTA reads exa
   assert.equal((html.match(/href="pickem\.html"/g) || []).length, 1, 'single entry point (no header pill)');
 });
 
-test('every week is worth exactly 100: equal meets from 80, leftovers to a 20+ point 10.0 count', () => {
-  assert.equal(POINTS.weekTotal, 100);
-  assert.deepEqual(POINTS.ten, { exact: 20, offBy1: 10, offBy2: 4 });
+test('each correct unique winner is worth 1 point, plus 10 for a perfect week', () => {
+  assert.equal(POINTS.perMeet, 1);
+  assert.equal(POINTS.perfectWeek, 10);
+  assert.equal('weekTotal' in POINTS, false);
+  assert.equal('ten' in POINTS, false);
 });
 
 test('prizes are shoutout only', () => {

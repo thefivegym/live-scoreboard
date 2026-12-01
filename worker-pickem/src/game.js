@@ -1,7 +1,7 @@
 // Weeks, slates, picks, grading, and standings.
 import { LOCK, POINTS, SLATE, UNOFFICIAL_WEEKS, STALE_FINAL_HOURS } from './config.js';
 import { buildConferenceSlate, conferencesFor, slotOrder, slotsForMeets } from './conferences.js';
-import { MAX_WEEK_POINTS, pointTable, rankSeason, rankWeek, scorePick } from './scoring.js';
+import { MAX_WEEK_POINTS, rankSeason, rankWeek, scorePick } from './scoring.js';
 import { addDays, fridayFor, seasonFor, zonedDate, zonedToUtcIso } from './time.js';
 import { HttpError, nowIso } from './util.js';
 
@@ -55,6 +55,27 @@ export function isLocked(week, nowMs = Date.now()) {
   return nowMs >= Date.parse(week.lock_at);
 }
 
+// Picks are accepted only for the current week (the earliest published week
+// that has not ended yet in America/Chicago). Future published weeks are
+// "upcoming": visible, but inputs stay closed until that current week ends.
+export function picksStatus(week, current, nowMs = Date.now()) {
+  const locked = !!(week && isLocked(week, nowMs));
+  const isCurrent = !!(week && current && week.id === current.id);
+  const upcoming = !!(week && week.published_at && current && !isCurrent && !locked
+    && week.start_date > current.end_date);
+  const status = locked
+    ? (week.status === 'final' ? 'final' : 'locked')
+    : (upcoming ? 'upcoming' : 'open');
+  return {
+    locked,
+    upcoming,
+    status,
+    canPick: !!(week && week.published_at && isCurrent && !locked),
+    opensAfterWeek: upcoming ? current.week_num : null,
+    currentWeekId: current ? current.id : null,
+  };
+}
+
 // ---------- slate ----------
 
 function teamsFor(meet, ranks) {
@@ -75,7 +96,7 @@ function meetTitle(meet) {
 
 export function scoreboardLink(meet) {
   const frag = meet.virtius ? meet.virtius : `rtn-${meet.id}`;
-  return `${SCOREBOARD}?date=${meet.date}#meet=${frag}`;
+  return `${SCOREBOARD}?meet=${encodeURIComponent(frag)}&date=${meet.date}`;
 }
 
 export async function slateRows(env, weekIdValue) {
@@ -87,15 +108,14 @@ export async function slateView(env, data, week) {
   const [rows, meets, ranks, d1] = await Promise.all([slateRows(env, week.id), data.meetMap(week.season), data.rankMap(week.season), data.d1Teams()]);
   const confs = conferencesFor(week.season, d1);
   const confName = new Map(confs.map(c => [c.key, c.name]));
-  const table = pointTable(rows.length);
-  return rows.map((r, i) => {
+  return rows.map((r) => {
     const m = meets.get(Number(r.meet_id)) || { id: r.meet_id, d1_teams: [] };
     return {
       meetId: Number(r.meet_id),
       sortOrder: r.sort_order,
       slot: r.slot || null,
       slotName: r.slot === 'wildcard' ? 'Wildcard' : (confName.get(r.slot) || r.slot || null),
-      points: { winner: table.meets[i].winner, bonus: table.meets[i].bonus },
+      points: { winner: POINTS.perMeet },
       title: r.label || meetTitle(m),
       event: m.desc || null,
       date: m.date || null,
@@ -112,8 +132,14 @@ export async function slateView(env, data, week) {
 }
 
 export async function weekView(env, week, nowMs = Date.now()) {
-  const players = await env.DB.prepare('SELECT COUNT(*) AS n FROM picks WHERE week_id = ?').bind(week.id).first();
-  const size = await env.DB.prepare('SELECT COUNT(*) AS n FROM slate_meets WHERE week_id = ?').bind(week.id).first();
+  const [players, size, excluded, current] = await Promise.all([
+    env.DB.prepare('SELECT COUNT(*) AS n FROM picks WHERE week_id = ?').bind(week.id).first(),
+    env.DB.prepare('SELECT COUNT(*) AS n FROM slate_meets WHERE week_id = ?').bind(week.id).first(),
+    env.DB.prepare(`SELECT COUNT(*) AS n FROM slate_meets WHERE week_id = ? AND (voided = 1
+        OR (winner_team IS NOT NULL AND json_array_length(winner_team) > 1))`).bind(week.id).first(),
+    currentWeek(env, nowMs),
+  ]);
+  const ps = picksStatus(week, current, nowMs);
   return {
     id: week.id,
     season: week.season,
@@ -121,16 +147,16 @@ export async function weekView(env, week, nowMs = Date.now()) {
     startDate: week.start_date,
     endDate: week.end_date,
     lockAt: week.lock_at,
-    locked: isLocked(week, nowMs),
-    status: isLocked(week, nowMs) ? (week.status === 'final' ? 'final' : 'locked') : 'open',
+    locked: ps.locked,
+    upcoming: ps.upcoming,
+    opensAfterWeek: ps.opensAfterWeek,
+    status: ps.status,
     official: !!week.official,
-    tenCount: week.ten_count,
-    firstTen: week.first_ten_athlete ? { athlete: week.first_ten_athlete, event: week.first_ten_event, meetId: week.first_ten_meet_id } : null,
     notes: week.notes,
     players: players ? players.n : 0,
     slateSize: size ? size.n : 0,
-    maxPoints: MAX_WEEK_POINTS(size ? size.n : 0),
-    tenPoints: pointTable(size ? size.n : 0).ten,
+    maxPoints: MAX_WEEK_POINTS(size ? size.n : 0, excluded ? excluded.n : 0),
+    perfectWeekBonus: POINTS.perfectWeek,
   };
 }
 
@@ -144,7 +170,7 @@ export async function suggestSlate(data, anyDate) {
   const confs = conferencesFor(season, d1);
   const inWeek = meets.filter(m => m.date >= start && m.date <= end && (m.d1_teams || []).length >= 2);
   const slate = buildConferenceSlate(inWeek, confs, ranks);
-  return { season, conferences: confs.map(c => ({ key: c.key, name: c.name })), slate, points: pointTable(slate.length) };
+  return { season, conferences: confs.map(c => ({ key: c.key, name: c.name })), slate, points: { perMeet: POINTS.perMeet, perfect: MAX_WEEK_POINTS(slate.length) } };
 }
 
 // Organizer publishes (or edits) a week's slate. The organizer must list the
@@ -247,16 +273,25 @@ export async function getPick(env, weekIdValue, userId) {
     weekId: weekIdValue,
     submittedAt: pick.submitted_at,
     updatedAt: pick.updated_at,
-    tenCountGuess: pick.ten_count_guess,
-    firstTenGuess: pick.first_ten_guess,
-    meets: results.map(r => ({ meetId: r.meet_id, winner: r.winner_team, scoreGuess: r.score_guess })),
+    meets: results.map(r => ({ meetId: r.meet_id, winner: r.winner_team })),
   };
 }
 
 export async function savePick(env, data, user, body, nowMs = Date.now()) {
   const week = await getWeek(env, String(body.weekId || ''));
   if (!week || !week.published_at) throw new HttpError(404, 'no_week', 'That week has no published slate');
-  if (isLocked(week, nowMs)) throw new HttpError(409, 'locked', 'Picks are locked for this week', { lockAt: week.lock_at });
+  const current = await currentWeek(env, nowMs);
+  const ps = picksStatus(week, current, nowMs);
+  if (ps.locked) throw new HttpError(409, 'locked', 'Picks are locked for this week', { lockAt: week.lock_at });
+  if (!ps.canPick) {
+    const n = ps.opensAfterWeek;
+    const message = n
+      ? `Picks for this week open after Week ${n} ends`
+      : 'Picks are only open for the current week';
+    throw new HttpError(409, 'upcoming', message, {
+      weekId: week.id, currentWeekId: ps.currentWeekId, opensAfterWeek: n,
+    });
+  }
 
   const slate = await slateView(env, data, week);
   const given = new Map((Array.isArray(body.meets) ? body.meets : []).map(m => [Number(m.meetId), m]));
@@ -266,30 +301,23 @@ export async function savePick(env, data, user, body, nowMs = Date.now()) {
     if (!g || !g.winner) throw new HttpError(400, 'missing_pick', `Pick a winner for ${m.title}`, { meetId: m.meetId });
     const team = m.teams.find(t => t.name.toLowerCase() === String(g.winner).toLowerCase());
     if (!team) throw new HttpError(400, 'bad_team', `${g.winner} is not in ${m.title}`, { meetId: m.meetId });
-    let score = null;
-    if (g.scoreGuess !== null && g.scoreGuess !== undefined && g.scoreGuess !== '') {
-      score = Math.round(Number(g.scoreGuess) * 1000) / 1000;
-      if (!Number.isFinite(score) || score < 150 || score > 200) throw new HttpError(400, 'bad_score', 'Team score guesses must be between 150 and 200', { meetId: m.meetId });
-    }
-    rows.push({ meetId: m.meetId, winner: team.name, score });
+    rows.push({ meetId: m.meetId, winner: team.name });
   }
   for (const id of given.keys()) {
     if (!slate.some(m => m.meetId === id)) throw new HttpError(400, 'not_on_slate', `Meet ${id} is not on this week's slate`);
   }
-  const ten = Number(body.tenCountGuess);
-  if (!Number.isInteger(ten) || ten < 0 || ten > SLATE.maxTenGuess) throw new HttpError(400, 'bad_ten', `Weekend 10.0 guess must be a whole number 0–${SLATE.maxTenGuess}`);
-  const firstTen = body.firstTenGuess ? String(body.firstTenGuess).trim().slice(0, 80) : null;
 
   const now = nowIso(nowMs);
+  // ten_count_guess is NOT NULL in the original schema; store 0 and leave
+  // score_guess / first_ten_guess unused so existing rows stay valid.
   await env.DB.batch([
     env.DB.prepare(`INSERT INTO picks (week_id, user_id, submitted_at, updated_at, ten_count_guess, first_ten_guess)
-                    VALUES (?, ?, ?, ?, ?, ?)
-                    ON CONFLICT(week_id, user_id) DO UPDATE SET updated_at = excluded.updated_at,
-                      ten_count_guess = excluded.ten_count_guess, first_ten_guess = excluded.first_ten_guess`)
-      .bind(week.id, user.id, now, now, ten, firstTen),
+                    VALUES (?, ?, ?, ?, 0, NULL)
+                    ON CONFLICT(week_id, user_id) DO UPDATE SET updated_at = excluded.updated_at`)
+      .bind(week.id, user.id, now, now),
     env.DB.prepare('DELETE FROM pick_meets WHERE week_id = ? AND user_id = ?').bind(week.id, user.id),
-    ...rows.map(r => env.DB.prepare('INSERT INTO pick_meets (week_id, user_id, meet_id, winner_team, score_guess) VALUES (?, ?, ?, ?, ?)')
-      .bind(week.id, user.id, r.meetId, r.winner, r.score)),
+    ...rows.map(r => env.DB.prepare('INSERT INTO pick_meets (week_id, user_id, meet_id, winner_team, score_guess) VALUES (?, ?, ?, ?, NULL)')
+      .bind(week.id, user.id, r.meetId, r.winner)),
   ]);
   return getPick(env, week.id, user.id);
 }
@@ -298,7 +326,7 @@ export async function savePick(env, data, user, body, nowMs = Date.now()) {
 
 // Grade one week from the published scoreboard data. Safe to run repeatedly.
 export async function gradeWeek(env, data, week, nowMs = Date.now()) {
-  const log = { week: week.id, meetsGraded: 0, meetsPending: [], stale: [], ten: null };
+  const log = { week: week.id, meetsGraded: 0, meetsPending: [], stale: [] };
   const meetMap = await data.meetMap(week.season);
   const slate = await slateRows(env, week.id);
   const updates = [];
@@ -319,23 +347,8 @@ export async function gradeWeek(env, data, week, nowMs = Date.now()) {
       .bind(JSON.stringify(fin.winners), fin.score, fin.source, nowIso(nowMs), week.id, r.meet_id));
   }
 
-  // Weekend 10.0 count (unless the organizer set it by hand).
-  if (week.ten_source !== 'manual') {
-    const settled = await data.weekendSettled(week.season, week.start_date, week.end_date, nowMs);
-    if (settled) {
-      const ids = new Set(slate.map(r => Number(r.meet_id)));
-      const tens = await data.weekendTens(week.season, week.start_date, week.end_date, ids);
-      const first = tens[0] || null;
-      week.ten_count = tens.length;
-      week.first_ten_athlete = first ? first.athlete : null;
-      week.first_ten_event = first ? first.event : null;
-      updates.push(env.DB.prepare("UPDATE weeks SET ten_count = ?, ten_source = 'season-stats', first_ten_athlete = ?, first_ten_event = ?, first_ten_meet_id = ? WHERE id = ?")
-        .bind(tens.length, week.first_ten_athlete, week.first_ten_event, first ? Number(first.meet_id) : null, week.id));
-    }
-  }
-  log.ten = week.ten_count;
-
-  // Score every entry.
+  // Score every entry. Unused ten-count / score-bonus columns stay 0 and
+  // do not affect totals. Weekly ties break on the first submission time.
   const { results: picks } = await env.DB.prepare('SELECT * FROM picks WHERE week_id = ?').bind(week.id).all();
   const { results: pm } = await env.DB.prepare('SELECT * FROM pick_meets WHERE week_id = ?').bind(week.id).all();
   const byUser = new Map();
@@ -343,15 +356,13 @@ export async function gradeWeek(env, data, week, nowMs = Date.now()) {
   for (const r of pm) if (byUser.has(r.user_id)) byUser.get(r.user_id).meets[r.meet_id] = r;
   const scored = [...byUser.values()].map(p => ({
     user_id: p.user_id,
-    // Tie-break "submitted earlier" uses the last edit, so a placeholder entry
-    // edited later does not keep an early timestamp.
-    submitted_at: p.updated_at,
-    ...scorePick(p, slate, week, { bonusRequiresCorrectWinner: POINTS.bonusRequiresCorrectWinner }),
+    submitted_at: p.submitted_at,
+    ...scorePick(p, slate),
   }));
   const ranked = rankWeek(scored);
 
   const allMeetsDone = slate.every(r => r.voided || r.winners);
-  const final = allMeetsDone && week.ten_count !== null && week.ten_count !== undefined;
+  const final = allMeetsDone;
   updates.push(env.DB.prepare('DELETE FROM week_scores WHERE week_id = ?').bind(week.id));
   for (const s of ranked) {
     updates.push(env.DB.prepare(`INSERT INTO week_scores (week_id, user_id, winner_points, bonus_points, ten_points, total,
@@ -414,7 +425,7 @@ export async function seasonLeaderboard(env, season, userId, limit = 50) {
   const lastMap = new Map(last.results.map(r => [r.user_id, r.total]));
   const shape = r => ({
     rank: r.rank, displayName: r.display_name, total: r.total, weeksPlayed: r.weeks_played,
-    weeksWon: r.weeks_won, exactTens: r.exact_tens, bonusHits: r.bonus_hits,
+    weeksWon: r.weeks_won, perfectWeeks: r.bonus_hits,
     lastWeek: lastMap.has(r.user_id) ? lastMap.get(r.user_id) : null, me: r.user_id === userId,
   });
   const rows = results.map(shape);
@@ -438,7 +449,7 @@ export async function weekLeaderboard(env, weekIdValue, userId, limit = 50) {
     weekId: weekIdValue,
     rows: results.map(r => ({
       rank: r.rank, displayName: r.display_name, total: r.total, winnerPoints: r.winner_points,
-      bonusPoints: r.bonus_points, tenPoints: r.ten_points, me: r.user_id === userId,
+      bonusPoints: r.bonus_points, perfect: r.bonus_hits === 1, me: r.user_id === userId,
     })),
   };
 }
@@ -446,7 +457,7 @@ export async function weekLeaderboard(env, weekIdValue, userId, limit = 50) {
 export async function myWeekScore(env, weekIdValue, userId) {
   if (!userId) return null;
   const r = await env.DB.prepare('SELECT * FROM week_scores WHERE week_id = ? AND user_id = ?').bind(weekIdValue, userId).first();
-  return r ? { total: r.total, winnerPoints: r.winner_points, bonusPoints: r.bonus_points, tenPoints: r.ten_points, rank: r.rank } : null;
+  return r ? { total: r.total, winnerPoints: r.winner_points, bonusPoints: r.bonus_points, perfect: r.bonus_hits === 1, rank: r.rank } : null;
 }
 
 

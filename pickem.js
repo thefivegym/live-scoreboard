@@ -64,6 +64,14 @@
   };
   const score3 = n => (n === null || n === undefined ? '' : Number(n).toFixed(3));
 
+  // Future published weeks are visible but not pickable until the current
+  // week (the earliest published week that has not ended) is over.
+  const weekFrozen = w => !!(w && (w.locked || w.status === 'upcoming' || w.upcoming));
+  const opensCopy = w => (w && w.opensAfterWeek)
+    ? `Opens after Week ${w.opensAfterWeek} ends`
+    : 'Opens after the current week ends';
+
+
   // ---------- drafts ----------
   // A local draft wins over saved picks only if it was edited after the last save
   // (e.g. picks made before signing in on this device).
@@ -71,14 +79,14 @@
     let local = null;
     try { local = JSON.parse(localStorage.getItem(DRAFT_KEY + week.id) || 'null'); } catch {}
     const savedAt = picks ? Date.parse(picks.updatedAt) : 0;
-    if (local && (!picks || (local.editedAt && local.editedAt > savedAt)) && !week.locked) return { ...local, saved: false };
+    if (local && (!picks || (local.editedAt && local.editedAt > savedAt)) && !weekFrozen(week)) return { ...local, saved: false };
     if (picks) {
       return {
-        meets: Object.fromEntries(picks.meets.map(m => [m.meetId, { winner: m.winner, scoreGuess: m.scoreGuess }])),
-        tenCountGuess: picks.tenCountGuess, firstTenGuess: picks.firstTenGuess || '', saved: true,
+        meets: Object.fromEntries(picks.meets.map(m => [m.meetId, { winner: m.winner }])),
+        saved: true,
       };
     }
-    return { meets: {}, tenCountGuess: 2, firstTenGuess: '', saved: false };
+    return { meets: {}, saved: false };
   }
   function storeDraft() {
     if (!state.slate || !state.slate.week) return;
@@ -93,25 +101,28 @@
     $('#week-dates').textContent = w ? `Thursday–Sunday, ${dateRange(w.startDate, w.endDate)}` : 'No slate published yet';
     $('#prev-week').disabled = !(s && s.prevWeek);
     $('#next-week').disabled = !(s && s.nextWeek);
-    const chip = $('#players-chip');
-    if (w && w.players) { chip.hidden = false; chip.textContent = `${w.players.toLocaleString()} playing`; } else chip.hidden = true;
 
     const banner = $('#lock-banner');
     banner.hidden = !w;
     if (!w) return;
-    banner.classList.toggle('locked', w.locked && w.status !== 'final');
+    banner.classList.toggle('locked', w.locked && w.status !== 'final' && w.status !== 'upcoming');
+    banner.classList.toggle('upcoming', w.status === 'upcoming' || !!w.upcoming);
     banner.classList.toggle('final', w.status === 'final');
-    $('#lock-kicker').textContent = w.status === 'final' ? 'Final' : w.locked ? 'Locked' : 'Open';
+    $('#lock-kicker').textContent = w.status === 'final' ? 'Final' : w.locked ? 'Locked' : (w.status === 'upcoming' || w.upcoming) ? 'Upcoming' : 'Open';
     const lock = new Date(w.lockAt);
     const lockText = `${fmtWeekday.format(lock)}, ${fmtDay.format(lock).replace(/^\w+,\s*/, '')} at ${fmtTime.format(lock)} CT`;
     const copy = $('#lock-copy');
     copy.textContent = '';
     if (w.status === 'final') copy.append(`Week ${w.weekNum} is final`);
     else if (w.locked) copy.append(`Picks locked ${lockText}`);
+    else if (w.status === 'upcoming' || w.upcoming) copy.append(opensCopy(w));
     else copy.append(`Picks lock ${lockText}`);
-    const sub = state.slate.myScore
-      ? `Your score: ${state.slate.myScore.total} pts${state.slate.myScore.rank ? ` · #${state.slate.myScore.rank} this week` : ''}`
-      : `${state.slate.meets.length} meets, one per D1 conference · 100 points up for grabs`;
+    const bonus = (state.config && state.config.points && state.config.points.perfectWeek)
+      || (w && w.perfectWeekBonus) || 10;
+    const mine = state.slate.myScore;
+    const sub = mine
+      ? `Your score: ${mine.total} pts${mine.perfect ? ` · perfect week +${mine.bonusPoints || bonus}` : ''}${mine.rank ? ` · #${mine.rank} this week` : ''}`
+      : `${state.slate.meets.length} meets · 1 point per correct pick · +${bonus} for a perfect week`;
     copy.append(el('span', { text: sub }));
     const uc = $('#user-chip');
     if (state.me) { uc.textContent = `Signed in as ${state.me.displayName}`; uc.classList.remove('signed-out'); uc.title = 'Sign out'; }
@@ -130,7 +141,7 @@
     box.textContent = '';
     if (!s || !s.week) {
       box.hidden = true;
-      $('#tens-card').hidden = true;
+      $('#save-card').hidden = true;
       empty.hidden = false;
       empty.textContent = '';
       empty.append(
@@ -142,13 +153,14 @@
     empty.hidden = true;
     box.hidden = false;
     const locked = s.week.locked;
+    const frozen = weekFrozen(s.week);
     let group = null;
     for (const m of s.meets) {
       const slotName = m.slotName || 'Meets';
       if (slotName !== (group && group.dataset.slot)) {
         group = el('section', { class: `conf-group${m.slot === 'wildcard' ? ' wildcard' : ''}`, 'data-slot': slotName },
           el('h3', { class: 'conf-head' }, el('span', { class: 'conf-name', text: slotName }),
-            el('span', { class: 'conf-pts', text: m.points ? `${m.points.winner} pts + ${m.points.bonus} bonus` : '' })));
+            el('span', { class: 'conf-pts', text: m.points ? `${m.points.winner} pt` : '' })));
         box.append(group);
       }
       const mine = state.draft.meets[m.meetId] || {};
@@ -156,32 +168,28 @@
       let badge;
       if (m.voided) badge = el('span', { class: 'badge void', text: 'VOID' });
       else if (m.final) badge = el('span', { class: 'badge final', text: 'FINAL' });
+      else if (frozen && !locked) badge = el('span', { class: 'badge upcoming', text: 'OPENS LATER' });
       else if (locked) badge = el('span', { class: 'badge locked', text: 'LOCKED' });
       else badge = el('span', { class: 'badge upcoming', text: 'UPCOMING' });
       const winners = m.final ? m.final.winners.map(t => t.toLowerCase()) : [];
       let verdict = null;
       if (m.final && mine.winner) {
-        const hit = winners.includes(String(mine.winner).toLowerCase());
-        verdict = el('span', { class: `pick-verdict ${hit ? 'hit' : 'miss'}`, text: hit ? `✓ +${m.points ? m.points.winner : 0}` : '✗ 0' });
+        const tied = winners.length > 1;
+        const hit = !tied && winners.includes(String(mine.winner).toLowerCase());
+        verdict = el('span', { class: `pick-verdict ${tied ? 'miss' : hit ? 'hit' : 'miss'}`, text: tied ? 'TIE · 0' : hit ? `✓ +${m.points ? m.points.winner : 1}` : '✗ 0' });
       }
       const teams = el('div', { class: `teams${m.teams.length === 2 ? ' dual' : ''}`, role: 'radiogroup', 'aria-label': `Pick the winner of ${m.title}` },
         m.teams.map(t => el('button', {
           type: 'button',
           class: `team-btn${mine.winner === t.name ? ' on' : ''}${winners.includes(t.name.toLowerCase()) ? ' won' : ''}`,
-          role: 'radio', 'aria-checked': mine.winner === t.name ? 'true' : 'false', disabled: locked,
-          onclick: () => { state.draft.meets[m.meetId] = { ...(state.draft.meets[m.meetId] || {}), winner: t.name }; state.draft.saved = false; storeDraft(); renderSlate(); renderSaveNote(); },
+          role: 'radio', 'aria-checked': mine.winner === t.name ? 'true' : 'false', disabled: frozen,
+          onclick: () => { pickWinner(m.meetId, t.name); },
         },
         el('span', { class: 'swatch', style: `background:${teamColor(t.name)}` }),
         el('span', { class: 'tname' }, t.name, t.home ? el('small', { text: 'home' }) : null),
         m.final && winners.includes(t.name.toLowerCase())
           ? el('span', { class: 'result', text: score3(m.final.score) })
           : el('span', { class: 'rank', text: t.rank ? `No. ${t.rank}` : '' }))));
-      const guessId = `guess-${m.meetId}`;
-      const input = el('input', {
-        id: guessId, type: 'number', inputmode: 'decimal', step: '0.025', min: '150', max: '200', placeholder: locked ? '—' : '197.500',
-        value: mine.scoreGuess === null || mine.scoreGuess === undefined ? '' : score3(mine.scoreGuess), disabled: locked,
-        oninput: e => { const v = e.target.value; state.draft.meets[m.meetId] = { ...(state.draft.meets[m.meetId] || {}), scoreGuess: v === '' ? null : Number(v) }; state.draft.saved = false; storeDraft(); renderSaveNote(); },
-      });
       group.append(el('article', { class: 'meet' },
         el('div', { class: 'meta' }, badge,
           start ? `${fmtWeekday.format(start)} · ${fmtTime.format(start)} CT` : (m.date || ''),
@@ -189,29 +197,44 @@
           m.tv ? el('span', { class: 'badge tv', text: m.tv }) : null, verdict),
         el('h3', { class: 'mtitle' }, el('a', { href: m.scoreboardUrl, title: 'Open on the live scoreboard' }, m.title),
           m.event ? el('small', { class: 'mevent', text: m.event }) : null),
-        teams,
-        el('div', { class: 'score-guess' },
-          el('label', { for: guessId, text: `Winning team score (+${m.points ? m.points.bonus : 0} if within ${state.config.scoreBonusWindow})` }),
-          input)));
+        teams));
     }
-    const tc = $('#tens-card');
-    tc.hidden = false;
-    $('#ten-value').textContent = String(state.draft.tenCountGuess ?? 2);
-    $('#first-ten').value = state.draft.firstTenGuess || '';
-    for (const b of tc.querySelectorAll('.step')) b.disabled = locked;
-    $('#first-ten').disabled = locked;
-    $('#save').disabled = locked;
-    $('#save').textContent = locked ? 'Picks are locked' : state.me ? 'Save my picks' : 'Sign in to save picks';
-    const tp = s.week.tenPoints || state.config.points.ten;
-    $('#ten-scale').textContent = `Exact = ${tp.exact} pts · off by 1 = ${tp.offBy1} · off by 2 = ${tp.offBy2}. In 2026 most weekends had 0–4 tens; conference championships and regionals hit 8.`
-      + (s.week.tenCount !== null && s.week.tenCount !== undefined ? ` Official count this weekend: ${s.week.tenCount}.` : '');
+    const sc = $('#save-card');
+    sc.hidden = false;
+    $('#save').disabled = frozen;
+    $('#save').textContent = frozen
+      ? (s.week.locked ? 'Picks are locked' : opensCopy(s.week))
+      : state.me ? 'Save my picks' : 'Sign in to save picks';
+    renderSigninBanner();
     renderSaveNote();
+  }
+
+  function pickWinner(meetId, name) {
+    state.draft.meets[meetId] = { winner: name };
+    state.draft.saved = false;
+    if (!state.me) state.promptSignin = true;
+    storeDraft();
+    renderSlate();
+    renderSaveNote();
+  }
+
+  function openSignin() {
+    $('#signin').hidden = false;
+    $('#signin-email').focus();
+  }
+
+  function renderSigninBanner() {
+    const b = $('#signin-banner');
+    const show = !state.me && !!state.promptSignin && !!(state.slate && state.slate.week && !weekFrozen(state.slate.week));
+    b.hidden = !show;
+    document.body.classList.toggle('has-signin-banner', show);
   }
 
   function renderSaveNote() {
     const s = state.slate;
     if (!s || !s.week) return;
     const n = $('#save-note');
+    if (weekFrozen(s.week) && !s.week.locked) { n.textContent = `${opensCopy(s.week)}. You can look at the slate now; picks stay closed until then.`; return; }
     if (s.week.locked) { n.textContent = s.picks ? 'Your picks are in. Scores update as meets go final.' : 'You did not enter this week.'; return; }
     const missing = s.meets.filter(m => !(state.draft.meets[m.meetId] || {}).winner).length;
     const base = `You can edit until lock. Max ${s.week.maxPoints} points this week.`;
@@ -225,7 +248,7 @@
     full.textContent = '';
     if (!lb || !lb.rows.length) {
       $('#lb-side-sub').textContent = 'No weeks scored yet';
-      full.append(el('tr', {}, el('td', { colspan: '5', class: 'muted', text: 'No weeks scored yet. Standings appear after the first slate locks.' })));
+      full.append(el('tr', {}, el('td', { colspan: '6', class: 'muted', text: 'No weeks scored yet. Standings appear after the first slate locks.' })));
       return;
     }
     $('#lb-side-sub').textContent = lb.afterWeek ? `After Week ${lb.afterWeek}` : 'Season';
@@ -241,9 +264,9 @@
     for (const r of all) {
       full.append(el('tr', { class: r.me ? 'me' : null },
         el('td', { class: 'num', text: r.rank }), el('td', { text: r.displayName }),
-        el('td', { class: 'num', text: r.weeksPlayed }), el('td', { class: 'num', text: r.weeksWon }), el('td', { class: 'num', text: r.total })));
+        el('td', { class: 'num', text: r.weeksPlayed }), el('td', { class: 'num', text: r.weeksWon }), el('td', { class: 'num', text: r.perfectWeeks || 0 }), el('td', { class: 'num', text: r.total })));
     }
-    $('#lb-sub').textContent = `${lb.players.toLocaleString()} player${lb.players === 1 ? '' : 's'}. Cumulative points across regular-season weeks. Ties: weeks won, exact 10.0 counts, then score bonuses.`;
+    $('#lb-sub').textContent = 'Cumulative points across regular-season weeks. Ties: weeks won, then a shared rank.';
   }
 
   function renderRules() {
@@ -254,25 +277,22 @@
     const short = $('#rules-short');
     short.textContent = '';
     [
-      ['A perfect week is ', `${p.weekTotal} points`, ', however many meets are on the slate.'],
-      ['Every meet is worth the same: ', 'winner pick + score bonus', ` (within ${c.scoreBonusWindow}), from ${p.meetPool} points split evenly.`],
-      ['Weekend 10.0 count: ', 'the rest (20 or more)', ', with half for off by 1 and a fifth for off by 2.'],
-      ['Weekly ties: ', 'closest 10.0 count', ', then the first-10.0 guess.'],
-      ['Season total is ', 'every regular-season week', '. A Regionals & Nationals bracket comes later.'],
+      ['Pick the ', 'winner of each meet', ' on the slate.'],
+      ['Each correct pick is worth ', `${p.perMeet} point`, '. Tied or voided meets score 0 and do not count.'],
+      ['Get every counted meet right and add ', `+${p.perfectWeek} for a perfect week`, '.'],
+      ['Weekly ties go to ', 'whoever submitted first', '.'],
+      ['Season total is ', 'every regular-season week', '. Season ties: weeks won, then a shared rank.'],
     ].forEach(([a, b, z]) => short.append(el('li', {}, a, el('strong', { text: b }), z)));
     const full = $('#rules-full');
     full.textContent = '';
     [
-      `Every weekend (Thursday–Sunday, Central time) the slate has one meet from each D1 conference (${(c.conferences || []).map(x => x.name).join(', ')}). The organizer approves every slate.`,
+      `Every weekend (Thursday–Sunday, Central time) the slate has one meet from each D1 conference (${(c.conferences || []).map(x => x.name).join(', ')}), plus every quad meet that weekend. The organizer approves every slate.`,
       'If a conference has no meet that weekend, its slot becomes a wildcard: the next-best ranked matchup not already on the slate. So the number of meets can change from week to week.',
-      `Pick the winner of each meet: the higher team score in a dual, the highest listed D1 team score in a tri or quad. Ties count for anyone who picked a tied team.`,
-      `Optional: guess the winning team's final score. Within ${c.scoreBonusWindow} (inclusive) earns that meet's score bonus.`,
-      `Guess the weekend's total of official 10.0s across ${c.tenScope === 'all' ? 'all D1 meets' : 'the slate meets'}: exact ${p.ten.exact}, off by one ${p.ten.offBy1}, off by two ${p.ten.offBy2}.`,
-      `Every week is worth exactly ${p.weekTotal} points, and every meet on the slate is worth the same. Each meet gets ${p.meetPool} ÷ (number of meets), rounded down: a third of that (rounded) is the score bonus and the rest is the winner pick. Every leftover point goes to the weekend 10.0 count, so it is worth ${p.ten.exact} or more; off by one earns half of it and off by two a fifth (rounded). Examples: 7 meets = 7 + 4 per meet and a 23-point 10.0 count (12 / 5); 9 meets = 5 + 3 per meet and 28 (14 / 6); 11 meets = 5 + 2 per meet and 23 (12 / 5).`,
+      `Pick the winner of each meet: the higher team score in a dual, the highest listed D1 team score in a tri or quad.`,
+      `Each correct unique winner is worth ${p.perMeet} point. A tied meet, a canceled meet, or one that never posts an official final scores 0 and does not count. Get every counted meet right in a week and add +${p.perfectWeek} for a perfect week. Skipping a counted meet is not perfect. If every meet is voided or tied, there is no bonus.`,
       `Picks lock once a week: Friday 5:00 PM CT, or ${c.lock.minutesBeforeFirstMeet} minutes before the first slate meet if that is earlier. Change your picks as often as you like before then.`,
-      'A canceled meet, or one that never posts an official final, is voided: no points either way.',
-      'Weekly ties: closest 10.0 count, then who named the first official 10.0 of the weekend (athlete and event), then whoever last saved earlier.',
-      'Season ties: weeks won, then exact 10.0 counts, then score bonuses.',
+      'Weekly ties: whoever first submitted their picks for that week earlier wins the tie.',
+      'Season standings add up every regular-season week. Season ties: weeks won, then a shared rank.',
       'Only official finals count. Exhibition scores are excluded, the same as on the live scoreboard.',
       'Your display name is public on the leaderboard. Your email never is.',
       c.game.prizeNote || "No prizes. Each week's top scorer gets a shoutout from @TheFiveGym.",
@@ -300,9 +320,11 @@
     state.me = slate.me;
     state.weekId = slate.week ? slate.week.id : null;
     state.draft = slate.week ? loadDraft(slate.week, slate.picks) : null;
+    if (state.me) state.promptSignin = false;
     renderHeader();
     renderSlate();
     renderLeaderboard(lb);
+    renderSigninBanner();
     const u = new URL(location.href);
     if (id) u.searchParams.set('week', id); else u.searchParams.delete('week');
     history.replaceState(null, '', u);
@@ -310,13 +332,11 @@
 
   async function save() {
     const s = state.slate;
-    if (!s || !s.week || s.week.locked) return;
-    if (!state.me) { $('#signin').hidden = false; $('#signin-email').focus(); msg('#signin-msg', 'Sign in and your picks will be saved right after.', ''); return; }
+    if (!s || !s.week || weekFrozen(s.week)) return;
+    if (!state.me) { state.promptSignin = true; renderSigninBanner(); openSignin(); msg('#signin-msg', 'Sign in and your picks will be saved right after.', ''); return; }
     const body = {
       weekId: s.week.id,
-      meets: s.meets.map(m => ({ meetId: m.meetId, winner: (state.draft.meets[m.meetId] || {}).winner || null, scoreGuess: (state.draft.meets[m.meetId] || {}).scoreGuess ?? null })),
-      tenCountGuess: Number(state.draft.tenCountGuess),
-      firstTenGuess: state.draft.firstTenGuess || null,
+      meets: s.meets.map(m => ({ meetId: m.meetId, winner: (state.draft.meets[m.meetId] || {}).winner || null })),
     };
     const btn = $('#save');
     btn.disabled = true;
@@ -332,7 +352,7 @@
       if (e.status === 401) { state.me = null; renderHeader(); $('#signin').hidden = false; }
       msg('#save-msg', e.message, 'err');
     } finally {
-      btn.disabled = s.week.locked;
+      btn.disabled = weekFrozen(s.week);
     }
   }
 
@@ -340,9 +360,10 @@
     ev.preventDefault();
     const email = $('#signin-email').value.trim();
     const displayName = $('#signin-name').value.trim() || undefined;
+    const newsletterOptIn = $('#signin-newsletter').checked === true;
     msg('#signin-msg', 'Sending…');
     try {
-      const r = await api('/api/auth/email/start', { method: 'POST', body: { email, displayName } });
+      const r = await api('/api/auth/email/start', { method: 'POST', body: { email, displayName, newsletterOptIn } });
       if (r.devLink) {
         msg('#signin-msg', '');
         $('#signin-msg').append('Local dev: ', el('a', { href: r.devLink, id: 'dev-magic-link', text: 'open your sign-in link' }));
@@ -357,6 +378,8 @@
       const r = await api('/api/auth/email/verify', { method: 'POST', body: { token } });
       session.set({ token: r.token, expiresAt: r.expiresAt });
       state.me = r.me;
+      state.promptSignin = false;
+      renderSigninBanner();
       return true;
     } catch (e) {
       $('#signin').hidden = false;
@@ -374,6 +397,8 @@
     await api('/api/auth/logout', { method: 'POST', body: {} }).catch(() => {});
     session.set(null);
     state.me = null;
+    state.promptSignin = false;
+    renderSigninBanner();
     await loadWeek(state.weekId);
   }
 
@@ -384,17 +409,10 @@
     $('#prev-week').addEventListener('click', () => state.slate && state.slate.prevWeek && loadWeek(state.slate.prevWeek));
     $('#next-week').addEventListener('click', () => state.slate && state.slate.nextWeek && loadWeek(state.slate.nextWeek));
     $('#this-week').addEventListener('click', () => loadWeek(null));
-    document.querySelectorAll('.step').forEach(b => b.addEventListener('click', () => {
-      const max = state.config.maxTenGuess;
-      state.draft.tenCountGuess = Math.max(0, Math.min(max, Number(state.draft.tenCountGuess || 0) + Number(b.dataset.step)));
-      state.draft.saved = false;
-      $('#ten-value').textContent = String(state.draft.tenCountGuess);
-      storeDraft(); renderSaveNote();
-    }));
-    $('#first-ten').addEventListener('input', e => { state.draft.firstTenGuess = e.target.value; state.draft.saved = false; storeDraft(); });
     $('#save').addEventListener('click', save);
     $('#signin-form').addEventListener('submit', startSignin);
-    $('#user-chip').addEventListener('click', () => { if (state.me) signOut(); else { $('#signin').hidden = false; $('#signin-email').focus(); } });
+    $('#user-chip').addEventListener('click', () => { if (state.me) signOut(); else openSignin(); });
+    $('#signin-banner-btn').addEventListener('click', openSignin);
   }
 
   async function init() {
@@ -412,7 +430,7 @@
       await loadWeek(state.weekId);
       // Picks made before signing in are kept on this device; save them now.
       const s = state.slate;
-      if (justSignedIn && s && s.week && !s.week.locked && !state.draft.saved
+      if (justSignedIn && s && s.week && !weekFrozen(s.week) && !state.draft.saved
           && s.meets.every(m => (state.draft.meets[m.meetId] || {}).winner)) await save();
       if (location.hash === '#leaderboard' || location.hash === '#rules') showTab(location.hash.slice(1));
     } catch (e) {
