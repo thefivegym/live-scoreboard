@@ -584,7 +584,7 @@ const PROGRAMS = [
   {
     "school": "Yale",
     "conference": "GEC",
-    "ticketUrl": "https://yalebulldogs.com/sports/2026/9/25/yale-student-tickets.aspx",
+    "ticketUrl": "https://yalebulldogs.com/sports/2024/1/19/yale-employee-benefits.aspx",
     "ticketKind": "Gymnastics tickets",
     "price": "Free admission",
     "campUrl": "https://www.bulldoggymnastics.com/",
@@ -594,9 +594,9 @@ const PROGRAMS = [
   {
     "school": "Illinois State",
     "conference": "MIC",
-    "ticketUrl": "https://goredbirds.evenue.net/events/GS",
+    "ticketUrl": "https://goredbirds.com/news/2022/12/22/redbird-gymnastics-announces-2023-home-promotional-schedule.aspx",
     "ticketKind": "Gymnastics tickets",
-    "price": "",
+    "price": "Free admission",
     "campUrl": "https://goredbirds.com/sports/womens-gymnastics",
     "campKind": "General page",
     "campDates": ""
