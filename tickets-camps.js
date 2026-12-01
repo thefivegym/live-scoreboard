@@ -564,7 +564,7 @@ const PROGRAMS = [
   {
     "school": "Penn",
     "conference": "GEC",
-    "ticketUrl": "https://pennathletics.com/news/2016/6/28/5772ef74e4b0028e72363b6d_131492840639653660.aspx#:~:text=free%20to%20the%20public-,Gymnastics",
+    "ticketUrl": "https://pennathletics.com/news/2016/6/28/5772ef74e4b0028e72363b6d_131492840639653660.aspx#:~:text=Sprint%20Football-,Gymnastics",
     "ticketKind": "Gymnastics tickets",
     "price": "Free admission",
     "campUrl": "https://www.penngymnasticscamp.com/About%20Us",
