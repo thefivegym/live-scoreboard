@@ -53,6 +53,20 @@ try { if (localStorage.getItem('tfts-scoring-banner-v1') === '1') document.docum
   </div>
 </header>
 
+<section class="newsletter-band" id="newsletter" aria-labelledby="newsletter-title">
+  <div class="wrap nl-inner">
+    <h2 id="newsletter-title" class="nl-title"><span class="nl-brand">The Five That Score Weekly</span><span class="nl-tag"> — get it every Monday</span></h2>
+    <form class="nl-form" id="nl-form" action="https://api.thefivethatscore.com/subscribe" method="post" novalidate>
+      <label for="nl-email" class="nl-sr">Email address</label>
+      <input id="nl-email" class="nl-email" type="email" name="email" placeholder="Your email" autocomplete="email" inputmode="email" required>
+      <div class="nl-hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <input type="hidden" name="source" value="scoreboard">
+      <button type="submit" class="nl-btn">Subscribe</button>
+    </form>
+    <p class="nl-msg" id="nl-msg" role="status" aria-live="polite"></p>
+  </div>
+</section>
+
 <nav class="datebar" aria-label="Choose date">
   <div class="wrap">
     <button id="prev" class="nav-btn" aria-label="Previous day">‹</button>
@@ -100,23 +114,6 @@ try { if (localStorage.getItem('tfts-scoring-banner-v1') === '1') document.docum
   <section id="scoring-guide" class="scoring-guide" hidden></section>
   <section id="meets" class="meets" aria-live="polite"></section>
 </main>
-
-<section class="newsletter-band" id="newsletter" aria-labelledby="newsletter-title">
-  <div class="wrap nl-inner">
-    <div class="nl-copy">
-      <h2 id="newsletter-title" class="nl-title"><span class="nl-brand">The Five That Score Weekly</span> <span class="nl-dash">—</span> get it every Monday</h2>
-      <p class="nl-sub">The week's five biggest scores, upsets and storylines in your inbox. Free, unsubscribe anytime.</p>
-    </div>
-    <form class="nl-form" id="nl-form" action="https://api.thefivethatscore.com/subscribe" method="post" novalidate>
-      <label for="nl-email" class="nl-sr">Email address</label>
-      <input id="nl-email" class="nl-email" type="email" name="email" placeholder="you@example.com" autocomplete="email" inputmode="email" required>
-      <div class="nl-hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-      <input type="hidden" name="source" value="scoreboard">
-      <button type="submit" class="nl-btn">Subscribe</button>
-    </form>
-    <p class="nl-msg" id="nl-msg" role="status" aria-live="polite"></p>
-  </div>
-</section>
 
 <footer class="site-footer">
   <div class="wrap">
