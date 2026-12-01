@@ -3201,6 +3201,8 @@
   let calYear = null;
   let calMonth = null; // 1–12
   let calFocus = null; // focused YYYY-MM-DD in the grid
+  let calPicked = null; // date whose meet list is shown in the popover
+  let calDetailToken = 0;
 
   function isCalendarOpen() {
     return !!(el.calPop && !el.calPop.hidden);
@@ -3211,15 +3213,14 @@
     if (el.dateBtn) el.dateBtn.setAttribute('aria-expanded', 'false');
     if (restoreFocus && el.dateBtn) el.dateBtn.focus();
   }
-  function meetDateCounts() {
-    const counts = new Map();
+  function eachUniqueMeet(fn) {
     const seen = new Set();
     const add = m => {
       if (!m || !isYmd(m.date)) return;
       const key = m.id != null ? `id:${m.id}` : (m.virtius ? `v:${m.virtius}` : `x:${m.date}|${(m.d1_teams || []).join(',')}|${m.start_utc || ''}|${m.desc || ''}`);
       if (seen.has(key)) return;
       seen.add(key);
-      counts.set(m.date, (counts.get(m.date) || 0) + 1);
+      fn(m);
     };
     Object.values(state.schedules).forEach(s => {
       if (s && Array.isArray(s.meets)) s.meets.forEach(add);
@@ -3227,7 +3228,80 @@
     if (state.main && Array.isArray(state.main.meets)) state.main.meets.forEach(add);
     if (state.currentSchedule && Array.isArray(state.currentSchedule.meets)) state.currentSchedule.meets.forEach(add);
     Object.values(state.adhoc).flat().forEach(add);
+  }
+  function meetDateCounts() {
+    const counts = new Map();
+    eachUniqueMeet(m => counts.set(m.date, (counts.get(m.date) || 0) + 1));
     return counts;
+  }
+  function meetsForDate(ymd) {
+    const list = [];
+    eachUniqueMeet(m => { if (m.date === ymd) list.push(m); });
+    return list.sort((a, b) => (a.start_utc || '').localeCompare(b.start_utc || '') || meetTitle(a).localeCompare(meetTitle(b)));
+  }
+  function calStatusKind(meet) {
+    const s = statusOf(meet);
+    if (s === 'LIVE') return 'live';
+    if (s === 'UPCOMING') return 'upcoming';
+    return 'final';
+  }
+  function calStatusLabel(meet) {
+    const kind = calStatusKind(meet);
+    return kind === 'live' ? 'Live' : kind === 'upcoming' ? 'Upcoming' : 'Final';
+  }
+  function calScoreLine(meet) {
+    const d = state.details[meetKey(meet)];
+    if (!d || d.error || !Array.isArray(d.teams)) return '';
+    const scored = d.teams.filter(t => t.score != null);
+    if (!scored.length) return '';
+    return scored.map(t => `${t.tricode || t.name} ${fmtScore(t.score)}`).join(' · ');
+  }
+  function calMeetHtml(meet) {
+    const key = meetKey(meet);
+    const kind = calStatusKind(meet);
+    const title = meetTitle(meet);
+    const time = formatMeetTime(meet.start_utc);
+    const scores = calScoreLine(meet);
+    const meta = scores
+      ? `<span class="cal-meet-time">${esc(time)}</span> · <span class="cal-meet-scores">${esc(scores)}</span>`
+      : `<span class="cal-meet-time">${esc(time)}</span>`;
+    return `<li>
+      <button type="button" class="cal-meet" role="option" data-cal-meet="${esc(key)}" data-cal-meet-date="${esc(meet.date)}" aria-label="${esc(`${title}, ${time}, ${calStatusLabel(meet)}${scores ? `, ${scores}` : ''}`)}">
+        <span class="cal-meet-title">${esc(title)}</span>
+        <span class="cal-meet-status is-${kind}">${esc(calStatusLabel(meet))}</span>
+        <span class="cal-meet-meta">${meta}</span>
+      </button>
+    </li>`;
+  }
+  function calDayPanelHtml(ymd) {
+    if (!isYmd(ymd)) return '';
+    const meets = meetsForDate(ymd);
+    const n = meets.length;
+    const heading = n
+      ? `${longDate(ymd)} · ${n} meet${n === 1 ? '' : 's'}`
+      : longDate(ymd);
+    const body = n
+      ? `<ul class="cal-meet-list" role="listbox" aria-label="Meets on ${esc(longDate(ymd))}">${meets.map(calMeetHtml).join('')}</ul>`
+      : `<p class="cal-day-empty">No D1 meets</p>`;
+    return `<div class="cal-day-panel" id="cal-day-panel">
+      <h3 class="cal-day-heading">${esc(heading)}</h3>
+      ${body}
+      <button type="button" class="cal-view-day" data-cal-view-day="${esc(ymd)}">View whole day <span aria-hidden="true">→</span></button>
+    </div>`;
+  }
+  async function loadCalDayDetails(ymd) {
+    const meets = meetsForDate(ymd);
+    if (!meets.length) return;
+    const token = ++calDetailToken;
+    await pool(meets, 4, loadDetail);
+    if (token !== calDetailToken || calPicked !== ymd || !isCalendarOpen()) return;
+    const list = el.calPop?.querySelector('.cal-meet-list');
+    const scroll = list ? list.scrollTop : 0;
+    const focusKey = document.activeElement?.getAttribute?.('data-cal-meet') || null;
+    renderCalendar();
+    const nextList = el.calPop?.querySelector('.cal-meet-list');
+    if (nextList) nextList.scrollTop = scroll;
+    if (focusKey) el.calPop?.querySelector(`[data-cal-meet="${focusKey}"]`)?.focus();
   }
   function calKind(ymd, today) {
     if (ymd === today && state.date === ymd && state.meets.some(m => statusOf(m) === 'LIVE')) return 'live';
@@ -3270,10 +3344,14 @@
       calFocus = inMonth[0] || `${prefix}-01`;
     }
     await ensureCalSchedules(calYear, calMonth);
+    const openCounts = meetDateCounts();
+    if (openCounts.get(calFocus) || calFocus === selected) calPicked = calFocus;
+    else calPicked = null;
     el.calPop.hidden = false;
     if (el.dateBtn) el.dateBtn.setAttribute('aria-expanded', 'true');
     renderCalendar();
     (el.calPop.querySelector(`[data-cal-day="${calFocus}"]`) || el.calPop.querySelector('[data-cal-day]'))?.focus();
+    if (calPicked) loadCalDayDetails(calPicked);
   }
   function toggleCalendar() {
     if (isCalendarOpen()) closeCalendar({ restoreFocus: true });
@@ -3290,9 +3368,11 @@
       const day = Math.min(Number((calFocus || '01').slice(8, 10)) || 1, new Date(Date.UTC(y, m, 0)).getUTCDate());
       calFocus = `${prefix}-${String(day).padStart(2, '0')}`;
     }
+    if (calPicked && !calPicked.startsWith(prefix)) calPicked = null;
     ensureCalSchedules(y, m).then(() => {
       renderCalendar();
       el.calPop?.querySelector(`[data-cal-day="${calFocus}"]`)?.focus();
+      if (calPicked) loadCalDayDetails(calPicked);
     });
   }
   function calDayHtml(ymd, { outside, counts, today, selected }) {
@@ -3300,7 +3380,7 @@
     const count = counts.get(ymd) || 0;
     const kind = count ? calKind(ymd, today) : '';
     const isToday = ymd === today;
-    const isSelected = ymd === selected;
+    const isSelected = ymd === (calPicked || selected);
     const isFocus = ymd === calFocus;
     const label = `${longDate(ymd)}${count ? `, ${count} meet${count === 1 ? '' : 's'}` : ', no scheduled meets'}`;
     const mark = count
@@ -3314,6 +3394,13 @@
       count ? `has-meets is-${kind}` : '',
     ].filter(Boolean).join(' ');
     return `<button type="button" class="${cls}" role="gridcell" data-cal-day="${esc(ymd)}" aria-label="${esc(label)}" aria-selected="${isSelected}" tabindex="${isFocus ? '0' : '-1'}">${n}${mark}</button>`;
+  }
+  function sizeCalPop() {
+    const wrap = el.calPop?.querySelector('.wrap');
+    const bar = document.querySelector('.datebar');
+    if (!wrap || !bar || !isCalendarOpen()) return;
+    const room = Math.floor(window.innerHeight - bar.getBoundingClientRect().bottom - 10);
+    wrap.style.maxHeight = `${Math.max(280, room)}px`;
   }
   function renderCalendar() {
     if (!el.calBody || !calYear || !calMonth) return;
@@ -3354,6 +3441,7 @@
         </div>
         ${weeks.join('')}
       </div>
+      ${calPicked ? calDayPanelHtml(calPicked) : ''}
       <div class="cal-foot">
         <button type="button" class="cal-today" data-cal-today>Today</button>
         ${hint}
@@ -3363,6 +3451,7 @@
           <li class="is-live">Live</li>
         </ul>
       </div>`;
+    sizeCalPop();
   }
   function moveCalFocus(ymd) {
     if (!isYmd(ymd)) return;
@@ -3382,8 +3471,37 @@
   }
   function pickCalDate(ymd) {
     if (!isYmd(ymd)) return;
+    const y = Number(ymd.slice(0, 4)), m = Number(ymd.slice(5, 7));
+    calPicked = ymd;
+    calFocus = ymd;
+    if (y !== calYear || m !== calMonth) {
+      calYear = y;
+      calMonth = m;
+      ensureCalSchedules(y, m).then(() => {
+        renderCalendar();
+        el.calPop?.querySelector(`[data-cal-day="${ymd}"]`)?.focus();
+        loadCalDayDetails(ymd);
+      });
+      return;
+    }
+    renderCalendar();
+    el.calPop?.querySelector(`[data-cal-day="${ymd}"]`)?.focus();
+    loadCalDayDetails(ymd);
+  }
+  function viewCalWholeDay(ymd) {
+    if (!isYmd(ymd)) return;
     closeCalendar({ restoreFocus: true });
     setDate(ymd);
+  }
+  function openCalMeet(ymd, key) {
+    if (!isYmd(ymd) || !key) return;
+    closeCalendar();
+    state.open.clear();
+    state.open.add(key);
+    flashMeet(key);
+    setDate(ymd, { keepOpen: true }).then(() => {
+      document.getElementById(`meet-${key}`)?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    });
   }
 
   // ---------- events ----------
@@ -3421,13 +3539,17 @@
     const monthBtn = e.target.closest('[data-cal-month]');
     if (monthBtn) { shiftCalMonth(Number(monthBtn.dataset.calMonth)); return; }
     const jump = e.target.closest('[data-cal-jump]');
-    if (jump) { moveCalFocus(jump.dataset.calJump); return; }
+    if (jump) { pickCalDate(jump.dataset.calJump); return; }
     if (e.target.closest('[data-cal-today]')) {
-      closeCalendar({ restoreFocus: true });
-      if (demo) { goHome(); return; }
-      setDate(todayChicago());
+      const today = todayChicago();
+      if (demo) { closeCalendar({ restoreFocus: true }); goHome(); return; }
+      pickCalDate(today);
       return;
     }
+    const viewDay = e.target.closest('[data-cal-view-day]');
+    if (viewDay) { viewCalWholeDay(viewDay.dataset.calViewDay); return; }
+    const meetBtn = e.target.closest('[data-cal-meet]');
+    if (meetBtn) { openCalMeet(meetBtn.dataset.calMeetDate, meetBtn.dataset.calMeet); return; }
     const day = e.target.closest('[data-cal-day]');
     if (day) pickCalDate(day.dataset.calDay);
   });
@@ -3435,6 +3557,23 @@
     if (e.key === 'Escape') {
       e.preventDefault();
       closeCalendar({ restoreFocus: true });
+      return;
+    }
+    const meetBtn = e.target.closest('[data-cal-meet]');
+    if (meetBtn) {
+      const buttons = [...(el.calPop?.querySelectorAll('[data-cal-meet]') || [])];
+      const i = buttons.indexOf(meetBtn);
+      let ni = i;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') ni = Math.min(i + 1, buttons.length - 1);
+      else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') ni = Math.max(i - 1, 0);
+      else if (e.key === 'Home') ni = 0;
+      else if (e.key === 'End') ni = buttons.length - 1;
+      else if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openCalMeet(meetBtn.dataset.calMeetDate, meetBtn.dataset.calMeet);
+        return;
+      } else return;
+      if (ni !== i && buttons[ni]) { e.preventDefault(); buttons[ni].focus(); }
       return;
     }
     const day = e.target.closest('[data-cal-day]');
@@ -3452,6 +3591,8 @@
     else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pickCalDate(ymd); return; }
     if (next) { e.preventDefault(); moveCalFocus(next); }
   });
+  window.addEventListener('resize', sizeCalPop);
+  window.addEventListener('scroll', sizeCalPop, { passive: true });
   document.addEventListener('pointerdown', e => {
     if (!isCalendarOpen()) return;
     if (e.target.closest('#calendar-pop, #date-btn')) return;
