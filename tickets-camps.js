@@ -444,9 +444,9 @@ const PROGRAMS = [
   {
     "school": "Eastern Michigan",
     "conference": "MAC",
-    "ticketUrl": "https://emueagles.com/sports/womens-gymnastics",
-    "ticketKind": "General page",
-    "price": "",
+    "ticketUrl": "https://emueagles.evenue.net/list/ATH#:~:text=Admission%20for%20all%20regular%20season%20events%20are%20free-,Gymnastics",
+    "ticketKind": "Gymnastics tickets",
+    "price": "Free admission",
     "campUrl": "https://emueagles.com/sports/womens-gymnastics",
     "campKind": "General page",
     "campDates": ""
