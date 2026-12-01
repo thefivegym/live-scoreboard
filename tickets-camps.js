@@ -484,9 +484,9 @@ const PROGRAMS = [
   {
     "school": "LIU",
     "conference": "EAGL",
-    "ticketUrl": "https://www.liuathletics.com/sports/womens-gymnastics",
-    "ticketKind": "General page",
-    "price": "",
+    "ticketUrl": "https://www.liuathletics.com/news/2026/1/30/womens-gymnastics-womens-gymnastics-to-host-george-washington-in-1st-home-meet-of-2026.aspx#:~:text=Single-meet%20tickets%20available%20for%20purchase",
+    "ticketKind": "Ticket info",
+    "price": "$10 adult; $5 children 12 and under",
     "campUrl": "https://www.liuathletics.com/sports/womens-gymnastics",
     "campKind": "No camp listed",
     "campDates": ""
@@ -534,8 +534,8 @@ const PROGRAMS = [
   {
     "school": "Sacramento State",
     "conference": "MPSF",
-    "ticketUrl": "https://hornetsports.com/sports/womens-gymnastics/tickets",
-    "ticketKind": "General page",
+    "ticketUrl": "https://hornettickets.evenue.net/events/GYM",
+    "ticketKind": "Gymnastics tickets",
     "price": "",
     "campUrl": "https://hornetsports.com/sports/womens-gymnastics",
     "campKind": "No camp listed",
@@ -544,8 +544,8 @@ const PROGRAMS = [
   {
     "school": "Brown",
     "conference": "GEC",
-    "ticketUrl": "https://brownbears.com/news/2026/11/23/womens-gymnastics-gymnastics-releases-2027-season-schedule",
-    "ticketKind": "General page",
+    "ticketUrl": "https://tickets.brown.edu/athletics/Online/default.asp#:~:text=Ice%20Hockey%2C%20Gymnastics",
+    "ticketKind": "Gymnastics tickets",
     "price": "$13 adult balcony; $10 adult lower level; $10 youth balcony; $7 youth lower level. Faculty, staff and students free with Brown ID. On sale Dec 14",
     "campUrl": "https://www.brittanyharrisgymnasticscamps.com/",
     "campKind": "Camp registration",
@@ -564,9 +564,9 @@ const PROGRAMS = [
   {
     "school": "Penn",
     "conference": "GEC",
-    "ticketUrl": "https://pennathletics.com/sports/womens-gymnastics",
-    "ticketKind": "General page",
-    "price": "",
+    "ticketUrl": "https://pennathletics.com/news/2016/6/28/5772ef74e4b0028e72363b6d_131492840639653660.aspx#:~:text=free%20to%20the%20public-,Gymnastics",
+    "ticketKind": "Gymnastics tickets",
+    "price": "Free admission",
     "campUrl": "https://pennathletics.com/sports/womens-gymnastics",
     "campKind": "No camp listed",
     "campDates": ""
