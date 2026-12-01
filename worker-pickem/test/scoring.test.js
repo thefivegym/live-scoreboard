@@ -12,12 +12,14 @@ test('meet winner uses only listed D1 teams and keeps ties', () => {
   assert.equal(meetWinners(['A', 'B'], []), null);
 });
 
-test('a correct unique winner is worth 1 point, for every slate size', () => {
+test('a correct unique winner is worth 1 point, plus 10 for a perfect week', () => {
   assert.equal(POINTS.perMeet, 1);
+  assert.equal(POINTS.perfectWeek, 10);
   for (let n = 1; n <= SLATE.maxSize; n++) {
-    assert.equal(MAX_WEEK_POINTS(n), n, `n=${n}`);
+    assert.equal(MAX_WEEK_POINTS(n), n + POINTS.perfectWeek, `n=${n}`);
   }
-  assert.equal(MAX_WEEK_POINTS(11, 2), 9);
+  assert.equal(MAX_WEEK_POINTS(11, 2), 19);
+  assert.equal(MAX_WEEK_POINTS(11, 11), 0);
   assert.equal(MAX_WEEK_POINTS(0), 0);
 });
 
@@ -40,6 +42,7 @@ test('scorePick: 1 point per unique winner; ties, voids and pending score 0', ()
   assert.equal(r.winner_points, 1);
   assert.equal(r.winner_hits, 1);
   assert.equal(r.bonus_points, 0);
+  assert.equal(r.bonus_hits, 0);
   assert.equal(r.ten_points, 0);
   assert.equal(r.total, 1);
 
@@ -53,12 +56,77 @@ test('scorePick: 1 point per unique winner; ties, voids and pending score 0', ()
   assert.equal(leftover.total, 1, 'old score / 10.0 fields must not affect grading');
 });
 
-test('a perfect 7-meet week scores 7', () => {
+test('a perfect 7-meet week scores 17 (7 + 10 bonus)', () => {
   const slate = Array.from({ length: 7 }, (_, i) => ({ meet_id: i + 1, winners: [`T${i}`] }));
   const pick = { meets: Object.fromEntries(slate.map((m, i) => [m.meet_id, { winner_team: `T${i}` }])) };
-  assert.equal(scorePick(pick, slate).total, 7);
+  const r = scorePick(pick, slate);
+  assert.equal(r.winner_points, 7);
+  assert.equal(r.bonus_points, 10);
+  assert.equal(r.bonus_hits, 1);
+  assert.equal(r.total, 17);
   const two = { meets: { 1: { winner_team: 'T0' }, 7: { winner_team: 'T6' } } };
-  assert.equal(scorePick(two, slate).total, 2);
+  const miss = scorePick(two, slate);
+  assert.equal(miss.total, 2);
+  assert.equal(miss.bonus_points, 0);
+});
+
+test('pending counted meets block the perfect-week bonus', () => {
+  const slate = [
+    { meet_id: 1, winners: ['A'] },
+    { meet_id: 2, winners: ['B'] },
+    { meet_id: 3, winners: null },
+  ];
+  const pick = { meets: { 1: { winner_team: 'A' }, 2: { winner_team: 'B' }, 3: { winner_team: 'C' } } };
+  const r = scorePick(pick, slate);
+  assert.equal(r.winner_points, 2);
+  assert.equal(r.bonus_points, 0);
+  assert.equal(r.total, 2);
+});
+
+test('skipping a counted meet is not a perfect week', () => {
+  const slate = [
+    { meet_id: 1, winners: ['A'] },
+    { meet_id: 2, winners: ['B'] },
+  ];
+  const r = scorePick({ meets: { 1: { winner_team: 'A' } } }, slate);
+  assert.equal(r.winner_hits, 1);
+  assert.equal(r.bonus_points, 0);
+  assert.equal(r.total, 1);
+});
+
+test('tied and voided meets are excluded; remaining perfect still gets +10', () => {
+  const slate = [
+    { meet_id: 1, winners: ['Oklahoma'] },
+    { meet_id: 2, winners: ['LSU', 'Florida'] },
+    { meet_id: 3, winners: ['Utah'], voided: 1 },
+    { meet_id: 4, winners: ['Alabama'] },
+  ];
+  const pick = {
+    meets: {
+      1: { winner_team: 'Oklahoma' },
+      2: { winner_team: 'Florida' },
+      3: { winner_team: 'Utah' },
+      4: { winner_team: 'Alabama' },
+    },
+  };
+  const r = scorePick(pick, slate);
+  assert.equal(r.winner_points, 2);
+  assert.equal(r.bonus_points, 10);
+  assert.equal(r.bonus_hits, 1);
+  assert.equal(r.total, 12);
+});
+
+test('if every meet is voided or tied, there is no bonus', () => {
+  const slate = [
+    { meet_id: 1, winners: ['A', 'B'] },
+    { meet_id: 2, winners: ['C'], voided: 1 },
+  ];
+  const pick = { meets: { 1: { winner_team: 'A' }, 2: { winner_team: 'C' } } };
+  const r = scorePick(pick, slate);
+  assert.equal(r.winner_points, 0);
+  assert.equal(r.bonus_points, 0);
+  assert.equal(r.total, 0);
+  assert.equal(MAX_WEEK_POINTS(2, 2), 0);
 });
 
 test('weekly tie-breaks: total, then earlier first submission', () => {

@@ -132,10 +132,11 @@ export async function slateView(env, data, week) {
 }
 
 export async function weekView(env, week, nowMs = Date.now()) {
-  const [players, size, voided, current] = await Promise.all([
+  const [players, size, excluded, current] = await Promise.all([
     env.DB.prepare('SELECT COUNT(*) AS n FROM picks WHERE week_id = ?').bind(week.id).first(),
     env.DB.prepare('SELECT COUNT(*) AS n FROM slate_meets WHERE week_id = ?').bind(week.id).first(),
-    env.DB.prepare('SELECT COUNT(*) AS n FROM slate_meets WHERE week_id = ? AND voided = 1').bind(week.id).first(),
+    env.DB.prepare(`SELECT COUNT(*) AS n FROM slate_meets WHERE week_id = ? AND (voided = 1
+        OR (winner_team IS NOT NULL AND json_array_length(winner_team) > 1))`).bind(week.id).first(),
     currentWeek(env, nowMs),
   ]);
   const ps = picksStatus(week, current, nowMs);
@@ -154,7 +155,8 @@ export async function weekView(env, week, nowMs = Date.now()) {
     notes: week.notes,
     players: players ? players.n : 0,
     slateSize: size ? size.n : 0,
-    maxPoints: MAX_WEEK_POINTS(size ? size.n : 0, voided ? voided.n : 0),
+    maxPoints: MAX_WEEK_POINTS(size ? size.n : 0, excluded ? excluded.n : 0),
+    perfectWeekBonus: POINTS.perfectWeek,
   };
 }
 
@@ -423,7 +425,7 @@ export async function seasonLeaderboard(env, season, userId, limit = 50) {
   const lastMap = new Map(last.results.map(r => [r.user_id, r.total]));
   const shape = r => ({
     rank: r.rank, displayName: r.display_name, total: r.total, weeksPlayed: r.weeks_played,
-    weeksWon: r.weeks_won,
+    weeksWon: r.weeks_won, perfectWeeks: r.bonus_hits,
     lastWeek: lastMap.has(r.user_id) ? lastMap.get(r.user_id) : null, me: r.user_id === userId,
   });
   const rows = results.map(shape);
@@ -447,7 +449,7 @@ export async function weekLeaderboard(env, weekIdValue, userId, limit = 50) {
     weekId: weekIdValue,
     rows: results.map(r => ({
       rank: r.rank, displayName: r.display_name, total: r.total, winnerPoints: r.winner_points,
-      me: r.user_id === userId,
+      bonusPoints: r.bonus_points, perfect: r.bonus_hits === 1, me: r.user_id === userId,
     })),
   };
 }
@@ -455,7 +457,7 @@ export async function weekLeaderboard(env, weekIdValue, userId, limit = 50) {
 export async function myWeekScore(env, weekIdValue, userId) {
   if (!userId) return null;
   const r = await env.DB.prepare('SELECT * FROM week_scores WHERE week_id = ? AND user_id = ?').bind(weekIdValue, userId).first();
-  return r ? { total: r.total, winnerPoints: r.winner_points, rank: r.rank } : null;
+  return r ? { total: r.total, winnerPoints: r.winner_points, bonusPoints: r.bonus_points, perfect: r.bonus_hits === 1, rank: r.rank } : null;
 }
 
 

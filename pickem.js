@@ -119,9 +119,12 @@
     else if (w.locked) copy.append(`Picks locked ${lockText}`);
     else if (w.status === 'upcoming' || w.upcoming) copy.append(opensCopy(w));
     else copy.append(`Picks lock ${lockText}`);
-    const sub = state.slate.myScore
-      ? `Your score: ${state.slate.myScore.total} pts${state.slate.myScore.rank ? ` · #${state.slate.myScore.rank} this week` : ''}`
-      : `${state.slate.meets.length} meets · 1 point per correct pick`;
+    const bonus = (state.config && state.config.points && state.config.points.perfectWeek)
+      || (w && w.perfectWeekBonus) || 10;
+    const mine = state.slate.myScore;
+    const sub = mine
+      ? `Your score: ${mine.total} pts${mine.perfect ? ` · perfect week +${mine.bonusPoints || bonus}` : ''}${mine.rank ? ` · #${mine.rank} this week` : ''}`
+      : `${state.slate.meets.length} meets · 1 point per correct pick · +${bonus} for a perfect week`;
     copy.append(el('span', { text: sub }));
     const uc = $('#user-chip');
     if (state.me) { uc.textContent = `Signed in as ${state.me.displayName}`; uc.classList.remove('signed-out'); uc.title = 'Sign out'; }
@@ -247,7 +250,7 @@
     full.textContent = '';
     if (!lb || !lb.rows.length) {
       $('#lb-side-sub').textContent = 'No weeks scored yet';
-      full.append(el('tr', {}, el('td', { colspan: '5', class: 'muted', text: 'No weeks scored yet. Standings appear after the first slate locks.' })));
+      full.append(el('tr', {}, el('td', { colspan: '6', class: 'muted', text: 'No weeks scored yet. Standings appear after the first slate locks.' })));
       return;
     }
     $('#lb-side-sub').textContent = lb.afterWeek ? `After Week ${lb.afterWeek}` : 'Season';
@@ -263,7 +266,7 @@
     for (const r of all) {
       full.append(el('tr', { class: r.me ? 'me' : null },
         el('td', { class: 'num', text: r.rank }), el('td', { text: r.displayName }),
-        el('td', { class: 'num', text: r.weeksPlayed }), el('td', { class: 'num', text: r.weeksWon }), el('td', { class: 'num', text: r.total })));
+        el('td', { class: 'num', text: r.weeksPlayed }), el('td', { class: 'num', text: r.weeksWon }), el('td', { class: 'num', text: r.perfectWeeks || 0 }), el('td', { class: 'num', text: r.total })));
     }
     $('#lb-sub').textContent = `${lb.players.toLocaleString()} player${lb.players === 1 ? '' : 's'}. Cumulative points across regular-season weeks. Ties: weeks won, then a shared rank.`;
   }
@@ -278,6 +281,7 @@
     [
       ['Pick the ', 'winner of each meet', ' on the slate.'],
       ['Each correct pick is worth ', `${p.perMeet} point`, '. Tied or voided meets score 0 and do not count.'],
+      ['Get every counted meet right and add ', `+${p.perfectWeek} for a perfect week`, '.'],
       ['Weekly ties go to ', 'whoever submitted first', '.'],
       ['Season total is ', 'every regular-season week', '. Season ties: weeks won, then a shared rank.'],
     ].forEach(([a, b, z]) => short.append(el('li', {}, a, el('strong', { text: b }), z)));
@@ -287,7 +291,7 @@
       `Every weekend (Thursday–Sunday, Central time) the slate has one meet from each D1 conference (${(c.conferences || []).map(x => x.name).join(', ')}), plus every quad meet that weekend. The organizer approves every slate.`,
       'If a conference has no meet that weekend, its slot becomes a wildcard: the next-best ranked matchup not already on the slate. So the number of meets can change from week to week.',
       `Pick the winner of each meet: the higher team score in a dual, the highest listed D1 team score in a tri or quad.`,
-      `Each correct unique winner is worth ${p.perMeet} point. A tied meet, a canceled meet, or one that never posts an official final scores 0 and does not count.`,
+      `Each correct unique winner is worth ${p.perMeet} point. A tied meet, a canceled meet, or one that never posts an official final scores 0 and does not count. Get every counted meet right in a week and add +${p.perfectWeek} for a perfect week. Skipping a counted meet is not perfect. If every meet is voided or tied, there is no bonus.`,
       `Picks lock once a week: Friday 5:00 PM CT, or ${c.lock.minutesBeforeFirstMeet} minutes before the first slate meet if that is earlier. Change your picks as often as you like before then.`,
       'Weekly ties: whoever first submitted their picks for that week earlier wins the tie.',
       'Season standings add up every regular-season week. Season ties: weeks won, then a shared rank.',

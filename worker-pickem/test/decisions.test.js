@@ -22,8 +22,9 @@ test('scoreboard entry: one full-width bar linking to pickem.html, CTA reads exa
   assert.equal((html.match(/href="pickem\.html"/g) || []).length, 1, 'single entry point (no header pill)');
 });
 
-test('each correct unique winner is worth 1 point', () => {
+test('each correct unique winner is worth 1 point, plus 10 for a perfect week', () => {
   assert.equal(POINTS.perMeet, 1);
+  assert.equal(POINTS.perfectWeek, 10);
   assert.equal('weekTotal' in POINTS, false);
   assert.equal('ten' in POINTS, false);
 });
