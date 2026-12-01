@@ -384,9 +384,9 @@ const PROGRAMS = [
   {
     "school": "Northern Illinois",
     "conference": "Mountain West",
-    "ticketUrl": "https://niuhuskies.com/sports/womens-gymnastics",
-    "ticketKind": "General page",
-    "price": "",
+    "ticketUrl": "https://niuhuskies.evenue.net/#:~:text=NIU%20does%20not%20charge%20for%20entry-,Women's%20Gymnastics",
+    "ticketKind": "Gymnastics tickets",
+    "price": "Free admission",
     "campUrl": "https://niuhuskies.com/sports/womens-gymnastics",
     "campKind": "General page",
     "campDates": ""
