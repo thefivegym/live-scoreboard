@@ -14,8 +14,12 @@ test("game is named The Pick'em Challenge", () => {
   assert.doesNotMatch(repo('pickem.html') + repo('pickem.js'), /Weekend Pick'em/);
 });
 
-test('scoreboard button text stays exactly "Play the Pick\'em Challenge"', () => {
-  assert.match(repo('index.html'), /href="pickem\.html"[^>]*>(?:\s|<[^>]+>)*Play the Pick'em Challenge(?:\s|<[^>]+>)*<\/a>/);
+test('scoreboard entry: one full-width bar linking to pickem.html, CTA reads exactly "Play the Pick\'em Challenge"', () => {
+  const html = repo('index.html');
+  const bar = html.match(/<a id="pickem-entry"[^>]*href="pickem\.html"[^>]*>([\s\S]*?)<\/a>/);
+  assert.ok(bar, 'pickem-entry bar links to pickem.html');
+  assert.match(bar[1], /<span class="pickem-cta">Play the Pick'em Challenge <span aria-hidden="true">→<\/span><\/span>/);
+  assert.equal((html.match(/href="pickem\.html"/g) || []).length, 1, 'single entry point (no header pill)');
 });
 
 test('every week is worth exactly 100: equal meets from 80, leftovers to a 20+ point 10.0 count', () => {
