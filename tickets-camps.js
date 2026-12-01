@@ -741,7 +741,7 @@ function cardHtml(program) {
   if (!program.confirmed) {
     return head +
       '<div class="tc-card-meta"></div>' +
-      '<button type="button" class="tc-go is-disabled" disabled aria-disabled="true">Coming soon<span class="tc-sr"> for ' + esc(program.school) + '</span></button>' +
+      '<button type="button" class="tc-go is-disabled" disabled aria-disabled="true">Waiting on approval<span class="tc-sr"> for ' + esc(program.school) + '</span></button>' +
       '</article>';
   }
   const href = tickets ? program.ticketUrl : program.campUrl;
