@@ -584,9 +584,9 @@ const PROGRAMS = [
   {
     "school": "Yale",
     "conference": "GEC",
-    "ticketUrl": "https://yalebulldogs.com/sports/womens-gymnastics",
-    "ticketKind": "General page",
-    "price": "",
+    "ticketUrl": "https://yalebulldogs.com/sports/2026/9/25/yale-student-tickets.aspx#:~:text=All%20other%20sports%20are%20free%20to%20attend",
+    "ticketKind": "Gymnastics tickets",
+    "price": "Free admission",
     "campUrl": "https://www.bulldoggymnastics.com/",
     "campKind": "Camp registration",
     "campDates": ""
