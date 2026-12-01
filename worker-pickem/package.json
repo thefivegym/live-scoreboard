@@ -1,0 +1,16 @@
+{
+  "name": "live-scoreboard-pickem",
+  "private": true,
+  "type": "module",
+  "description": "Cloudflare Worker + D1 API for The Five That Score: The Pick'em Challenge",
+  "scripts": {
+    "dev": "wrangler dev --local --port 8787",
+    "db:migrate:local": "wrangler d1 migrations apply live-scoreboard-pickem --local",
+    "test": "node --test test/*.test.js",
+    "smoke": "node scripts/smoke.mjs",
+    "check": "wrangler deploy --dry-run --outdir .wrangler/dry-run"
+  },
+  "devDependencies": {
+    "wrangler": "^4.47.0"
+  }
+}

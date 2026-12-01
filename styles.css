@@ -800,6 +800,30 @@ body.poll-open { overflow: hidden; }
 .fav-pick-item.is-athlete .opt-con { margin-left: 0; }
 
 /* How Scoring Works */
+/* The Pick'em Challenge entry (pickem.html) in the header. */
+.pickem-nav {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--accent) 70%, transparent);
+  background: transparent;
+  color: var(--accent);
+  text-decoration: none;
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .02em;
+  line-height: 1;
+  white-space: nowrap;
+}
+.pickem-nav:hover, .pickem-nav:focus-visible {
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  color: var(--accent);
+  text-decoration: none;
+}
+.pickem-nav:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
 .scoring-entry {
   display: flex;
   align-items: stretch;

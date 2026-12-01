@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Pick'em Challenge — The Five That Score</title>
+<meta name="description" content="Pick the winner of one NCAA D1 women's gymnastics meet from every conference each weekend, guess the winning team scores and the weekend's perfect 10s. 100 points a week. Free, from The Five That Score.">
+<meta property="og:title" content="The Pick'em Challenge — The Five That Score">
+<meta property="og:description" content="One meet from every D1 conference, one weekend perfect-10 guess, 100 points a week. Free season-long pick'em.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://thefivegym.github.io/live-scoreboard/pickem.html">
+<meta property="og:image" content="https://thefivegym.github.io/live-scoreboard/og-image.png?v=2">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@TheFiveGym">
+<meta name="theme-color" content="#14112b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="stylesheet" href="pickem.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <div class="header-brand">
+      <a class="home-btn" href="./" title="Back to the live scoreboard">
+        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8.2 1.65a.75.75 0 0 0-.9.01L1.2 6.4A.75.75 0 0 0 1.7 7.7L2.5 7.1V13a1.25 1.25 0 0 0 1.25 1.25h2.5A.75.75 0 0 0 7 13.5V10.7c0-.2.16-.35.35-.35h1.3c.2 0 .35.15.35.35v2.8a.75.75 0 0 0 .75.75h2.5A1.25 1.25 0 0 0 13.5 13V7.1l.8.6a.75.75 0 1 0 .9-1.2L8.2 1.65Z"/></svg>
+        <span>Scoreboard</span>
+      </a>
+      <h1>
+        <a class="title-home" href="pickem.html">
+          <span class="brand">The Five That Score</span> <span class="dash">—</span> <span class="sub" data-game-name>The Pick'em Challenge</span>
+        </a>
+      </h1>
+    </div>
+    <div class="header-meta">
+      <a class="handle" href="https://www.instagram.com/TheFiveThatScore/" target="_blank" rel="noopener">@TheFiveThatScore</a>
+      <a class="handle" href="https://x.com/TheFiveGym" target="_blank" rel="noopener">@TheFiveGym</a>
+      <p class="visit-count" id="players-chip" hidden></p>
+    </div>
+  </div>
+</header>
+
+<nav class="weekbar" aria-label="Choose week">
+  <div class="wrap">
+    <button class="nav-btn" id="prev-week" aria-label="Previous week" disabled>‹</button>
+    <div class="week-label">
+      <strong id="week-title">The Pick'em Challenge</strong>
+      <span id="week-dates">Loading…</span>
+    </div>
+    <button class="nav-btn" id="next-week" aria-label="Next week" disabled>›</button>
+    <button class="today-btn" id="this-week">This week</button>
+  </div>
+</nav>
+
+<main class="wrap">
+  <div class="tabs" role="tablist">
+    <button class="tab on" role="tab" data-tab="picks" aria-selected="true">This week's picks</button>
+    <button class="tab" role="tab" data-tab="leaderboard" aria-selected="false">Leaderboard</button>
+    <button class="tab" role="tab" data-tab="rules" aria-selected="false">Rules</button>
+  </div>
+
+  <section id="signin" class="side-card signin-card" hidden aria-labelledby="signin-title">
+    <h2 id="signin-title">Sign in to save picks</h2>
+    <form id="signin-form" novalidate>
+      <label for="signin-email">Email (never shown publicly)</label>
+      <input id="signin-email" type="email" autocomplete="email" required placeholder="you@example.com">
+      <label for="signin-name">Public display name (new players)</label>
+      <input id="signin-name" type="text" autocomplete="nickname" maxlength="24" placeholder="@gymfan">
+      <button class="submit" type="submit">Email me a sign-in link</button>
+    </form>
+    <p class="msg" id="signin-msg" role="status"></p>
+    <p class="fine">We email a one-time link that works for 15 minutes. Your picks on this page are kept on this device until you sign in.</p>
+  </section>
+
+  <div id="tab-picks">
+    <div class="lock-banner" id="lock-banner" hidden>
+      <span class="lock-kicker" id="lock-kicker">Open</span>
+      <div class="lock-copy" id="lock-copy"></div>
+      <button type="button" class="user-chip signed-out" id="user-chip">Sign in</button>
+    </div>
+
+    <div class="layout">
+      <div>
+        <div id="slate-empty" class="empty-card" hidden></div>
+        <section class="card" id="slate" aria-label="This weekend's meets, one per conference"></section>
+
+        <section class="tens-card" id="tens-card" style="margin-top:14px" hidden>
+          <h2>Weekend perfect 10s</h2>
+          <p class="tens-lead">How many official 10.0s land across all D1 meets this weekend?</p>
+          <div class="tens-row">
+            <button class="step" type="button" data-step="-1" aria-label="One fewer">−</button>
+            <span class="ten-value" id="ten-value" aria-live="polite">2</span>
+            <button class="step" type="button" data-step="1" aria-label="One more">+</button>
+          </div>
+          <p class="ten-scale" id="ten-scale"></p>
+          <div class="tiebreak">
+            <label for="first-ten">Tie-break (optional): first official 10.0 of the weekend</label>
+            <input id="first-ten" type="text" maxlength="80" placeholder="Athlete — event, e.g. Jordan Chiles — floor">
+          </div>
+          <button class="submit" id="save" type="button">Save my picks</button>
+          <p class="msg" id="save-msg" role="status"></p>
+          <p class="save-note" id="save-note"></p>
+        </section>
+      </div>
+
+      <aside style="display:grid;gap:14px">
+        <section class="side-card" aria-labelledby="lb-side-title">
+          <h2 id="lb-side-title">Season leaderboard</h2>
+          <p class="tens-lead" id="lb-side-sub" style="margin:4px 0 0">No weeks scored yet</p>
+          <ol class="lb" id="lb-side"></ol>
+          <a href="#leaderboard" class="more" data-tab-link="leaderboard">Full standings →</a>
+        </section>
+        <section class="side-card" aria-labelledby="pts-title">
+          <h2 id="pts-title">How points work</h2>
+          <ul class="rules" id="rules-short"></ul>
+          <p class="rules" style="margin:0">Scores come from the same Virtius and Road to Nationals data as the live scoreboard. Official finals only — no exhibitions.</p>
+        </section>
+      </aside>
+    </div>
+  </div>
+
+  <div id="tab-leaderboard" hidden>
+    <section class="card panel">
+      <h2>Season standings</h2>
+      <p class="sub" id="lb-sub">Cumulative points across regular-season weeks. Ties: weeks won, exact 10.0 counts, then score bonuses.</p>
+      <table class="lb-table">
+        <thead><tr><th class="num">#</th><th>Player</th><th class="num">Weeks</th><th class="num">Won</th><th class="num">Pts</th></tr></thead>
+        <tbody id="lb-full"><tr><td colspan="5" class="muted">No weeks scored yet.</td></tr></tbody>
+      </table>
+    </section>
+  </div>
+
+  <div id="tab-rules" hidden>
+    <section class="card panel">
+      <h2>Rules</h2>
+      <ol class="rules-full" id="rules-full"></ol>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Live scores courtesy of <a href="https://virti.us" target="_blank" rel="noopener">Virtius</a>. Schedule and rankings courtesy of <a href="https://www.roadtonationals.com" target="_blank" rel="noopener">Road to Nationals</a>. Times are shown in America/Chicago (CT).</p>
+    <p>This is a free, ad-free fan project and is not affiliated with the NCAA, Virtius, Road to Nationals or any school. Your email is only used to sign you in and is never shown publicly.</p>
+    <p>Built by The Five That Score · <a href="https://www.instagram.com/TheFiveThatScore/" target="_blank" rel="noopener">Instagram</a> · <a href="https://x.com/TheFiveGym" target="_blank" rel="noopener">X</a> · <a href="./">Live scoreboard</a></p>
+  </div>
+</footer>
+<script src="pickem.js" defer></script>
+</body>
+</html>
