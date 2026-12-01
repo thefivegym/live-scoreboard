@@ -27,9 +27,9 @@ const PROGRAMS = [
     "ticketUrl": "https://auburntigers.com/tickets/gymnastics",
     "ticketKind": "Gymnastics tickets",
     "price": "",
-    "campUrl": "https://auburntigers.com/sports/gymnastics",
-    "campKind": "General page",
-    "campDates": ""
+    "campUrl": "https://jeffgrabacamps.com/",
+    "campKind": "Camp registration",
+    "campDates": "June 8–9 and June 11–12, 2026; June 18–20; July 9–11"
   },
   {
     "school": "Florida",
@@ -97,8 +97,8 @@ const PROGRAMS = [
     "ticketUrl": "https://fightingillini.com/sports/womens-gymnastics",
     "ticketKind": "General page",
     "price": "",
-    "campUrl": "https://joshnilsongymnasticscamp.totalcamps.com/shop/EVENT",
-    "campKind": "Camp registration",
+    "campUrl": "https://joshnilsongymnasticscamp.totalcamps.com/About%20Us",
+    "campKind": "Camp info",
     "campDates": ""
   },
   {
@@ -228,7 +228,7 @@ const PROGRAMS = [
     "ticketKind": "Gymnastics tickets",
     "price": "",
     "campUrl": "https://sundevils.com/sports/womens/gymnastics",
-    "campKind": "General page",
+    "campKind": "No camp listed",
     "campDates": ""
   },
   {
@@ -247,8 +247,8 @@ const PROGRAMS = [
     "ticketUrl": "https://denverpioneers.evenue.net/events/G",
     "ticketKind": "Season tickets",
     "price": "",
-    "campUrl": "https://denverpioneers.com/sports/womens-gymnastics",
-    "campKind": "General page",
+    "campUrl": "https://www.active.com/orgs/melissa-kutcher-gymnastics-camp-llc",
+    "campKind": "Camp info",
     "campDates": ""
   },
   {
@@ -268,7 +268,7 @@ const PROGRAMS = [
     "ticketKind": "Season tickets",
     "price": "$45 plus fees, general admission",
     "campUrl": "https://wvusports.com/sports/womens-gymnastics",
-    "campKind": "General page",
+    "campKind": "No camp listed",
     "campDates": ""
   },
   {
@@ -288,7 +288,7 @@ const PROGRAMS = [
     "ticketKind": "Season tickets",
     "price": "$150 reserved; $45 general admission",
     "campUrl": "https://clemsontigers.com/camps",
-    "campKind": "General page",
+    "campKind": "Camp info",
     "campDates": ""
   },
   {
@@ -338,7 +338,7 @@ const PROGRAMS = [
     "ticketKind": "Season tickets",
     "price": "",
     "campUrl": "https://broncosports.com/sports/womens-gymnastics",
-    "campKind": "General page",
+    "campKind": "No camp listed",
     "campDates": ""
   },
   {
@@ -347,8 +347,8 @@ const PROGRAMS = [
     "ticketUrl": "https://osubeavers.evenue.net/events/gymnastics-season-tickets",
     "ticketKind": "Season tickets",
     "price": "",
-    "campUrl": "https://osubeavers.com/sports/womens-gymnastics",
-    "campKind": "General page",
+    "campUrl": "https://osubeavers.com/sports/2023/8/15/oregon-state-gymnastics-camps",
+    "campKind": "Camp registration",
     "campDates": ""
   },
   {
@@ -367,8 +367,8 @@ const PROGRAMS = [
     "ticketUrl": "https://utahstateaggies.evenue.net/combo/G27/GS",
     "ticketKind": "Season tickets",
     "price": "",
-    "campUrl": "https://utahstateaggies.com/sports/womens-gymnastics",
-    "campKind": "General page",
+    "campUrl": "https://www.kristinwhitegymnasticscamps.com",
+    "campKind": "Camp registration",
     "campDates": ""
   },
   {
@@ -387,8 +387,8 @@ const PROGRAMS = [
     "ticketUrl": "https://niuhuskies.evenue.net/#:~:text=NIU%20does%20not%20charge%20for%20entry-,Women's%20Gymnastics",
     "ticketKind": "Gymnastics tickets",
     "price": "Free admission",
-    "campUrl": "https://niuhuskies.com/sports/womens-gymnastics",
-    "campKind": "General page",
+    "campUrl": "https://niugymnasticcamps.totalcamps.com/",
+    "campKind": "Camp registration",
     "campDates": ""
   },
   {
@@ -398,7 +398,7 @@ const PROGRAMS = [
     "ticketKind": "General page",
     "price": "",
     "campUrl": "https://sjsuspartans.com/sports/womens-gymnastics",
-    "campKind": "General page",
+    "campKind": "No camp listed",
     "campDates": ""
   },
   {
@@ -407,8 +407,8 @@ const PROGRAMS = [
     "ticketUrl": "https://ucdavisaggies.evenue.net/events/GYM",
     "ticketKind": "Gymnastics tickets",
     "price": "",
-    "campUrl": "https://ucdavisaggies.com/sports/womens-gymnastics",
-    "campKind": "General page",
+    "campUrl": "http://www.totalcamps.com/UCDAVISGYMNASTICSCAMPS",
+    "campKind": "Camp registration",
     "campDates": ""
   },
   {
@@ -438,7 +438,7 @@ const PROGRAMS = [
     "ticketKind": "Gymnastics tickets",
     "price": "",
     "campUrl": "https://cmuchippewas.com/sports/womens-gymnastics",
-    "campKind": "General page",
+    "campKind": "No camp listed",
     "campDates": ""
   },
   {
@@ -447,8 +447,8 @@ const PROGRAMS = [
     "ticketUrl": "https://emueagles.evenue.net/list/ATH#:~:text=Admission%20for%20all%20regular%20season%20events%20are%20free-,Gymnastics",
     "ticketKind": "Gymnastics tickets",
     "price": "Free admission",
-    "campUrl": "https://emueagles.com/sports/womens-gymnastics",
-    "campKind": "General page",
+    "campUrl": "https://emugymnasticscamps.totalcamps.com/",
+    "campKind": "Camp registration",
     "campDates": ""
   },
   {
@@ -457,8 +457,8 @@ const PROGRAMS = [
     "ticketUrl": "https://kentstatesports.com/sports/womens-gymnastics",
     "ticketKind": "General page",
     "price": "",
-    "campUrl": "https://kentstatesports.com/sports/womens-gymnastics",
-    "campKind": "General page",
+    "campUrl": "https://kentstategymnasticcamps.totalcamps.com/About%20Us",
+    "campKind": "Camp info",
     "campDates": ""
   },
   {
@@ -478,7 +478,7 @@ const PROGRAMS = [
     "ticketKind": "Season tickets",
     "price": "",
     "campUrl": "https://gwsports.com/sports/womens-gymnastics",
-    "campKind": "General page",
+    "campKind": "No camp listed",
     "campDates": ""
   },
   {
@@ -488,7 +488,7 @@ const PROGRAMS = [
     "ticketKind": "General page",
     "price": "",
     "campUrl": "https://www.liuathletics.com/sports/womens-gymnastics",
-    "campKind": "General page",
+    "campKind": "No camp listed",
     "campDates": ""
   },
   {
@@ -497,8 +497,8 @@ const PROGRAMS = [
     "ticketUrl": "https://usnh.evenue.net/events/NGYS",
     "ticketKind": "Gymnastics tickets",
     "price": "",
-    "campUrl": "https://unhwildcats.com/sports/womens-gymnastics",
-    "campKind": "General page",
+    "campUrl": "https://unhwildcats.com/sports/2018/1/25/unh-gymnastics-camps",
+    "campKind": "Camp registration",
     "campDates": ""
   },
   {
@@ -508,7 +508,7 @@ const PROGRAMS = [
     "ticketKind": "General page",
     "price": "",
     "campUrl": "https://owlsports.com/sports/womens-gymnastics",
-    "campKind": "General page",
+    "campKind": "No camp listed",
     "campDates": ""
   },
   {
@@ -538,7 +538,7 @@ const PROGRAMS = [
     "ticketKind": "General page",
     "price": "",
     "campUrl": "https://hornetsports.com/sports/womens-gymnastics",
-    "campKind": "General page",
+    "campKind": "No camp listed",
     "campDates": ""
   },
   {
@@ -558,7 +558,7 @@ const PROGRAMS = [
     "ticketKind": "Gymnastics tickets",
     "price": "Free admission",
     "campUrl": "https://cornellbigred.com/sports/womens-gymnastics",
-    "campKind": "General page",
+    "campKind": "No camp listed",
     "campDates": ""
   },
   {
@@ -568,7 +568,7 @@ const PROGRAMS = [
     "ticketKind": "General page",
     "price": "",
     "campUrl": "https://pennathletics.com/sports/womens-gymnastics",
-    "campKind": "General page",
+    "campKind": "No camp listed",
     "campDates": ""
   },
   {
@@ -578,7 +578,7 @@ const PROGRAMS = [
     "ticketKind": "Gymnastics tickets",
     "price": "Free admission",
     "campUrl": "https://tribeathletics.com/sports/womens-gymnastics",
-    "campKind": "General page",
+    "campKind": "No camp listed",
     "campDates": ""
   },
   {
@@ -597,8 +597,8 @@ const PROGRAMS = [
     "ticketUrl": "https://goredbirds.evenue.net/#:~:text=Regular%20season%20admission%20is%20free-,Gymnastics",
     "ticketKind": "Gymnastics tickets",
     "price": "Free admission",
-    "campUrl": "https://goredbirds.com/sports/womens-gymnastics",
-    "campKind": "General page",
+    "campUrl": "https://goredbirds.com/sports/2014/4/28/GEN_camps.aspx",
+    "campKind": "Camp info",
     "campDates": ""
   },
   {
@@ -608,7 +608,7 @@ const PROGRAMS = [
     "ticketKind": "Ticket info",
     "price": "",
     "campUrl": "https://semoredhawks.com/sports/womens-gymnastics",
-    "campKind": "General page",
+    "campKind": "No camp listed",
     "campDates": ""
   }
 ];
@@ -678,8 +678,9 @@ function cardHtml(program) {
   const detail = tickets ? program.price : program.campDates;
   const free = tickets && /^free admission\b/i.test(program.price);
   const info = tickets && (kind === "General page" || kind === "Ticket info");
-  const action = free ? "Free admission" : (info ? kind : (tickets ? "Buy tickets" : "Camp sign-up"));
-  const general = info;
+  const campLabel = !tickets && (kind === "No camp listed" || kind === "Camp info");
+  const action = free ? "Free admission" : (info ? kind : (campLabel ? kind : (tickets ? "Buy tickets" : "Camp sign-up")));
+  const general = info || campLabel;
   return '<article class="tc-card">' +
     '<div class="tc-card-top"><h3>' + esc(program.school) + '</h3>' +
     '<span class="tc-conf">' + esc(program.conference) + '</span></div>' +
