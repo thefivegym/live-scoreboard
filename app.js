@@ -1967,23 +1967,14 @@
     return Date.now() >= GIVEAWAY_CLOSE_MS;
   }
   function formatGiveawayTally(data) {
-    if (!data || data.count == null || data.count === '') return '';
-    const n = Number(data.count);
-    if (!Number.isFinite(n) || n < 0) return '';
-    if (n === 0) return 'No qualifying guesses yet.';
-    const noun = n === 1 ? 'guess' : 'guesses';
-    const base = `${n} qualifying ${noun} so far`;
+    if (!data) return '';
     const min = Number(data.min);
     const max = Number(data.max);
-    const hasMin = Number.isFinite(min);
-    const hasMax = Number.isFinite(max);
-    if (hasMin && hasMax) {
-      if (n === 1 || min === max) return `${base}: ${min}.`;
-      return `${base}, ranging from ${min} to ${max}.`;
-    }
-    if (hasMin) return `${base}, from ${min}.`;
-    if (hasMax) return `${base}, up to ${max}.`;
-    return `${base}.`;
+    if (!Number.isFinite(min) || !Number.isFinite(max)) return '';
+    if (min === max) return `Guesses so far: ${min}`;
+    const lo = Math.min(min, max);
+    const hi = Math.max(min, max);
+    return `Guesses so far range from ${lo} to ${hi}`;
   }
   function igHandle(handle, href) {
     return `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(handle)}</a>`;
