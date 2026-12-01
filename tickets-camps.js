@@ -94,9 +94,9 @@ const PROGRAMS = [
   {
     "school": "Illinois",
     "conference": "Big Ten",
-    "ticketUrl": "https://fightingillini.com/sports/womens-gymnastics",
-    "ticketKind": "General page",
-    "price": "",
+    "ticketUrl": "https://fightingillini.com/sports/2022/4/12/tickets-home#:~:text=Men's%20%26%20Women's%20Gymnastics",
+    "ticketKind": "Gymnastics tickets",
+    "price": "Free admission",
     "campUrl": "https://joshnilsongymnasticscamp.totalcamps.com/About%20Us",
     "campKind": "Camp info",
     "campDates": ""
@@ -214,8 +214,8 @@ const PROGRAMS = [
   {
     "school": "Arizona",
     "conference": "Big 12",
-    "ticketUrl": "https://arizonawildcats.com/news/2026/11/3/gymnastics-releases-full-2027-competition-schedule",
-    "ticketKind": "Ticket info",
+    "ticketUrl": "https://arizonawildcats.evenue.net/list/GYMSG",
+    "ticketKind": "Gymnastics tickets",
     "price": "",
     "campUrl": "https://www.azgymcatcamp.com/",
     "campKind": "Camp registration",
@@ -394,8 +394,8 @@ const PROGRAMS = [
   {
     "school": "San Jose State",
     "conference": "Mountain West",
-    "ticketUrl": "https://sjsuspartans.com/sports/womens-gymnastics",
-    "ticketKind": "General page",
+    "ticketUrl": "https://sjsuspartans.com/news/2018/08/03/olympic-sport-ticket-information#:~:text=Gymnastics%20Team%20Schedule",
+    "ticketKind": "Ticket info",
     "price": "",
     "campUrl": "https://sjsuspartans.com/sports/womens-gymnastics",
     "campKind": "No camp listed",
@@ -424,7 +424,7 @@ const PROGRAMS = [
   {
     "school": "Bowling Green",
     "conference": "MAC",
-    "ticketUrl": "https://bgsufalcons.com/news/2026/11/6/bgsu-announces-2027-gymnastics-schedule",
+    "ticketUrl": "https://bgsufalcons.com/news/2026/11/6/bgsu-announces-2027-gymnastics-schedule#:~:text=Gymnastics%20tickets%20will%20go%20on%20sale",
     "ticketKind": "Ticket info",
     "price": "",
     "campUrl": "https://www.bgsugymnasticscamps.com/",
@@ -454,8 +454,8 @@ const PROGRAMS = [
   {
     "school": "Kent State",
     "conference": "MAC",
-    "ticketUrl": "https://kentstatesports.com/sports/womens-gymnastics",
-    "ticketKind": "General page",
+    "ticketUrl": "https://kentstatesports.com/sports/2024/12/30/gymnastics-ticket-central",
+    "ticketKind": "Ticket info",
     "price": "",
     "campUrl": "https://kentstategymnasticcamps.totalcamps.com/About%20Us",
     "campKind": "Camp info",
@@ -504,9 +504,9 @@ const PROGRAMS = [
   {
     "school": "Temple",
     "conference": "EAGL",
-    "ticketUrl": "https://owlsports.com/sports/womens-gymnastics",
-    "ticketKind": "General page",
-    "price": "",
+    "ticketUrl": "https://owlsports.com/sports/2017/1/30/additional-sports-tickets#:~:text=women's%20gymnastics%20team%20at%20McGonigle%20Hall",
+    "ticketKind": "Gymnastics tickets",
+    "price": "Free admission",
     "campUrl": "https://owlsports.com/sports/womens-gymnastics",
     "campKind": "No camp listed",
     "campDates": ""
