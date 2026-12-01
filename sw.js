@@ -1,7 +1,14 @@
 /* The Five That Score — minimal service worker.
    Network-first for same-origin HTML/JSON/API so live scores stay fresh.
-   Cross-origin requests (Virtius, Count API) are left to the browser. */
-const CACHE = 'tfts-scoreboard-v5';
+   Cross-origin requests (Virtius, Count API) are left to the browser.
+
+   Network requests use cache: 'no-cache' so they always revalidate with the
+   server (cheap 304s via ETag/Last-Modified). GitHub Pages sends
+   Cache-Control: max-age=600, and a plain fetch() here could otherwise be
+   answered from the browser's HTTP cache with a file up to 10 minutes old,
+   e.g. a new index.html with an old styles.css right after a deploy.
+   The offline fallback (Cache Storage) is unchanged. Bump CACHE on changes. */
+const CACHE = 'tfts-scoreboard-v6';
 
 self.addEventListener('install', event => {
   self.skipWaiting();
@@ -16,6 +23,15 @@ self.addEventListener('activate', event => {
   })());
 });
 
+function fresh(req) {
+  // A navigation Request can't be cloned with new options, so rebuild it from
+  // its URL; redirect: 'manual' hands any redirect back to the browser.
+  if (req.mode === 'navigate') {
+    return fetch(new Request(req.url, { cache: 'no-cache', credentials: 'include', redirect: 'manual' }));
+  }
+  return fetch(req, { cache: 'no-cache' });
+}
+
 self.addEventListener('fetch', event => {
   const req = event.request;
   if (req.method !== 'GET') return;
@@ -25,7 +41,7 @@ self.addEventListener('fetch', event => {
 
   event.respondWith((async () => {
     try {
-      const res = await fetch(req);
+      const res = await fresh(req);
       if (res && res.ok) {
         const cache = await caches.open(CACHE);
         cache.put(req, res.clone()).catch(() => {});
