@@ -232,6 +232,17 @@ body.tc-page .title-home {
 }
 .tc-go:hover, .tc-go:focus-visible { background: #ffe389; color: #14112b; }
 .tc-go:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+button.tc-go { border: 0; cursor: pointer; font: inherit; }
+.tc-go.is-disabled,
+.tc-go:disabled {
+  background: var(--bg);
+  color: var(--muted);
+  border: 1px solid var(--line);
+  cursor: not-allowed;
+  opacity: .72;
+}
+.tc-go.is-disabled:hover,
+.tc-go:disabled:hover { background: var(--bg); color: var(--muted); }
 
 .tc-empty {
   background: var(--card);
