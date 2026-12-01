@@ -1,5 +1,6 @@
 /* 2027 NCAA D1 women's gymnastics ticket and camp links.
-   Program records are copied as-is: school, conference, URLs, page kind, price, dates. */
+   Program records keep the researched URLs, kinds, prices, and dates.
+   Set confirmed to true on a school after that program confirms its links. */
 const PROGRAMS = [
   {
     "school": "Alabama",
@@ -9,7 +10,8 @@ const PROGRAMS = [
     "price": "$60 public; $50 group of 4+; $48 faculty/staff",
     "campUrl": "https://www.alabamagymnasticscamp.com/",
     "campKind": "Camp registration",
-    "campDates": "Jan 2, 2027 (winter performance clinic)"
+    "campDates": "Jan 2, 2027 (winter performance clinic)",
+    "confirmed": false
   },
   {
     "school": "Arkansas",
@@ -19,7 +21,8 @@ const PROGRAMS = [
     "price": "",
     "campUrl": "https://www.arkansasgymnasticscamp.com/",
     "campKind": "Camp registration",
-    "campDates": ""
+    "campDates": "",
+    "confirmed": false
   },
   {
     "school": "Auburn",
@@ -29,7 +32,8 @@ const PROGRAMS = [
     "price": "",
     "campUrl": "https://jeffgrabacamps.com/",
     "campKind": "Camp registration",
-    "campDates": "June 8–9 and June 11–12, 2026; June 18–20; July 9–11"
+    "campDates": "June 8–9 and June 11–12, 2026; June 18–20; July 9–11",
+    "confirmed": false
   },
   {
     "school": "Florida",
@@ -39,7 +43,8 @@ const PROGRAMS = [
     "price": "",
     "campUrl": "https://floridagators.com/sports/2025/12/2/gymnastics-camps",
     "campKind": "Camp registration",
-    "campDates": ""
+    "campDates": "",
+    "confirmed": false
   },
   {
     "school": "Georgia",
@@ -49,7 +54,8 @@ const PROGRAMS = [
     "price": "$50 plus $50 per-seat contribution (minimum)",
     "campUrl": "https://www.georgiagymnasticscamp.com/",
     "campKind": "Camp registration",
-    "campDates": "Dec 12\u201313, 2026 (holiday camp)"
+    "campDates": "Dec 12\u201313, 2026 (holiday camp)",
+    "confirmed": false
   },
   {
     "school": "Kentucky",
@@ -59,7 +65,8 @@ const PROGRAMS = [
     "price": "",
     "campUrl": "https://www.garrisongymnastics.com/",
     "campKind": "Camp registration",
-    "campDates": ""
+    "campDates": "",
+    "confirmed": false
   },
   {
     "school": "LSU",
@@ -69,7 +76,8 @@ const PROGRAMS = [
     "price": "",
     "campUrl": "https://www.lsugym.com/camps",
     "campKind": "Camp registration",
-    "campDates": "June 13\u201315, 18\u201320, 21\u201323, 25\u201327 and 28\u201330, 2027"
+    "campDates": "June 13\u201315, 18\u201320, 21\u201323, 25\u201327 and 28\u201330, 2027",
+    "confirmed": false
   },
   {
     "school": "Missouri",
@@ -79,7 +87,8 @@ const PROGRAMS = [
     "price": "",
     "campUrl": "https://www.ambushcamps.com/",
     "campKind": "Camp registration",
-    "campDates": "June 11\u201313, 19\u201320, July 9\u201311, July 31\u2013Aug 1, 2027"
+    "campDates": "June 11\u201313, 19\u201320, July 9\u201311, July 31\u2013Aug 1, 2027",
+    "confirmed": false
   },
   {
     "school": "Oklahoma",
@@ -89,7 +98,8 @@ const PROGRAMS = [
     "price": "",
     "campUrl": "https://www.championsgymcamp.com/",
     "campKind": "Camp registration",
-    "campDates": ""
+    "campDates": "",
+    "confirmed": false
   },
   {
     "school": "Illinois",
@@ -99,7 +109,8 @@ const PROGRAMS = [
     "price": "Free admission",
     "campUrl": "https://joshnilsongymnasticscamp.totalcamps.com/About%20Us",
     "campKind": "Camp info",
-    "campDates": ""
+    "campDates": "",
+    "confirmed": false
   },
   {
     "school": "Iowa",
@@ -109,7 +120,8 @@ const PROGRAMS = [
     "price": "",
     "campUrl": "https://www.iowagymnasticscamps.com/",
     "campKind": "Camp registration",
-    "campDates": "Dec 12, 2026 (Parents Night Out)"
+    "campDates": "Dec 12, 2026 (Parents Night Out)",
+    "confirmed": false
   },
   {
     "school": "Maryland",
@@ -119,7 +131,8 @@ const PROGRAMS = [
     "price": "Free admission",
     "campUrl": "https://www.marylandgymnasticscamps.com/",
     "campKind": "Camp registration",
-    "campDates": "Dec 31, 2026 (winter workout clinic)"
+    "campDates": "Dec 31, 2026 (winter workout clinic)",
+    "confirmed": false
   },
   {
     "school": "Michigan",
@@ -129,7 +142,8 @@ const PROGRAMS = [
     "price": "",
     "campUrl": "https://camps.mgoblue.com/womensgymnastics/michigan-gymnastics-camp.cfm",
     "campKind": "Camp registration",
-    "campDates": ""
+    "campDates": "",
+    "confirmed": false
   },
   {
     "school": "Michigan State",
@@ -139,7 +153,8 @@ const PROGRAMS = [
     "price": "",
     "campUrl": "https://www.gymnasticscampsmsu.com/",
     "campKind": "Camp registration",
-    "campDates": "Summer 2027 registration opens Feb 1"
+    "campDates": "Summer 2027 registration opens Feb 1",
+    "confirmed": false
   },
   {
     "school": "Minnesota",
@@ -149,7 +164,8 @@ const PROGRAMS = [
     "price": "",
     "campUrl": "https://www.minnesotagymnasticscamps.com/",
     "campKind": "Camp registration",
-    "campDates": ""
+    "campDates": "",
+    "confirmed": false
   },
   {
     "school": "Nebraska",
@@ -159,7 +175,8 @@ const PROGRAMS = [
     "price": "$45 adult general admission; $35 youth and seniors; $60 reserved",
     "campUrl": "https://www.nebraskagymnasticscamps.com/",
     "campKind": "Camp registration",
-    "campDates": ""
+    "campDates": "",
+    "confirmed": false
   },
   {
     "school": "Ohio State",
@@ -169,7 +186,8 @@ const PROGRAMS = [
     "price": "",
     "campUrl": "https://ohiostatebuckeyes.com/sports/2021/5/13/high-performance-camps",
     "campKind": "Camp registration",
-    "campDates": ""
+    "campDates": "",
+    "confirmed": false
   },
   {
     "school": "Penn State",
@@ -179,7 +197,8 @@ const PROGRAMS = [
     "price": "Free admission",
     "campUrl": "https://gopsusports.com/girls-gymnastics-camps",
     "campKind": "Camp registration",
-    "campDates": ""
+    "campDates": "",
+    "confirmed": false
   },
   {
     "school": "Rutgers",
@@ -189,7 +208,8 @@ const PROGRAMS = [
     "price": "",
     "campUrl": "https://scarletknights.com/sports/2026/8/21/scarlet-knights-gymnastics-camps",
     "campKind": "Camp registration",
-    "campDates": ""
+    "campDates": "",
+    "confirmed": false
   },
   {
     "school": "UCLA",
@@ -199,7 +219,8 @@ const PROGRAMS = [
     "price": "",
     "campUrl": "https://uclabruins.com/ucla-gymnastics-camp",
     "campKind": "Camp registration",
-    "campDates": "Jan 4\u2013Mar 13, 2027 (winter academy)"
+    "campDates": "Jan 4\u2013Mar 13, 2027 (winter academy)",
+    "confirmed": false
   },
   {
     "school": "Washington",
@@ -209,7 +230,8 @@ const PROGRAMS = [
     "price": "",
     "campUrl": "https://www.washingtongymnasticscamps.com/",
     "campKind": "Camp registration",
-    "campDates": ""
+    "campDates": "",
+    "confirmed": false
   },
   {
     "school": "Arizona",
@@ -219,7 +241,8 @@ const PROGRAMS = [
     "price": "",
     "campUrl": "https://www.azgymcatcamp.com/",
     "campKind": "Camp registration",
-    "campDates": ""
+    "campDates": "",
+    "confirmed": false
   },
   {
     "school": "Arizona State",
@@ -229,7 +252,8 @@ const PROGRAMS = [
     "price": "",
     "campUrl": "https://www.gymdevilcamp.com/",
     "campKind": "Camp registration",
-    "campDates": ""
+    "campDates": "",
+    "confirmed": false
   },
   {
     "school": "BYU",
@@ -239,7 +263,8 @@ const PROGRAMS = [
     "price": "",
     "campUrl": "https://www.byusportscamps.com/gymnastics",
     "campKind": "Camp registration",
-    "campDates": ""
+    "campDates": "",
+    "confirmed": false
   },
   {
     "school": "Denver",
@@ -249,7 +274,8 @@ const PROGRAMS = [
     "price": "",
     "campUrl": "https://www.active.com/orgs/melissa-kutcher-gymnastics-camp-llc",
     "campKind": "Camp info",
-    "campDates": ""
+    "campDates": "",
+    "confirmed": false
   },
   {
     "school": "Utah",
@@ -259,7 +285,8 @@ const PROGRAMS = [
     "price": "",
     "campUrl": "https://www.utahgymnasticscamps.com/",
     "campKind": "Camp registration",
-    "campDates": ""
+    "campDates": "",
+    "confirmed": false
   },
   {
     "school": "West Virginia",
@@ -269,7 +296,8 @@ const PROGRAMS = [
     "price": "$45 plus fees, general admission",
     "campUrl": "",
     "campKind": "No camps",
-    "campDates": ""
+    "campDates": "",
+    "confirmed": false
   },
   {
     "school": "California",
@@ -279,7 +307,8 @@ const PROGRAMS = [
     "price": "",
     "campUrl": "https://www.calsportscamps.com/gymnastics/camps/womens-gymnastics-high-performance-camp",
     "campKind": "Camp registration",
-    "campDates": ""
+    "campDates": "",
+    "confirmed": false
   },
   {
     "school": "Clemson",
@@ -289,7 +318,8 @@ const PROGRAMS = [
     "price": "$150 reserved; $45 general admission",
     "campUrl": "https://clemsontigers.com/camps",
     "campKind": "Camp info",
-    "campDates": ""
+    "campDates": "",
+    "confirmed": false
   },
   {
     "school": "North Carolina",
@@ -299,7 +329,8 @@ const PROGRAMS = [
     "price": "",
     "campUrl": "https://www.tarheelgymnasticscamps.com/",
     "campKind": "Camp registration",
-    "campDates": ""
+    "campDates": "",
+    "confirmed": false
   },
   {
     "school": "NC State",
@@ -309,7 +340,8 @@ const PROGRAMS = [
     "price": "",
     "campUrl": "https://www.wolfpackgymnasticscamp.com/",
     "campKind": "Camp registration",
-    "campDates": ""
+    "campDates": "",
+    "confirmed": false
   },
   {
     "school": "Pitt",
@@ -319,7 +351,8 @@ const PROGRAMS = [
     "price": "",
     "campUrl": "https://www.pittgymnasticscamp.com/",
     "campKind": "Camp registration",
-    "campDates": ""
+    "campDates": "",
+    "confirmed": false
   },
   {
     "school": "Stanford",
@@ -329,7 +362,8 @@ const PROGRAMS = [
     "price": "From $45",
     "campUrl": "https://stanfordwomensgymnasticscamps.totalcamps.com/",
     "campKind": "Camp registration",
-    "campDates": ""
+    "campDates": "",
+    "confirmed": false
   },
   {
     "school": "Boise State",
@@ -339,7 +373,8 @@ const PROGRAMS = [
     "price": "",
     "campUrl": "",
     "campKind": "No camps",
-    "campDates": ""
+    "campDates": "",
+    "confirmed": false
   },
   {
     "school": "Oregon State",
@@ -349,7 +384,8 @@ const PROGRAMS = [
     "price": "",
     "campUrl": "https://osubeavers.com/sports/2023/8/15/oregon-state-gymnastics-camps",
     "campKind": "Camp registration",
-    "campDates": ""
+    "campDates": "",
+    "confirmed": false
   },
   {
     "school": "Southern Utah",
@@ -359,7 +395,8 @@ const PROGRAMS = [
     "price": "",
     "campUrl": "https://www.scottybaumangymnasticscamp.com/register",
     "campKind": "Camp registration",
-    "campDates": ""
+    "campDates": "",
+    "confirmed": false
   },
   {
     "school": "Utah State",
@@ -369,7 +406,8 @@ const PROGRAMS = [
     "price": "",
     "campUrl": "https://www.kristinwhitegymnasticscamps.com",
     "campKind": "Camp registration",
-    "campDates": ""
+    "campDates": "",
+    "confirmed": false
   },
   {
     "school": "Air Force",
@@ -379,7 +417,8 @@ const PROGRAMS = [
     "price": "Free admission",
     "campUrl": "https://goairforcefalcons.com/sports/2018/6/21/camps-gymnastics-html",
     "campKind": "Camp registration",
-    "campDates": ""
+    "campDates": "",
+    "confirmed": false
   },
   {
     "school": "Northern Illinois",
@@ -389,7 +428,8 @@ const PROGRAMS = [
     "price": "Free admission",
     "campUrl": "https://niugymnasticcamps.totalcamps.com/",
     "campKind": "Camp registration",
-    "campDates": ""
+    "campDates": "",
+    "confirmed": false
   },
   {
     "school": "San Jose State",
@@ -399,7 +439,8 @@ const PROGRAMS = [
     "price": "",
     "campUrl": "https://www.ussportscamps.com/gymnastics/nike/spartan-gymnastics-camp-at-sjsu",
     "campKind": "Camp registration",
-    "campDates": "Dec. 13, 2026 (winter clinic)"
+    "campDates": "Dec. 13, 2026 (winter clinic)",
+    "confirmed": false
   },
   {
     "school": "UC Davis",
@@ -409,7 +450,8 @@ const PROGRAMS = [
     "price": "",
     "campUrl": "http://www.totalcamps.com/UCDAVISGYMNASTICSCAMPS",
     "campKind": "Camp registration",
-    "campDates": ""
+    "campDates": "",
+    "confirmed": false
   },
   {
     "school": "Ball State",
@@ -419,7 +461,8 @@ const PROGRAMS = [
     "price": "$32 adult; $16 youth",
     "campUrl": "https://ballstatewomensgymnasticscamps.totalcamps.com/shop/EVENT",
     "campKind": "Camp registration",
-    "campDates": ""
+    "campDates": "",
+    "confirmed": false
   },
   {
     "school": "Bowling Green",
@@ -429,7 +472,8 @@ const PROGRAMS = [
     "price": "",
     "campUrl": "https://www.bgsugymnasticscamps.com/",
     "campKind": "Camp registration",
-    "campDates": ""
+    "campDates": "",
+    "confirmed": false
   },
   {
     "school": "Central Michigan",
@@ -439,7 +483,8 @@ const PROGRAMS = [
     "price": "",
     "campUrl": "",
     "campKind": "No camps",
-    "campDates": ""
+    "campDates": "",
+    "confirmed": false
   },
   {
     "school": "Eastern Michigan",
@@ -449,7 +494,8 @@ const PROGRAMS = [
     "price": "Free admission",
     "campUrl": "https://emugymnasticscamps.totalcamps.com/",
     "campKind": "Camp registration",
-    "campDates": ""
+    "campDates": "",
+    "confirmed": false
   },
   {
     "school": "Kent State",
@@ -459,7 +505,8 @@ const PROGRAMS = [
     "price": "",
     "campUrl": "https://kentstategymnasticcamps.totalcamps.com/About%20Us",
     "campKind": "Camp info",
-    "campDates": ""
+    "campDates": "",
+    "confirmed": false
   },
   {
     "school": "Western Michigan",
@@ -469,7 +516,8 @@ const PROGRAMS = [
     "price": "",
     "campUrl": "https://www.wmugymnasticscamps.com/",
     "campKind": "Camp registration",
-    "campDates": ""
+    "campDates": "",
+    "confirmed": false
   },
   {
     "school": "George Washington",
@@ -479,7 +527,8 @@ const PROGRAMS = [
     "price": "",
     "campUrl": "",
     "campKind": "No camps",
-    "campDates": ""
+    "campDates": "",
+    "confirmed": false
   },
   {
     "school": "LIU",
@@ -489,7 +538,8 @@ const PROGRAMS = [
     "price": "$10 adult; $5 children 12 and under",
     "campUrl": "",
     "campKind": "No camps",
-    "campDates": ""
+    "campDates": "",
+    "confirmed": false
   },
   {
     "school": "New Hampshire",
@@ -499,7 +549,8 @@ const PROGRAMS = [
     "price": "",
     "campUrl": "https://unhwildcats.com/sports/2018/1/25/unh-gymnastics-camps",
     "campKind": "Camp registration",
-    "campDates": ""
+    "campDates": "",
+    "confirmed": false
   },
   {
     "school": "Temple",
@@ -509,7 +560,8 @@ const PROGRAMS = [
     "price": "Free admission",
     "campUrl": "https://www.ussportscamps.com/gymnastics/nike/nike-gymnastics-camp-temple-university",
     "campKind": "Camp registration",
-    "campDates": "June 25–26, July 23–24, and Aug. 14, 2027"
+    "campDates": "June 25–26, July 23–24, and Aug. 14, 2027",
+    "confirmed": false
   },
   {
     "school": "Towson",
@@ -519,7 +571,8 @@ const PROGRAMS = [
     "price": "",
     "campUrl": "https://www.towsongymnastics.com/",
     "campKind": "Camp registration",
-    "campDates": ""
+    "campDates": "",
+    "confirmed": false
   },
   {
     "school": "Alaska Anchorage",
@@ -529,7 +582,8 @@ const PROGRAMS = [
     "price": "",
     "campUrl": "https://gymnastics.uaacamps.com/",
     "campKind": "Camp registration",
-    "campDates": ""
+    "campDates": "",
+    "confirmed": false
   },
   {
     "school": "Sacramento State",
@@ -539,7 +593,8 @@ const PROGRAMS = [
     "price": "",
     "campUrl": "",
     "campKind": "No camps",
-    "campDates": ""
+    "campDates": "",
+    "confirmed": false
   },
   {
     "school": "Brown",
@@ -549,7 +604,8 @@ const PROGRAMS = [
     "price": "$13 adult balcony; $10 adult lower level; $10 youth balcony; $7 youth lower level. Faculty, staff and students free with Brown ID. On sale Dec 14",
     "campUrl": "https://www.brittanyharrisgymnasticscamps.com/",
     "campKind": "Camp registration",
-    "campDates": ""
+    "campDates": "",
+    "confirmed": false
   },
   {
     "school": "Cornell",
@@ -559,7 +615,8 @@ const PROGRAMS = [
     "price": "Free admission",
     "campUrl": "",
     "campKind": "No camps",
-    "campDates": ""
+    "campDates": "",
+    "confirmed": false
   },
   {
     "school": "Penn",
@@ -569,7 +626,8 @@ const PROGRAMS = [
     "price": "Free admission",
     "campUrl": "https://www.penngymnasticscamp.com/About%20Us",
     "campKind": "Camp registration",
-    "campDates": "Winter class Tuesdays, Jan. 5–Mar. 16, 2027"
+    "campDates": "Winter class Tuesdays, Jan. 5–Mar. 16, 2027",
+    "confirmed": false
   },
   {
     "school": "William & Mary",
@@ -579,7 +637,8 @@ const PROGRAMS = [
     "price": "Free admission",
     "campUrl": "",
     "campKind": "No camps",
-    "campDates": ""
+    "campDates": "",
+    "confirmed": false
   },
   {
     "school": "Yale",
@@ -589,7 +648,8 @@ const PROGRAMS = [
     "price": "Free admission",
     "campUrl": "https://www.bulldoggymnastics.com/",
     "campKind": "Camp registration",
-    "campDates": ""
+    "campDates": "",
+    "confirmed": false
   },
   {
     "school": "Illinois State",
@@ -599,7 +659,8 @@ const PROGRAMS = [
     "price": "Free admission",
     "campUrl": "https://goredbirds.com/sports/2014/4/28/GEN_camps.aspx",
     "campKind": "Camp info",
-    "campDates": ""
+    "campDates": "",
+    "confirmed": false
   },
   {
     "school": "SEMO",
@@ -609,7 +670,8 @@ const PROGRAMS = [
     "price": "",
     "campUrl": "https://info.abcsportscamps.com/semogymnastics",
     "campKind": "Camp info",
-    "campDates": ""
+    "campDates": "",
+    "confirmed": false
   }
 ];
 
@@ -673,6 +735,15 @@ function groups() {
 
 function cardHtml(program) {
   const tickets = state.tab === "tickets";
+  const head = '<article class="tc-card">' +
+    '<div class="tc-card-top"><h3>' + esc(program.school) + '</h3>' +
+    '<span class="tc-conf">' + esc(program.conference) + '</span></div>';
+  if (!program.confirmed) {
+    return head +
+      '<div class="tc-card-meta"></div>' +
+      '<button type="button" class="tc-go is-disabled" disabled aria-disabled="true">Coming soon<span class="tc-sr"> for ' + esc(program.school) + '</span></button>' +
+      '</article>';
+  }
   const href = tickets ? program.ticketUrl : program.campUrl;
   const kind = tickets ? program.ticketKind : program.campKind;
   const detail = tickets ? program.price : program.campDates;
@@ -686,9 +757,7 @@ function cardHtml(program) {
     ? '<button type="button" class="tc-go is-disabled" disabled aria-disabled="true">No camps<span class="tc-sr"> for ' + esc(program.school) + '</span></button>'
     : '<a class="tc-go" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + action +
       '<span class="tc-sr"> for ' + esc(program.school) + ' (opens in a new tab)</span></a>';
-  return '<article class="tc-card">' +
-    '<div class="tc-card-top"><h3>' + esc(program.school) + '</h3>' +
-    '<span class="tc-conf">' + esc(program.conference) + '</span></div>' +
+  return head +
     (detail ? '<p class="tc-detail">' + esc(detail) + '</p>' : '') +
     '<div class="tc-card-meta"><span class="tc-kind' + (general ? ' is-general' : '') + '">' + esc(kind) + '</span></div>' +
     control + '</article>';
@@ -740,8 +809,14 @@ function render(opts) {
   }
 
   const shown = visible().length;
+  const anyConfirmed = PROGRAMS.some((program) => program.confirmed);
+  const caution = anyConfirmed
+    ? " Prices and camp dates are listed only when the official page stated them. Confirm details on the school\u2019s site before you buy or register."
+    : "";
   document.getElementById("tc-note").textContent =
-    shown + " of " + PROGRAMS.length + " programs. Prices and camp dates are listed only when the official page stated them. Confirm details on the school\u2019s site before you buy or register. Iowa State discontinued women\u2019s gymnastics in 2026 and is not listed.";
+    "Links are added as each program confirms them. " +
+    shown + " of " + PROGRAMS.length + " programs." + caution +
+    " Iowa State discontinued women\u2019s gymnastics in 2026 and is not listed.";
   document.getElementById("tc-list").innerHTML = listHtml(grouped);
 
   if (scroll) document.getElementById("tc-scroll").scrollTop = 0;
