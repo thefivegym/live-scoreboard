@@ -840,6 +840,8 @@
     if (entry) entry.hidden = hideHome || !!state.team;
     const pickem = document.getElementById('pickem-entry');
     if (pickem) pickem.hidden = hideHome || !!state.team;
+    const camps = document.getElementById('camps-entry');
+    if (camps) camps.hidden = hideHome || !!state.team;
     const newsletter = document.getElementById('newsletter');
     if (newsletter) newsletter.hidden = hideHome || !!state.team;
     document.querySelectorAll('a[data-view="scoring"]').forEach(a => {
