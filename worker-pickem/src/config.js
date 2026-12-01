@@ -90,8 +90,13 @@ export const DEFAULTS = {
   DATA_BASE_URL: 'https://thefivegym.github.io/live-scoreboard/data',
   // Page the magic link opens.
   PICKEM_URL: 'https://thefivegym.github.io/live-scoreboard/pickem.html',
-  MAIL_PROVIDER: 'console',
-  MAIL_FROM: "The Five That Score Pick'em <pickem@example.com>",
+  // Cloudflare Email Service (send_email binding `EMAIL`). 'console' = log only.
+  MAIL_PROVIDER: 'cloudflare',
+  // Sender: Pick'em Challenge <picks@thefivethatscore.com>. The address must be on
+  // a domain onboarded to Cloudflare Email Sending, and must match the binding's
+  // allowed_sender_addresses in wrangler.jsonc.
+  MAIL_FROM_EMAIL: 'picks@thefivethatscore.com',
+  MAIL_FROM_NAME: "Pick'em Challenge",
 };
 
 export function envValue(env, key) {

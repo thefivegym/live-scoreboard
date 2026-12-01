@@ -22,16 +22,27 @@
   "triggers": {
     "crons": ["*/15 0-5,16-23 * 1-4 *", "45 12 * * *"]
   },
+  // Cloudflare Email Service binding for magic-link emails (env.EMAIL.send()).
+  // Requires thefivethatscore.com to be onboarded to Email Sending first (see README).
+  // The sender is locked to the configured address. Under `wrangler dev` this binding
+  // is simulated (logged + saved to a file, never sent) unless "remote": true is added.
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "allowed_sender_addresses": ["picks@thefivethatscore.com"]
+    }
+  ],
   "vars": {
     "DATA_BASE_URL": "https://thefivegym.github.io/live-scoreboard/data",
     "PICKEM_URL": "https://thefivegym.github.io/live-scoreboard/pickem.html",
-    // console (log only) until an email provider is set up; then "resend".
-    "MAIL_PROVIDER": "console",
-    "MAIL_FROM": "The Five That Score Pick'em <pickem@example.com>",
+    // "cloudflare" = Email Service via the EMAIL binding; "console" = log only.
+    "MAIL_PROVIDER": "cloudflare",
+    "MAIL_FROM_EMAIL": "picks@thefivethatscore.com",
+    "MAIL_FROM_NAME": "Pick'em Challenge",
     // Comma-separated organizer emails that can use /api/admin/* once signed in.
     "ADMIN_EMAILS": ""
   },
-  // Secrets (never in this file): ADMIN_TOKEN, RESEND_API_KEY.
+  // Secrets (never in this file): ADMIN_TOKEN.
   "observability": {
     "enabled": true,
     "traces": { "enabled": true }

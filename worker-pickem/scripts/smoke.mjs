@@ -25,6 +25,7 @@ const ok = (label, cond) => { assert.ok(cond, label); console.log(`  ✓ ${label
 async function signIn(email, displayName) {
   const s = await call('/api/auth/email/start', { method: 'POST', body: { email, displayName } });
   assert.equal(s.status, 200, JSON.stringify(s.json));
+  if (process.env.EXPECT_PROVIDER) assert.equal(s.json.provider, process.env.EXPECT_PROVIDER, 'mail provider');
   const token = new URL(s.json.devLink).searchParams.get('login');
   const v = await call('/api/auth/email/verify', { method: 'POST', body: { token } });
   assert.equal(v.status, 200, JSON.stringify(v.json));
@@ -54,7 +55,7 @@ const future = new Date(Date.now() + 3600e3).toISOString();
 const pub = await call('/api/admin/slate', { method: 'POST', admin: ADMIN, body: { date: '2026-01-16', season: 2026, weekId: WEEK, meetIds, lockAt: future } });
 ok('slate published', pub.status === 200 && pub.json.meets.length === 5 && !pub.json.week.locked);
 
-console.log('auth');
+console.log(`auth (mail provider: ${process.env.EXPECT_PROVIDER || 'any'})`);
 const a = await signIn('ace@example.com', 'StickIt');
 const b = await signIn('bea@example.com', 'BeamQueen');
 ok('display names kept', a.me.displayName === 'StickIt' && b.me.displayName === 'BeamQueen');
