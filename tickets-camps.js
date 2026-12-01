@@ -134,8 +134,8 @@ const PROGRAMS = [
   {
     "school": "Michigan State",
     "conference": "Big Ten",
-    "ticketUrl": "https://msuspartans.com/sports/womens-gymnastics",
-    "ticketKind": "General page",
+    "ticketUrl": "https://msuspartans.evenue.net/events/GYM",
+    "ticketKind": "Gymnastics tickets",
     "price": "",
     "campUrl": "https://www.gymnasticscampsmsu.com/",
     "campKind": "Camp registration",
@@ -154,7 +154,7 @@ const PROGRAMS = [
   {
     "school": "Nebraska",
     "conference": "Big Ten",
-    "ticketUrl": "https://huskers.evenue.net/list/GS",
+    "ticketUrl": "https://huskers.evenue.net/events/GYM",
     "ticketKind": "Season tickets",
     "price": "$45 adult general admission; $35 youth and seniors; $60 reserved",
     "campUrl": "https://www.nebraskagymnasticscamps.com/",
@@ -214,7 +214,7 @@ const PROGRAMS = [
   {
     "school": "Arizona",
     "conference": "Big 12",
-    "ticketUrl": "https://arizonawildcats.evenue.net/list/GYM",
+    "ticketUrl": "https://arizonawildcats.evenue.net/events/GYM",
     "ticketKind": "Gymnastics tickets",
     "price": "",
     "campUrl": "https://www.azgymcatcamp.com/",
@@ -354,11 +354,11 @@ const PROGRAMS = [
   {
     "school": "Southern Utah",
     "conference": "Pac-12",
-    "ticketUrl": "https://suutbirds.com/sports/womens-gymnastics/tickets",
-    "ticketKind": "Gymnastics tickets",
+    "ticketUrl": "https://www.tbirdtickets.com/event/2027-gymnastics-season-tickets-rf2z0o",
+    "ticketKind": "Season tickets",
     "price": "",
-    "campUrl": "https://suutbirds.com/sports/womens-gymnastics",
-    "campKind": "General page",
+    "campUrl": "https://www.scottybaumangymnasticscamp.com/register",
+    "campKind": "Camp registration",
     "campDates": ""
   },
   {
@@ -374,19 +374,19 @@ const PROGRAMS = [
   {
     "school": "Air Force",
     "conference": "Mountain West",
-    "ticketUrl": "https://goairforcefalcons.com/sports/womens-gymnastics",
-    "ticketKind": "General page",
-    "price": "",
-    "campUrl": "https://goairforcefalcons.com/sports/womens-gymnastics",
-    "campKind": "General page",
+    "ticketUrl": "https://goairforcefalcons.evenue.net/",
+    "ticketKind": "Gymnastics tickets",
+    "price": "Free admission",
+    "campUrl": "https://goairforcefalcons.com/sports/2018/6/21/camps-gymnastics-html",
+    "campKind": "Camp registration",
     "campDates": ""
   },
   {
     "school": "Northern Illinois",
     "conference": "Mountain West",
-    "ticketUrl": "https://niuhuskies.evenue.net/list/GS",
+    "ticketUrl": "https://niuhuskies.com/news/2025/10/30/womens-gymnastics-niu-gymnastics-2026-schedule-set.aspx",
     "ticketKind": "Gymnastics tickets",
-    "price": "",
+    "price": "Free admission",
     "campUrl": "https://niuhuskies.com/sports/womens-gymnastics",
     "campKind": "General page",
     "campDates": ""
@@ -394,8 +394,8 @@ const PROGRAMS = [
   {
     "school": "San Jose State",
     "conference": "Mountain West",
-    "ticketUrl": "https://sjsuspartans.com/sports/womens-gymnastics",
-    "ticketKind": "General page",
+    "ticketUrl": "https://sjsuspartans.evenue.net/events/SGGYM",
+    "ticketKind": "Gymnastics tickets",
     "price": "",
     "campUrl": "https://sjsuspartans.com/sports/womens-gymnastics",
     "campKind": "General page",
@@ -404,8 +404,8 @@ const PROGRAMS = [
   {
     "school": "UC Davis",
     "conference": "Mountain West",
-    "ticketUrl": "https://ucdavisaggies.com/sports/womens-gymnastics",
-    "ticketKind": "General page",
+    "ticketUrl": "https://ucdavisaggies.evenue.net/events/GYM",
+    "ticketKind": "Gymnastics tickets",
     "price": "",
     "campUrl": "https://ucdavisaggies.com/sports/womens-gymnastics",
     "campKind": "General page",
@@ -414,18 +414,18 @@ const PROGRAMS = [
   {
     "school": "Ball State",
     "conference": "MAC",
-    "ticketUrl": "https://am.ticketmaster.com/bsuathletics/buy/ism/MjZHWU0=",
+    "ticketUrl": "https://ballstatesports.com/sports/2023/12/8/gymnastics-tickets",
     "ticketKind": "Season tickets",
     "price": "$32 adult; $16 youth",
-    "campUrl": "https://ballstatesports.com/sports/womens-gymnastics",
-    "campKind": "General page",
+    "campUrl": "https://ballstatewomensgymnasticscamps.totalcamps.com/shop/EVENT",
+    "campKind": "Camp registration",
     "campDates": ""
   },
   {
     "school": "Bowling Green",
     "conference": "MAC",
-    "ticketUrl": "https://bgsufalcons.com/sports/womens-gymnastics",
-    "ticketKind": "General page",
+    "ticketUrl": "https://bgsufalcons.evenue.net/events/GYM",
+    "ticketKind": "Gymnastics tickets",
     "price": "",
     "campUrl": "https://www.bgsugymnasticscamps.com/",
     "campKind": "Camp registration",
@@ -444,9 +444,9 @@ const PROGRAMS = [
   {
     "school": "Eastern Michigan",
     "conference": "MAC",
-    "ticketUrl": "https://emueagles.com/sports/womens-gymnastics",
-    "ticketKind": "General page",
-    "price": "",
+    "ticketUrl": "https://emueagles.evenue.net/list/ATH",
+    "ticketKind": "Gymnastics tickets",
+    "price": "Free admission",
     "campUrl": "https://emueagles.com/sports/womens-gymnastics",
     "campKind": "General page",
     "campDates": ""
@@ -464,7 +464,7 @@ const PROGRAMS = [
   {
     "school": "Western Michigan",
     "conference": "MAC",
-    "ticketUrl": "https://wmubroncos.evenue.net/list/GS",
+    "ticketUrl": "https://wmubroncos.evenue.net/events/GYM",
     "ticketKind": "Gymnastics tickets",
     "price": "",
     "campUrl": "https://www.wmugymnasticscamps.com/",
@@ -504,7 +504,7 @@ const PROGRAMS = [
   {
     "school": "Temple",
     "conference": "EAGL",
-    "ticketUrl": "https://owlsports.com/sports/2017/1/30/additional-sports-tickets",
+    "ticketUrl": "https://www.temple.edu/athletics",
     "ticketKind": "Gymnastics tickets",
     "price": "Free admission",
     "campUrl": "https://owlsports.com/sports/womens-gymnastics",
@@ -564,7 +564,7 @@ const PROGRAMS = [
   {
     "school": "Penn",
     "conference": "GEC",
-    "ticketUrl": "https://pennathletics.evenue.net/list/GS",
+    "ticketUrl": "https://pennathletics.evenue.net/events/GS",
     "ticketKind": "Gymnastics tickets",
     "price": "",
     "campUrl": "https://pennathletics.com/sports/womens-gymnastics",
@@ -574,9 +574,9 @@ const PROGRAMS = [
   {
     "school": "William & Mary",
     "conference": "GEC",
-    "ticketUrl": "https://tribeathletics.evenue.net/list/GS",
+    "ticketUrl": "https://tribeathletics.com/sports/2015/10/10/TICKET_1010155343.aspx",
     "ticketKind": "Gymnastics tickets",
-    "price": "",
+    "price": "Free admission",
     "campUrl": "https://tribeathletics.com/sports/womens-gymnastics",
     "campKind": "General page",
     "campDates": ""
@@ -594,7 +594,7 @@ const PROGRAMS = [
   {
     "school": "Illinois State",
     "conference": "MIC",
-    "ticketUrl": "https://goredbirds.evenue.net/list/GS",
+    "ticketUrl": "https://goredbirds.evenue.net/events/GS",
     "ticketKind": "Gymnastics tickets",
     "price": "",
     "campUrl": "https://goredbirds.com/sports/womens-gymnastics",
@@ -604,7 +604,7 @@ const PROGRAMS = [
   {
     "school": "SEMO",
     "conference": "MIC",
-    "ticketUrl": "https://semo.evenue.net/list/GYM",
+    "ticketUrl": "https://semo.evenue.net/events/GYM",
     "ticketKind": "Gymnastics tickets",
     "price": "",
     "campUrl": "https://semoredhawks.com/sports/womens-gymnastics",
