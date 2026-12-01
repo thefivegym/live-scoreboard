@@ -770,6 +770,8 @@
     if (el.meets) el.meets.hidden = scoring;
     const entry = document.getElementById('scoring-entry');
     if (entry) entry.hidden = scoring || !!state.team || scoringBannerDismissed();
+    const pickem = document.getElementById('pickem-entry');
+    if (pickem) pickem.hidden = scoring || !!state.team;
     document.querySelectorAll('a[data-view="scoring"]').forEach(a => {
       a.setAttribute('aria-current', scoring ? 'page' : 'false');
     });
