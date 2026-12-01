@@ -841,7 +841,7 @@
     const pickem = document.getElementById('pickem-entry');
     if (pickem) pickem.hidden = hideHome || !!state.team;
     const newsletter = document.getElementById('newsletter');
-    if (newsletter) newsletter.hidden = meetView || dayView;
+    if (newsletter) newsletter.hidden = hideHome || !!state.team;
     document.querySelectorAll('a[data-view="scoring"]').forEach(a => {
       a.setAttribute('aria-current', scoring ? 'page' : 'false');
     });
@@ -876,8 +876,6 @@
     state.meet = null;
     if (el.meetPage) { el.meetPage.hidden = true; el.meetPage.innerHTML = ''; }
     document.body.classList.remove('view-meet');
-    const newsletter = document.getElementById('newsletter');
-    if (newsletter) newsletter.hidden = false;
     document.title = 'The Five That Score — Live D1 Scoreboard';
   }
   function closeDayView() {
@@ -885,8 +883,6 @@
     state.view = null;
     if (el.dayPage) { el.dayPage.hidden = true; el.dayPage.innerHTML = ''; }
     document.body.classList.remove('view-day');
-    const newsletter = document.getElementById('newsletter');
-    if (newsletter && state.view !== 'meet') newsletter.hidden = false;
   }
   function meetKeyMatches(m, key) {
     if (!m || !key) return false;

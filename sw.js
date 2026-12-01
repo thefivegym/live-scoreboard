@@ -8,7 +8,7 @@
    answered from the browser's HTTP cache with a file up to 10 minutes old,
    e.g. a new index.html with an old styles.css right after a deploy.
    The offline fallback (Cache Storage) is unchanged. Bump CACHE on changes. */
-const CACHE = 'tfts-scoreboard-v15';
+const CACHE = 'tfts-scoreboard-v16';
 
 self.addEventListener('install', event => {
   self.skipWaiting();
