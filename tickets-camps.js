@@ -227,8 +227,8 @@ const PROGRAMS = [
     "ticketUrl": "https://www.sundevils.com/tickets/gymnastics",
     "ticketKind": "Gymnastics tickets",
     "price": "",
-    "campUrl": "https://sundevils.com/sports/womens/gymnastics",
-    "campKind": "No camp listed",
+    "campUrl": "https://www.gymdevilcamp.com/",
+    "campKind": "Camp registration",
     "campDates": ""
   },
   {
@@ -267,8 +267,8 @@ const PROGRAMS = [
     "ticketUrl": "https://wvugame.evenue.net/events/GYST",
     "ticketKind": "Season tickets",
     "price": "$45 plus fees, general admission",
-    "campUrl": "https://wvusports.com/sports/womens-gymnastics",
-    "campKind": "No camp listed",
+    "campUrl": "",
+    "campKind": "No camps",
     "campDates": ""
   },
   {
@@ -337,8 +337,8 @@ const PROGRAMS = [
     "ticketUrl": "https://am.ticketmaster.com/boisestateathl/buy/quickbuy?id=80f6cea8-6c8f-4981-80ec-745c22e2c89f",
     "ticketKind": "Season tickets",
     "price": "",
-    "campUrl": "https://broncosports.com/sports/womens-gymnastics",
-    "campKind": "No camp listed",
+    "campUrl": "",
+    "campKind": "No camps",
     "campDates": ""
   },
   {
@@ -397,9 +397,9 @@ const PROGRAMS = [
     "ticketUrl": "https://sjsuspartans.com/news/2018/08/03/olympic-sport-ticket-information#:~:text=Gymnastics%20Team%20Schedule",
     "ticketKind": "Ticket info",
     "price": "",
-    "campUrl": "https://sjsuspartans.com/sports/womens-gymnastics",
-    "campKind": "No camp listed",
-    "campDates": ""
+    "campUrl": "https://www.ussportscamps.com/gymnastics/nike/spartan-gymnastics-camp-at-sjsu",
+    "campKind": "Camp registration",
+    "campDates": "Dec. 13, 2026 (winter clinic)"
   },
   {
     "school": "UC Davis",
@@ -437,8 +437,8 @@ const PROGRAMS = [
     "ticketUrl": "https://cmich.evenue.net/events/GYMSG",
     "ticketKind": "Gymnastics tickets",
     "price": "",
-    "campUrl": "https://cmuchippewas.com/sports/womens-gymnastics",
-    "campKind": "No camp listed",
+    "campUrl": "",
+    "campKind": "No camps",
     "campDates": ""
   },
   {
@@ -477,8 +477,8 @@ const PROGRAMS = [
     "ticketUrl": "https://am.ticketmaster.com/gwathletics/buy/quickbuy?id=49fcb3e9-99bf-442b-8b7a-985b4719c792",
     "ticketKind": "Season tickets",
     "price": "",
-    "campUrl": "https://gwsports.com/sports/womens-gymnastics",
-    "campKind": "No camp listed",
+    "campUrl": "",
+    "campKind": "No camps",
     "campDates": ""
   },
   {
@@ -487,8 +487,8 @@ const PROGRAMS = [
     "ticketUrl": "https://www.liuathletics.com/news/2026/1/30/womens-gymnastics-womens-gymnastics-to-host-george-washington-in-1st-home-meet-of-2026.aspx#:~:text=Single-meet%20tickets%20available%20for%20purchase",
     "ticketKind": "Ticket info",
     "price": "$10 adult; $5 children 12 and under",
-    "campUrl": "https://www.liuathletics.com/sports/womens-gymnastics",
-    "campKind": "No camp listed",
+    "campUrl": "",
+    "campKind": "No camps",
     "campDates": ""
   },
   {
@@ -507,9 +507,9 @@ const PROGRAMS = [
     "ticketUrl": "https://owlsports.com/sports/2017/1/30/additional-sports-tickets#:~:text=women's%20gymnastics%20team%20at%20McGonigle%20Hall",
     "ticketKind": "Gymnastics tickets",
     "price": "Free admission",
-    "campUrl": "https://owlsports.com/sports/womens-gymnastics",
-    "campKind": "No camp listed",
-    "campDates": ""
+    "campUrl": "https://www.ussportscamps.com/gymnastics/nike/nike-gymnastics-camp-temple-university",
+    "campKind": "Camp registration",
+    "campDates": "June 25–26, July 23–24, and Aug. 14, 2027"
   },
   {
     "school": "Towson",
@@ -537,8 +537,8 @@ const PROGRAMS = [
     "ticketUrl": "https://hornettickets.evenue.net/events/GYM",
     "ticketKind": "Gymnastics tickets",
     "price": "",
-    "campUrl": "https://hornetsports.com/sports/womens-gymnastics",
-    "campKind": "No camp listed",
+    "campUrl": "",
+    "campKind": "No camps",
     "campDates": ""
   },
   {
@@ -557,8 +557,8 @@ const PROGRAMS = [
     "ticketUrl": "https://cornellbigred.com/sports/2025/6/23/ticketing.aspx#:~:text=What%20Cornell%20Athletics%20sports%20offer%20free%20admission",
     "ticketKind": "Gymnastics tickets",
     "price": "Free admission",
-    "campUrl": "https://cornellbigred.com/sports/womens-gymnastics",
-    "campKind": "No camp listed",
+    "campUrl": "",
+    "campKind": "No camps",
     "campDates": ""
   },
   {
@@ -567,9 +567,9 @@ const PROGRAMS = [
     "ticketUrl": "https://pennathletics.com/news/2016/6/28/5772ef74e4b0028e72363b6d_131492840639653660.aspx#:~:text=free%20to%20the%20public-,Gymnastics",
     "ticketKind": "Gymnastics tickets",
     "price": "Free admission",
-    "campUrl": "https://pennathletics.com/sports/womens-gymnastics",
-    "campKind": "No camp listed",
-    "campDates": ""
+    "campUrl": "https://www.penngymnasticscamp.com/About%20Us",
+    "campKind": "Camp registration",
+    "campDates": "Winter class Tuesdays, Jan. 5–Mar. 16, 2027"
   },
   {
     "school": "William & Mary",
@@ -577,8 +577,8 @@ const PROGRAMS = [
     "ticketUrl": "https://tribeathletics.com/sports/2015/10/10/TICKET_1010155343.aspx#:~:text=golf%2C%20gymnastics%2C%20lacrosse",
     "ticketKind": "Gymnastics tickets",
     "price": "Free admission",
-    "campUrl": "https://tribeathletics.com/sports/womens-gymnastics",
-    "campKind": "No camp listed",
+    "campUrl": "",
+    "campKind": "No camps",
     "campDates": ""
   },
   {
@@ -607,8 +607,8 @@ const PROGRAMS = [
     "ticketUrl": "https://semoredhawks.com/news/2026/11/13/womens-gymnastics-gymnastics-releases-2027-schedule",
     "ticketKind": "Ticket info",
     "price": "",
-    "campUrl": "https://semoredhawks.com/sports/womens-gymnastics",
-    "campKind": "No camp listed",
+    "campUrl": "https://info.abcsportscamps.com/semogymnastics",
+    "campKind": "Camp info",
     "campDates": ""
   }
 ];
@@ -678,16 +678,20 @@ function cardHtml(program) {
   const detail = tickets ? program.price : program.campDates;
   const free = tickets && /^free admission\b/i.test(program.price);
   const info = tickets && (kind === "General page" || kind === "Ticket info");
-  const campLabel = !tickets && (kind === "No camp listed" || kind === "Camp info");
-  const action = free ? "Free admission" : (info ? kind : (campLabel ? kind : (tickets ? "Buy tickets" : "Camp sign-up")));
-  const general = info || campLabel;
+  const noCamps = !tickets && kind === "No camps";
+  const campLabel = !tickets && kind === "Camp info";
+  const action = free ? "Free admission" : (info ? kind : (noCamps ? "No camps" : (campLabel ? kind : (tickets ? "Buy tickets" : "Camp sign-up"))));
+  const general = info || campLabel || noCamps;
+  const control = noCamps
+    ? '<button type="button" class="tc-go is-disabled" disabled aria-disabled="true">No camps<span class="tc-sr"> for ' + esc(program.school) + '</span></button>'
+    : '<a class="tc-go" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + action +
+      '<span class="tc-sr"> for ' + esc(program.school) + ' (opens in a new tab)</span></a>';
   return '<article class="tc-card">' +
     '<div class="tc-card-top"><h3>' + esc(program.school) + '</h3>' +
     '<span class="tc-conf">' + esc(program.conference) + '</span></div>' +
     (detail ? '<p class="tc-detail">' + esc(detail) + '</p>' : '') +
     '<div class="tc-card-meta"><span class="tc-kind' + (general ? ' is-general' : '') + '">' + esc(kind) + '</span></div>' +
-    '<a class="tc-go" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + action +
-    '<span class="tc-sr"> for ' + esc(program.school) + ' (opens in a new tab)</span></a></article>';
+    control + '</article>';
 }
 
 function listHtml(grouped) {
