@@ -1,0 +1,34 @@
+/* The Five That Score Weekly: newsletter signup band.
+   Self-contained: posts to the newsletter Worker (double opt-in). Does not touch app.js or live scores. */
+(function () {
+  var form = document.getElementById('nl-form');
+  if (!form) return;
+  var msg = document.getElementById('nl-msg');
+  var btn = form.querySelector('.nl-btn');
+  var ENDPOINT = form.getAttribute('action') || 'https://api.thefivethatscore.com/subscribe';
+  function show(text, cls) { msg.textContent = text; msg.className = 'nl-msg' + (cls ? ' ' + cls : ''); }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var email = form.email.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { show('Please enter a valid email address.', 'err'); form.email.focus(); return; }
+    btn.disabled = true; show('Signing you up…');
+    fetch(ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: email, website: form.website.value, source: 'scoreboard' })
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, d: d }; });
+    }).then(function (res) {
+      if (res.ok && res.d.ok) {
+        form.reset();
+        show(/already subscribed/i.test(res.d.message || '') ? res.d.message : 'Check your inbox to confirm. 📬', 'ok');
+      } else if (res.d.error === 'sending_not_configured') {
+        show('Signups open soon. Check back shortly!', 'err');
+      } else {
+        show(res.d.message || 'Something went wrong. Please try again.', 'err');
+      }
+    }).catch(function () {
+      show('Network error. Please try again.', 'err');
+    }).then(function () { btn.disabled = false; });
+  });
+})();

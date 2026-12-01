@@ -101,6 +101,23 @@ try { if (localStorage.getItem('tfts-scoring-banner-v1') === '1') document.docum
   <section id="meets" class="meets" aria-live="polite"></section>
 </main>
 
+<section class="newsletter-band" id="newsletter" aria-labelledby="newsletter-title">
+  <div class="wrap nl-inner">
+    <div class="nl-copy">
+      <h2 id="newsletter-title" class="nl-title"><span class="nl-brand">The Five That Score Weekly</span> <span class="nl-dash">—</span> get it every Monday</h2>
+      <p class="nl-sub">The week's five biggest scores, upsets and storylines in your inbox. Free, unsubscribe anytime.</p>
+    </div>
+    <form class="nl-form" id="nl-form" action="https://api.thefivethatscore.com/subscribe" method="post" novalidate>
+      <label for="nl-email" class="nl-sr">Email address</label>
+      <input id="nl-email" class="nl-email" type="email" name="email" placeholder="you@example.com" autocomplete="email" inputmode="email" required>
+      <div class="nl-hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <input type="hidden" name="source" value="scoreboard">
+      <button type="submit" class="nl-btn">Subscribe</button>
+    </form>
+    <p class="nl-msg" id="nl-msg" role="status" aria-live="polite"></p>
+  </div>
+</section>
+
 <footer class="site-footer">
   <div class="wrap">
     <p>Live scores courtesy of <a href="https://virti.us" target="_blank" rel="noopener">Virtius</a>. Schedule, national rankings (NQS), final championship standings and backup results courtesy of <a href="https://www.roadtonationals.com" target="_blank" rel="noopener">Road to Nationals</a>. Preseason rankings from the <a href="https://usagym.org/college/national-rankings/" target="_blank" rel="noopener">WCGA / CGA coaches poll</a>. Start times are shown in your local timezone.</p>
@@ -128,5 +145,6 @@ try { if (localStorage.getItem('tfts-scoring-banner-v1') === '1') document.docum
   </div>
 </div>
 <script src="app.js" defer></script>
+<script src="newsletter.js" defer></script>
 </body>
 </html>
