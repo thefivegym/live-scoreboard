@@ -1,6 +1,7 @@
 // Email magic-link sign-in (MVP auth provider).
 import { AUTH, envValue } from '../config.js';
 import { magicLinkMessage, sendMail } from '../mail.js';
+import { queueSignupAlert } from '../signup-alert.js';
 import { applyNewsletterOptIn, wantNewsletterOptIn } from '../newsletter.js';
 import { HttpError, nowIso, randomToken, sha256Hex } from '../util.js';
 import { cleanDisplayName, createSession, uniqueDisplayName } from './index.js';
@@ -50,7 +51,7 @@ export async function start(env, request, body) {
 }
 
 // POST /api/auth/email/verify { token }
-export async function verify(env, request, body) {
+export async function verify(env, request, body, ctx) {
   const token = String(body.token || '');
   if (!/^[A-Za-z0-9_-]{20,200}$/.test(token)) throw new HttpError(400, 'bad_token', 'That sign-in link is not valid');
   const hash = await sha256Hex(token);
@@ -64,12 +65,14 @@ export async function verify(env, request, body) {
   let user = await env.DB.prepare(
     'SELECT id, email, display_name, newsletter_opt_in, newsletter_opt_in_at, newsletter_subscribe_status, newsletter_subscribed_at FROM users WHERE email = ?',
   ).bind(claimed.email).first();
+  let created = false;
   if (!user) {
     const base = claimed.display_name || `fan-${randomToken(3).toLowerCase().replace(/[^a-z0-9]/g, 'x')}`;
     const name = await uniqueDisplayName(env, base);
     user = { id: crypto.randomUUID(), email: claimed.email, display_name: name, newsletter_opt_in: 0 };
     await env.DB.prepare('INSERT INTO users (id, email, display_name, created_at, last_login_at) VALUES (?, ?, ?, ?, ?)')
       .bind(user.id, user.email, user.display_name, now, now).run();
+    created = true;
   } else {
     await env.DB.prepare('UPDATE users SET last_login_at = ? WHERE id = ?').bind(now, user.id).run();
   }
@@ -77,6 +80,15 @@ export async function verify(env, request, body) {
   // the email hop. Subscribe only after this verified click; never unsubscribe
   // or resubscribe from a later sign-in that leaves the box unchecked.
   user = await applyNewsletterOptIn(env, user, Number(claimed.newsletter_opt_in) === 1);
+  if (created) {
+    // Background only: a failed or slow alert must not break or delay sign-in.
+    queueSignupAlert(env, ctx, {
+      displayName: user.display_name,
+      email: user.email,
+      signedUpAt: now,
+      newsletterOptIn: Number(claimed.newsletter_opt_in) === 1,
+    });
+  }
   const session = await createSession(env, user.id, 'email');
   return { user, session };
 }

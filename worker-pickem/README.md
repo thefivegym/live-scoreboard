@@ -128,6 +128,7 @@ curl https://live-scoreboard-pickem.thefivegym.workers.dev/api/health
 - **Rate limit:** 10 API requests/second per Resend team (shared by every key on the team).
 - 100/day is the real ceiling for a launch: one sign-in email per player per 30-day session, so roughly 100 new or re-signing players per day. If a sign-up spike hits it, players see "we have hit our sign-in email limit... try again later" (Resend `429 daily_quota_exceeded`) until the reset. Resend Pro removes the daily cap if that becomes a problem.
 - The Worker limits each address to **5 sign-in links per hour** (`AUTH.magicPerHour`), so one person cannot burn the quota.
+- Each **new** player also triggers a sign-up alert to the `SIGNUP_ALERT_TO` var (currently `zflick12@gmail.com`). Repeat logins do not. The alert uses the same Resend sender as the magic link, is sent in the background (`ctx.waitUntil`), and never blocks sign-in if it fails. It counts as a second email against the daily/monthly quota. Change the var to retarget; set it empty to disable. Organizers can send one sample with a `[Test]` subject via `POST /api/admin/signup-alert-test` (`X-Admin-Token`); that path does not create a user.
 - Error handling: Resend 429 → friendly 429; 400/422 (bad recipient) → 400 "check your email address"; 401/403 (key or domain problem), 5xx or network → 503 "try again later". Details go to Workers Logs without the API key.
 - Sender and name are vars (`MAIL_FROM_EMAIL`, `MAIL_FROM_NAME`). `MAIL_PROVIDER=console` is an emergency switch that stops sending (links only logged).
 

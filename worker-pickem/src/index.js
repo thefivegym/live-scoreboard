@@ -9,7 +9,8 @@ import { DataSource } from './data.js';
 import * as auth from './auth/index.js';
 import * as email from './auth/email.js';
 import * as game from './game.js';
-import { HttpError, readJson, safeEqual } from './util.js';
+import { deliverSignupAlert } from './signup-alert.js';
+import { HttpError, nowIso, readJson, safeEqual } from './util.js';
 
 function originAllowed(origin) {
   return !!origin && (ALLOWED_ORIGINS.includes(origin) || LOCAL_ORIGIN_RE.test(origin));
@@ -55,7 +56,7 @@ function publicConfig() {
   };
 }
 
-async function route(request, env) {
+async function route(request, env, ctx) {
   const url = new URL(request.url);
   const path = url.pathname.replace(/\/+$/, '') || '/';
   const method = request.method;
@@ -103,7 +104,7 @@ async function route(request, env) {
   // --- auth (pluggable providers; email magic link is the MVP) ---
   if ((path === '/api/auth/email/start' || path === '/api/auth/magic') && method === 'POST') return email.start(env, request, body);
   if (path === '/api/auth/email/verify' && method === 'POST') {
-    const { user, session } = await email.verify(env, request, body);
+    const { user, session } = await email.verify(env, request, body, ctx);
     return { token: session.token, expiresAt: session.expiresAt, me: auth.publicUser(user) };
   }
   if (path === '/api/auth/logout' && method === 'POST') { await auth.logout(env, request); return { ok: true }; }
@@ -173,17 +174,35 @@ async function route(request, env) {
       }
       return { graded: await game.gradeDue(env, data) };
     }
+    // Sends one sample alert to SIGNUP_ALERT_TO. Does not create a user.
+    if (path === '/api/admin/signup-alert-test' && method === 'POST') {
+      const row = await env.DB.prepare('SELECT COUNT(*) AS n FROM users').first();
+      const sent = await deliverSignupAlert(env, {
+        displayName: 'Test Player',
+        email: 'test@example.com',
+        signedUpAt: nowIso(),
+        playerCount: Number(row && row.n) || 0,
+        newsletterOptIn: false,
+        test: true,
+      });
+      return {
+        ok: !!sent.delivered,
+        messageId: sent.messageId || null,
+        skipped: sent.skipped || null,
+        error: sent.error || null,
+      };
+    }
   }
 
   throw new HttpError(404, 'not_found', 'No such endpoint');
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const cors = corsHeaders(request);
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
     try {
-      return json(await route(request, env), cors);
+      return json(await route(request, env, ctx), cors);
     } catch (err) {
       if (err instanceof HttpError) return json({ error: err.code, message: err.message, ...(err.extra || {}) }, cors, err.status);
       console.error(JSON.stringify({ event: 'error', message: String(err && err.message), stack: err && err.stack }));
