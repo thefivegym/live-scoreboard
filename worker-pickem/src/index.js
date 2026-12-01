@@ -46,7 +46,7 @@ async function requireAdmin(env, request) {
 function publicConfig() {
   return {
     game: GAME,
-    points: { perMeet: POINTS.perMeet },
+    points: { perMeet: POINTS.perMeet, perfectWeek: POINTS.perfectWeek },
     slate: 'one-per-conference',
     maxSlateSize: SLATE.maxSize,
     conferences: conferencesFor(CURRENT_SEASON).map(c => ({ key: c.key, name: c.name })),

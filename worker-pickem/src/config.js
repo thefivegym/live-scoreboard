@@ -19,10 +19,12 @@ export const GAME = {
 
 // Decided (Dec 1, 2026): a true pick'em. Players pick only the winner of each
 // meet. A correct unique winner is worth POINTS.perMeet (1). Tied meets and
-// voided meets score 0 and do not count. There is no team-score bonus and no
-// weekend 10.0-count pick.
+// voided meets score 0 and do not count. A player who gets every counted
+// meet right that week also gets POINTS.perfectWeek (10). There is no
+// team-score bonus and no weekend 10.0-count pick.
 export const POINTS = {
   perMeet: 1,
+  perfectWeek: 10,
 };
 
 // Decided (Nov 30, 2026): one meet from EVERY D1 conference each weekend. A
