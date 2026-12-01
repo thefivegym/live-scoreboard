@@ -208,6 +208,26 @@ main.wrap { flex: 1; padding-top: 10px; padding-bottom: 30px; }
 .signin-card input { width: 100%; height: 44px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 10px; padding: 0 12px; font: inherit; }
 .signin-card .fine { margin: 6px 0 0; font-size: .78rem; color: var(--muted); line-height: 1.45; }
 .signin-card .linkish { background: none; border: 0; color: var(--up); font: inherit; font-weight: 700; padding: 0; cursor: pointer; }
+.signin-card .nl-optin {
+  display: flex; align-items: flex-start; gap: 12px;
+  margin: 2px 0 0; padding: 10px 0;
+  min-height: 44px;
+  font-size: .9rem; font-weight: 650; letter-spacing: 0;
+  text-transform: none; color: var(--ink); line-height: 1.35;
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.signin-card .nl-optin input[type="checkbox"] {
+  appearance: checkbox; -webkit-appearance: checkbox;
+  width: 22px; height: 22px; min-width: 22px; min-height: 22px;
+  margin: 1px 0 0; padding: 0;
+  border-radius: 4px; flex: none;
+  accent-color: var(--brand);
+  cursor: pointer;
+}
+.signin-card .nl-optin span { flex: 1; padding-top: 1px; }
+@media (prefers-color-scheme: dark) {
+  .signin-card .nl-optin input[type="checkbox"] { accent-color: var(--accent); }
+}
 .lb-table { width: 100%; border-collapse: collapse; font-size: .9rem; }
 .lb-table th { text-align: left; font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding: 6px 8px; }
 .lb-table td { padding: 8px; border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; }
