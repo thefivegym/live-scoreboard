@@ -375,7 +375,7 @@
       return new Date(t).toISOString();
     } catch { return null; }
   };
-  // ?now=YYYY-MM-DD is a preview clock (noon CT that day) so next-meet and status can be tested.
+  // ?now=YYYY-MM-DD is a preview clock (noon CT that day) so status and the calendar can be tested.
   const nowMs = () => {
     if (!NOW_OVERRIDE) return Date.now();
     const iso = zonedToUtcIso(NOW_OVERRIDE, '12:00', TZ);
@@ -1512,7 +1512,6 @@
     state.teamLists = lists;
     syncUrl();
     render();
-    renderNextMeet();
     scheduleAthleteScroll();
     const { upcoming, past } = state.teamLists;
     await pool([...past, ...upcoming.slice(0, 6)], 4, loadDetail);
@@ -3047,51 +3046,6 @@
     return `<div class="profile-rank"><span class="rk-num">No. ${row.rank}</span>${move}<span class="rk-src">${esc(src)}${rank.date ? ' · ' + esc(shortDate(rank.date)) : ''}</span>${confBit}</div>`;
   }
 
-  // ---------- next meet ----------
-  async function renderNextMeet() {
-    const box = document.getElementById('next-meet');
-    if (!box) return;
-    if (state.view === 'scoring') { box.hidden = true; return; }
-    const today = todayChicago();
-    const season = seasonFor(today);
-    const [main, cur] = await Promise.all([loadMain(), scheduleFor(season)]);
-    const pool = [...((cur && cur.meets) || []), ...((main && main.meets) || [])];
-    const seen = new Set();
-    const stillOn = m => {
-      if (m.date > today) return true;
-      if (m.date < today) return false;
-      const st = statusOf(m);
-      if (st === 'FINAL' || st === 'PAST') return false;
-      if (st === 'LIVE') return true;
-      const start = m.start_utc ? Date.parse(m.start_utc) : null;
-      return !start || nowMs() - start <= 6 * 3600e3;
-    };
-    const meets = pool.filter(m => { const k = meetKey(m); if (seen.has(k)) return false; seen.add(k); return stillOn(m); })
-      .sort((a, b) => (a.date + (a.start_utc || '')).localeCompare(b.date + (b.start_utc || '')) || a.id - b.id);
-    if (!meets.length) {
-      const yr = (main && main.requested_season) || (main && main.season_published === false && main.season + 1) || seasonFor(addDays(today, 1));
-      box.innerHTML = `<span class="nm-label">Next meet</span><span class="nm-body"><strong>${esc(yr)} schedule coming soon</strong> <span class="muted">· season starts in January</span></span>`;
-      box.className = 'next-meet soon';
-      return;
-    }
-    const day = meets[0].date;
-    const sameDay = meets.filter(m => m.date === day);
-    const first = sameDay[0];
-    const isToday = day === today;
-    const live = sameDay.some(m => statusOf(m) === 'LIVE');
-    const more = sameDay.length - 1;
-    const loc = (state.details[meetKey(first)] || {}).location || first.location || first.venue || '';
-    const href = meetPagePath(first);
-    const label = live ? '<span class="badge live"><i class="dot"></i>LIVE NOW</span>' : `<span class="nm-label">${isToday ? 'Today' : 'Next meet'}</span>`;
-    const when = `${isToday ? 'Today' : shortDate(day)} · ${esc(timeCT(first.start_utc))}`;
-    box.className = `next-meet${live ? ' is-live' : ''}`;
-    box.innerHTML = `${label}
-      <a class="nm-body" href="${esc(href)}" data-nm-date="${day}" data-nm-key="${esc(meetKey(first))}">
-        <strong>${esc(meetTitle(first))}</strong>
-        <span class="nm-when">${when}${loc ? ` · ${esc(loc)}` : ''}</span>${more > 0 ? `<span class="nm-more">+${more} more that day</span>` : ''}
-      </a>
-      <a class="nm-go" href="${esc(href)}" data-nm-date="${day}" data-nm-key="${esc(meetKey(first))}">${live ? 'Watch scores' : 'Go to meet'} ›</a>`;
-  }
   document.addEventListener('click', e => {
     const confOpen = e.target.closest('[data-open-conf]');
     if (confOpen) {
@@ -3226,14 +3180,12 @@
     if (!(await loadMeetsForDate(ymd, token))) return;
     syncUrl();
     render();
-    renderNextMeet();
     loadSeasonData().then(() => { if (token === state.renderToken && state.view !== 'meet' && state.view !== 'day' && state.view !== 'scoring') renderSeasonPulse(); });
     if (el.status) el.status.textContent = state.meets.length ? 'Loading scores…' : '';
     await pool(state.meets, 4, loadDetail);
     if (token !== state.renderToken) return;
     state.lastUpdate = new Date();
     render();
-    renderNextMeet();
     schedulePoll();
   }
 
@@ -3257,7 +3209,6 @@
     state.lastUpdate = new Date();
     render();
     if (state.view !== 'meet' && state.view !== 'day' && state.view !== 'scoring') {
-      renderNextMeet();
       renderSeasonPulse();
     }
     schedulePoll();
@@ -3726,6 +3677,7 @@
     if (!monthHas && next) hint = `<button type="button" class="cal-hint" data-cal-jump="${esc(next)}">Next meet day: ${esc(longDate(next))}</button>`;
     else if (!monthHas && prev) hint = `<button type="button" class="cal-hint" data-cal-jump="${esc(prev)}">Previous meet day: ${esc(longDate(prev))}</button>`;
     el.calBody.innerHTML = `
+      <p class="cal-lead" id="cal-lead">Pick a date to see meets &amp; scores</p>
       <div class="cal-head">
         <button type="button" class="cal-nav" data-cal-month="-1" aria-label="Previous month">‹</button>
         <h2 class="cal-month" id="cal-month-label">${esc(MONTHS[calMonth - 1])} ${calYear}</h2>
