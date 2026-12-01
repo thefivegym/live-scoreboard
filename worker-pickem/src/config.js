@@ -18,20 +18,22 @@ export const GAME = {
 };
 
 // Decided (Nov 30, 2026): every week is worth exactly 100 points, whatever the
-// slate size. The structure is unchanged (winner pick, winning-score bonus,
-// weekend 10.0 count with partial credit); only the values scale.
-//   - The weekend 10.0 count is a fixed 20: exact 20, off by one 10, off by two 4.
-//   - The other 80 points are split across the slate's meets. Each meet gets
-//     floor(80 / N); the 80 mod N leftover points go one each to the first
-//     meets in slate order (conference order, then wildcards), so the split is
-//     whole numbers and deterministic.
-//   - Inside a meet: bonus = round(meet points / 3), winner = the rest (keeps
-//     the original 10 : 5 = 2 : 1 ratio).
-// scoring.js pointTable(N) turns this into per-meet values; tests assert every
-// N from 1 to SLATE.maxSize totals exactly 100.
+// slate size, and every meet on a slate is worth the same. The structure is
+// unchanged (winner pick, winning-score bonus, weekend 10.0 count with partial
+// credit); only the values scale.
+//   - Each meet gets floor(80 / N) points: bonus = round(meet / 3), winner =
+//     the rest (keeps the original 10 : 5 = 2 : 1 ratio).
+//   - The weekend 10.0 count gets the rest: 100 - N * floor(80 / N), so a
+//     base of 20 plus all rounding leftovers (20-28 for N = 1-16). Off by one
+//     = half of that (rounded), off by two = 20% (rounded).
+// scoring.js pointTable(N) turns this into values; tests assert every N from
+// 1 to SLATE.maxSize totals exactly 100 with all meets equal.
 export const POINTS = {
   weekTotal: 100,
+  // Base 10.0-count value (and its value with no slate); the real value per
+  // week is 20 + the leftovers, see pointTable().
   ten: { exact: 20, offBy1: 10, offBy2: 4 },
+  tenPartial: { offBy1: 0.5, offBy2: 0.2 },
   bonusShare: 1 / 3,
   // The score bonus stands on its own (you can earn it even if you picked the
   // other team). Flip to true to require a correct winner.

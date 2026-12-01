@@ -36,19 +36,22 @@ test('a perfect week is exactly 100 for every slate size', () => {
     for (const m of t.meets) {
       assert.ok(Number.isInteger(m.winner) && Number.isInteger(m.bonus) && m.winner >= m.bonus && m.bonus >= 1, `n=${n} whole, winner >= bonus >= 1`);
     }
-    // Leftovers go to the first meets: values never increase down the slate, and differ by at most 1.
-    const totals = t.meets.map(m => m.total);
-    assert.ok(totals.every((v, i) => i === 0 || v <= totals[i - 1]) && Math.max(...totals) - Math.min(...totals) <= 1, `n=${n} even split`);
+    // Every meet is worth the same; all leftovers go to the 10.0 count.
+    assert.equal(new Set(t.meets.map(m => `${m.winner}+${m.bonus}`)).size, 1, `n=${n} all meets equal`);
+    assert.equal(t.meets[0].total, Math.floor(80 / n), `n=${n} floor(80/N) per meet`);
+    assert.equal(t.ten.exact, 100 - n * Math.floor(80 / n), `n=${n} leftovers to the 10.0 count`);
+    assert.ok(t.ten.exact >= 20, `n=${n} 10.0 count >= 20`);
+    assert.equal(t.ten.offBy1, Math.round(t.ten.exact / 2), `n=${n} off by one = half`);
+    assert.equal(t.ten.offBy2, Math.round(t.ten.exact * 0.2), `n=${n} off by two = 20%`);
   }
 });
 
 test('documented splits for 5, 7, 9 and 11 meets', () => {
-  const fmt = n => pointTable(n).meets.map(m => `${m.winner}+${m.bonus}`).join(' ');
-  assert.equal(fmt(5), '11+5 11+5 11+5 11+5 11+5');
-  assert.equal(fmt(7), '8+4 8+4 8+4 7+4 7+4 7+4 7+4');
-  assert.equal(fmt(9), '6+3 6+3 6+3 6+3 6+3 6+3 6+3 6+3 5+3');
-  assert.equal(fmt(11), '5+3 5+3 5+3 5+2 5+2 5+2 5+2 5+2 5+2 5+2 5+2');
-  assert.deepEqual(pointTable(9).ten, { exact: 20, offBy1: 10, offBy2: 4 });
+  const row = n => { const t = pointTable(n); return [`${t.meets[0].winner}+${t.meets[0].bonus}`, t.ten.exact, t.ten.offBy1, t.ten.offBy2]; };
+  assert.deepEqual(row(5), ['11+5', 20, 10, 4]);
+  assert.deepEqual(row(7), ['7+4', 23, 12, 5]);
+  assert.deepEqual(row(9), ['5+3', 28, 14, 6]);
+  assert.deepEqual(row(11), ['5+2', 23, 12, 5]);
 });
 
 test('scorePick: per-meet values by slate position, voided meets, ten count', () => {
@@ -84,9 +87,9 @@ test('a perfect 7-meet week scores exactly 100', () => {
   const slate = Array.from({ length: 7 }, (_, i) => ({ meet_id: i + 1, sort_order: i + 1, winners: [`T${i}`], winner_score: 197 }));
   const pick = { ten_count_guess: 4, meets: Object.fromEntries(slate.map((m, i) => [m.meet_id, { winner_team: `T${i}`, score_guess: 197 }])) };
   assert.equal(scorePick(pick, slate, { ten_count: 4 }).total, 100);
-  // Position, not meet id, sets the value: first three meets are worth 12, the rest 11.
-  const one = { ten_count_guess: null, meets: { 1: { winner_team: 'T0', score_guess: 197 }, 7: { winner_team: 'T6', score_guess: 197 } } };
-  assert.equal(scorePick(one, slate, { ten_count: null }).total, 12 + 11);
+  // Every meet is worth the same (7 + 4); the 10.0 count is worth 23 / 12 / 5.
+  const one = { ten_count_guess: 3, meets: { 1: { winner_team: 'T0', score_guess: 197 }, 7: { winner_team: 'T6', score_guess: 197 } } };
+  assert.equal(scorePick(one, slate, { ten_count: 4 }).total, 11 + 11 + 12);
 });
 
 test('first-10 matching', () => {

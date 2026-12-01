@@ -148,7 +148,7 @@
       if (slotName !== (group && group.dataset.slot)) {
         group = el('section', { class: `conf-group${m.slot === 'wildcard' ? ' wildcard' : ''}`, 'data-slot': slotName },
           el('h3', { class: 'conf-head' }, el('span', { class: 'conf-name', text: slotName }),
-            el('span', { class: 'conf-pts', text: m.points ? `${m.points.winner} + ${m.points.bonus} pts` : '' })));
+            el('span', { class: 'conf-pts', text: m.points ? `${m.points.winner} pts + ${m.points.bonus} bonus` : '' })));
         box.append(group);
       }
       const mine = state.draft.meets[m.meetId] || {};
@@ -255,8 +255,8 @@
     short.textContent = '';
     [
       ['A perfect week is ', `${p.weekTotal} points`, ', however many meets are on the slate.'],
-      ['Weekend 10.0 count: ', `${p.ten.exact} / ${p.ten.offBy1} / ${p.ten.offBy2}`, ' for exact, off by 1, or off by 2.'],
-      ['Each meet: ', 'winner pick + score bonus', ` (within ${c.scoreBonusWindow}), sharing the other ${p.meetPool} points. Each card shows its values.`],
+      ['Every meet is worth the same: ', 'winner pick + score bonus', ` (within ${c.scoreBonusWindow}), from ${p.meetPool} points split evenly.`],
+      ['Weekend 10.0 count: ', 'the rest (20 or more)', ', with half for off by 1 and a fifth for off by 2.'],
       ['Weekly ties: ', 'closest 10.0 count', ', then the first-10.0 guess.'],
       ['Season total is ', 'every regular-season week', '. A Regionals & Nationals bracket comes later.'],
     ].forEach(([a, b, z]) => short.append(el('li', {}, a, el('strong', { text: b }), z)));
@@ -268,7 +268,7 @@
       `Pick the winner of each meet: the higher team score in a dual, the highest listed D1 team score in a tri or quad. Ties count for anyone who picked a tied team.`,
       `Optional: guess the winning team's final score. Within ${c.scoreBonusWindow} (inclusive) earns that meet's score bonus.`,
       `Guess the weekend's total of official 10.0s across ${c.tenScope === 'all' ? 'all D1 meets' : 'the slate meets'}: exact ${p.ten.exact}, off by one ${p.ten.offBy1}, off by two ${p.ten.offBy2}.`,
-      `Every week is worth exactly ${p.weekTotal} points. The 10.0 count is worth ${p.ten.exact}; the other ${p.meetPool} are split evenly across the meets in whole points, and any leftover points go one each to the first meets on the slate. Within a meet, a third (rounded) is the score bonus and the rest is the winner pick. Example: 7 meets = three meets at 8 + 4 and four at 7 + 4; 9 meets = eight at 6 + 3 and one at 5 + 3.`,
+      `Every week is worth exactly ${p.weekTotal} points, and every meet on the slate is worth the same. Each meet gets ${p.meetPool} ÷ (number of meets), rounded down: a third of that (rounded) is the score bonus and the rest is the winner pick. Every leftover point goes to the weekend 10.0 count, so it is worth ${p.ten.exact} or more; off by one earns half of it and off by two a fifth (rounded). Examples: 7 meets = 7 + 4 per meet and a 23-point 10.0 count (12 / 5); 9 meets = 5 + 3 per meet and 28 (14 / 6); 11 meets = 5 + 2 per meet and 23 (12 / 5).`,
       `Picks lock once a week: Friday 5:00 PM CT, or ${c.lock.minutesBeforeFirstMeet} minutes before the first slate meet if that is earlier. Change your picks as often as you like before then.`,
       'A canceled meet, or one that never posts an official final, is voided: no points either way.',
       'Weekly ties: closest 10.0 count, then who named the first official 10.0 of the weekend (athlete and event), then whoever last saved earlier.',

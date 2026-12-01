@@ -18,7 +18,7 @@ test('scoreboard button text stays exactly "Play the Pick\'em Challenge"', () =>
   assert.match(repo('index.html'), /href="pickem\.html"[^>]*>(?:\s|<[^>]+>)*Play the Pick'em Challenge(?:\s|<[^>]+>)*<\/a>/);
 });
 
-test('every week is worth exactly 100: 10.0 count fixed at 20/10/4, 80 across the meets', () => {
+test('every week is worth exactly 100: equal meets from 80, leftovers to a 20+ point 10.0 count', () => {
   assert.equal(POINTS.weekTotal, 100);
   assert.deepEqual(POINTS.ten, { exact: 20, offBy1: 10, offBy2: 4 });
 });

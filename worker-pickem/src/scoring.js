@@ -23,22 +23,24 @@ export function normTeam(t) {
 }
 
 // Point values for a slate of `size` meets. A perfect week is always
-// POINTS.weekTotal (100): a fixed 10.0-count portion plus the rest split
-// across the meets in whole points. Leftover points (pool mod size) go one
-// each to the first meets in slate order. Inside a meet the bonus is
+// POINTS.weekTotal (100). Every meet is worth the same: floor(meetPool / size)
+// with meetPool = weekTotal - ten.exact (80). All leftover points
+// (meetPool mod size) go to the weekend 10.0 count, so its exact value is
+// 100 - size * perMeet (20-28). Partial credit scales from it: off by one =
+// half (rounded), off by two = 20% (rounded). Inside a meet the bonus is
 // round(meet / 3) and the winner pick gets the rest.
 export function pointTable(size) {
   const n = Math.max(0, Math.floor(Number(size) || 0));
-  const ten = { ...POINTS.ten };
-  const pool = POINTS.weekTotal - ten.exact;
-  const base = n ? Math.floor(pool / n) : 0;
-  const extra = n ? pool % n : 0;
-  const meets = Array.from({ length: n }, (_, i) => {
-    const total = base + (i < extra ? 1 : 0);
-    const bonus = Math.round(total * POINTS.bonusShare);
-    return { winner: total - bonus, bonus, total };
-  });
-  return { size: n, ten, meets, perfect: ten.exact + meets.reduce((a, m) => a + m.total, 0) };
+  const pool = POINTS.weekTotal - POINTS.ten.exact;
+  const perMeet = n ? Math.floor(pool / n) : 0;
+  const bonus = Math.round(perMeet / 3);
+  const meet = { winner: perMeet - bonus, bonus, total: perMeet };
+  const exact = POINTS.weekTotal - n * perMeet;
+  const ten = n
+    ? { exact, offBy1: Math.round(exact * POINTS.tenPartial.offBy1), offBy2: Math.round(exact * POINTS.tenPartial.offBy2) }
+    : { ...POINTS.ten };
+  const meets = Array.from({ length: n }, () => ({ ...meet }));
+  return { size: n, ten, meets, perfect: ten.exact + n * perMeet };
 }
 
 export function tenPoints(guess, actual, ten = POINTS.ten) {

@@ -44,7 +44,7 @@ ok('CORS refuses other origins', (await call('/api/health', { origin: 'https://e
 console.log('config (game decisions)');
 const cfg = await call('/api/config');
 ok("game name is The Pick'em Challenge", cfg.json.game.name === "The Pick'em Challenge");
-ok('100-point weeks: 10.0 count 20/10/4, 80 across the meets', cfg.json.points.weekTotal === 100 && cfg.json.points.meetPool === 80 && cfg.json.points.ten.exact === 20 && cfg.json.points.ten.offBy1 === 10 && cfg.json.points.ten.offBy2 === 4);
+ok('100-point weeks: 80 split equally across meets, 10.0 count base 20 + leftovers', cfg.json.points.weekTotal === 100 && cfg.json.points.meetPool === 80 && cfg.json.points.ten.exact === 20);
 ok('11 D1 conferences for 2027', cfg.json.conferences.map(c => c.key).join() === 'SEC,Big Ten,Big 12,ACC,Pac-12,MW,MAC,EAGL,GEC,MIC,MPSF');
 ok('prize note is shoutout only', /shoutout/i.test(cfg.json.game.prizeNote) && /no prizes/i.test(cfg.json.game.prizeNote));
 ok('config has no links to other games', !/fantasy/i.test(JSON.stringify(cfg.json)));
@@ -74,8 +74,8 @@ const future = new Date(Date.now() + 3600e3).toISOString();
 const pub = await call('/api/admin/slate', { method: 'POST', admin: ADMIN, body: { date: '2026-01-16', season: 2026, weekId: WEEK, meetIds, lockAt: future } });
 ok('9-meet slate published, perfect week 100', pub.status === 200 && pub.json.meets.length === 9 && !pub.json.week.locked && pub.json.week.maxPoints === 100);
 ok('slots follow conference order, each meet carries its points', pub.json.meets.every(m => m.slot && m.slotName && m.points)
-  && pub.json.meets.map(m => `${m.points.winner}+${m.points.bonus}`).join(' ') === '6+3 6+3 6+3 6+3 6+3 6+3 6+3 6+3 5+3');
-ok('10.0 count worth 20/10/4 this week', JSON.stringify(pub.json.week.tenPoints) === JSON.stringify({ exact: 20, offBy1: 10, offBy2: 4 }));
+  && pub.json.meets.every(m => m.points.winner === 5 && m.points.bonus === 3));
+ok('9 meets: every meet 5+3, 10.0 count 28/14/6 (leftovers)', JSON.stringify(pub.json.week.tenPoints) === JSON.stringify({ exact: 28, offBy1: 14, offBy2: 6 }));
 
 console.log(`auth (mail provider: ${process.env.EXPECT_PROVIDER || 'any'})`);
 const a = await signIn('ace@example.com', 'StickIt');
@@ -154,18 +154,18 @@ let wk = await call(`/api/leaderboard?week=${WEEK}`);
 const rowA = wk.json.rows.find(r => r.displayName === 'StickIt');
 const rowB = wk.json.rows.find(r => r.displayName === 'BeamQueen');
 ok(`perfect week: A scores exactly 100 (got ${rowA.total})`, rowA.total === 100 && rowA.rank === 1);
-ok(`B scores 0 winners, 0 bonus, 4 for ten off by 2 (got ${rowB.total})`, rowB.total === 4);
+ok(`B scores 0 winners, 0 bonus, 6 for ten off by 2 (got ${rowB.total})`, rowB.total === 6);
 let season = await call('/api/leaderboard?season=2026', { token: a.token });
 ok('season leaderboard ranks A first, marks me', season.json.rows[0].displayName === 'StickIt' && season.json.rows[0].me && season.json.rows[0].weeksWon === 1);
 
 console.log('void + manual override');
 ok('void meet', (await call('/api/admin/void', { method: 'POST', admin: ADMIN, body: { weekId: WEEK, meetId: meetIds[0] } })).status === 200);
 wk = await call(`/api/leaderboard?week=${WEEK}`);
-ok('voiding the first meet removes its 9 pts from A (91)', wk.json.rows.find(r => r.displayName === 'StickIt').total === 91);
+ok('voiding a meet removes its 8 pts from A (92)', wk.json.rows.find(r => r.displayName === 'StickIt').total === 92);
 await call('/api/admin/void', { method: 'POST', admin: ADMIN, body: { weekId: WEEK, meetId: meetIds[0], voided: false } });
 await call('/api/admin/ten-count', { method: 'POST', admin: ADMIN, body: { weekId: WEEK, count: tenCount + 1 } });
 wk = await call(`/api/leaderboard?week=${WEEK}`);
-ok('manual ten-count override regrades (A 90: off by one = 10)', wk.json.rows.find(r => r.displayName === 'StickIt').total === 90);
+ok('manual ten-count override regrades (A 86: off by one = 14 of 28)', wk.json.rows.find(r => r.displayName === 'StickIt').total === 86);
 await call('/api/admin/ten-count', { method: 'POST', admin: ADMIN, body: { weekId: WEEK, clear: true } });
 await call('/api/admin/score', { method: 'POST', admin: ADMIN, body: { weekId: WEEK } });
 wk = await call(`/api/leaderboard?week=${WEEK}`);
@@ -182,6 +182,7 @@ const reslot = await call('/api/admin/slate', { method: 'POST', admin: ADMIN, bo
 ok('unknown conference slot refused', reslot.status === 400 && reslot.json.error === 'bad_slot');
 const sumPts = w1.json.week.tenPoints.exact + w1.json.meets.reduce((a, m) => a + m.points.winner + m.points.bonus, 0);
 ok(`per-meet points + 10.0 count = 100 (got ${sumPts})`, sumPts === 100);
+ok('11 meets: all equal 5+2, 10.0 count 23', w1.json.meets.every(m => m.points.winner === 5 && m.points.bonus === 2) && w1.json.week.tenPoints.exact === 23);
 const badSlot = await call('/api/admin/slate', { method: 'POST', admin: ADMIN, body: { date: '2027-01-15', meetIds: [], slots: {} } });
 ok('empty slate refused', badSlot.status === 400);
 console.log(`  lock_at ${w1.json.week.lockAt}; meets: ${w1.json.meets.map(m => `${m.slotName}: ${m.title}`).join(' | ')}`);
