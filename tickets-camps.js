@@ -104,8 +104,8 @@ const PROGRAMS = [
   {
     "school": "Iowa",
     "conference": "Big Ten",
-    "ticketUrl": "https://hawkeyesports.evenue.net/events/GYMW",
-    "ticketKind": "Gymnastics tickets",
+    "ticketUrl": "https://hawkeyesports.com/ticket-office-policies#:~:text=Women's%20Gymnastics%20tickets%20are%20general%20admission",
+    "ticketKind": "Ticket info",
     "price": "",
     "campUrl": "https://www.iowagymnasticscamps.com/",
     "campKind": "Camp registration",
@@ -134,7 +134,7 @@ const PROGRAMS = [
   {
     "school": "Michigan State",
     "conference": "Big Ten",
-    "ticketUrl": "https://msuspartans.evenue.net/events/GYM",
+    "ticketUrl": "https://msuspartans.evenue.net/events/gymnastics",
     "ticketKind": "Gymnastics tickets",
     "price": "",
     "campUrl": "https://www.gymnasticscampsmsu.com/",
@@ -204,8 +204,8 @@ const PROGRAMS = [
   {
     "school": "Washington",
     "conference": "Big Ten",
-    "ticketUrl": "https://gohuskies.evenue.net/events/GYMMAIN",
-    "ticketKind": "Season tickets",
+    "ticketUrl": "https://gohuskies.com/news/2026/11/10/2027-uw-gymnastics-tickets-on-sale-now",
+    "ticketKind": "Ticket info",
     "price": "",
     "campUrl": "https://www.washingtongymnasticscamps.com/",
     "campKind": "Camp registration",
@@ -214,8 +214,8 @@ const PROGRAMS = [
   {
     "school": "Arizona",
     "conference": "Big 12",
-    "ticketUrl": "https://arizonawildcats.evenue.net/events/GYM",
-    "ticketKind": "Gymnastics tickets",
+    "ticketUrl": "https://arizonawildcats.com/news/2026/11/3/gymnastics-releases-full-2027-competition-schedule",
+    "ticketKind": "Ticket info",
     "price": "",
     "campUrl": "https://www.azgymcatcamp.com/",
     "campKind": "Camp registration",
@@ -284,9 +284,9 @@ const PROGRAMS = [
   {
     "school": "Clemson",
     "conference": "ACC",
-    "ticketUrl": "https://clemsontigers.com/gymnasticstickets",
+    "ticketUrl": "https://am.ticketmaster.com/clemson/clemsongymnastics",
     "ticketKind": "Season tickets",
-    "price": "",
+    "price": "$150 reserved; $45 general admission",
     "campUrl": "https://clemsontigers.com/camps",
     "campKind": "General page",
     "campDates": ""
@@ -424,8 +424,8 @@ const PROGRAMS = [
   {
     "school": "Bowling Green",
     "conference": "MAC",
-    "ticketUrl": "https://bgsufalcons.evenue.net/events/GYM",
-    "ticketKind": "Gymnastics tickets",
+    "ticketUrl": "https://bgsufalcons.com/news/2026/11/6/bgsu-announces-2027-gymnastics-schedule",
+    "ticketKind": "Ticket info",
     "price": "",
     "campUrl": "https://www.bgsugymnasticscamps.com/",
     "campKind": "Camp registration",
@@ -524,8 +524,8 @@ const PROGRAMS = [
   {
     "school": "Alaska Anchorage",
     "conference": "MPSF",
-    "ticketUrl": "https://aac-uaa.evenue.net/list/UAD",
-    "ticketKind": "Gymnastics tickets",
+    "ticketUrl": "https://goseawolves.com/sports/2019/7/9/student-tickets.aspx#:~:text=BASKETBALL%2C%20GYMNASTICS%20AND%20VOLLEYBALL",
+    "ticketKind": "Ticket info",
     "price": "",
     "campUrl": "https://gymnastics.uaacamps.com/",
     "campKind": "Camp registration",
@@ -604,8 +604,8 @@ const PROGRAMS = [
   {
     "school": "SEMO",
     "conference": "MIC",
-    "ticketUrl": "https://semo.evenue.net/events/GYM",
-    "ticketKind": "Gymnastics tickets",
+    "ticketUrl": "https://semoredhawks.com/news/2026/11/13/womens-gymnastics-gymnastics-releases-2027-schedule",
+    "ticketKind": "Ticket info",
     "price": "",
     "campUrl": "https://semoredhawks.com/sports/womens-gymnastics",
     "campKind": "General page",
@@ -677,8 +677,9 @@ function cardHtml(program) {
   const kind = tickets ? program.ticketKind : program.campKind;
   const detail = tickets ? program.price : program.campDates;
   const free = tickets && /^free admission\b/i.test(program.price);
-  const action = free ? "Free admission" : (tickets ? "Buy tickets" : "Camp sign-up");
-  const general = kind === "General page";
+  const info = tickets && (kind === "General page" || kind === "Ticket info");
+  const action = free ? "Free admission" : (info ? kind : (tickets ? "Buy tickets" : "Camp sign-up"));
+  const general = info;
   return '<article class="tc-card">' +
     '<div class="tc-card-top"><h3>' + esc(program.school) + '</h3>' +
     '<span class="tc-conf">' + esc(program.conference) + '</span></div>' +
