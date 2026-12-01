@@ -239,9 +239,9 @@ const PROGRAMS = [
     "price": "",
     "campUrl": "https://uclabruins.com/ucla-gymnastics-camp",
     "campKind": "Camp registration",
-    "campDates": "Jan 4–Mar 13, 2027 (winter academy)",
-    "ticketsConfirmed": false,
-    "campsConfirmed": false
+    "campDates": "",
+    "ticketsConfirmed": true,
+    "campsConfirmed": true
   },
   {
     "school": "Washington",
@@ -812,9 +812,10 @@ function cardHtml(program) {
   const detail = tickets ? program.price : program.campDates;
   const free = tickets && /^free admission\b/i.test(program.price);
   const info = tickets && (kind === "General page" || kind === "Ticket info");
+  const season = tickets && kind === "Season tickets";
   const noCamps = !tickets && kind === "No camps";
   const campLabel = !tickets && kind === "Camp info";
-  const action = free ? "Free admission" : (info ? kind : (noCamps ? "No camps" : (campLabel ? kind : (tickets ? "Buy tickets" : "Camp sign-up"))));
+  const action = free ? "Free admission" : ((info || season) ? kind : (noCamps ? "No camps" : (campLabel ? kind : (tickets ? "Buy tickets" : "Camp sign-up"))));
   const general = info || campLabel || noCamps;
   const control = noCamps
     ? '<button type="button" class="tc-go is-disabled" disabled aria-disabled="true">No camps<span class="tc-sr"> for ' + esc(program.school) + '</span></button>'
