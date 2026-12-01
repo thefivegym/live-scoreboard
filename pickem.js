@@ -355,9 +355,10 @@
     ev.preventDefault();
     const email = $('#signin-email').value.trim();
     const displayName = $('#signin-name').value.trim() || undefined;
+    const newsletterOptIn = $('#signin-newsletter').checked === true;
     msg('#signin-msg', 'Sending…');
     try {
-      const r = await api('/api/auth/email/start', { method: 'POST', body: { email, displayName } });
+      const r = await api('/api/auth/email/start', { method: 'POST', body: { email, displayName, newsletterOptIn } });
       if (r.devLink) {
         msg('#signin-msg', '');
         $('#signin-msg').append('Local dev: ', el('a', { href: r.devLink, id: 'dev-magic-link', text: 'open your sign-in link' }));

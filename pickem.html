@@ -16,7 +16,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<link rel="stylesheet" href="pickem.css?v=20261201b">
+<link rel="stylesheet" href="pickem.css?v=20261201c">
 </head>
 <body>
 <header class="site-header">
@@ -66,6 +66,10 @@
       <input id="signin-email" type="email" autocomplete="email" required placeholder="you@example.com">
       <label for="signin-name">Public display name (new players)</label>
       <input id="signin-name" type="text" autocomplete="nickname" maxlength="24" placeholder="@gymfan">
+      <label class="nl-optin" for="signin-newsletter">
+        <input id="signin-newsletter" type="checkbox" autocomplete="off">
+        <span>Also send me The Five That Score Weekly newsletter</span>
+      </label>
       <button class="submit" type="submit">Email me a sign-in link</button>
     </form>
     <p class="msg" id="signin-msg" role="status"></p>
@@ -145,6 +149,6 @@
     <p>Built by The Five That Score · <a href="https://www.instagram.com/TheFiveThatScore/" target="_blank" rel="noopener">Instagram</a> · <a href="https://x.com/TheFiveGym" target="_blank" rel="noopener">X</a> · <a href="./">Live scoreboard</a></p>
   </div>
 </footer>
-<script src="pickem.js?v=20261201b" defer></script>
+<script src="pickem.js?v=20261201c" defer></script>
 </body>
 </html>

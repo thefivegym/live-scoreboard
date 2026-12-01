@@ -29,9 +29,14 @@
     "MAIL_FROM_EMAIL": "picks@thefivethatscore.com",
     "MAIL_FROM_NAME": "Pick'em Challenge",
     // Comma-separated organizer emails that can use /api/admin/* once signed in.
-    "ADMIN_EMAILS": ""
+    "ADMIN_EMAILS": "",
+    // Sibling newsletter Worker (five-newsletter). Subscribe uses POST
+    // /admin/subscribe-confirmed; secret NEWSLETTER_ADMIN_TOKEN (same value
+    // as that Worker's ADMIN_TOKEN) is required or the opt-in is stored
+    // and retried on a later sign-in.
+    "NEWSLETTER_URL": "https://api.thefivethatscore.com"
   },
-  // Secrets (never in this file): ADMIN_TOKEN, RESEND_API_KEY.
+  // Secrets (never in this file): ADMIN_TOKEN, RESEND_API_KEY, NEWSLETTER_ADMIN_TOKEN.
   "observability": {
     "enabled": true,
     "traces": { "enabled": true }
