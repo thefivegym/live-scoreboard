@@ -36,7 +36,7 @@
 </style>
 <!-- Asset URLs carry ?v=: bump it whenever styles.css / app.js / newsletter.js change,
      so a new index.html never pairs with a cached older file. -->
-<link rel="stylesheet" href="styles.css?v=20261201b">
+<link rel="stylesheet" href="styles.css?v=20261201c">
 </head>
 <body>
 <header class="site-header">
@@ -74,12 +74,14 @@
 <nav class="datebar" aria-label="Choose date">
   <div class="wrap">
     <button id="prev" class="nav-btn" aria-label="Previous day">‹</button>
-    <label class="date-label">
+    <button type="button" id="date-btn" class="date-label" aria-haspopup="dialog" aria-expanded="false" aria-controls="calendar-pop">
       <span id="date-text" class="date-text"></span>
-      <input id="date" type="date" aria-label="Pick a date">
-    </label>
+    </button>
     <button id="next" class="nav-btn" aria-label="Next day">›</button>
     <button id="today" class="today-btn">Today</button>
+  </div>
+  <div id="calendar-pop" class="cal-pop" hidden role="dialog" aria-label="Choose a meet date">
+    <div class="wrap" id="calendar-body"></div>
   </div>
 </nav>
 
@@ -159,7 +161,7 @@
     <div id="poll-modal-body"></div>
   </div>
 </div>
-<script src="app.js?v=20261201b" defer></script>
+<script src="app.js?v=20261201c" defer></script>
 <script src="newsletter.js?v=20261201a" defer></script>
 </body>
 </html>

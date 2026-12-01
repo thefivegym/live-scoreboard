@@ -19,7 +19,8 @@
   const VIRTIUS_KEY = /^[A-Za-z0-9_-]{6,32}$/;
   const $ = sel => document.querySelector(sel);
   const el = {
-    meets: $('#meets'), date: $('#date'), dateText: $('#date-text'), prev: $('#prev'), next: $('#next'),
+    meets: $('#meets'), dateText: $('#date-text'), dateBtn: $('#date-btn'), calPop: $('#calendar-pop'), calBody: $('#calendar-body'),
+    prev: $('#prev'), next: $('#next'),
     today: $('#today'), banner: $('#banner'), status: $('#status-line'), pulse: $('#season-pulse'), hero: $('#season-hero'), filters: $('#meet-filters'), scoring: $('#scoring-guide'),
   };
 
@@ -765,6 +766,7 @@
   function applyViewChrome() {
     const scoring = state.view === 'scoring';
     document.body.classList.toggle('view-scoring', scoring);
+    if (scoring) closeCalendar();
     if (el.scoring) el.scoring.hidden = !scoring;
     if (el.meets) el.meets.hidden = scoring;
     const entry = document.getElementById('scoring-entry');
@@ -960,10 +962,10 @@
       return;
     }
     applyViewChrome();
-    if (state.date) {
+    if (state.date && el.dateText) {
       el.dateText.textContent = matchMedia('(max-width: 430px)').matches ? shortDate(state.date) + ', ' + state.date.slice(0, 4) : longDate(state.date);
-      el.date.value = state.date;
     }
+    if (isCalendarOpen()) renderCalendar();
     const t = todayChicago();
     el.today.hidden = !state.team && state.date === t && !demo;
     if (state.team) {
@@ -3099,6 +3101,198 @@
     if (ok && btn) { btn.textContent = 'Copied!'; setTimeout(() => { if (btn.isConnected) btn.textContent = 'Copy link'; }, 1600); }
   }
 
+
+  // ---------- calendar popover (custom month grid with meet-day dots) ----------
+  const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  let calYear = null;
+  let calMonth = null; // 1–12
+  let calFocus = null; // focused YYYY-MM-DD in the grid
+
+  function isCalendarOpen() {
+    return !!(el.calPop && !el.calPop.hidden);
+  }
+  function closeCalendar({ restoreFocus = false } = {}) {
+    if (!el.calPop || el.calPop.hidden) return;
+    el.calPop.hidden = true;
+    if (el.dateBtn) el.dateBtn.setAttribute('aria-expanded', 'false');
+    if (restoreFocus && el.dateBtn) el.dateBtn.focus();
+  }
+  function meetDateCounts() {
+    const counts = new Map();
+    const seen = new Set();
+    const add = m => {
+      if (!m || !isYmd(m.date)) return;
+      const key = m.id != null ? `id:${m.id}` : (m.virtius ? `v:${m.virtius}` : `x:${m.date}|${(m.d1_teams || []).join(',')}|${m.start_utc || ''}|${m.desc || ''}`);
+      if (seen.has(key)) return;
+      seen.add(key);
+      counts.set(m.date, (counts.get(m.date) || 0) + 1);
+    };
+    Object.values(state.schedules).forEach(s => {
+      if (s && Array.isArray(s.meets)) s.meets.forEach(add);
+    });
+    if (state.main && Array.isArray(state.main.meets)) state.main.meets.forEach(add);
+    if (state.currentSchedule && Array.isArray(state.currentSchedule.meets)) state.currentSchedule.meets.forEach(add);
+    Object.values(state.adhoc).flat().forEach(add);
+    return counts;
+  }
+  function calKind(ymd, today) {
+    if (ymd === today && state.date === ymd && state.meets.some(m => statusOf(m) === 'LIVE')) return 'live';
+    if (ymd < today) return 'final';
+    return 'upcoming';
+  }
+  async function ensureCalSchedules(year, month) {
+    await loadMain();
+    const mid = `${year}-${String(month).padStart(2, '0')}-15`;
+    await scheduleFor(seasonFor(mid));
+    if (month === 6) await scheduleFor(seasonFor(mid) + 1);
+    if (month === 7) await scheduleFor(seasonFor(mid) - 1);
+  }
+  function defaultCalMonth(counts, selected) {
+    const [y, m] = selected.split('-').map(Number);
+    const prefix = `${y}-${String(m).padStart(2, '0')}`;
+    if ([...counts.keys()].some(d => d.startsWith(prefix))) return { year: y, month: m };
+    const dates = [...counts.keys()].sort();
+    const next = dates.find(d => d > selected);
+    const prev = [...dates].reverse().find(d => d < selected);
+    const jump = next || prev;
+    if (jump) return { year: Number(jump.slice(0, 4)), month: Number(jump.slice(5, 7)) };
+    return { year: y, month: m };
+  }
+  async function openCalendar() {
+    if (!el.calPop) return;
+    await loadMain();
+    const selected = state.date || todayChicago();
+    await scheduleFor(seasonFor(selected));
+    const natural = defaultSeason();
+    if (natural) await scheduleFor(natural);
+    const counts = meetDateCounts();
+    const start = defaultCalMonth(counts, selected);
+    calYear = start.year;
+    calMonth = start.month;
+    calFocus = selected;
+    const prefix = `${calYear}-${String(calMonth).padStart(2, '0')}`;
+    if (!calFocus.startsWith(prefix)) {
+      const inMonth = [...counts.keys()].filter(d => d.startsWith(prefix)).sort();
+      calFocus = inMonth[0] || `${prefix}-01`;
+    }
+    await ensureCalSchedules(calYear, calMonth);
+    el.calPop.hidden = false;
+    if (el.dateBtn) el.dateBtn.setAttribute('aria-expanded', 'true');
+    renderCalendar();
+    (el.calPop.querySelector(`[data-cal-day="${calFocus}"]`) || el.calPop.querySelector('[data-cal-day]'))?.focus();
+  }
+  function toggleCalendar() {
+    if (isCalendarOpen()) closeCalendar({ restoreFocus: true });
+    else openCalendar();
+  }
+  function shiftCalMonth(delta) {
+    let y = calYear, m = calMonth + delta;
+    while (m < 1) { m += 12; y -= 1; }
+    while (m > 12) { m -= 12; y += 1; }
+    calYear = y;
+    calMonth = m;
+    const prefix = `${y}-${String(m).padStart(2, '0')}`;
+    if (!calFocus || !calFocus.startsWith(prefix)) {
+      const day = Math.min(Number((calFocus || '01').slice(8, 10)) || 1, new Date(Date.UTC(y, m, 0)).getUTCDate());
+      calFocus = `${prefix}-${String(day).padStart(2, '0')}`;
+    }
+    ensureCalSchedules(y, m).then(() => {
+      renderCalendar();
+      el.calPop?.querySelector(`[data-cal-day="${calFocus}"]`)?.focus();
+    });
+  }
+  function calDayHtml(ymd, { outside, counts, today, selected }) {
+    const n = Number(ymd.slice(8, 10));
+    const count = counts.get(ymd) || 0;
+    const kind = count ? calKind(ymd, today) : '';
+    const isToday = ymd === today;
+    const isSelected = ymd === selected;
+    const isFocus = ymd === calFocus;
+    const label = `${longDate(ymd)}${count ? `, ${count} meet${count === 1 ? '' : 's'}` : ', no scheduled meets'}`;
+    const mark = count
+      ? `<span class="cal-mark cal-mark-${esc(kind)}" aria-hidden="true">${count > 1 ? `<span class="cal-count">${count}</span>` : ''}</span>`
+      : `<span class="cal-mark cal-mark-none" aria-hidden="true"></span>`;
+    const cls = [
+      'cal-day',
+      outside ? 'is-outside' : '',
+      isToday ? 'is-today' : '',
+      isSelected ? 'is-selected' : '',
+      count ? `has-meets is-${kind}` : '',
+    ].filter(Boolean).join(' ');
+    return `<button type="button" class="${cls}" role="gridcell" data-cal-day="${esc(ymd)}" aria-label="${esc(label)}" aria-selected="${isSelected}" tabindex="${isFocus ? '0' : '-1'}">${n}${mark}</button>`;
+  }
+  function renderCalendar() {
+    if (!el.calBody || !calYear || !calMonth) return;
+    const counts = meetDateCounts();
+    const today = todayChicago();
+    const selected = state.date;
+    const first = `${calYear}-${String(calMonth).padStart(2, '0')}-01`;
+    const daysInMonth = new Date(Date.UTC(calYear, calMonth, 0)).getUTCDate();
+    const leading = new Date(first + 'T12:00:00Z').getUTCDay();
+    const last = `${calYear}-${String(calMonth).padStart(2, '0')}-${String(daysInMonth).padStart(2, '0')}`;
+    const cells = [];
+    for (let i = 0; i < leading; i++) cells.push(calDayHtml(addDays(first, i - leading), { outside: true, counts, today, selected }));
+    for (let d = 1; d <= daysInMonth; d++) {
+      const ymd = `${calYear}-${String(calMonth).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+      cells.push(calDayHtml(ymd, { outside: false, counts, today, selected }));
+    }
+    const trailing = (7 - (cells.length % 7)) % 7;
+    for (let i = 1; i <= trailing; i++) cells.push(calDayHtml(addDays(last, i), { outside: true, counts, today, selected }));
+    const weeks = [];
+    for (let i = 0; i < cells.length; i += 7) weeks.push(`<div class="cal-row" role="row">${cells.slice(i, i + 7).join('')}</div>`);
+    const dates = [...counts.keys()].sort();
+    const prefix = `${calYear}-${String(calMonth).padStart(2, '0')}`;
+    const monthHas = dates.some(d => d.startsWith(prefix));
+    const next = dates.find(d => d > last);
+    const prev = [...dates].reverse().find(d => d < first);
+    let hint = '';
+    if (!monthHas && next) hint = `<button type="button" class="cal-hint" data-cal-jump="${esc(next)}">Next meet day: ${esc(longDate(next))}</button>`;
+    else if (!monthHas && prev) hint = `<button type="button" class="cal-hint" data-cal-jump="${esc(prev)}">Previous meet day: ${esc(longDate(prev))}</button>`;
+    el.calBody.innerHTML = `
+      <div class="cal-head">
+        <button type="button" class="cal-nav" data-cal-month="-1" aria-label="Previous month">‹</button>
+        <h2 class="cal-month" id="cal-month-label">${esc(MONTHS[calMonth - 1])} ${calYear}</h2>
+        <button type="button" class="cal-nav" data-cal-month="1" aria-label="Next month">›</button>
+      </div>
+      <div class="cal-grid" role="grid" aria-labelledby="cal-month-label">
+        <div class="cal-row cal-wdays" role="row">
+          ${WEEKDAYS.map(w => `<div class="cal-wday" role="columnheader" aria-label="${esc(w)}">${esc(w.slice(0, 2))}</div>`).join('')}
+        </div>
+        ${weeks.join('')}
+      </div>
+      <div class="cal-foot">
+        <button type="button" class="cal-today" data-cal-today>Today</button>
+        ${hint}
+        <ul class="cal-legend" aria-label="Meet day markers">
+          <li class="is-upcoming">Upcoming</li>
+          <li class="is-final">Final</li>
+          <li class="is-live">Live</li>
+        </ul>
+      </div>`;
+  }
+  function moveCalFocus(ymd) {
+    if (!isYmd(ymd)) return;
+    const y = Number(ymd.slice(0, 4)), m = Number(ymd.slice(5, 7));
+    calFocus = ymd;
+    if (y !== calYear || m !== calMonth) {
+      calYear = y;
+      calMonth = m;
+      ensureCalSchedules(y, m).then(() => {
+        renderCalendar();
+        el.calPop?.querySelector(`[data-cal-day="${ymd}"]`)?.focus();
+      });
+      return;
+    }
+    renderCalendar();
+    el.calPop?.querySelector(`[data-cal-day="${ymd}"]`)?.focus();
+  }
+  function pickCalDate(ymd) {
+    if (!isYmd(ymd)) return;
+    closeCalendar({ restoreFocus: true });
+    setDate(ymd);
+  }
+
   // ---------- events ----------
   el.meets.addEventListener('click', async e => {
     if (e.target.closest('[data-team], [data-fav-toggle], [data-fav-athlete], a.tv-badge')) return;
@@ -3126,11 +3320,55 @@
   el.next.addEventListener('click', () => setDate(addDays(state.date, 1)));
   el.today.addEventListener('click', () => {
     if (demo) { goHome(); return; }
+    closeCalendar();
     setDate(todayChicago());
   });
-  el.date.addEventListener('change', () => { if (isYmd(el.date.value)) setDate(el.date.value); });
+  el.dateBtn?.addEventListener('click', () => toggleCalendar());
+  el.calPop?.addEventListener('click', e => {
+    const monthBtn = e.target.closest('[data-cal-month]');
+    if (monthBtn) { shiftCalMonth(Number(monthBtn.dataset.calMonth)); return; }
+    const jump = e.target.closest('[data-cal-jump]');
+    if (jump) { moveCalFocus(jump.dataset.calJump); return; }
+    if (e.target.closest('[data-cal-today]')) {
+      closeCalendar({ restoreFocus: true });
+      if (demo) { goHome(); return; }
+      setDate(todayChicago());
+      return;
+    }
+    const day = e.target.closest('[data-cal-day]');
+    if (day) pickCalDate(day.dataset.calDay);
+  });
+  el.calPop?.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      closeCalendar({ restoreFocus: true });
+      return;
+    }
+    const day = e.target.closest('[data-cal-day]');
+    if (!day) return;
+    const ymd = day.dataset.calDay;
+    let next = null;
+    if (e.key === 'ArrowLeft') next = addDays(ymd, -1);
+    else if (e.key === 'ArrowRight') next = addDays(ymd, 1);
+    else if (e.key === 'ArrowUp') next = addDays(ymd, -7);
+    else if (e.key === 'ArrowDown') next = addDays(ymd, 7);
+    else if (e.key === 'Home') next = addDays(ymd, -new Date(ymd + 'T12:00:00Z').getUTCDay());
+    else if (e.key === 'End') next = addDays(ymd, 6 - new Date(ymd + 'T12:00:00Z').getUTCDay());
+    else if (e.key === 'PageUp') { e.preventDefault(); shiftCalMonth(e.shiftKey ? -12 : -1); return; }
+    else if (e.key === 'PageDown') { e.preventDefault(); shiftCalMonth(e.shiftKey ? 12 : 1); return; }
+    else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pickCalDate(ymd); return; }
+    if (next) { e.preventDefault(); moveCalFocus(next); }
+  });
+  document.addEventListener('pointerdown', e => {
+    if (!isCalendarOpen()) return;
+    if (e.target.closest('#calendar-pop, #date-btn')) return;
+    closeCalendar();
+  });
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') closeShareModal();
+    if (e.key === 'Escape') {
+      if (isCalendarOpen()) { closeCalendar({ restoreFocus: true }); return; }
+      closeShareModal();
+    }
     const athStar = e.target.closest && e.target.closest('[data-fav-athlete]');
     if (athStar && (e.key === 'Enter' || e.key === ' ')) {
       e.preventDefault();
@@ -3179,6 +3417,7 @@
   }
 
   function closeChrome() {
+    closeCalendar();
     closeShareModal();
     closePollModal();
     const favBox = document.getElementById('fav-picker');
