@@ -1,0 +1,137 @@
+// End-to-end check against a local Worker (`npm run dev`) and a static server
+// for the repo root on :8080 (`python3 -m http.server 8080` from the repo root).
+// Uses real 2026 finals from data/ to grade a replayed week, then publishes the
+// 2027 opening weekend for the page. Local D1 only.
+//   API=http://localhost:8787 ADMIN_TOKEN=local-admin-token node scripts/smoke.mjs
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+
+const API = process.env.API || 'http://localhost:8787';
+const ADMIN = process.env.ADMIN_TOKEN || 'local-admin-token';
+const ORIGIN = 'http://localhost:8080';
+const data = f => JSON.parse(readFileSync(new URL(`../../data/${f}`, import.meta.url)));
+
+async function call(path, { method = 'GET', body, token, admin, origin = ORIGIN } = {}) {
+  const headers = { Origin: origin };
+  if (body !== undefined) headers['Content-Type'] = 'application/json';
+  if (token) headers.Authorization = `Bearer ${token}`;
+  if (admin) headers['X-Admin-Token'] = admin;
+  const res = await fetch(API + path, { method, headers, body: body === undefined ? undefined : JSON.stringify(body) });
+  const json = await res.json().catch(() => null);
+  return { status: res.status, json, cors: res.headers.get('access-control-allow-origin') };
+}
+const ok = (label, cond) => { assert.ok(cond, label); console.log(`  ✓ ${label}`); };
+
+async function signIn(email, displayName) {
+  const s = await call('/api/auth/email/start', { method: 'POST', body: { email, displayName } });
+  assert.equal(s.status, 200, JSON.stringify(s.json));
+  const token = new URL(s.json.devLink).searchParams.get('login');
+  const v = await call('/api/auth/email/verify', { method: 'POST', body: { token } });
+  assert.equal(v.status, 200, JSON.stringify(v.json));
+  const again = await call('/api/auth/email/verify', { method: 'POST', body: { token } });
+  assert.equal(again.status, 400, 'magic link is single-use');
+  return v.json;
+}
+
+console.log('health / CORS');
+const h = await call('/api/health');
+ok('health 200', h.status === 200 && h.json.ok);
+ok('CORS echoes localhost origin', h.cors === ORIGIN);
+ok('CORS allows github.io', (await call('/api/health', { origin: 'https://thefivegym.github.io' })).cors === 'https://thefivegym.github.io');
+ok('CORS refuses other origins', (await call('/api/health', { origin: 'https://evil.example' })).cors === null);
+
+console.log('admin guard');
+ok('admin without token is 403', (await call('/api/admin/score', { method: 'POST', body: {} })).status === 403);
+ok('admin with wrong token is 403', (await call('/api/admin/score', { method: 'POST', body: {}, admin: 'nope' })).status === 403);
+
+// ---- replay a 2026 weekend with real finals ----
+console.log('publish replay week (2026, Jan 16-18) with lock in the future');
+const sug = await call('/api/admin/suggest?date=2026-01-16', { admin: ADMIN });
+ok('auto-suggest returns 5 meets', sug.status === 200 && sug.json.meets.length === 5);
+const meetIds = sug.json.meets.map(m => m.id);
+const WEEK = '2026-W03';
+const future = new Date(Date.now() + 3600e3).toISOString();
+const pub = await call('/api/admin/slate', { method: 'POST', admin: ADMIN, body: { date: '2026-01-16', season: 2026, weekId: WEEK, meetIds, lockAt: future } });
+ok('slate published', pub.status === 200 && pub.json.meets.length === 5 && !pub.json.week.locked);
+
+console.log('auth');
+const a = await signIn('ace@example.com', 'StickIt');
+const b = await signIn('bea@example.com', 'BeamQueen');
+ok('display names kept', a.me.displayName === 'StickIt' && b.me.displayName === 'BeamQueen');
+ok('email not exposed', !JSON.stringify(a).includes('ace@example.com'));
+const dupe = await signIn('cam@example.com', 'stickit');
+ok('duplicate display name gets a suffix', dupe.me.displayName.toLowerCase() === 'stickit-2');
+ok('me endpoint works', (await call('/api/me', { token: a.token })).json.me.displayName === 'StickIt');
+
+// Truth from the same published files the Worker reads.
+const cache = data('virtius-score-cache.json').sessions;
+const meets = new Map(data('seasons/2026.json').meets.map(m => [m.id, m]));
+const truth = meetIds.map(id => {
+  const m = meets.get(id);
+  const s = cache[m.virtius] || Object.values(cache).find(x => x.meet_id === id);
+  const rows = s.teamScores.filter(t => m.d1_teams.includes(t.team));
+  const top = Math.max(...rows.map(r => r.score));
+  return { id, teams: m.d1_teams, winner: rows.find(r => r.score === top).team, score: top };
+});
+const tens = new Set();
+for (const t of data('season-stats.json').seasons['2026'].perfect10s) if (t.date >= '2026-01-15' && t.date <= '2026-01-18') tens.add(`${t.athlete}|${t.team}|${t.event}|${t.meet_id}`);
+for (const s of Object.values(cache)) for (const t of s.perfect10s || []) if (t.score === 10 && t.date >= '2026-01-15' && t.date <= '2026-01-18') tens.add(`${t.athlete}|${t.team}|${t.event}|${t.meet_id}`);
+const tenCount = tens.size;
+console.log(`  (truth: winners ${truth.map(t => `${t.winner} ${t.score}`).join(', ')}; weekend 10.0s = ${tenCount})`);
+
+console.log('picks');
+ok('picks need auth', (await call('/api/picks', { method: 'PUT', body: { weekId: WEEK } })).status === 401);
+const perfect = { weekId: WEEK, tenCountGuess: tenCount, firstTenGuess: null, meets: truth.map(t => ({ meetId: t.id, winner: t.winner, scoreGuess: t.score + 0.1 })) };
+const wrong = { weekId: WEEK, tenCountGuess: tenCount + 2, meets: truth.map(t => ({ meetId: t.id, winner: t.teams.find(x => x !== t.winner), scoreGuess: 190 })) };
+const bad = await call('/api/picks', { method: 'PUT', token: a.token, body: { ...perfect, meets: [{ ...perfect.meets[0], winner: 'Not A Team' }, ...perfect.meets.slice(1)] } });
+ok('unknown team rejected (400)', bad.status === 400 && bad.json.error === 'bad_team');
+ok('missing meet rejected (400)', (await call('/api/picks', { method: 'PUT', token: a.token, body: { ...perfect, meets: perfect.meets.slice(1) } })).json.error === 'missing_pick');
+ok('A saves picks', (await call('/api/picks', { method: 'PUT', token: a.token, body: { ...wrong } })).status === 200);
+ok('A edits picks before lock', (await call('/api/picks', { method: 'PUT', token: a.token, body: perfect })).status === 200);
+ok('B saves picks', (await call('/api/picks', { method: 'PUT', token: b.token, body: wrong })).status === 200);
+const mine = await call(`/api/slate?week=${WEEK}`, { token: a.token });
+ok('slate returns my saved picks', mine.json.picks.meets.length === 5 && mine.json.picks.tenCountGuess === tenCount);
+ok('slate players count = 2', mine.json.week.players === 2);
+
+console.log('lock');
+const past = new Date(Date.now() - 60e3).toISOString();
+ok('organizer moves the lock into the past', (await call('/api/admin/slate', { method: 'POST', admin: ADMIN, body: { date: '2026-01-16', season: 2026, weekId: WEEK, meetIds, lockAt: past } })).status === 200);
+const relock = await call('/api/admin/slate', { method: 'POST', admin: ADMIN, body: { date: '2026-01-16', season: 2026, weekId: WEEK, meetIds, lockAt: past } });
+ok('…and is refused without force (409)', relock.status === 409);
+const late = await call('/api/picks', { method: 'PUT', token: b.token, body: perfect });
+ok('picks after lock rejected (409)', late.status === 409 && late.json.error === 'locked');
+
+console.log('grade from published finals');
+const g = await call('/api/admin/score', { method: 'POST', admin: ADMIN, body: { weekId: WEEK } });
+ok('graded 5 meets', g.status === 200 && g.json.graded[0].meetsGraded === 5);
+ok('ten count settled from season-stats', g.json.graded[0].ten === tenCount);
+ok('week final', g.json.graded[0].final === true);
+let wk = await call(`/api/leaderboard?week=${WEEK}`);
+const rowA = wk.json.rows.find(r => r.displayName === 'StickIt');
+const rowB = wk.json.rows.find(r => r.displayName === 'BeamQueen');
+ok(`A scores the max 85 (got ${rowA.total})`, rowA.total === 85 && rowA.rank === 1);
+ok(`B scores 0 winners, 0 bonus, 2 for ten off by 2 (got ${rowB.total})`, rowB.total === 2);
+let season = await call('/api/leaderboard?season=2026', { token: a.token });
+ok('season leaderboard ranks A first, marks me', season.json.rows[0].displayName === 'StickIt' && season.json.rows[0].me && season.json.rows[0].weeksWon === 1);
+
+console.log('void + manual override');
+ok('void meet', (await call('/api/admin/void', { method: 'POST', admin: ADMIN, body: { weekId: WEEK, meetId: meetIds[0] } })).status === 200);
+wk = await call(`/api/leaderboard?week=${WEEK}`);
+ok('voided meet removes 15 pts from A', wk.json.rows.find(r => r.displayName === 'StickIt').total === 70);
+await call('/api/admin/void', { method: 'POST', admin: ADMIN, body: { weekId: WEEK, meetId: meetIds[0], voided: false } });
+await call('/api/admin/ten-count', { method: 'POST', admin: ADMIN, body: { weekId: WEEK, count: tenCount + 1 } });
+wk = await call(`/api/leaderboard?week=${WEEK}`);
+ok('manual ten-count override regrades (A 80)', wk.json.rows.find(r => r.displayName === 'StickIt').total === 80);
+await call('/api/admin/ten-count', { method: 'POST', admin: ADMIN, body: { weekId: WEEK, clear: true } });
+await call('/api/admin/score', { method: 'POST', admin: ADMIN, body: { weekId: WEEK } });
+wk = await call(`/api/leaderboard?week=${WEEK}`);
+ok('clearing override restores auto count (A 85)', wk.json.rows.find(r => r.displayName === 'StickIt').total === 85);
+
+// ---- 2027 opening weekend (open, for the page) ----
+console.log('publish 2027 Week 1 (auto slate, default lock)');
+const w1 = await call('/api/admin/slate', { method: 'POST', admin: ADMIN, body: { date: '2027-01-08', auto: true } });
+ok('2027-W01 open with 5 meets', w1.status === 200 && w1.json.week.id === '2027-W01' && w1.json.meets.length === 5 && !w1.json.week.locked);
+console.log(`  lock_at ${w1.json.week.lockAt}; meets: ${w1.json.meets.map(m => m.title).join(' | ')}`);
+const cur = await call('/api/slate');
+ok('current week defaults to 2027-W01', cur.json.week.id === '2027-W01');
+console.log('\nall smoke checks passed');

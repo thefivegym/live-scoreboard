@@ -1,0 +1,39 @@
+// Weekend Pick'em API — sibling to the Fan Polls Worker in ../worker.
+// Nothing here has been created or deployed yet. See README.md "Deploy".
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "live-scoreboard-pickem",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-27",
+  "account_id": "068acebf1e247f8976366c3ada4ce668",
+  "workers_dev": true,
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "live-scoreboard-pickem",
+      // Placeholder until `npx wrangler d1 create live-scoreboard-pickem` is run.
+      // Paste the returned id here before the first deploy.
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  // Grade every 15 min during the scoreboard's meet window (16:00–05:59 UTC,
+  // January–April), plus once daily after the 6:15 AM CT stats job lands.
+  "triggers": {
+    "crons": ["*/15 0-5,16-23 * 1-4 *", "45 12 * * *"]
+  },
+  "vars": {
+    "DATA_BASE_URL": "https://thefivegym.github.io/live-scoreboard/data",
+    "PICKEM_URL": "https://thefivegym.github.io/live-scoreboard/pickem.html",
+    // console (log only) until an email provider is set up; then "resend".
+    "MAIL_PROVIDER": "console",
+    "MAIL_FROM": "The Five That Score Pick'em <pickem@example.com>",
+    // Comma-separated organizer emails that can use /api/admin/* once signed in.
+    "ADMIN_EMAILS": ""
+  },
+  // Secrets (never in this file): ADMIN_TOKEN, RESEND_API_KEY.
+  "observability": {
+    "enabled": true,
+    "traces": { "enabled": true }
+  }
+}

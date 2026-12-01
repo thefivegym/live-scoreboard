@@ -825,6 +825,32 @@ body.poll-open { overflow: hidden; }
 .scoring-nav[aria-current="page"] { box-shadow: inset 0 0 0 2px #14112b; }
 .scoring-i { font-style: normal; font-size: .9em; }
 
+/* Weekend Pick'em entry (pickem.html). Outlined so it stays quieter than Scoring.
+   The wider brand basis keeps the title to two lines now the header has one more pill. */
+@media (min-width: 760px) { .site-header .header-brand { flex-basis: 380px; } }
+.pickem-nav {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--accent) 70%, transparent);
+  background: transparent;
+  color: var(--accent);
+  text-decoration: none;
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .02em;
+  line-height: 1;
+  white-space: nowrap;
+}
+.pickem-nav:hover, .pickem-nav:focus-visible {
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  color: var(--accent);
+  text-decoration: none;
+}
+.pickem-nav:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
 .scoring-entry {
   display: flex;
   align-items: stretch;

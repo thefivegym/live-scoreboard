@@ -1,0 +1,6 @@
+# Copy to .dev.vars for `npm run dev` (git-ignored). Local only.
+DATA_BASE_URL=http://localhost:8080/data
+PICKEM_URL=http://localhost:8080/pickem.html
+MAIL_PROVIDER=console
+DEV_RETURN_MAGIC_LINK=1
+ADMIN_TOKEN=local-admin-token
