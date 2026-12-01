@@ -2,7 +2,7 @@
 
 Cloudflare Worker + D1 backend for `pickem.html` — The Five That Score's weekly pick'em game, **The Pick'em Challenge**. It is a **sibling** of the Fan Polls Worker in [`../worker`](../worker) (same account, same CORS origins) and is a fully standalone game with its own accounts.
 
-**Game decisions (Nov 30, 2026):** name “The Pick'em Challenge” (the scoreboard button reads “Play the Pick'em Challenge”); one meet from every D1 conference each weekend (wildcards fill empty conferences); every week worth exactly 100 points; no prizes, only a weekly shoutout from @TheFiveGym for the top scorer; no links to or from any other game; every slate is organizer-approved.
+**Game decisions:** name “The Pick'em Challenge” (the scoreboard button reads “Play the Pick'em Challenge”); one meet from every D1 conference each weekend (wildcards fill empty conferences), plus every quad meet; **1 point per correct unique winner**; tied or voided meets score 0 and do not count; no prizes, only a weekly shoutout from @TheFiveGym for the top scorer; no links to or from any other game; every slate is organizer-approved.
 
 **Production URL:** `https://live-scoreboard-pickem.thefivegym.workers.dev` (deployed Nov 30, 2026; D1 `live-scoreboard-pickem`).
 
@@ -11,13 +11,13 @@ Cloudflare Worker + D1 backend for `pickem.html` — The Five That Score's weekl
 - Players sign in with an **email magic link**, sent through **Resend's HTTPS API** from `Pick'em Challenge <picks@thefivethatscore.com>` (secret `RESEND_API_KEY`). Auth is pluggable (`src/auth/`; X sign-in slots in later as another provider), and so is the mailer (`src/mail.js`: `resend` default, `console` for local/log-only).
 - The sign-in form has an optional, **unchecked-by-default** checkbox: "Also send me The Five That Score Weekly newsletter." The choice is stored on the magic-link token and written to `users.newsletter_opt_in` only after the link is verified. Subscribe goes to the sibling `five-newsletter` Worker (`POST /admin/subscribe-confirmed` with secret `NEWSLETTER_ADMIN_TOKEN`). Someone who already unsubscribed is left unsubscribed. A missing secret or a failed call is recorded and retried on a later sign-in; it never blocks login. Details: [`docs/newsletter-opt-in.md`](docs/newsletter-opt-in.md).
 - **Slate: one meet from every D1 conference.** `GET /api/admin/suggest` proposes one: for each conference its best matchup (combined national rank, preferring the conference's own home meets, covering as many conferences as possible since each meet fills one slot), and for each conference with no meet that weekend a **wildcard** (the next-best ranked matchup not already on the slate). The slate size therefore varies week to week (11 when every conference competes; capped at 16). The organizer **approves and publishes** it with `POST /api/admin/slate` and explicit `meetIds` (pass the suggestion's `slots` map to keep its conference labels, or set your own). Nothing publishes a slate automatically, and `auto: true` is refused with `400 approval_required`.
-- **Points: every week is worth exactly 100, and every meet is worth the same.** Each meet gets `floor(80 / N)` points; within a meet the score bonus is `round(meet / 3)` and the winner pick gets the rest. **All leftover points go to the weekend 10.0 count**, worth `100 − N × floor(80 / N)` (20–30 for N = 1–16); off by one = half (rounded), off by two = 20% (rounded). Examples: 5 meets = 11+5 each, 10.0 count 20/10/4; 7 = 7+4, 23/12/5; 9 = 5+3, 28/14/6; 11 = 5+2, 23/12/5. A voided meet's points are simply not awarded. Code: `pointTable()` in [`src/scoring.js`](src/scoring.js); tests check N = 1–16 all total 100 with equal meets.
+- **Points: 1 per correct unique winner.** There is no team-score bonus and no weekend 10.0-count pick. A tied meet, a canceled meet, or one that never posts an official final scores 0 and does not count. Weekly ties go to whoever first submitted their picks earlier; season ties are weeks won, then a shared rank. Code: `scorePick()` / `rankWeek()` / `rankSeason()` in [`src/scoring.js`](src/scoring.js).
 - **Conferences (2027, verified Nov 30, 2026)**, in slate order: SEC, Big Ten, Big 12, ACC, Pac-12 (Boise State, Oregon State, Southern Utah, Utah State), Mountain West (Air Force, Northern Illinois, San Jose State, UC Davis), MAC, EAGL, GEC, MIC, MPSF (Alaska, Sacramento State). Full team lists in `CONFERENCES` in [`src/config.js`](src/config.js); other seasons fall back to `data/d1-teams.json`. The Ivy Classic is a GEC-member meet, not a conference. Iowa State discontinued its program in March 2026 and is not in the 2027 Big 12.
-- Players pick each meet's winner, optionally the winning team score, and the weekend's official 10.0 count. Picks lock at the earlier of **Friday 5:00 PM CT** or **15 min before the first slate meet**.
-- A cron grades locked weeks from the scoreboard's **published JSON** (read-only, from GitHub Pages): `data/virtius-score-cache.json` for official team finals (fallback `data/results/{id}.json`), and `data/season-stats.json` (+ the score cache) for the weekend's official 10.0s. It never scrapes Road to Nationals.
+- Players pick each meet's winner. Picks lock at the earlier of **Friday 5:00 PM CT** or **15 min before the first slate meet**.
+- A cron grades locked weeks from the scoreboard's **published JSON** (read-only, from GitHub Pages): `data/virtius-score-cache.json` for official team finals (fallback `data/results/{id}.json`). It never scrapes Road to Nationals. A week is final once every slate meet has an official unique winner or is voided.
 - Season standings are rebuilt after every grading pass.
 
-All game constants (name, points, lock, 10.0 scope, slate size, auth, display-name rules) live in [`src/config.js`](src/config.js).
+All game constants (name, points, lock, slate size, auth, display-name rules) live in [`src/config.js`](src/config.js).
 
 ## Endpoints
 
@@ -45,7 +45,7 @@ Picks
 | Method | Path | Body |
 |---|---|---|
 | GET | `/api/picks?week=` | My picks |
-| PUT | `/api/picks` | `{ weekId, meets: [{ meetId, winner, scoreGuess? }], tenCountGuess, firstTenGuess? }` — every slate meet needs a winner; 409 after lock |
+| PUT | `/api/picks` | `{ weekId, meets: [{ meetId, winner }] }` — every slate meet needs a winner; 409 after lock |
 
 Organizer (`X-Admin-Token: <ADMIN_TOKEN secret>`, or a signed-in email listed in `ADMIN_EMAILS`)
 
@@ -54,7 +54,7 @@ Organizer (`X-Admin-Token: <ADMIN_TOKEN secret>`, or a signed-in email listed in
 | GET | `/api/admin/suggest?date=2027-01-15` | Helper only: one meet per conference + wildcards, with `meetIds`, `slots`, per-meet points. Publishes nothing |
 | POST | `/api/admin/slate` | `{ date, meetIds: [...], slots?: {meetId: "SEC"\|"wildcard"}, lockAt?, labels?: {meetId: "title"}, notes?, official?, force? }` |
 | POST | `/api/admin/void` | `{ weekId, meetId, voided?: true }` (regrades) |
-| POST | `/api/admin/ten-count` | `{ weekId, count, firstAthlete?, firstEvent? }` manual override, or `{ weekId, clear: true }` |
+| POST | `/api/admin/ten-count` | Unused leftover (does not affect grading). `{ weekId, count, firstAthlete?, firstEvent? }` or `{ weekId, clear: true }` |
 | POST | `/api/admin/score` | `{ weekId? }` force a regrade (default: all locked, non-final weeks) |
 
 Example (review the suggestions, then publish the meets you approve):
