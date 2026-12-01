@@ -21,7 +21,7 @@
   const el = {
     meets: $('#meets'), dateText: $('#date-text'), dateBtn: $('#date-btn'), calPop: $('#calendar-pop'), calBody: $('#calendar-body'),
     prev: $('#prev'), next: $('#next'),
-    today: $('#today'), banner: $('#banner'), status: $('#status-line'), pulse: $('#season-pulse'), hero: $('#season-hero'), filters: $('#meet-filters'), scoring: $('#scoring-guide'),
+    today: $('#today'), banner: $('#banner'), status: $('#status-line'), pulse: $('#season-pulse'), hero: $('#season-hero'), filters: $('#meet-filters'), scoring: $('#scoring-guide'), meetPage: $('#meet-page'), dayPage: $('#day-page'),
   };
 
   const params = new URLSearchParams(location.search);
@@ -54,7 +54,9 @@
     athlete: null,        // athlete slug highlighted on a team profile
     athletePendingScroll: false,
     filter: 'all',        // all | live | favorites | top25 | SEC | Big Ten | Big 12 | ACC | Other
-    view: null,           // null | 'scoring'
+    view: null,           // null | 'scoring' | 'meet' | 'day'
+    meetKey: null,        // meet page key (virtius or rtn-id)
+    meet: null,           // meet object when view === 'meet'
     polling: false,
   };
 
@@ -391,9 +393,66 @@
     const m = location.hash.match(/meet=([A-Za-z0-9_-]+)/);
     return m && m[1].length <= 40 ? m[1] : null;
   }
+  function readMeetParam() {
+    const v = (new URLSearchParams(location.search).get('meet') || '').trim();
+    return v && v.length <= 40 && /^[A-Za-z0-9_-]+$/.test(v) ? v : null;
+  }
+  function isMeetUrl() { return !!readMeetParam(); }
+  function meetPagePath(meetOrKey, date) {
+    const key = typeof meetOrKey === 'string' ? meetOrKey : meetKey(meetOrKey);
+    const ymd = date || (meetOrKey && typeof meetOrKey === 'object' ? meetOrKey.date : null);
+    const p = new URLSearchParams();
+    if (demo) p.set('demo', '');
+    if (NOW_OVERRIDE) p.set('now', NOW_OVERRIDE);
+    p.set('meet', key);
+    if (isYmd(ymd)) p.set('date', ymd);
+    const qs = p.toString().replace(/^demo=&?/, 'demo&').replace(/demo=$/, 'demo');
+    return `${homePath()}?${qs}`;
+  }
+  function meetReturnHref(meet) {
+    const ymd = (meet && meet.date) || state.date;
+    return isYmd(ymd) ? dayPagePath(ymd) : homePath();
+  }
+  function readDayParam() {
+    const p = new URLSearchParams(location.search);
+    const day = (p.get('day') || '').trim();
+    if (isYmd(day)) return day;
+    const date = (p.get('date') || '').trim();
+    return isYmd(date) ? date : null;
+  }
+  function dayPagePath(ymd) {
+    const p = new URLSearchParams();
+    if (demo) p.set('demo', '');
+    if (NOW_OVERRIDE) p.set('now', NOW_OVERRIDE);
+    p.set('day', ymd);
+    const qs = p.toString().replace(/^demo=&?/, 'demo&').replace(/demo=$/, 'demo');
+    return `${homePath()}?${qs}`;
+  }
+  function isDayUrl() {
+    const p = new URLSearchParams(location.search);
+    return isYmd((p.get('day') || '').trim()) || (isYmd((p.get('date') || '').trim()) && !readMeetParam() && !readHashMeet());
+  }
+  function demoBannerHtml() {
+    return `<strong>Demo mode</strong> — real 2026 data, so you can preview the scoreboard in the offseason.
+      <a href="${esc(meetPagePath(DEMO.meet, DEMO.date))}">2026 NCAA final</a> ·
+      <a href="${esc(dayPagePath(DEMO.regular))}">Regular season (Feb 13)</a> ·
+      <a href="${esc(dayPagePath(DEMO.conf))}">Conference championships (Mar 21)</a> ·
+      <a href="./">Exit demo</a>`;
+  }
   const isVirtiusKey = k => VIRTIUS_KEY.test(k || '') && !/^(rtn|iq|adhoc)-/.test(k);
   function syncUrl() {
     const p = new URLSearchParams();
+    if (state.view === 'meet' && state.meetKey) {
+      const ymd = (state.meet && state.meet.date) || state.date;
+      const prev = history.state && history.state.tfts === 'meet' ? history.state : { tfts: 'meet', fromApp: false, meet: state.meetKey, date: ymd || null };
+      history.replaceState(prev, '', meetPagePath(state.meetKey, ymd));
+      return;
+    }
+    if (state.view === 'day' && isYmd(state.date)) {
+      const prev = history.state && history.state.tfts === 'day' ? history.state : { tfts: 'day', fromApp: false, date: state.date };
+      history.replaceState(prev, '', dayPagePath(state.date));
+      return;
+    }
     if (state.view === 'scoring') {
       p.set('view', 'scoring');
       if (GIVEAWAY_PREVIEW) p.set('giveaway', GIVEAWAY_PREVIEW);
@@ -413,11 +472,8 @@
       history.replaceState(null, '', `${location.pathname}?${qs}`);
       return;
     }
-    const last = [...state.open].pop();
-    const isDefaultHome = !demo && !NOW_OVERRIDE && !SEASON_OVERRIDE && !GIVEAWAY_PREVIEW && !state.team && !last && state.date === todayChicago();
-    if (state.date && !isDefaultHome) p.set('date', state.date);
     const qs = p.toString().replace(/^demo=&?/, 'demo&').replace(/demo=$/, 'demo');
-    const url = `${location.pathname}${qs ? `?${qs}` : ''}${last ? `#meet=${last}` : ''}`;
+    const url = `${location.pathname}${qs ? `?${qs}` : ''}`;
     history.replaceState(null, '', url);
   }
 
@@ -686,7 +742,7 @@
       <li><span class="ord">${g.place ?? ''}</span><span class="gname">${esc(g.name)} <span class="muted">${hideTeam ? '' : esc(g.team || '')}</span></span><span class="gscore">${fmtScore(g.score)}</span></li>`).join('')}</ol></div>`;
   }
 
-  function detailHtml(meet) {
+  function detailHtml(meet, { skipLoc } = {}) {
     const key = meetKey(meet);
     const d = state.details[key];
     const links = [
@@ -703,7 +759,7 @@
     const tab = state.tab[key] || defaultTab(d);
     const tabs = [...EVENTS, { key: 'aa', abbr: 'AA', label: 'All-around' }];
     return `<div class="detail">
-      ${d.location ? `<p class="muted loc">${esc(d.location)}</p>` : ''}
+      ${!skipLoc && d.location ? `<p class="muted loc">${esc(d.location)}</p>` : ''}
       <h3>${d.teams.some(t => t.rotations.some(r => r.rotation)) ? 'Rotations' : 'Event totals'}</h3>
       ${rotationTable(d)}
       <div class="tabs" role="tablist">${tabs.map(t => `<button role="tab" class="tab ${t.key === tab ? 'on' : ''}" data-tab="${t.key}" data-meet="${esc(key)}" aria-selected="${t.key === tab}">${t.abbr}<span class="tl"> ${t.label}</span></button>`).join('')}</div>
@@ -727,22 +783,22 @@
     const key = meetKey(meet);
     const d = state.details[key];
     const status = statusOf(meet);
-    const open = state.open.has(key);
     prec = precisionOf(d);
     const fav = meetHasFav(meet);
-    return `<article class="card ${status.toLowerCase()} ${open ? 'open' : ''}${fav ? ' is-fav' : ''}${state.flashKey === key ? ' flash' : ''}" id="meet-${esc(key)}" data-key="${esc(key)}">
-      <button class="card-head" aria-expanded="${open}" data-toggle="${esc(key)}">
+    const href = meetPagePath(meet);
+    const label = (d && d.name && meet.desc) ? meet.desc : meetTitle(meet);
+    return `<article class="card ${status.toLowerCase()}${fav ? ' is-fav' : ''}${state.flashKey === key ? ' flash' : ''}" id="meet-${esc(key)}" data-key="${esc(key)}">
+      <div class="card-head" data-open-meet="${esc(key)}" data-meet-date="${esc(meet.date || '')}" role="link" tabindex="0">
         <div class="meta">
           <span class="time">${esc(formatMeetTime(meet.start_utc))}</span>
           ${badge(status, d && d.rotation)}
           ${tvBadgeHtml(meet)}
           ${fav ? '<span class="fav-flag" title="Favorite team in this meet">★ Favorite</span>' : ''}
         </div>
-        <h2 class="mtitle">${esc(d && d.name && meet.desc ? meet.desc : meetTitle(meet))}</h2>
+        <h2 class="mtitle">${esc(label)}</h2>
         <ul class="teams">${teamRows(meet, d)}</ul>
-        <span class="chev" aria-hidden="true">${open ? '▴' : '▾'} ${open ? 'Hide' : 'Rotations & athletes'}</span>
-      </button>
-      ${open ? detailHtml(meet) : ''}
+        <a class="chev open-meet-cta" href="${esc(href)}" data-open-meet="${esc(key)}" data-meet-date="${esc(meet.date || '')}">Open meet <span aria-hidden="true">→</span></a>
+      </div>
       <button type="button" class="share" data-share="${esc(key)}" title="Share this meet" aria-label="Share this meet">Share</button>
     </article>`;
   }
@@ -769,14 +825,23 @@
   }
   function applyViewChrome() {
     const scoring = state.view === 'scoring';
+    const meetView = state.view === 'meet';
+    const dayView = state.view === 'day';
+    const hideHome = scoring || meetView || dayView;
     document.body.classList.toggle('view-scoring', scoring);
-    if (scoring) closeCalendar();
+    document.body.classList.toggle('view-meet', meetView);
+    document.body.classList.toggle('view-day', dayView);
+    if (hideHome) closeCalendar();
     if (el.scoring) el.scoring.hidden = !scoring;
-    if (el.meets) el.meets.hidden = scoring;
+    if (el.meetPage) el.meetPage.hidden = !meetView;
+    if (el.dayPage) el.dayPage.hidden = !dayView;
+    if (el.meets) el.meets.hidden = hideHome;
     const entry = document.getElementById('scoring-entry');
-    if (entry) entry.hidden = scoring || !!state.team;
+    if (entry) entry.hidden = hideHome || !!state.team;
     const pickem = document.getElementById('pickem-entry');
-    if (pickem) pickem.hidden = scoring || !!state.team;
+    if (pickem) pickem.hidden = hideHome || !!state.team;
+    const newsletter = document.getElementById('newsletter');
+    if (newsletter) newsletter.hidden = meetView || dayView;
     document.querySelectorAll('a[data-view="scoring"]').forEach(a => {
       a.setAttribute('aria-current', scoring ? 'page' : 'false');
     });
@@ -784,6 +849,8 @@
   function openScoring({ push = false } = {}) {
     closeChrome();
     closeTeam();
+    closeMeetView();
+    closeDayView();
     state.view = 'scoring';
     state.open.clear();
     document.title = 'How Scoring Works — The Five That Score';
@@ -801,6 +868,244 @@
     state.view = null;
     if (el.scoring) { el.scoring.hidden = true; }
     document.body.classList.remove('view-scoring');
+  }
+  function closeMeetView() {
+    if (state.view !== 'meet') return;
+    state.view = null;
+    state.meetKey = null;
+    state.meet = null;
+    if (el.meetPage) { el.meetPage.hidden = true; el.meetPage.innerHTML = ''; }
+    document.body.classList.remove('view-meet');
+    const newsletter = document.getElementById('newsletter');
+    if (newsletter) newsletter.hidden = false;
+    document.title = 'The Five That Score — Live D1 Scoreboard';
+  }
+  function closeDayView() {
+    if (state.view !== 'day') return;
+    state.view = null;
+    if (el.dayPage) { el.dayPage.hidden = true; el.dayPage.innerHTML = ''; }
+    document.body.classList.remove('view-day');
+    const newsletter = document.getElementById('newsletter');
+    if (newsletter && state.view !== 'meet') newsletter.hidden = false;
+  }
+  function meetKeyMatches(m, key) {
+    if (!m || !key) return false;
+    const k = meetKey(m);
+    return k === key || String(m.id) === key || m.virtius === key || k === `rtn-${key}`;
+  }
+  async function findMeetByKey(key, dateHint) {
+    const search = list => (list || []).find(m => meetKeyMatches(m, key));
+    if (isYmd(dateHint)) {
+      await scheduleFor(seasonFor(dateHint));
+      const sched = state.schedules[seasonFor(dateHint)];
+      const hit = search((sched && sched.meets || []).filter(m => m.date === dateHint)) || search(state.adhoc[dateHint]);
+      if (hit) return hit;
+    }
+    await loadMain();
+    let hit = search(state.main && state.main.meets) || search(Object.values(state.adhoc).flat());
+    if (hit) return hit;
+    for (const s of Object.values(state.schedules)) {
+      hit = search(s && s.meets);
+      if (hit) return hit;
+    }
+    const years = new Set([defaultSeason(), 2027, 2026, seasonFor(todayChicago())]);
+    if (isYmd(dateHint)) years.add(seasonFor(dateHint));
+    for (const yr of years) {
+      const sch = await scheduleFor(yr);
+      hit = search(sch && sch.meets);
+      if (hit) return hit;
+    }
+    if (isVirtiusKey(key)) {
+      try { return await adhocMeet(key); } catch { return null; }
+    }
+    return null;
+  }
+  function meetPageTitle(meet) {
+    if (!meet) return 'Meet not found — The Five That Score';
+    const d = state.details[meetKey(meet)];
+    const title = (d && d.name && meet.desc) ? meet.desc : (d && d.name) || meetTitle(meet);
+    return `${title} — The Five That Score`;
+  }
+  async function openMeetPage(key, { date, push = true } = {}) {
+    if (!key) return;
+    closeChrome();
+    closeScoring();
+    closeTeam();
+    closeDayView();
+    const token = ++state.renderToken;
+    state.view = 'meet';
+    state.meetKey = key;
+    state.meet = null;
+    state.open.clear();
+    const url = meetPagePath(key, date);
+    const hist = { tfts: 'meet', fromApp: !!push, meet: key, date: date || null };
+    if (push) history.pushState(hist, '', url);
+    else history.replaceState(hist, '', url);
+    window.scrollTo(0, 0);
+    document.title = 'Meet — The Five That Score';
+    render();
+    const meet = await findMeetByKey(key, date);
+    if (token !== state.renderToken) return;
+    if (!meet) {
+      state.meet = null;
+      document.title = meetPageTitle(null);
+      render();
+      return;
+    }
+    state.meet = meet;
+    state.meetKey = meetKey(meet);
+    state.date = meet.date;
+    state.meets = [meet];
+    if ((!date || date !== meet.date) && meet.date) {
+      const st = history.state && history.state.tfts === 'meet' ? history.state : hist;
+      history.replaceState({ ...st, meet: state.meetKey, date: meet.date }, '', meetPagePath(meet));
+    }
+    document.title = meetPageTitle(meet);
+    render();
+    await loadDetail(meet);
+    if (token !== state.renderToken) return;
+    prec = precisionOf(state.details[meetKey(meet)]);
+    document.title = meetPageTitle(meet);
+    render();
+    schedulePoll();
+  }
+  function backFromMeet(ev) {
+    if (ev) ev.preventDefault();
+    const st = history.state;
+    if (st && st.tfts === 'meet' && st.fromApp && window.history.length > 1) {
+      history.back();
+      return;
+    }
+    const href = meetReturnHref(state.meet);
+    history.pushState(null, '', href);
+    closeMeetView();
+    applyFromUrl();
+  }
+  function renderMeetPage() {
+    applyViewChrome();
+    if (!el.meetPage) return;
+    const meet = state.meet;
+    if (!meet) {
+      el.meetPage.innerHTML = `<div class="meet-page-missing">
+        <button type="button" class="meet-back" data-meet-back>‹ All meets</button>
+        <h1>Meet not found</h1>
+        <p>That meet link isn’t in the current schedule.</p>
+      </div>`;
+      return;
+    }
+    const key = meetKey(meet);
+    const d = state.details[key];
+    prec = precisionOf(d);
+    const status = statusOf(meet);
+    const title = (d && d.name && meet.desc) ? meet.desc : meetTitle(meet);
+    const venue = (d && d.location) || meet.location || meet.venue || meet.school || '';
+    const liveBit = state.polling && state.lastUpdate ? `<span class="live-ago" id="live-ago">${esc(agoText(state.lastUpdate))}</span>` : '';
+    const backLabel = isYmd(meet.date) ? `‹ ${shortDate(meet.date)}` : '‹ All meets';
+    el.meetPage.innerHTML = `
+      <button type="button" class="meet-back" data-meet-back>${esc(backLabel)}</button>
+      <article class="meet-page-card card ${status.toLowerCase()}">
+        <header class="meet-page-head">
+          <div class="meta">
+            <span class="time">${esc(formatMeetTime(meet.start_utc))}</span>
+            ${badge(status, d && d.rotation)}
+            ${tvBadgeHtml(meet)}
+            ${liveBit}
+          </div>
+          <h1 class="mtitle">${esc(title)}</h1>
+          ${venue ? `<p class="meet-venue">${esc(venue)}</p>` : ''}
+          <ul class="teams">${teamRows(meet, d)}</ul>
+        </header>
+        ${detailHtml(meet, { skipLoc: true })}
+        <button type="button" class="share meet-page-share" data-share="${esc(key)}" title="Share this meet" aria-label="Share this meet">Share</button>
+      </article>`;
+  }
+  async function loadMeetsForDate(ymd, token) {
+    await loadMain();
+    const sched = await scheduleFor(seasonFor(ymd));
+    if (token !== state.renderToken) return false;
+    state.currentSchedule = sched;
+    const regular = sched ? sched.meets.filter(m => m.date === ymd) : [];
+    const keys = new Set(regular.map(m => m.virtius).filter(Boolean));
+    const extra = (state.adhoc[ymd] || []).filter(m => m.date === ymd && !(m.virtius && keys.has(m.virtius)));
+    state.meets = [...regular, ...extra];
+    return true;
+  }
+  async function openDayPage(ymd, { push = true } = {}) {
+    if (!isYmd(ymd)) return;
+    closeChrome();
+    closeScoring();
+    closeTeam();
+    closeMeetView();
+    const token = ++state.renderToken;
+    state.view = 'day';
+    state.date = ymd;
+    const url = dayPagePath(ymd);
+    const hist = { tfts: 'day', fromApp: !!push, date: ymd };
+    if (push) history.pushState(hist, '', url);
+    else history.replaceState(hist, '', url);
+    window.scrollTo(0, 0);
+    document.title = `${longDate(ymd)} — The Five That Score`;
+    render();
+    if (!(await loadMeetsForDate(ymd, token))) return;
+    render();
+    await pool(state.meets, 4, loadDetail);
+    if (token !== state.renderToken) return;
+    state.lastUpdate = new Date();
+    render();
+    schedulePoll();
+  }
+  function backFromDay(ev) {
+    if (ev) ev.preventDefault();
+    const st = history.state;
+    if (st && st.tfts === 'day' && st.fromApp && window.history.length > 1) {
+      history.back();
+      return;
+    }
+    history.pushState(null, '', homePath());
+    closeDayView();
+    applyFromUrl();
+  }
+  async function copyDayLink(btn) {
+    const url = `${location.origin}${dayPagePath(state.date)}`;
+    try {
+      await navigator.clipboard.writeText(url);
+      if (btn) {
+        const prev = btn.textContent;
+        btn.textContent = 'Copied';
+        setTimeout(() => { if (btn.textContent === 'Copied') btn.textContent = prev; }, 1600);
+      }
+    } catch {
+      if (btn) btn.textContent = 'Copy failed';
+    }
+  }
+  function renderDayPage() {
+    applyViewChrome();
+    if (!el.dayPage) return;
+    const ymd = state.date;
+    const total = state.meets.length;
+    const live = state.meets.filter(m => statusOf(m) === 'LIVE').length;
+    const finals = state.meets.filter(m => statusOf(m) === 'FINAL' || statusOf(m) === 'PAST').length;
+    let sub = total ? `${total} D1 meet${total === 1 ? '' : 's'}` : 'No D1 meets';
+    if (live) sub += ` · <span class="livecount">${live} live</span>`;
+    else if (finals && finals === total && total) sub += ' · Final';
+    const liveBit = state.polling && state.lastUpdate ? ` · <span class="live-ago" id="live-ago">${esc(agoText(state.lastUpdate))}</span>` : '';
+    const list = total
+      ? `<div class="day-page-list">${state.meets.map(cardHtml).join('')}</div>`
+      : `<div class="day-page-empty"><h2>No D1 meets</h2><p>No Division I meets are on the schedule for ${esc(longDate(ymd))}.</p></div>`;
+    el.dayPage.innerHTML = `
+      <button type="button" class="meet-back" data-day-back>‹ Home</button>
+      <header class="day-page-head">
+        <div class="day-page-nav">
+          <button type="button" class="day-page-shift" data-day-prev aria-label="Previous day">‹</button>
+          <h1>${esc(longDate(ymd))}</h1>
+          <button type="button" class="day-page-shift" data-day-next aria-label="Next day">›</button>
+        </div>
+        <p class="day-page-sub">${sub}${liveBit}</p>
+        <div class="day-page-actions">
+          <button type="button" class="day-page-copy" data-day-copy>Copy link</button>
+        </div>
+      </header>
+      ${list}`;
   }
   function scoringGuideHtml() {
     return `
@@ -965,6 +1270,14 @@
       renderScoringGuide();
       return;
     }
+    if (state.view === 'meet') {
+      renderMeetPage();
+      return;
+    }
+    if (state.view === 'day') {
+      renderDayPage();
+      return;
+    }
     applyViewChrome();
     if (state.date && el.dateText) {
       el.dateText.textContent = matchMedia('(max-width: 430px)').matches ? shortDate(state.date) + ', ' + state.date.slice(0, 4) : longDate(state.date);
@@ -1087,7 +1400,7 @@
     return html + '</div>';
   }
 
-  function dateHref(ymd) { return `?${demo ? 'demo&' : ''}${NOW_OVERRIDE ? `now=${NOW_OVERRIDE}&` : ''}${SEASON_OVERRIDE ? `season=${SEASON_OVERRIDE}&` : ''}date=${ymd}`; }
+  function dateHref(ymd) { return dayPagePath(ymd); }
 
   // ---------- teams ----------
   const teamSlug = name => String(name || '').toLowerCase().replace(/&/g, 'and').replace(/s\.e\./g, 'se').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -1147,8 +1460,7 @@
     return [...(m.home || []), ...(m.away || [])].filter(t => t !== name);
   }
   function meetHref(m) {
-    const key = meetKey(m);
-    return `${dateHref(m.date)}${m.virtius || m.id ? `#meet=${encodeURIComponent(key)}` : ''}`;
+    return meetPagePath(m);
   }
   function teamScoreRow(meet, name) {
     const d = state.details[meetKey(meet)];
@@ -1164,6 +1476,8 @@
   async function openTeam(slug, season, athlete) {
     closePollModal();
     closeFavPicker();
+    closeMeetView();
+    closeDayView();
     const teamSearch = document.getElementById('team-search');
     const teamList = document.getElementById('team-list');
     if (teamList) teamList.hidden = true;
@@ -1822,7 +2136,7 @@
   }
   function meetJumpHref(date, key) {
     if (!date) return null;
-    return `${dateHref(date)}${key ? `#meet=${encodeURIComponent(key)}` : ''}`;
+    return key ? meetPagePath(key, date) : dateHref(date);
   }
   function sundayOf(ymd) {
     const d = new Date(ymd + 'T12:00:00Z');
@@ -2767,7 +3081,7 @@
     const live = sameDay.some(m => statusOf(m) === 'LIVE');
     const more = sameDay.length - 1;
     const loc = (state.details[meetKey(first)] || {}).location || first.location || first.venue || '';
-    const href = `${dateHref(day)}#meet=${encodeURIComponent(meetKey(first))}`;
+    const href = meetPagePath(first);
     const label = live ? '<span class="badge live"><i class="dot"></i>LIVE NOW</span>' : `<span class="nm-label">${isToday ? 'Today' : 'Next meet'}</span>`;
     const when = `${isToday ? 'Today' : shortDate(day)} · ${esc(timeCT(first.start_utc))}`;
     box.className = `next-meet${live ? ' is-live' : ''}`;
@@ -2889,50 +3203,32 @@
     if (pulseJump) {
       e.preventDefault();
       const key = pulseJump.dataset.meet;
-      if (key) state.open.add(key);
-      if (pulseJump.dataset.date) setDate(pulseJump.dataset.date, { keepOpen: true }).then(() => {
-        if (key) {
-          flashMeet(key);
-          document.getElementById(`meet-${key}`)?.scrollIntoView({ block: 'start', behavior: 'smooth' });
-        }
-      });
+      if (key) openMeetPage(key, { date: pulseJump.dataset.date, push: true });
+      else if (pulseJump.dataset.date) openDayPage(pulseJump.dataset.date, { push: true });
       return;
     }
     const a = e.target.closest('[data-nm-date]');
     if (!a) return;
     e.preventDefault();
     const key = a.dataset.nmKey;
-    if (key) state.open.add(key);
-    setDate(a.dataset.nmDate, { keepOpen: true }).then(() => {
-      if (key) {
-        flashMeet(key);
-        const card = document.getElementById(`meet-${key}`);
-        if (card) card.scrollIntoView({ block: 'start', behavior: 'smooth' });
-      }
-    });
+    if (key) openMeetPage(key, { date: a.dataset.nmDate, push: true });
+    else if (a.dataset.nmDate) setDate(a.dataset.nmDate);
   });
 
   // ---------- flow ----------
   async function setDate(ymd, { keepOpen = false } = {}) {
     const token = ++state.renderToken;
     if (state.team) closeTeam();
+    if (state.view === 'meet') closeMeetView();
+    if (state.view === 'day') closeDayView();
     state.date = ymd;
     if (!keepOpen) state.open.clear();
-    await loadMain();
-    const season = seasonFor(ymd);
-    const sched = await scheduleFor(season);
-    if (token !== state.renderToken) return;
-    state.currentSchedule = sched;
-    const regular = sched ? sched.meets.filter(m => m.date === ymd) : [];
-    // Deep-linked sessions for this date (skip any already in the schedule).
-    const keys = new Set(regular.map(m => m.virtius).filter(Boolean));
-    const extra = (state.adhoc[ymd] || []).filter(m => m.date === ymd && !(m.virtius && keys.has(m.virtius)));
-    state.meets = [...regular, ...extra];
+    if (!(await loadMeetsForDate(ymd, token))) return;
     syncUrl();
     render();
     renderNextMeet();
-    loadSeasonData().then(() => { if (token === state.renderToken) renderSeasonPulse(); });
-    el.status.textContent = state.meets.length ? 'Loading scores…' : '';
+    loadSeasonData().then(() => { if (token === state.renderToken && state.view !== 'meet' && state.view !== 'day' && state.view !== 'scoring') renderSeasonPulse(); });
+    if (el.status) el.status.textContent = state.meets.length ? 'Loading scores…' : '';
     await pool(state.meets, 4, loadDetail);
     if (token !== state.renderToken) return;
     state.lastUpdate = new Date();
@@ -2960,31 +3256,31 @@
     if (token !== state.renderToken) return;
     state.lastUpdate = new Date();
     render();
-    renderNextMeet();
-    renderSeasonPulse();
+    if (state.view !== 'meet' && state.view !== 'day' && state.view !== 'scoring') {
+      renderNextMeet();
+      renderSeasonPulse();
+    }
     schedulePoll();
   }
-  document.addEventListener('visibilitychange', () => { if (!document.hidden && state.date) poll(); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && (state.date || state.view === 'meet')) poll(); });
 
   // ---------- share cards ----------
   const SHARE_SITE = 'thefivegym.github.io/live-scoreboard';
   let sharePayload = null;
   function meetShareUrl(meet) {
     const p = new URLSearchParams();
-    if (SEASON_OVERRIDE) p.set('season', String(SEASON_OVERRIDE));
+    const key = meet ? meetKey(meet) : '';
+    if (key) p.set('meet', key);
     if (meet && meet.date) p.set('date', meet.date);
     const qs = p.toString();
-    const key = meet ? meetKey(meet) : '';
-    return `${location.origin}${location.pathname}${qs ? `?${qs}` : ''}${key ? `#meet=${encodeURIComponent(key)}` : ''}`;
+    return `${location.origin}${location.pathname}${qs ? `?${qs}` : ''}`;
   }
   function tenShareUrl(p) {
     const params = new URLSearchParams();
-    const season = p.date ? seasonFor(p.date) : (SEASON_OVERRIDE || defaultSeason());
-    if (season) params.set('season', String(season));
+    if (p.virtius) params.set('meet', p.virtius);
     if (p.date) params.set('date', p.date);
     const qs = params.toString();
-    const hash = p.virtius ? `#meet=${encodeURIComponent(p.virtius)}` : '';
-    return `${location.origin}${location.pathname}${qs ? `?${qs}` : ''}${hash}`;
+    return `${location.origin}${location.pathname}${qs ? `?${qs}` : ''}`;
   }
   function roundedRect(ctx, x, y, w, h, r) {
     const rad = Math.min(r, w / 2, h / 2);
@@ -3491,24 +3787,24 @@
   function viewCalWholeDay(ymd) {
     if (!isYmd(ymd)) return;
     closeCalendar({ restoreFocus: true });
-    setDate(ymd);
+    openDayPage(ymd, { push: true });
   }
   function openCalMeet(ymd, key) {
     if (!isYmd(ymd) || !key) return;
     closeCalendar();
-    state.open.clear();
-    state.open.add(key);
-    flashMeet(key);
-    setDate(ymd, { keepOpen: true }).then(() => {
-      document.getElementById(`meet-${key}`)?.scrollIntoView({ block: 'start', behavior: 'smooth' });
-    });
+    openMeetPage(key, { date: ymd, push: true });
   }
 
   // ---------- events ----------
   el.meets.addEventListener('click', async e => {
     if (e.target.closest('[data-team], [data-fav-toggle], [data-fav-athlete], a.tv-badge')) return;
     const jump = e.target.closest('a.jump[data-date]');
-    if (jump) { e.preventDefault(); setDate(jump.dataset.date); return; }
+    if (jump) {
+      e.preventDefault();
+      if (jump.dataset.meet) openMeetPage(jump.dataset.meet, { date: jump.dataset.date, push: true });
+      else openDayPage(jump.dataset.date, { push: true });
+      return;
+    }
     const tab = e.target.closest('[data-tab]');
     if (tab) { state.tab[tab.dataset.meet] = tab.dataset.tab; render(); return; }
     const share = e.target.closest('[data-share]');
@@ -3520,18 +3816,49 @@
       if (meet) shareMeet(meet);
       return;
     }
-    const tog = e.target.closest('[data-toggle]');
-    if (tog) {
-      const key = tog.dataset.toggle;
-      if (state.open.has(key)) state.open.delete(key); else state.open.add(key);
-      syncUrl(); render();
+    const openMeet = e.target.closest('[data-open-meet]');
+    if (openMeet) {
+      e.preventDefault();
+      openMeetPage(openMeet.dataset.openMeet, { date: openMeet.dataset.meetDate, push: true });
     }
   });
-  el.prev.addEventListener('click', () => setDate(addDays(state.date, -1)));
-  el.next.addEventListener('click', () => setDate(addDays(state.date, 1)));
+  function handleMeetOrDayClicks(e) {
+    if (e.target.closest('[data-team], [data-fav-toggle], [data-fav-athlete], a.tv-badge')) return;
+    const dayBack = e.target.closest('[data-day-back]');
+    if (dayBack) { backFromDay(e); return; }
+    const dayPrev = e.target.closest('[data-day-prev]');
+    if (dayPrev) { e.preventDefault(); openDayPage(addDays(state.date, -1), { push: true }); return; }
+    const dayNext = e.target.closest('[data-day-next]');
+    if (dayNext) { e.preventDefault(); openDayPage(addDays(state.date, 1), { push: true }); return; }
+    const dayCopy = e.target.closest('[data-day-copy]');
+    if (dayCopy) { e.preventDefault(); copyDayLink(dayCopy); return; }
+    const meetBack = e.target.closest('[data-meet-back]');
+    if (meetBack) { backFromMeet(e); return; }
+    const tab = e.target.closest('[data-tab]');
+    if (tab) { state.tab[tab.dataset.meet] = tab.dataset.tab; render(); return; }
+    const share = e.target.closest('[data-share]');
+    if (share) {
+      e.preventDefault();
+      e.stopPropagation();
+      const key = share.dataset.share;
+      const meet = (state.meet && meetKey(state.meet) === key) ? state.meet : state.meets.find(m => meetKey(m) === key);
+      if (meet) shareMeet(meet);
+      return;
+    }
+    const openMeet = e.target.closest('[data-open-meet]');
+    if (openMeet) {
+      e.preventDefault();
+      openMeetPage(openMeet.dataset.openMeet, { date: openMeet.dataset.meetDate, push: true });
+    }
+  }
+  el.meetPage?.addEventListener('click', handleMeetOrDayClicks);
+  el.dayPage?.addEventListener('click', handleMeetOrDayClicks);
+  el.prev.addEventListener('click', () => openDayPage(addDays(state.date, -1), { push: true }));
+  el.next.addEventListener('click', () => openDayPage(addDays(state.date, 1), { push: true }));
   el.today.addEventListener('click', () => {
     if (demo) { goHome(); return; }
     closeCalendar();
+    if (state.view === 'day' || state.view === 'meet') { goHome(); return; }
     setDate(todayChicago());
   });
   el.dateBtn?.addEventListener('click', () => toggleCalendar());
@@ -3612,6 +3939,12 @@
       });
       return;
     }
+    const openMeet = e.target.closest && e.target.closest('.card-head[data-open-meet]');
+    if (openMeet && (e.key === 'Enter' || e.key === ' ') && !e.target.closest('a, button, [data-team], [data-share]')) {
+      e.preventDefault();
+      openMeetPage(openMeet.dataset.openMeet, { date: openMeet.dataset.meetDate, push: true });
+      return;
+    }
     const star = e.target.closest && e.target.closest('[data-fav-toggle]');
     if (star && (e.key === 'Enter' || e.key === ' ')) {
       e.preventDefault();
@@ -3622,35 +3955,21 @@
     if (isScoringUrl()) { openScoring({ push: false }); return; }
     const k = readHashMeet();
     if (!k) return;
-    if (state.meets.some(m => meetKey(m) === k)) {
-      if (!state.open.has(k)) { state.open.add(k); render(); }
-      document.getElementById(`meet-${k}`)?.scrollIntoView({ block: 'start' });
-      return;
-    }
-    await openDeepLink(k);
+    if (readMeetParam() === k) return;
+    const p = new URLSearchParams(location.search);
+    const date = isYmd(p.get('date')) ? p.get('date') : (isYmd(p.get('day')) ? p.get('day') : (state.meet && state.meet.date) || state.date);
+    history.replaceState({ tfts: 'meet', fromApp: false, meet: k, date: date || null }, '', meetPagePath(k, date));
+    await openMeetPage(k, { date, push: false });
   });
 
-  // #meet=KEY for a meet that is not on the current date: find its date in the schedule,
-  // else load the Virtius session directly and show it on its own date.
+  // Legacy #meet=KEY: resolve the date if needed and open the dedicated meet page.
   async function openDeepLink(key) {
-    await loadMain();
-    const known = [...((state.main && state.main.meets) || []), ...Object.values(state.adhoc).flat()]
-      .find(m => meetKey(m) === key);
-    let date = known ? known.date : null;
-    if (!date && isVirtiusKey(key)) {
-      try { const m = await adhocMeet(key); if (m) date = m.date; } catch { /* handled below */ }
-      if (!date) el.status.textContent = 'Could not load that Virtius session.';
-    } else if (!date) {
-      el.status.textContent = 'That meet link is not a valid Virtius session key.';
-    }
-    if (!date) return;
-    state.open.add(key);
-    flashMeet(key);
-    await setDate(date, { keepOpen: true });
-    document.getElementById(`meet-${key}`)?.scrollIntoView({ block: 'start' });
+    const p = new URLSearchParams(location.search);
+    const hint = isYmd(p.get('date')) ? p.get('date') : (isYmd(p.get('day')) ? p.get('day') : state.date);
+    await openMeetPage(key, { date: hint, push: false });
   }
 
-  function closeChrome() {
+    function closeChrome() {
     closeCalendar();
     closeShareModal();
     closePollModal();
@@ -3691,6 +4010,8 @@
     state.flashKey = null;
     closeScoring();
     closeTeam();
+    closeMeetView();
+    closeDayView();
     document.title = 'The Five That Score — Live D1 Scoreboard';
     window.scrollTo(0, 0);
     await setDate(todayChicago());
@@ -3706,11 +4027,7 @@
     GIVEAWAY_PREVIEW = giveaway === 'closed' || giveaway === 'open' ? giveaway : null;
     if (demo) {
       el.banner.hidden = false;
-      el.banner.innerHTML = `<strong>Demo mode</strong> — real 2026 data, so you can preview the scoreboard in the offseason.
-      <a href="?demo&date=${DEMO.date}#meet=${DEMO.meet}">2026 NCAA final</a> ·
-      <a href="?demo&date=${DEMO.regular}">Regular season (Feb 13)</a> ·
-      <a href="?demo&date=${DEMO.conf}">Conference championships (Mar 21)</a> ·
-      <a href="./">Exit demo</a>`;
+      el.banner.innerHTML = demoBannerHtml();
     } else if (el.banner) {
       el.banner.hidden = true;
       el.banner.innerHTML = '';
@@ -3720,33 +4037,49 @@
     state.open.clear();
     state.flashKey = null;
     if (isScoringUrl()) {
+      closeMeetView();
+      closeDayView();
       openScoring({ push: false });
       return;
     }
     closeScoring();
     const qDate = p.get('date');
+    const qDay = (p.get('day') || '').trim();
     const qTeam = (p.get('team') || '').toLowerCase();
     const qAthlete = (p.get('athlete') || '').toLowerCase();
     const qSeason = p.get('season');
     const seasonArg = qSeason && /^\d{4}$/.test(qSeason) ? Number(qSeason) : null;
-    const start = isYmd(qDate) ? qDate : (demo ? DEMO.date : todayChicago());
-    const hashMeet = readHashMeet() || (demo && !qDate && !qTeam ? DEMO.meet : null);
-    if (hashMeet) state.open.add(hashMeet);
-    if (qTeam) {
-      await openTeam(qTeam, seasonArg, qAthlete || undefined);
-    } else {
-      closeTeam();
-      await setDate(start, { keepOpen: !!hashMeet });
-      if (hashMeet) {
-        if (state.meets.some(m => meetKey(m) === hashMeet)) {
-          flashMeet(hashMeet);
-          document.getElementById(`meet-${hashMeet}`)?.scrollIntoView({ block: 'start' });
-        } else {
-          state.open.delete(hashMeet);
-          await openDeepLink(hashMeet);
-        }
+    const qMeet = readMeetParam();
+    const hashMeet = readHashMeet() || (demo && !qDate && !qDay && !qTeam && !qMeet ? DEMO.meet : null);
+    if (qMeet || hashMeet) {
+      const key = qMeet || hashMeet;
+      const date = isYmd(qDate) ? qDate : (isYmd(qDay) ? qDay : null);
+      if (!qMeet || location.hash) {
+        history.replaceState({ tfts: 'meet', fromApp: false, meet: key, date: date || null }, '', meetPagePath(key, date));
       }
+      closeTeam();
+      await openMeetPage(key, { date, push: false });
+      return;
     }
+    if (qTeam) {
+      closeMeetView();
+      closeDayView();
+      await openTeam(qTeam, seasonArg, qAthlete || undefined);
+      return;
+    }
+    closeTeam();
+    if (isYmd(qDay) || isYmd(qDate)) {
+      const ymd = isYmd(qDay) ? qDay : qDate;
+      if (!isYmd(qDay) || location.hash) {
+        history.replaceState({ tfts: 'day', fromApp: false, date: ymd }, '', dayPagePath(ymd));
+      }
+      await openDayPage(ymd, { push: false });
+      return;
+    }
+    closeMeetView();
+    closeDayView();
+    const start = demo ? DEMO.date : todayChicago();
+    await setDate(start);
   }
   document.getElementById('home-btn')?.addEventListener('click', goHome);
   document.getElementById('title-home')?.addEventListener('click', goHome);
@@ -3771,33 +4104,38 @@
   setInterval(tickAgo, 1000);
   if (demo) {
     el.banner.hidden = false;
-    el.banner.innerHTML = `<strong>Demo mode</strong> — real 2026 data, so you can preview the scoreboard in the offseason.
-      <a href="?demo&date=${DEMO.date}#meet=${DEMO.meet}">2026 NCAA final</a> ·
-      <a href="?demo&date=${DEMO.regular}">Regular season (Feb 13)</a> ·
-      <a href="?demo&date=${DEMO.conf}">Conference championships (Mar 21)</a> ·
-      <a href="./">Exit demo</a>`;
+    el.banner.innerHTML = demoBannerHtml();
   }
   const qDate = params.get('date');
+  const qDay = (params.get('day') || '').trim();
   const qTeam = (params.get('team') || '').toLowerCase();
   const qAthlete = (params.get('athlete') || '').toLowerCase();
   const qSeason = params.get('season');
   const seasonArg = qSeason && /^\d{4}$/.test(qSeason) ? Number(qSeason) : null;
-  const start = isYmd(qDate) ? qDate : (demo ? DEMO.date : todayChicago());
-  const hashMeet = readHashMeet() || (demo && !qDate && !qTeam && !isScoringUrl() ? DEMO.meet : null);
-  if (hashMeet) state.open.add(hashMeet);
+  const qMeet = readMeetParam();
+  const hashMeet = readHashMeet() || (demo && !qDate && !qDay && !qTeam && !qMeet && !isScoringUrl() ? DEMO.meet : null);
   loadTeams().then(() => { initTeamPicker(); initFavPicker(); if (state.date && !state.team && state.view !== 'scoring') render(); }).catch(() => { initTeamPicker(); initFavPicker(); });
-  loadSeasonData().then(() => { if (state.view !== 'scoring') renderSeasonPulse(); if (state.team && state.view !== 'scoring') render(); });
+  loadSeasonData().then(() => { if (state.view !== 'scoring' && state.view !== 'meet' && state.view !== 'day') renderSeasonPulse(); if (state.team && state.view !== 'scoring') render(); });
   if (isScoringUrl()) {
     openScoring({ push: false });
     setDate(todayChicago());
+  } else if (qMeet || hashMeet) {
+    const key = qMeet || hashMeet;
+    const date = isYmd(qDate) ? qDate : (isYmd(qDay) ? qDay : null);
+    if (!qMeet || location.hash) {
+      history.replaceState({ tfts: 'meet', fromApp: false, meet: key, date: date || null }, '', meetPagePath(key, date));
+    }
+    openMeetPage(key, { date, push: false });
   } else if (qTeam) {
     openTeam(qTeam, seasonArg, qAthlete || undefined);
+  } else if (isYmd(qDay) || isYmd(qDate)) {
+    const ymd = isYmd(qDay) ? qDay : qDate;
+    if (!isYmd(qDay) || location.hash) {
+      history.replaceState({ tfts: 'day', fromApp: false, date: ymd }, '', dayPagePath(ymd));
+    }
+    openDayPage(ymd, { push: false });
   } else {
-    setDate(start, { keepOpen: true }).then(async () => {
-      if (!hashMeet) return;
-      if (state.meets.some(m => meetKey(m) === hashMeet)) { flashMeet(hashMeet); document.getElementById(`meet-${hashMeet}`)?.scrollIntoView({ block: 'start' }); }
-      else { state.open.delete(hashMeet); await openDeepLink(hashMeet); }
-    });
+    setDate(demo ? DEMO.date : todayChicago());
   }
 
   // Visit counter: show a number immediately (never hide it), then refresh from

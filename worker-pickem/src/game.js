@@ -96,7 +96,7 @@ function meetTitle(meet) {
 
 export function scoreboardLink(meet) {
   const frag = meet.virtius ? meet.virtius : `rtn-${meet.id}`;
-  return `${SCOREBOARD}?date=${meet.date}#meet=${frag}`;
+  return `${SCOREBOARD}?meet=${encodeURIComponent(frag)}&date=${meet.date}`;
 }
 
 export async function slateRows(env, weekIdValue) {
