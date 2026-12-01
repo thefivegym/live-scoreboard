@@ -181,6 +181,7 @@ main.wrap { flex: 1; padding-top: 10px; padding-bottom: 30px; }
 .user-chip { cursor: pointer; font: inherit; font-size: .75rem; font-weight: 800; }
 .user-chip.signed-out { background: var(--accent); border-color: var(--accent); color: #14112b; }
 .lock-banner.locked { border-left-color: var(--live); }
+.lock-banner.upcoming { border-left-color: var(--accent); }
 .lock-banner.final { border-left-color: var(--final); }
 .badge.final { background: color-mix(in srgb, var(--final) 14%, transparent); color: var(--final); }
 .badge.void { background: color-mix(in srgb, var(--live) 14%, transparent); color: var(--live); }

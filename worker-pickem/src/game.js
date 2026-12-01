@@ -55,6 +55,27 @@ export function isLocked(week, nowMs = Date.now()) {
   return nowMs >= Date.parse(week.lock_at);
 }
 
+// Picks are accepted only for the current week (the earliest published week
+// that has not ended yet in America/Chicago). Future published weeks are
+// "upcoming": visible, but inputs stay closed until that current week ends.
+export function picksStatus(week, current, nowMs = Date.now()) {
+  const locked = !!(week && isLocked(week, nowMs));
+  const isCurrent = !!(week && current && week.id === current.id);
+  const upcoming = !!(week && week.published_at && current && !isCurrent && !locked
+    && week.start_date > current.end_date);
+  const status = locked
+    ? (week.status === 'final' ? 'final' : 'locked')
+    : (upcoming ? 'upcoming' : 'open');
+  return {
+    locked,
+    upcoming,
+    status,
+    canPick: !!(week && week.published_at && isCurrent && !locked),
+    opensAfterWeek: upcoming ? current.week_num : null,
+    currentWeekId: current ? current.id : null,
+  };
+}
+
 // ---------- slate ----------
 
 function teamsFor(meet, ranks) {
@@ -112,8 +133,12 @@ export async function slateView(env, data, week) {
 }
 
 export async function weekView(env, week, nowMs = Date.now()) {
-  const players = await env.DB.prepare('SELECT COUNT(*) AS n FROM picks WHERE week_id = ?').bind(week.id).first();
-  const size = await env.DB.prepare('SELECT COUNT(*) AS n FROM slate_meets WHERE week_id = ?').bind(week.id).first();
+  const [players, size, current] = await Promise.all([
+    env.DB.prepare('SELECT COUNT(*) AS n FROM picks WHERE week_id = ?').bind(week.id).first(),
+    env.DB.prepare('SELECT COUNT(*) AS n FROM slate_meets WHERE week_id = ?').bind(week.id).first(),
+    currentWeek(env, nowMs),
+  ]);
+  const ps = picksStatus(week, current, nowMs);
   return {
     id: week.id,
     season: week.season,
@@ -121,8 +146,10 @@ export async function weekView(env, week, nowMs = Date.now()) {
     startDate: week.start_date,
     endDate: week.end_date,
     lockAt: week.lock_at,
-    locked: isLocked(week, nowMs),
-    status: isLocked(week, nowMs) ? (week.status === 'final' ? 'final' : 'locked') : 'open',
+    locked: ps.locked,
+    upcoming: ps.upcoming,
+    opensAfterWeek: ps.opensAfterWeek,
+    status: ps.status,
     official: !!week.official,
     tenCount: week.ten_count,
     firstTen: week.first_ten_athlete ? { athlete: week.first_ten_athlete, event: week.first_ten_event, meetId: week.first_ten_meet_id } : null,
@@ -256,7 +283,18 @@ export async function getPick(env, weekIdValue, userId) {
 export async function savePick(env, data, user, body, nowMs = Date.now()) {
   const week = await getWeek(env, String(body.weekId || ''));
   if (!week || !week.published_at) throw new HttpError(404, 'no_week', 'That week has no published slate');
-  if (isLocked(week, nowMs)) throw new HttpError(409, 'locked', 'Picks are locked for this week', { lockAt: week.lock_at });
+  const current = await currentWeek(env, nowMs);
+  const ps = picksStatus(week, current, nowMs);
+  if (ps.locked) throw new HttpError(409, 'locked', 'Picks are locked for this week', { lockAt: week.lock_at });
+  if (!ps.canPick) {
+    const n = ps.opensAfterWeek;
+    const message = n
+      ? `Picks for this week open after Week ${n} ends`
+      : 'Picks are only open for the current week';
+    throw new HttpError(409, 'upcoming', message, {
+      weekId: week.id, currentWeekId: ps.currentWeekId, opensAfterWeek: n,
+    });
+  }
 
   const slate = await slateView(env, data, week);
   const given = new Map((Array.isArray(body.meets) ? body.meets : []).map(m => [Number(m.meetId), m]));

@@ -64,6 +64,14 @@
   };
   const score3 = n => (n === null || n === undefined ? '' : Number(n).toFixed(3));
 
+  // Future published weeks are visible but not pickable until the current
+  // week (the earliest published week that has not ended) is over.
+  const weekFrozen = w => !!(w && (w.locked || w.status === 'upcoming' || w.upcoming));
+  const opensCopy = w => (w && w.opensAfterWeek)
+    ? `Opens after Week ${w.opensAfterWeek} ends`
+    : 'Opens after the current week ends';
+
+
   // ---------- drafts ----------
   // A local draft wins over saved picks only if it was edited after the last save
   // (e.g. picks made before signing in on this device).
@@ -71,7 +79,7 @@
     let local = null;
     try { local = JSON.parse(localStorage.getItem(DRAFT_KEY + week.id) || 'null'); } catch {}
     const savedAt = picks ? Date.parse(picks.updatedAt) : 0;
-    if (local && (!picks || (local.editedAt && local.editedAt > savedAt)) && !week.locked) return { ...local, saved: false };
+    if (local && (!picks || (local.editedAt && local.editedAt > savedAt)) && !weekFrozen(week)) return { ...local, saved: false };
     if (picks) {
       return {
         meets: Object.fromEntries(picks.meets.map(m => [m.meetId, { winner: m.winner, scoreGuess: m.scoreGuess }])),
@@ -99,15 +107,17 @@
     const banner = $('#lock-banner');
     banner.hidden = !w;
     if (!w) return;
-    banner.classList.toggle('locked', w.locked && w.status !== 'final');
+    banner.classList.toggle('locked', w.locked && w.status !== 'final' && w.status !== 'upcoming');
+    banner.classList.toggle('upcoming', w.status === 'upcoming' || !!w.upcoming);
     banner.classList.toggle('final', w.status === 'final');
-    $('#lock-kicker').textContent = w.status === 'final' ? 'Final' : w.locked ? 'Locked' : 'Open';
+    $('#lock-kicker').textContent = w.status === 'final' ? 'Final' : w.locked ? 'Locked' : (w.status === 'upcoming' || w.upcoming) ? 'Upcoming' : 'Open';
     const lock = new Date(w.lockAt);
     const lockText = `${fmtWeekday.format(lock)}, ${fmtDay.format(lock).replace(/^\w+,\s*/, '')} at ${fmtTime.format(lock)} CT`;
     const copy = $('#lock-copy');
     copy.textContent = '';
     if (w.status === 'final') copy.append(`Week ${w.weekNum} is final`);
     else if (w.locked) copy.append(`Picks locked ${lockText}`);
+    else if (w.status === 'upcoming' || w.upcoming) copy.append(opensCopy(w));
     else copy.append(`Picks lock ${lockText}`);
     const sub = state.slate.myScore
       ? `Your score: ${state.slate.myScore.total} pts${state.slate.myScore.rank ? ` · #${state.slate.myScore.rank} this week` : ''}`
@@ -142,6 +152,7 @@
     empty.hidden = true;
     box.hidden = false;
     const locked = s.week.locked;
+    const frozen = weekFrozen(s.week);
     let group = null;
     for (const m of s.meets) {
       const slotName = m.slotName || 'Meets';
@@ -156,6 +167,7 @@
       let badge;
       if (m.voided) badge = el('span', { class: 'badge void', text: 'VOID' });
       else if (m.final) badge = el('span', { class: 'badge final', text: 'FINAL' });
+      else if (frozen && !locked) badge = el('span', { class: 'badge upcoming', text: 'OPENS LATER' });
       else if (locked) badge = el('span', { class: 'badge locked', text: 'LOCKED' });
       else badge = el('span', { class: 'badge upcoming', text: 'UPCOMING' });
       const winners = m.final ? m.final.winners.map(t => t.toLowerCase()) : [];
@@ -168,7 +180,7 @@
         m.teams.map(t => el('button', {
           type: 'button',
           class: `team-btn${mine.winner === t.name ? ' on' : ''}${winners.includes(t.name.toLowerCase()) ? ' won' : ''}`,
-          role: 'radio', 'aria-checked': mine.winner === t.name ? 'true' : 'false', disabled: locked,
+          role: 'radio', 'aria-checked': mine.winner === t.name ? 'true' : 'false', disabled: frozen,
           onclick: () => { state.draft.meets[m.meetId] = { ...(state.draft.meets[m.meetId] || {}), winner: t.name }; state.draft.saved = false; storeDraft(); renderSlate(); renderSaveNote(); },
         },
         el('span', { class: 'swatch', style: `background:${teamColor(t.name)}` }),
@@ -178,8 +190,8 @@
           : el('span', { class: 'rank', text: t.rank ? `No. ${t.rank}` : '' }))));
       const guessId = `guess-${m.meetId}`;
       const input = el('input', {
-        id: guessId, type: 'number', inputmode: 'decimal', step: '0.025', min: '150', max: '200', placeholder: locked ? '—' : '197.500',
-        value: mine.scoreGuess === null || mine.scoreGuess === undefined ? '' : score3(mine.scoreGuess), disabled: locked,
+        id: guessId, type: 'number', inputmode: 'decimal', step: '0.025', min: '150', max: '200', placeholder: frozen ? '—' : '197.500',
+        value: mine.scoreGuess === null || mine.scoreGuess === undefined ? '' : score3(mine.scoreGuess), disabled: frozen,
         oninput: e => { const v = e.target.value; state.draft.meets[m.meetId] = { ...(state.draft.meets[m.meetId] || {}), scoreGuess: v === '' ? null : Number(v) }; state.draft.saved = false; storeDraft(); renderSaveNote(); },
       });
       group.append(el('article', { class: 'meet' },
@@ -198,10 +210,12 @@
     tc.hidden = false;
     $('#ten-value').textContent = String(state.draft.tenCountGuess ?? 2);
     $('#first-ten').value = state.draft.firstTenGuess || '';
-    for (const b of tc.querySelectorAll('.step')) b.disabled = locked;
-    $('#first-ten').disabled = locked;
-    $('#save').disabled = locked;
-    $('#save').textContent = locked ? 'Picks are locked' : state.me ? 'Save my picks' : 'Sign in to save picks';
+    for (const b of tc.querySelectorAll('.step')) b.disabled = frozen;
+    $('#first-ten').disabled = frozen;
+    $('#save').disabled = frozen;
+    $('#save').textContent = frozen
+      ? (s.week.locked ? 'Picks are locked' : opensCopy(s.week))
+      : state.me ? 'Save my picks' : 'Sign in to save picks';
     const tp = s.week.tenPoints || state.config.points.ten;
     $('#ten-scale').textContent = `Exact = ${tp.exact} pts · off by 1 = ${tp.offBy1} · off by 2 = ${tp.offBy2}. In 2026 most weekends had 0–4 tens; conference championships and regionals hit 8.`
       + (s.week.tenCount !== null && s.week.tenCount !== undefined ? ` Official count this weekend: ${s.week.tenCount}.` : '');
@@ -212,6 +226,7 @@
     const s = state.slate;
     if (!s || !s.week) return;
     const n = $('#save-note');
+    if (weekFrozen(s.week) && !s.week.locked) { n.textContent = `${opensCopy(s.week)}. You can look at the slate now; picks stay closed until then.`; return; }
     if (s.week.locked) { n.textContent = s.picks ? 'Your picks are in. Scores update as meets go final.' : 'You did not enter this week.'; return; }
     const missing = s.meets.filter(m => !(state.draft.meets[m.meetId] || {}).winner).length;
     const base = `You can edit until lock. Max ${s.week.maxPoints} points this week.`;
@@ -310,7 +325,7 @@
 
   async function save() {
     const s = state.slate;
-    if (!s || !s.week || s.week.locked) return;
+    if (!s || !s.week || weekFrozen(s.week)) return;
     if (!state.me) { $('#signin').hidden = false; $('#signin-email').focus(); msg('#signin-msg', 'Sign in and your picks will be saved right after.', ''); return; }
     const body = {
       weekId: s.week.id,
@@ -332,7 +347,7 @@
       if (e.status === 401) { state.me = null; renderHeader(); $('#signin').hidden = false; }
       msg('#save-msg', e.message, 'err');
     } finally {
-      btn.disabled = s.week.locked;
+      btn.disabled = weekFrozen(s.week);
     }
   }
 
@@ -412,7 +427,7 @@
       await loadWeek(state.weekId);
       // Picks made before signing in are kept on this device; save them now.
       const s = state.slate;
-      if (justSignedIn && s && s.week && !s.week.locked && !state.draft.saved
+      if (justSignedIn && s && s.week && !weekFrozen(s.week) && !state.draft.saved
           && s.meets.every(m => (state.draft.meets[m.meetId] || {}).winner)) await save();
       if (location.hash === '#leaderboard' || location.hash === '#rules') showTab(location.hash.slice(1));
     } catch (e) {
