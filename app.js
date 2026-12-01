@@ -753,15 +753,14 @@
   function scoringPath() {
     return `${homePath()}?view=scoring`;
   }
-  const SCORING_BANNER_KEY = 'tfts-scoring-banner-v1';
-  function scoringBannerDismissed() {
-    try { return localStorage.getItem(SCORING_BANNER_KEY) === '1'; } catch { return false; }
-  }
-  function dismissScoringBanner() {
-    try { localStorage.setItem(SCORING_BANNER_KEY, '1'); } catch { /* private mode */ }
-    document.documentElement.classList.add('scoring-banner-off');
-    const entry = document.getElementById('scoring-entry');
-    if (entry) entry.hidden = true;
+  function placeScoringEntry(entry) {
+    entry = entry || document.getElementById('scoring-entry');
+    if (!entry || !el.hero) return;
+    // Sit directly under the Perfect 10s / AA banner. If that block is missing,
+    // keep the card visible at the top of the hero so it is not lost off-season.
+    const banner = el.hero.querySelector('.hero-banner');
+    if (banner) banner.after(entry);
+    else if (el.hero.firstChild !== entry) el.hero.prepend(entry);
   }
   function applyViewChrome() {
     const scoring = state.view === 'scoring';
@@ -769,7 +768,7 @@
     if (el.scoring) el.scoring.hidden = !scoring;
     if (el.meets) el.meets.hidden = scoring;
     const entry = document.getElementById('scoring-entry');
-    if (entry) entry.hidden = scoring || !!state.team || scoringBannerDismissed();
+    if (entry) entry.hidden = scoring || !!state.team;
     const pickem = document.getElementById('pickem-entry');
     if (pickem) pickem.hidden = scoring || !!state.team;
     document.querySelectorAll('a[data-view="scoring"]').forEach(a => {
@@ -2309,7 +2308,10 @@
       : '';
     if (el.hero && !el.hero.hidden) {
       state.heroTens = tens;
+      const scoringEntry = document.getElementById('scoring-entry');
+      if (scoringEntry) scoringEntry.remove();
       el.hero.innerHTML = `${preview}${viewLast}${seasonHeroHtml(tens, aa, season)}${weekendWatchHtml(blockS, asOf, season)}${fanPollsHtml()}`;
+      if (scoringEntry) placeScoringEntry(scoringEntry);
       if (!state.polls && !state.pollLoading) loadFanPolls();
     }
     const box = el.pulse;
@@ -2697,13 +2699,6 @@
       const go = () => { render(); renderSeasonPulse(); applyConfHash(); };
       if (!state.date) setDate(todayChicago()).then(go);
       else go();
-      return;
-    }
-    const scoringDismiss = e.target.closest('[data-scoring-dismiss]');
-    if (scoringDismiss) {
-      e.preventDefault();
-      e.stopPropagation();
-      dismissScoringBanner();
       return;
     }
     const scoringLink = e.target.closest('[data-view="scoring"]');

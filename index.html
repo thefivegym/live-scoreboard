@@ -36,10 +36,7 @@
 </style>
 <!-- Asset URLs carry ?v=: bump it whenever styles.css / app.js / newsletter.js change,
      so a new index.html never pairs with a cached older file. -->
-<link rel="stylesheet" href="styles.css?v=20261201a">
-<script>
-try { if (localStorage.getItem('tfts-scoring-banner-v1') === '1') document.documentElement.classList.add('scoring-banner-off'); } catch (e) {}
-</script>
+<link rel="stylesheet" href="styles.css?v=20261201b">
 </head>
 <body>
 <header class="site-header">
@@ -115,14 +112,13 @@ try { if (localStorage.getItem('tfts-scoring-banner-v1') === '1') document.docum
     </span>
     <span class="pickem-cta">Play the Pick'em Challenge <span aria-hidden="true">→</span></span>
   </a>
+  <section id="season-hero" class="hero" aria-label="Perfect 10s and highest all-around"></section>
   <div id="scoring-entry" class="scoring-entry">
     <a href="?view=scoring" data-view="scoring" class="scoring-banner">
       <span class="scoring-banner-icon" aria-hidden="true">ⓘ</span>
       <span class="scoring-banner-text">New to college gymnastics? <strong>Learn how scoring works</strong> <span class="scoring-banner-arrow" aria-hidden="true">→</span></span>
     </a>
-    <button type="button" class="scoring-banner-dismiss" data-scoring-dismiss aria-label="Dismiss scoring guide banner">×</button>
   </div>
-  <section id="season-hero" class="hero" aria-label="Perfect 10s and highest all-around"></section>
   <div id="next-meet" class="next-meet" aria-live="polite"></div>
   <section id="season-pulse" class="pulse" aria-label="National rankings"></section>
   <div id="banner" class="banner" hidden></div>
@@ -163,7 +159,7 @@ try { if (localStorage.getItem('tfts-scoring-banner-v1') === '1') document.docum
     <div id="poll-modal-body"></div>
   </div>
 </div>
-<script src="app.js?v=20261201a" defer></script>
+<script src="app.js?v=20261201b" defer></script>
 <script src="newsletter.js?v=20261201a" defer></script>
 </body>
 </html>

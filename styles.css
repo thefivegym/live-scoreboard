@@ -865,7 +865,7 @@ body.view-scoring .pickem-entry,
 .scoring-entry {
   display: flex;
   align-items: stretch;
-  margin: 0 0 10px;
+  margin: 10px 0 0;
   background: var(--card);
   border: 1px solid color-mix(in srgb, var(--accent) 60%, var(--line));
   border-left: 4px solid var(--accent);
@@ -873,15 +873,15 @@ body.view-scoring .pickem-entry,
   box-shadow: var(--shadow);
   overflow: hidden;
 }
-.scoring-entry[hidden],
-html.scoring-banner-off .scoring-entry { display: none !important; }
+.scoring-entry[hidden] { display: none !important; }
+.hero > .scoring-entry { margin: 10px 0 0; }
 .scoring-banner {
   flex: 1 1 auto;
   min-width: 0;
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 10px 8px 11px;
+  padding: 8px 12px 8px 11px;
   color: inherit;
   text-decoration: none;
   font-size: .88rem;
@@ -907,22 +907,8 @@ html.scoring-banner-off .scoring-entry { display: none !important; }
 }
 .scoring-banner-text { min-width: 0; }
 .scoring-banner-arrow { font-weight: 800; }
-.scoring-banner-dismiss {
-  flex: 0 0 auto;
-  width: 40px;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--muted);
-  font-size: 1.25rem;
-  line-height: 1;
-  cursor: pointer;
-}
-.scoring-banner-dismiss:hover, .scoring-banner-dismiss:focus-visible { color: var(--ink); }
-.scoring-banner-dismiss:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; }
 @media (max-width: 420px) {
-  .scoring-banner { font-size: .82rem; padding: 8px 8px 8px 10px; gap: 7px; }
+  .scoring-banner { font-size: .82rem; padding: 8px 10px; gap: 7px; }
 }
 
 body.view-scoring .datebar,
