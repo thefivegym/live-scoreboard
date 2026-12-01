@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { matchFirstTen, meetWinners, rankSeason, rankWeek, scorePick, tenPoints, withinBonus, MAX_WEEK_POINTS } from '../src/scoring.js';
+import { matchFirstTen, meetWinners, pointTable, rankSeason, rankWeek, scorePick, tenPoints, withinBonus, MAX_WEEK_POINTS } from '../src/scoring.js';
+import { SLATE } from '../src/config.js';
 import { computeLockAt, weekWindow } from '../src/game.js';
 import { zonedToUtcIso } from '../src/time.js';
 
@@ -18,44 +19,74 @@ test('score bonus window is inclusive at 0.1', () => {
   assert.equal(withinBonus(null, 197.9), false);
 });
 
-test('ten-count points 10/5/2', () => {
-  assert.deepEqual(tenPoints(3, 3), { points: 10, diff: 0 });
-  assert.equal(tenPoints(2, 3).points, 5);
-  assert.equal(tenPoints(5, 3).points, 2);
+test('ten-count points 20/10/4', () => {
+  assert.deepEqual(tenPoints(3, 3), { points: 20, diff: 0 });
+  assert.equal(tenPoints(2, 3).points, 10);
+  assert.equal(tenPoints(5, 3).points, 4);
   assert.equal(tenPoints(6, 3).points, 0);
   assert.equal(tenPoints(3, null).points, 0);
 });
 
-test('max week is 85 with a five-meet slate', () => {
-  assert.equal(MAX_WEEK_POINTS(5), 85);
+test('a perfect week is exactly 100 for every slate size', () => {
+  for (let n = 1; n <= SLATE.maxSize; n++) {
+    const t = pointTable(n);
+    assert.equal(t.perfect, 100, `n=${n}`);
+    assert.equal(MAX_WEEK_POINTS(n), 100, `n=${n}`);
+    assert.equal(t.ten.exact + t.meets.reduce((a, m) => a + m.winner + m.bonus, 0), 100, `n=${n} sum`);
+    for (const m of t.meets) {
+      assert.ok(Number.isInteger(m.winner) && Number.isInteger(m.bonus) && m.winner >= m.bonus && m.bonus >= 1, `n=${n} whole, winner >= bonus >= 1`);
+    }
+    // Leftovers go to the first meets: values never increase down the slate, and differ by at most 1.
+    const totals = t.meets.map(m => m.total);
+    assert.ok(totals.every((v, i) => i === 0 || v <= totals[i - 1]) && Math.max(...totals) - Math.min(...totals) <= 1, `n=${n} even split`);
+  }
 });
 
-test('scorePick: winners, bonus, voided meets, ten count', () => {
+test('documented splits for 5, 7, 9 and 11 meets', () => {
+  const fmt = n => pointTable(n).meets.map(m => `${m.winner}+${m.bonus}`).join(' ');
+  assert.equal(fmt(5), '11+5 11+5 11+5 11+5 11+5');
+  assert.equal(fmt(7), '8+4 8+4 8+4 7+4 7+4 7+4 7+4');
+  assert.equal(fmt(9), '6+3 6+3 6+3 6+3 6+3 6+3 6+3 6+3 5+3');
+  assert.equal(fmt(11), '5+3 5+3 5+3 5+2 5+2 5+2 5+2 5+2 5+2 5+2 5+2');
+  assert.deepEqual(pointTable(9).ten, { exact: 20, offBy1: 10, offBy2: 4 });
+});
+
+test('scorePick: per-meet values by slate position, voided meets, ten count', () => {
+  // 4-meet slate: 80 / 4 = 20 per meet -> winner 13, bonus 7.
   const slate = [
-    { meet_id: 1, winners: ['Oklahoma'], winner_score: 197.9 },
-    { meet_id: 2, winners: ['LSU', 'Florida'], winner_score: 197.5 },
-    { meet_id: 3, winners: ['Utah'], winner_score: 197.0, voided: 1 },
-    { meet_id: 4, winners: null, winner_score: null },
+    { meet_id: 1, sort_order: 1, winners: ['Oklahoma'], winner_score: 197.9 },
+    { meet_id: 2, sort_order: 2, winners: ['LSU', 'Florida'], winner_score: 197.5 },
+    { meet_id: 3, sort_order: 3, winners: ['Utah'], winner_score: 197.0, voided: 1 },
+    { meet_id: 4, sort_order: 4, winners: null, winner_score: null },
   ];
   const pick = {
     ten_count_guess: 2, first_ten_guess: 'Jordan Chiles — floor',
     meets: {
-      1: { winner_team: 'Oklahoma', score_guess: 197.85 }, // 10 + 5
-      2: { winner_team: 'Florida', score_guess: 196.0 },   // tie counts: 10
+      1: { winner_team: 'Oklahoma', score_guess: 197.85 }, // 13 + 7
+      2: { winner_team: 'Florida', score_guess: 196.0 },   // tie counts: 13
       3: { winner_team: 'Utah', score_guess: 197.0 },      // void: 0
       4: { winner_team: 'Alabama', score_guess: 197.0 },   // pending: 0
     },
   };
   const r = scorePick(pick, slate, { ten_count: 3, first_ten_athlete: 'Jordan Chiles', first_ten_event: 'floor' });
-  assert.equal(r.winner_points, 20);
-  assert.equal(r.bonus_points, 5);
-  assert.equal(r.ten_points, 5);
-  assert.equal(r.total, 30);
+  assert.equal(r.winner_points, 26);
+  assert.equal(r.bonus_points, 7);
+  assert.equal(r.ten_points, 10);
+  assert.equal(r.total, 43);
   assert.equal(r.tiebreak_first_ten, 1);
   const strict = scorePick({ ...pick, meets: { 1: { winner_team: 'Kentucky', score_guess: 197.9 } } }, slate, { ten_count: null }, { bonusRequiresCorrectWinner: true });
   assert.equal(strict.bonus_points, 0);
   const loose = scorePick({ ...pick, meets: { 1: { winner_team: 'Kentucky', score_guess: 197.9 } } }, slate, { ten_count: null }, { bonusRequiresCorrectWinner: false });
-  assert.equal(loose.bonus_points, 5);
+  assert.equal(loose.bonus_points, 7);
+});
+
+test('a perfect 7-meet week scores exactly 100', () => {
+  const slate = Array.from({ length: 7 }, (_, i) => ({ meet_id: i + 1, sort_order: i + 1, winners: [`T${i}`], winner_score: 197 }));
+  const pick = { ten_count_guess: 4, meets: Object.fromEntries(slate.map((m, i) => [m.meet_id, { winner_team: `T${i}`, score_guess: 197 }])) };
+  assert.equal(scorePick(pick, slate, { ten_count: 4 }).total, 100);
+  // Position, not meet id, sets the value: first three meets are worth 12, the rest 11.
+  const one = { ten_count_guess: null, meets: { 1: { winner_team: 'T0', score_guess: 197 }, 7: { winner_team: 'T6', score_guess: 197 } } };
+  assert.equal(scorePick(one, slate, { ten_count: null }).total, 12 + 11);
 });
 
 test('first-10 matching', () => {

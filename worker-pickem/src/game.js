@@ -1,6 +1,7 @@
 // Weeks, slates, picks, grading, and standings.
 import { LOCK, POINTS, SLATE, UNOFFICIAL_WEEKS, STALE_FINAL_HOURS } from './config.js';
-import { MAX_WEEK_POINTS, rankSeason, rankWeek, scorePick } from './scoring.js';
+import { buildConferenceSlate, conferencesFor, slotOrder, slotsForMeets } from './conferences.js';
+import { MAX_WEEK_POINTS, pointTable, rankSeason, rankWeek, scorePick } from './scoring.js';
 import { addDays, fridayFor, seasonFor, zonedDate, zonedToUtcIso } from './time.js';
 import { HttpError, nowIso } from './util.js';
 
@@ -83,12 +84,18 @@ export async function slateRows(env, weekIdValue) {
 }
 
 export async function slateView(env, data, week) {
-  const [rows, meets, ranks] = await Promise.all([slateRows(env, week.id), data.meetMap(week.season), data.rankMap(week.season)]);
-  return rows.map(r => {
+  const [rows, meets, ranks, d1] = await Promise.all([slateRows(env, week.id), data.meetMap(week.season), data.rankMap(week.season), data.d1Teams()]);
+  const confs = conferencesFor(week.season, d1);
+  const confName = new Map(confs.map(c => [c.key, c.name]));
+  const table = pointTable(rows.length);
+  return rows.map((r, i) => {
     const m = meets.get(Number(r.meet_id)) || { id: r.meet_id, d1_teams: [] };
     return {
       meetId: Number(r.meet_id),
       sortOrder: r.sort_order,
+      slot: r.slot || null,
+      slotName: r.slot === 'wildcard' ? 'Wildcard' : (confName.get(r.slot) || r.slot || null),
+      points: { winner: table.meets[i].winner, bonus: table.meets[i].bonus },
       title: r.label || meetTitle(m),
       event: m.desc || null,
       date: m.date || null,
@@ -121,38 +128,40 @@ export async function weekView(env, week, nowMs = Date.now()) {
     firstTen: week.first_ten_athlete ? { athlete: week.first_ten_athlete, event: week.first_ten_event, meetId: week.first_ten_meet_id } : null,
     notes: week.notes,
     players: players ? players.n : 0,
-    maxPoints: MAX_WEEK_POINTS(size ? size.n : SLATE.size),
+    slateSize: size ? size.n : 0,
+    maxPoints: MAX_WEEK_POINTS(size ? size.n : 0),
+    tenPoints: pointTable(size ? size.n : 0).ten,
   };
 }
 
-// Auto-suggest: the meets with the best (lowest) combined national rank of
-// their ranked D1 teams. Unranked teams count as rank 80.
-export async function suggestSlate(data, anyDate, size = SLATE.size) {
+// Suggestion helper (organizer only, never publishes): one meet per D1
+// conference (its strongest matchup by combined national rank), plus a
+// wildcard for each conference with no meet that weekend. See conferences.js.
+export async function suggestSlate(data, anyDate) {
   const { start, end } = weekWindow(anyDate);
   const season = seasonFor(start);
-  const [meets, ranks] = await Promise.all([data.seasonMeets(season), data.rankMap(season, { fallback: true })]);
-  const scored = meets
-    .filter(m => m.date >= start && m.date <= end && (m.d1_teams || []).length >= 2)
-    .map(m => {
-      const rs = m.d1_teams.map(t => ranks.get(String(t).toLowerCase()) || 80).sort((a, b) => a - b);
-      return { meet: m, score: rs[0] + rs[1] };
-    })
-    .sort((a, b) => a.score - b.score || String(a.meet.start_utc).localeCompare(String(b.meet.start_utc)));
-  // Show the chosen meets in start-time order.
-  return scored.slice(0, size).map(s => s.meet).sort((a, b) => String(a.start_utc).localeCompare(String(b.start_utc)));
+  const [meets, ranks, d1] = await Promise.all([data.seasonMeets(season), data.rankMap(season, { fallback: true }), data.d1Teams()]);
+  const confs = conferencesFor(season, d1);
+  const inWeek = meets.filter(m => m.date >= start && m.date <= end && (m.d1_teams || []).length >= 2);
+  const slate = buildConferenceSlate(inWeek, confs, ranks);
+  return { season, conferences: confs.map(c => ({ key: c.key, name: c.name })), slate, points: pointTable(slate.length) };
 }
 
-// Organizer publishes (or edits) a week's slate.
+// Organizer publishes (or edits) a week's slate. The organizer must list the
+// approved meetIds; suggestions from suggestSlate are never published on their own.
 export async function publishSlate(env, data, body, nowMs = Date.now()) {
   const anchor = String(body.date || body.friday || body.start || '');
   if (!/^\d{4}-\d{2}-\d{2}$/.test(anchor)) throw new HttpError(400, 'bad_date', 'date (any day of the weekend, YYYY-MM-DD) is required');
+  if (body.auto !== undefined && !Array.isArray(body.meetIds)) {
+    throw new HttpError(400, 'approval_required', 'Slates are organizer-approved: review GET /api/admin/suggest, then pass the chosen meetIds');
+  }
   const { friday, start, end } = weekWindow(anchor);
   const season = Number(body.season) || seasonFor(start);
   const meetMap = await data.meetMap(season);
 
   let meetIds = Array.isArray(body.meetIds) ? body.meetIds.map(Number) : null;
-  if (!meetIds && body.auto) meetIds = (await suggestSlate(data, anchor, Number(body.size) || SLATE.size)).map(m => Number(m.id));
-  if (!meetIds || !meetIds.length) throw new HttpError(400, 'no_meets', 'Pass meetIds or auto: true');
+  if (!meetIds || !meetIds.length) throw new HttpError(400, 'no_meets', 'Pass the approved meetIds');
+  if (meetIds.length > SLATE.maxSize) throw new HttpError(400, 'too_many_meets', `A slate can have at most ${SLATE.maxSize} meets`);
   if (new Set(meetIds).size !== meetIds.length) throw new HttpError(400, 'dup_meets', 'Duplicate meet ids');
   const meets = meetIds.map(id => {
     const m = meetMap.get(id);
@@ -161,6 +170,22 @@ export async function publishSlate(env, data, body, nowMs = Date.now()) {
     if (!m.d1_teams || m.d1_teams.length < 2) throw new HttpError(400, 'not_pickable', `Meet ${id} needs at least two D1 teams`);
     return m;
   });
+
+  // Conference slots: the organizer may set them ({ meetId: 'SEC' | 'wildcard' }),
+  // otherwise they follow the same one-per-conference rules as the suggestion.
+  const [ranks, d1] = await Promise.all([data.rankMap(season, { fallback: true }), data.d1Teams()]);
+  const confs = conferencesFor(season, d1);
+  const auto = slotsForMeets(meets, confs, ranks);
+  const given = body.slots && typeof body.slots === 'object' ? body.slots : {};
+  const slotOf = new Map(meetIds.map(id => {
+    const g = given[id] ?? given[String(id)];
+    if (g !== undefined && g !== 'wildcard' && !confs.some(c => c.key === g)) throw new HttpError(400, 'bad_slot', `Unknown conference slot "${g}" for meet ${id}`);
+    return [id, g !== undefined ? g : ((auto.get(id) || {}).slot || 'wildcard')];
+  }));
+  // Slate order (and so the per-meet point split): conference order, then
+  // wildcards, keeping the organizer's order within a slot.
+  meetIds = meetIds.map((id, i) => ({ id, i, o: slotOrder(confs, slotOf.get(id)) }))
+    .sort((a, b) => a.o - b.o || a.i - b.i).map(x => x.id);
 
   const num = Number(body.weekNum) || await weekNumber(data, season, friday);
   const id = body.weekId || weekId(season, num);
@@ -183,9 +208,9 @@ export async function publishSlate(env, data, body, nowMs = Date.now()) {
     env.DB.prepare('DELETE FROM slate_meets WHERE week_id = ? AND meet_id NOT IN (SELECT value FROM json_each(?))')
       .bind(id, JSON.stringify(meetIds)),
     ...meetIds.map((mid, i) => env.DB.prepare(
-      `INSERT INTO slate_meets (week_id, meet_id, sort_order, label) VALUES (?, ?, ?, ?)
-       ON CONFLICT(week_id, meet_id) DO UPDATE SET sort_order = excluded.sort_order, label = excluded.label`)
-      .bind(id, mid, i + 1, labels[mid] || null)),
+      `INSERT INTO slate_meets (week_id, meet_id, sort_order, label, slot) VALUES (?, ?, ?, ?, ?)
+       ON CONFLICT(week_id, meet_id) DO UPDATE SET sort_order = excluded.sort_order, label = excluded.label, slot = excluded.slot`)
+      .bind(id, mid, i + 1, labels[mid] || null, slotOf.get(mid))),
     // Drop picks for meets no longer on the slate.
     env.DB.prepare('DELETE FROM pick_meets WHERE week_id = ? AND meet_id NOT IN (SELECT value FROM json_each(?))')
       .bind(id, JSON.stringify(meetIds)),

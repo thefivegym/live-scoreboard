@@ -1,4 +1,4 @@
-// Weekend Pick'em API — sibling to the Fan Polls Worker in ../worker.
+// The Pick'em Challenge API — sibling to the Fan Polls Worker in ../worker.
 // Nothing here has been created or deployed yet. See README.md "Deploy".
 {
   "$schema": "node_modules/wrangler/config-schema.json",

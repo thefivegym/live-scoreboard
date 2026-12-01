@@ -38,6 +38,12 @@ export class DataSource {
     return new Map(meets.map(m => [Number(m.id), m]));
   }
 
+  // [{ tid, name, conference }] from Road to Nationals' D1 list.
+  async d1Teams() {
+    const f = await this.json('d1-teams.json', { optional: true });
+    return (f && Array.isArray(f.teams)) ? f.teams : [];
+  }
+
   async scoreCache() {
     const c = await this.json('virtius-score-cache.json', { optional: true });
     return (c && c.sessions) || {};

@@ -1,47 +1,90 @@
-// Weekend Pick'em configuration.
+// The Pick'em Challenge configuration.
 //
-// Every value here is a default chosen from the Pick'em plan while the open
-// questions are still open. Change them here (or override the env-backed ones
+// Game decisions (Nov 30, 2026): name "The Pick'em Challenge"; one meet per D1
+// conference each weekend (wildcards fill empty conferences); every week worth
+// exactly 100 points; shoutout-only prizes; fully separate from other games (no
+// cross-links); organizer-approved slates. Remaining values are plan defaults.
+// Change them here (or override the env-backed ones
 // in wrangler.jsonc `vars` / .dev.vars) without touching game logic.
 
 export const GAME = {
-  // Open question 1 (name). Working title from the plan/mockup.
-  name: "Weekend Pick'em",
+  // Decided: the game's name everywhere (page, emails, docs).
+  name: "The Pick'em Challenge",
   brand: 'The Five That Score',
-  // Open question 2 (relationship to Fantasy Five). Default: separate game,
-  // separate accounts, cross-link only. Never reuse Fantasy Five's GitHub-issue flow.
-  fantasyFiveUrl: 'https://thefivegym.github.io/fantasy-five/',
-  // Open question 9 (prizes). Default: bragging rights + shoutout only, so no
-  // eligibility rules are enforced in code yet.
-  prizeNote: 'Bragging rights and a weekly shoutout from @TheFiveGym. No prizes this season (yet).',
+  // Decided: a standalone game with its own accounts. No links to or from
+  // any other game.
+  // Decided: shoutout only. No prizes, so no eligibility rules in code.
+  prizeNote: "No prizes: each week's top scorer gets a shoutout from @TheFiveGym, plus bragging rights.",
 };
 
-// Open question 4 (point values). Plan default: 10 / +5 / 10-5-2. Max 85/week.
+// Decided (Nov 30, 2026): every week is worth exactly 100 points, whatever the
+// slate size. The structure is unchanged (winner pick, winning-score bonus,
+// weekend 10.0 count with partial credit); only the values scale.
+//   - The weekend 10.0 count is a fixed 20: exact 20, off by one 10, off by two 4.
+//   - The other 80 points are split across the slate's meets. Each meet gets
+//     floor(80 / N); the 80 mod N leftover points go one each to the first
+//     meets in slate order (conference order, then wildcards), so the split is
+//     whole numbers and deterministic.
+//   - Inside a meet: bonus = round(meet points / 3), winner = the rest (keeps
+//     the original 10 : 5 = 2 : 1 ratio).
+// scoring.js pointTable(N) turns this into per-meet values; tests assert every
+// N from 1 to SLATE.maxSize totals exactly 100.
 export const POINTS = {
-  winner: 10,          // correct meet winner
-  scoreBonus: 5,       // winning team score within SCORE_BONUS_WINDOW of the guess
-  tenExact: 10,        // exact weekend 10.0 count
-  tenOffBy1: 5,
-  tenOffBy2: 2,
-  // Plan default: the score bonus stands on its own (you can earn +5 even if
-  // you picked the other team). Flip to true to require a correct winner.
+  weekTotal: 100,
+  ten: { exact: 20, offBy1: 10, offBy2: 4 },
+  bonusShare: 1 / 3,
+  // The score bonus stands on its own (you can earn it even if you picked the
+  // other team). Flip to true to require a correct winner.
   bonusRequiresCorrectWinner: false,
 };
 
-// Inclusive window for the score bonus (Open question 5: per-meet guess of the
-// *winning* team's score). Compared in thousandths to avoid float drift.
+// Inclusive window for the score bonus (per-meet guess of the *winning*
+// team's score). Compared in thousandths to avoid float drift.
 export const SCORE_BONUS_WINDOW = 0.1;
 
+// Decided (Nov 30, 2026): one meet from EVERY D1 conference each weekend. A
+// conference with no meet that weekend gets a wildcard slot (the next-best
+// ranked matchup not already on the slate), so the slate size varies with the
+// schedule. The organizer approves every slate; GET /api/admin/suggest only
+// proposes one.
 export const SLATE = {
-  size: 5,              // five marquee meets per week
-  maxTenGuess: 40,
-  // Open question 6 (10.0 scope). Default: all official D1 10.0s that weekend,
-  // not just the slate meets. Set to 'slate' to count slate meets only.
+  maxSize: 16,          // hard cap on a published slate (each meet keeps >= 1 pt)
+  maxTenGuess: 60,
+  // All official D1 10.0s that weekend, not just the slate meets. Set to
+  // 'slate' to count slate meets only.
   tenScope: 'all',
-  // Open question 7 (who publishes). Phase 1 default: organizer publishes via
-  // POST /api/admin/slate; `auto: true` there pre-fills by national rank.
-  autoSuggest: true,
+  // Unranked teams count as this national rank when ordering matchups.
+  unrankedRank: 80,
 };
+
+// D1 women's gymnastics conferences for the 2027 season, in slate order.
+// Verified Nov 30, 2026 against the Pac-12 (pac-12.com, 2026-27 gymnastics:
+// Boise State, Oregon State, Southern Utah, Utah State), the Mountain West
+// (themw.com 2027 standings: Air Force, NIU, San Jose State, UC Davis) and
+// Balance Beam Situation's 2027 conference table (Nov 23, 2026). Only D1
+// members are listed (the GEC and MIC also have D2 members, and the Ivy
+// Classic is a GEC-member meet, not a conference). Team names match
+// data/d1-teams.json (Road to Nationals spelling).
+export const CONFERENCES = {
+  2027: [
+    { key: 'SEC', name: 'SEC', teams: ['Alabama', 'Arkansas', 'Auburn', 'Florida', 'Georgia', 'Kentucky', 'LSU', 'Missouri', 'Oklahoma'] },
+    { key: 'Big Ten', name: 'Big Ten', teams: ['Illinois', 'Iowa', 'Maryland', 'Michigan', 'Michigan State', 'Minnesota', 'Nebraska', 'Ohio State', 'Penn State', 'Rutgers', 'UCLA', 'Washington'] },
+    { key: 'Big 12', name: 'Big 12', teams: ['Arizona', 'Arizona State', 'BYU', 'Denver', 'Iowa State', 'Utah', 'West Virginia'] },
+    { key: 'ACC', name: 'ACC', teams: ['California', 'Clemson', 'North Carolina', 'North Carolina State', 'Pittsburgh', 'Stanford'] },
+    { key: 'Pac-12', name: 'Pac-12', teams: ['Boise State', 'Oregon State', 'Southern Utah', 'Utah State'] },
+    { key: 'MW', name: 'Mountain West', teams: ['Air Force', 'Northern Illinois', 'San Jose State', 'UC Davis'] },
+    { key: 'MAC', name: 'MAC', teams: ['Ball State', 'Bowling Green', 'Central Michigan', 'Eastern Michigan', 'Kent State', 'Western Michigan'] },
+    { key: 'EAGL', name: 'EAGL', teams: ['George Washington', 'LIU', 'New Hampshire', 'Temple', 'Towson'] },
+    { key: 'GEC', name: 'GEC', teams: ['Brown', 'Cornell', 'Pennsylvania', 'William & Mary', 'Yale'] },
+    { key: 'MIC', name: 'MIC', teams: ['Illinois State', 'S.E. Missouri'] },
+    { key: 'MPSF', name: 'MPSF', teams: ['Alaska', 'Sacramento State'] },
+  ],
+};
+// Other seasons fall back to the conference column in data/d1-teams.json,
+// shown in this order (unknown conferences go last, alphabetically).
+export const CONFERENCE_ORDER = ['SEC', 'Big Ten', 'Big 12', 'ACC', 'Pac-12', 'MW', 'MAC', 'EAGL', 'GEC', 'MIC', 'MPSF'];
+export const CONFERENCE_ALIASES = { 'PAC-12': 'Pac-12', 'Pac 12': 'Pac-12', 'Mountain West': 'MW' };
+export const CONFERENCE_NAMES = { MW: 'Mountain West' };
 
 // Open question 8 (lock time). Default: one weekly lock at the earlier of
 // Friday 5:00 PM CT or 15 minutes before the first slate meet.

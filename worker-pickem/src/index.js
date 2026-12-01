@@ -1,6 +1,10 @@
-// The Five That Score — Weekend Pick'em API (Cloudflare Worker + D1).
-// Separate from the Fan Polls Worker (../worker) and from Fantasy Five.
+// The Five That Score — The Pick'em Challenge API (Cloudflare Worker + D1).
+// Separate from the Fan Polls Worker (../worker); a standalone game.
 import { ALLOWED_ORIGINS, AUTH, GAME, LOCAL_ORIGIN_RE, LOCK, POINTS, SCORE_BONUS_WINDOW, SLATE } from './config.js';
+import { conferencesFor } from './conferences.js';
+
+// Season whose conference list /api/config shows (the verified 2027 map).
+const CURRENT_SEASON = 2027;
 import { DataSource } from './data.js';
 import * as auth from './auth/index.js';
 import * as email from './auth/email.js';
@@ -42,9 +46,11 @@ async function requireAdmin(env, request) {
 function publicConfig() {
   return {
     game: GAME,
-    points: POINTS,
+    points: { weekTotal: POINTS.weekTotal, ten: POINTS.ten, meetPool: POINTS.weekTotal - POINTS.ten.exact, bonusRequiresCorrectWinner: POINTS.bonusRequiresCorrectWinner },
     scoreBonusWindow: SCORE_BONUS_WINDOW,
-    slateSize: SLATE.size,
+    slate: 'one-per-conference',
+    maxSlateSize: SLATE.maxSize,
+    conferences: conferencesFor(CURRENT_SEASON).map(c => ({ key: c.key, name: c.name })),
     maxTenGuess: SLATE.maxTenGuess,
     tenScope: SLATE.tenScope,
     lock: { weekday: LOCK.weekday, time: LOCK.time, timeZone: LOCK.timeZone, minutesBeforeFirstMeet: LOCK.minutesBeforeFirstMeet },
@@ -132,8 +138,22 @@ async function route(request, env) {
     if (path === '/api/admin/suggest' && method === 'GET') {
       const date = url.searchParams.get('date');
       if (!date) throw new HttpError(400, 'bad_date', 'date=YYYY-MM-DD required');
-      const meets = await game.suggestSlate(data, date, Number(url.searchParams.get('size')) || SLATE.size);
-      return { window: game.weekWindow(date), meets: meets.map(m => ({ id: m.id, date: m.date, teams: m.d1_teams, start_utc: m.start_utc })) };
+      const sug = await game.suggestSlate(data, date);
+      return {
+        window: game.weekWindow(date),
+        season: sug.season,
+        conferences: sug.conferences,
+        note: 'Suggestion only. Nothing is published until you POST /api/admin/slate with the meetIds you approve.',
+        meetIds: sug.slate.map(s => Number(s.meet.id)),
+        slots: Object.fromEntries(sug.slate.map(s => [s.meet.id, s.slot])),
+        meets: sug.slate.map((s, i) => ({
+          id: s.meet.id, slot: s.slot, slotName: s.slotName, wildcardFor: s.wildcardFor || null,
+          date: s.meet.date, teams: s.meet.d1_teams, start_utc: s.meet.start_utc,
+          points: { winner: sug.points.meets[i].winner, bonus: sug.points.meets[i].bonus },
+        })),
+        tenPoints: sug.points.ten,
+        perfect: sug.points.perfect,
+      };
     }
     if (path === '/api/admin/slate' && method === 'POST') {
       const week = await game.publishSlate(env, data, body);

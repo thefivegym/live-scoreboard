@@ -1,7 +1,7 @@
 // End-to-end check against a local Worker (`npm run dev`) and a static server
 // for the repo root on :8080 (`python3 -m http.server 8080` from the repo root).
 // Uses real 2026 finals from data/ to grade a replayed week, then publishes the
-// 2027 opening weekend for the page. Local D1 only.
+// organizer-approved 2027 opening weekend for the page. Local D1 only.
 //   API=http://localhost:8787 ADMIN_TOKEN=local-admin-token node scripts/smoke.mjs
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -41,6 +41,14 @@ ok('CORS echoes localhost origin', h.cors === ORIGIN);
 ok('CORS allows github.io', (await call('/api/health', { origin: 'https://thefivegym.github.io' })).cors === 'https://thefivegym.github.io');
 ok('CORS refuses other origins', (await call('/api/health', { origin: 'https://evil.example' })).cors === null);
 
+console.log('config (game decisions)');
+const cfg = await call('/api/config');
+ok("game name is The Pick'em Challenge", cfg.json.game.name === "The Pick'em Challenge");
+ok('100-point weeks: 10.0 count 20/10/4, 80 across the meets', cfg.json.points.weekTotal === 100 && cfg.json.points.meetPool === 80 && cfg.json.points.ten.exact === 20 && cfg.json.points.ten.offBy1 === 10 && cfg.json.points.ten.offBy2 === 4);
+ok('11 D1 conferences for 2027', cfg.json.conferences.map(c => c.key).join() === 'SEC,Big Ten,Big 12,ACC,Pac-12,MW,MAC,EAGL,GEC,MIC,MPSF');
+ok('prize note is shoutout only', /shoutout/i.test(cfg.json.game.prizeNote) && /no prizes/i.test(cfg.json.game.prizeNote));
+ok('config has no links to other games', !/fantasy/i.test(JSON.stringify(cfg.json)));
+
 console.log('admin guard');
 ok('admin without token is 403', (await call('/api/admin/score', { method: 'POST', body: {} })).status === 403);
 ok('admin with wrong token is 403', (await call('/api/admin/score', { method: 'POST', body: {}, admin: 'nope' })).status === 403);
@@ -48,12 +56,26 @@ ok('admin with wrong token is 403', (await call('/api/admin/score', { method: 'P
 // ---- replay a 2026 weekend with real finals ----
 console.log('publish replay week (2026, Jan 16-18) with lock in the future');
 const sug = await call('/api/admin/suggest?date=2026-01-16', { admin: ADMIN });
-ok('auto-suggest returns 5 meets', sug.status === 200 && sug.json.meets.length === 5);
-const meetIds = sug.json.meets.map(m => m.id);
+ok(`suggest helper: one meet per conference (${sug.json.meets.length} meets)`, sug.status === 200 && sug.json.meets.length === 11
+  && new Set(sug.json.meets.filter(m => m.slot !== 'wildcard').map(m => m.slot)).size === sug.json.meets.filter(m => m.slot !== 'wildcard').length
+  && sug.json.perfect === 100);
+console.log(`  suggested: ${sug.json.meets.map(m => `${m.slot}: ${m.teams.join('/')}`).join(' | ')}`);
+// The organizer edits the suggestion: two suggested meets have no final in the
+// repo's 2026 data, so the approved replay slate is the other nine.
+const cacheAll = data('virtius-score-cache.json').sessions;
+const hasFinal = m => Object.values(cacheAll).some(x => x.meet_id === m.id && (x.teamScores || []).length);
+const meetIds = sug.json.meets.filter(hasFinal).map(m => m.id);
+ok(`organizer keeps ${meetIds.length} of the suggested meets`, meetIds.length === 9);
+ok('suggesting does not publish anything', (await call('/api/slate')).json.week === null);
+const autoPub = await call('/api/admin/slate', { method: 'POST', admin: ADMIN, body: { date: '2026-01-16', auto: true } });
+ok('publishing without approved meetIds is refused', autoPub.status === 400 && autoPub.json.error === 'approval_required');
 const WEEK = '2026-W03';
 const future = new Date(Date.now() + 3600e3).toISOString();
 const pub = await call('/api/admin/slate', { method: 'POST', admin: ADMIN, body: { date: '2026-01-16', season: 2026, weekId: WEEK, meetIds, lockAt: future } });
-ok('slate published', pub.status === 200 && pub.json.meets.length === 5 && !pub.json.week.locked);
+ok('9-meet slate published, perfect week 100', pub.status === 200 && pub.json.meets.length === 9 && !pub.json.week.locked && pub.json.week.maxPoints === 100);
+ok('slots follow conference order, each meet carries its points', pub.json.meets.every(m => m.slot && m.slotName && m.points)
+  && pub.json.meets.map(m => `${m.points.winner}+${m.points.bonus}`).join(' ') === '6+3 6+3 6+3 6+3 6+3 6+3 6+3 6+3 5+3');
+ok('10.0 count worth 20/10/4 this week', JSON.stringify(pub.json.week.tenPoints) === JSON.stringify({ exact: 20, offBy1: 10, offBy2: 4 }));
 
 console.log(`auth (mail provider: ${process.env.EXPECT_PROVIDER || 'any'})`);
 const a = await signIn('ace@example.com', 'StickIt');
@@ -112,7 +134,7 @@ ok('A saves picks', (await call('/api/picks', { method: 'PUT', token: a.token, b
 ok('A edits picks before lock', (await call('/api/picks', { method: 'PUT', token: a.token, body: perfect })).status === 200);
 ok('B saves picks', (await call('/api/picks', { method: 'PUT', token: b.token, body: wrong })).status === 200);
 const mine = await call(`/api/slate?week=${WEEK}`, { token: a.token });
-ok('slate returns my saved picks', mine.json.picks.meets.length === 5 && mine.json.picks.tenCountGuess === tenCount);
+ok('slate returns my saved picks', mine.json.picks.meets.length === 9 && mine.json.picks.tenCountGuess === tenCount);
 ok('slate players count = 2', mine.json.week.players === 2);
 
 console.log('lock');
@@ -125,35 +147,44 @@ ok('picks after lock rejected (409)', late.status === 409 && late.json.error ===
 
 console.log('grade from published finals');
 const g = await call('/api/admin/score', { method: 'POST', admin: ADMIN, body: { weekId: WEEK } });
-ok('graded 5 meets', g.status === 200 && g.json.graded[0].meetsGraded === 5);
+ok('graded 9 meets', g.status === 200 && g.json.graded[0].meetsGraded === 9);
 ok('ten count settled from season-stats', g.json.graded[0].ten === tenCount);
 ok('week final', g.json.graded[0].final === true);
 let wk = await call(`/api/leaderboard?week=${WEEK}`);
 const rowA = wk.json.rows.find(r => r.displayName === 'StickIt');
 const rowB = wk.json.rows.find(r => r.displayName === 'BeamQueen');
-ok(`A scores the max 85 (got ${rowA.total})`, rowA.total === 85 && rowA.rank === 1);
-ok(`B scores 0 winners, 0 bonus, 2 for ten off by 2 (got ${rowB.total})`, rowB.total === 2);
+ok(`perfect week: A scores exactly 100 (got ${rowA.total})`, rowA.total === 100 && rowA.rank === 1);
+ok(`B scores 0 winners, 0 bonus, 4 for ten off by 2 (got ${rowB.total})`, rowB.total === 4);
 let season = await call('/api/leaderboard?season=2026', { token: a.token });
 ok('season leaderboard ranks A first, marks me', season.json.rows[0].displayName === 'StickIt' && season.json.rows[0].me && season.json.rows[0].weeksWon === 1);
 
 console.log('void + manual override');
 ok('void meet', (await call('/api/admin/void', { method: 'POST', admin: ADMIN, body: { weekId: WEEK, meetId: meetIds[0] } })).status === 200);
 wk = await call(`/api/leaderboard?week=${WEEK}`);
-ok('voided meet removes 15 pts from A', wk.json.rows.find(r => r.displayName === 'StickIt').total === 70);
+ok('voiding the first meet removes its 9 pts from A (91)', wk.json.rows.find(r => r.displayName === 'StickIt').total === 91);
 await call('/api/admin/void', { method: 'POST', admin: ADMIN, body: { weekId: WEEK, meetId: meetIds[0], voided: false } });
 await call('/api/admin/ten-count', { method: 'POST', admin: ADMIN, body: { weekId: WEEK, count: tenCount + 1 } });
 wk = await call(`/api/leaderboard?week=${WEEK}`);
-ok('manual ten-count override regrades (A 80)', wk.json.rows.find(r => r.displayName === 'StickIt').total === 80);
+ok('manual ten-count override regrades (A 90: off by one = 10)', wk.json.rows.find(r => r.displayName === 'StickIt').total === 90);
 await call('/api/admin/ten-count', { method: 'POST', admin: ADMIN, body: { weekId: WEEK, clear: true } });
 await call('/api/admin/score', { method: 'POST', admin: ADMIN, body: { weekId: WEEK } });
 wk = await call(`/api/leaderboard?week=${WEEK}`);
-ok('clearing override restores auto count (A 85)', wk.json.rows.find(r => r.displayName === 'StickIt').total === 85);
+ok('clearing override restores auto count (A 100)', wk.json.rows.find(r => r.displayName === 'StickIt').total === 100);
 
 // ---- 2027 opening weekend (open, for the page) ----
-console.log('publish 2027 Week 1 (auto slate, default lock)');
-const w1 = await call('/api/admin/slate', { method: 'POST', admin: ADMIN, body: { date: '2027-01-08', auto: true } });
-ok('2027-W01 open with 5 meets', w1.status === 200 && w1.json.week.id === '2027-W01' && w1.json.meets.length === 5 && !w1.json.week.locked);
-console.log(`  lock_at ${w1.json.week.lockAt}; meets: ${w1.json.meets.map(m => m.title).join(' | ')}`);
+console.log('publish 2027 Week 1 (organizer approves the suggested meets, default lock)');
+const sug1 = await call('/api/admin/suggest?date=2027-01-08', { admin: ADMIN });
+const w1 = await call('/api/admin/slate', { method: 'POST', admin: ADMIN, body: { date: '2027-01-08', meetIds: sug1.json.meetIds, slots: sug1.json.slots } });
+ok(`2027-W01 open with ${sug1.json.meets.length} meets, one per conference, max 100`, w1.status === 200 && w1.json.week.id === '2027-W01'
+  && w1.json.meets.length === sug1.json.meets.length && !w1.json.week.locked && w1.json.week.maxPoints === 100);
+ok('published meets and slots match the approved suggestion', w1.json.meets.map(m => `${m.meetId}:${m.slot}`).join() === sug1.json.meets.map(m => `${m.id}:${m.slot}`).join());
+const reslot = await call('/api/admin/slate', { method: 'POST', admin: ADMIN, body: { date: '2027-01-08', meetIds: sug1.json.meetIds, slots: { [sug1.json.meetIds[0]]: 'Nope' } } });
+ok('unknown conference slot refused', reslot.status === 400 && reslot.json.error === 'bad_slot');
+const sumPts = w1.json.week.tenPoints.exact + w1.json.meets.reduce((a, m) => a + m.points.winner + m.points.bonus, 0);
+ok(`per-meet points + 10.0 count = 100 (got ${sumPts})`, sumPts === 100);
+const badSlot = await call('/api/admin/slate', { method: 'POST', admin: ADMIN, body: { date: '2027-01-15', meetIds: [], slots: {} } });
+ok('empty slate refused', badSlot.status === 400);
+console.log(`  lock_at ${w1.json.week.lockAt}; meets: ${w1.json.meets.map(m => `${m.slotName}: ${m.title}`).join(' | ')}`);
 const cur = await call('/api/slate');
 ok('current week defaults to 2027-W01', cur.json.week.id === '2027-W01');
 console.log('\nall smoke checks passed');

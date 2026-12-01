@@ -56,10 +56,10 @@ const PROVIDERS = {
 };
 
 export function magicLinkMessage(to, link, minutes) {
-  const subject = `Your ${GAME.name} sign-in link`;
-  const text = `Tap to sign in to ${GAME.brand} ${GAME.name}:\n\n${link}\n\nThis link works once and expires in ${minutes} minutes. If you did not ask for it, ignore this email.`;
+  const subject = `Your sign-in link for ${GAME.name}`;
+  const text = `Tap to sign in to ${GAME.name} from ${GAME.brand}:\n\n${link}\n\nThis link works once and expires in ${minutes} minutes. If you did not ask for it, ignore this email.`;
   const safe = link.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
-  const html = `<p>Tap to sign in to <strong>${GAME.brand} ${GAME.name}</strong>:</p><p><a href="${safe}">Sign in and make your picks</a></p><p style="color:#6b6880;font-size:13px">This link works once and expires in ${minutes} minutes. If you did not ask for it, ignore this email.</p>`;
+  const html = `<p>Tap to sign in to <strong>${GAME.name}</strong> from ${GAME.brand}:</p><p><a href="${safe}">Sign in and make your picks</a></p><p style="color:#6b6880;font-size:13px">This link works once and expires in ${minutes} minutes. If you did not ask for it, ignore this email.</p>`;
   return { to, link, subject, text, html };
 }
 

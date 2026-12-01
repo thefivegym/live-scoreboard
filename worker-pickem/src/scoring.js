@@ -22,10 +22,29 @@ export function normTeam(t) {
   return String(t || '').trim().toLowerCase();
 }
 
-export function tenPoints(guess, actual) {
+// Point values for a slate of `size` meets. A perfect week is always
+// POINTS.weekTotal (100): a fixed 10.0-count portion plus the rest split
+// across the meets in whole points. Leftover points (pool mod size) go one
+// each to the first meets in slate order. Inside a meet the bonus is
+// round(meet / 3) and the winner pick gets the rest.
+export function pointTable(size) {
+  const n = Math.max(0, Math.floor(Number(size) || 0));
+  const ten = { ...POINTS.ten };
+  const pool = POINTS.weekTotal - ten.exact;
+  const base = n ? Math.floor(pool / n) : 0;
+  const extra = n ? pool % n : 0;
+  const meets = Array.from({ length: n }, (_, i) => {
+    const total = base + (i < extra ? 1 : 0);
+    const bonus = Math.round(total * POINTS.bonusShare);
+    return { winner: total - bonus, bonus, total };
+  });
+  return { size: n, ten, meets, perfect: ten.exact + meets.reduce((a, m) => a + m.total, 0) };
+}
+
+export function tenPoints(guess, actual, ten = POINTS.ten) {
   if (guess === null || guess === undefined || actual === null || actual === undefined) return { points: 0, diff: null };
   const diff = Math.abs(Number(guess) - Number(actual));
-  const points = diff === 0 ? POINTS.tenExact : diff === 1 ? POINTS.tenOffBy1 : diff === 2 ? POINTS.tenOffBy2 : 0;
+  const points = diff === 0 ? ten.exact : diff === 1 ? ten.offBy1 : diff === 2 ? ten.offBy2 : 0;
   return { points, diff };
 }
 
@@ -57,24 +76,30 @@ export function matchFirstTen(guess, athlete, event) {
   return aliases.some(a => g.includes(` ${a} `));
 }
 
-// Score one user's picks for one week.
-// slate: [{ meet_id, voided, winners: [team]|null, winner_score }]
+// Score one user's picks for one week. Per-meet values come from
+// pointTable(slate.length) by slate position (sort_order), unless a row
+// carries its own `points: { winner, bonus }`.
+// slate: [{ meet_id, sort_order, voided, winners: [team]|null, winner_score }]
 // week:  { ten_count, first_ten_athlete, first_ten_event }
 // pick:  { ten_count_guess, first_ten_guess, meets: { [meet_id]: { winner_team, score_guess } } }
 export function scorePick(pick, slate, week, opts = {}) {
   const requireWinner = opts.bonusRequiresCorrectWinner ?? POINTS.bonusRequiresCorrectWinner;
+  const table = pointTable(slate.length);
+  const ordered = [...slate].sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0));
+  const valueOf = m => m.points || table.meets[ordered.indexOf(m)] || { winner: 0, bonus: 0 };
   let winnerPoints = 0, bonusPoints = 0, winnerHits = 0, bonusHits = 0;
   for (const m of slate) {
+    const v = valueOf(m);
     if (m.voided || !m.winners || !m.winners.length) continue;
     const p = pick.meets && pick.meets[m.meet_id];
     if (!p) continue;
     const correct = m.winners.map(normTeam).includes(normTeam(p.winner_team));
-    if (correct) { winnerPoints += POINTS.winner; winnerHits++; }
+    if (correct) { winnerPoints += v.winner; winnerHits++; }
     if ((correct || !requireWinner) && withinBonus(p.score_guess, m.winner_score)) {
-      bonusPoints += POINTS.scoreBonus; bonusHits++;
+      bonusPoints += v.bonus; bonusHits++;
     }
   }
-  const ten = tenPoints(pick.ten_count_guess, week.ten_count);
+  const ten = tenPoints(pick.ten_count_guess, week.ten_count, table.ten);
   const firstTen = week.first_ten_athlete
     ? (matchFirstTen(pick.first_ten_guess, week.first_ten_athlete, week.first_ten_event) ? 1 : 0)
     : null;
@@ -121,4 +146,4 @@ export function rankSeason(rows) {
   return sorted;
 }
 
-export const MAX_WEEK_POINTS = slateSize => slateSize * (POINTS.winner + POINTS.scoreBonus) + POINTS.tenExact;
+export const MAX_WEEK_POINTS = slateSize => pointTable(slateSize).perfect;

@@ -24,7 +24,8 @@ test('resend is the default provider and posts the documented request', async ()
     const body = JSON.parse(init.body);
     assert.equal(body.from, "Pick'em Challenge <picks@thefivethatscore.com>");
     assert.deepEqual(body.to, ['fan@example.com']);
-    assert.match(body.subject, /sign-in link/);
+    assert.equal(body.subject, "Your sign-in link for The Pick'em Challenge");
+    assert.ok(body.text.includes("The Pick'em Challenge"), 'body names the game');
     assert.ok(body.text.includes('login=abc') && body.html.includes('login=abc'), 'text and html both carry the link');
   } finally { f.restore(); }
 });

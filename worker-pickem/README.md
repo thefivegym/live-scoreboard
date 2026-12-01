@@ -1,13 +1,17 @@
-# Weekend Pick'em API
+# The Pick'em Challenge API
 
-Cloudflare Worker + D1 backend for `pickem.html` — The Five That Score's weekly pick'em game. It is a **sibling** of the Fan Polls Worker in [`../worker`](../worker) (same account, same CORS origins) and is **separate from Fantasy Five** (no shared accounts, no GitHub-issue flow).
+Cloudflare Worker + D1 backend for `pickem.html` — The Five That Score's weekly pick'em game, **The Pick'em Challenge**. It is a **sibling** of the Fan Polls Worker in [`../worker`](../worker) (same account, same CORS origins) and is a fully standalone game with its own accounts.
 
-**Planned production URL:** `https://live-scoreboard-pickem.thefivegym.workers.dev` (not deployed yet).
+**Game decisions (Nov 30, 2026):** name “The Pick'em Challenge” (the scoreboard button reads “Play the Pick'em Challenge”); one meet from every D1 conference each weekend (wildcards fill empty conferences); every week worth exactly 100 points; no prizes, only a weekly shoutout from @TheFiveGym for the top scorer; no links to or from any other game; every slate is organizer-approved.
+
+**Production URL:** `https://live-scoreboard-pickem.thefivegym.workers.dev` (deployed Nov 30, 2026; D1 `live-scoreboard-pickem`).
 
 ## How it works
 
 - Players sign in with an **email magic link**, sent through **Resend's HTTPS API** from `Pick'em Challenge <picks@thefivethatscore.com>` (secret `RESEND_API_KEY`). Auth is pluggable (`src/auth/`; X sign-in slots in later as another provider), and so is the mailer (`src/mail.js`: `resend` default, `console` for local/log-only).
-- The organizer **publishes a weekly slate** of 5 meets (`POST /api/admin/slate`, optionally `auto: true` to pre-fill by national rank).
+- **Slate: one meet from every D1 conference.** `GET /api/admin/suggest` proposes one: for each conference its best matchup (combined national rank, preferring the conference's own home meets, covering as many conferences as possible since each meet fills one slot), and for each conference with no meet that weekend a **wildcard** (the next-best ranked matchup not already on the slate). The slate size therefore varies week to week (11 when every conference competes; capped at 16). The organizer **approves and publishes** it with `POST /api/admin/slate` and explicit `meetIds` (pass the suggestion's `slots` map to keep its conference labels, or set your own). Nothing publishes a slate automatically, and `auto: true` is refused with `400 approval_required`.
+- **Points: every week is worth exactly 100.** The weekend 10.0 count is a fixed **20** (exact 20, off by one 10, off by two 4). The other **80** are split across the slate's meets in whole points: each meet gets `floor(80 / N)`, and the `80 mod N` leftover points go one each to the first meets in slate order (conferences in the order below, then wildcards). Within a meet the score bonus is `round(meet / 3)` and the winner pick gets the rest. Examples (winner + bonus): 5 meets = 11+5 each; 7 meets = 8+4 ×3, 7+4 ×4; 9 meets = 6+3 ×8, 5+3 ×1; 11 meets = 5+3 ×3, 5+2 ×8. A voided meet's points are simply not awarded. Code: `pointTable()` in [`src/scoring.js`](src/scoring.js); tests check N = 1–16 all total 100.
+- **Conferences (2027, verified Nov 30, 2026)**, in slate order: SEC, Big Ten, Big 12, ACC, Pac-12 (Boise State, Oregon State, Southern Utah, Utah State), Mountain West (Air Force, Northern Illinois, San Jose State, UC Davis), MAC, EAGL, GEC, MIC, MPSF (Alaska, Sacramento State). Full team lists in `CONFERENCES` in [`src/config.js`](src/config.js); other seasons fall back to `data/d1-teams.json`. The Ivy Classic is a GEC-member meet, not a conference.
 - Players pick each meet's winner, optionally the winning team score, and the weekend's official 10.0 count. Picks lock at the earlier of **Friday 5:00 PM CT** or **15 min before the first slate meet**.
 - A cron grades locked weeks from the scoreboard's **published JSON** (read-only, from GitHub Pages): `data/virtius-score-cache.json` for official team finals (fallback `data/results/{id}.json`), and `data/season-stats.json` (+ the score cache) for the weekend's official 10.0s. It never scrapes Road to Nationals.
 - Season standings are rebuilt after every grading pass.
@@ -46,18 +50,20 @@ Organizer (`X-Admin-Token: <ADMIN_TOKEN secret>`, or a signed-in email listed in
 
 | Method | Path | Body |
 |---|---|---|
-| GET | `/api/admin/suggest?date=2027-01-15` | Top 5 meets that weekend by combined national rank |
-| POST | `/api/admin/slate` | `{ date, meetIds?: [...], auto?: true, lockAt?, labels?: {meetId: "title"}, notes?, official?, force? }` |
+| GET | `/api/admin/suggest?date=2027-01-15` | Helper only: one meet per conference + wildcards, with `meetIds`, `slots`, per-meet points. Publishes nothing |
+| POST | `/api/admin/slate` | `{ date, meetIds: [...], slots?: {meetId: "SEC"\|"wildcard"}, lockAt?, labels?: {meetId: "title"}, notes?, official?, force? }` |
 | POST | `/api/admin/void` | `{ weekId, meetId, voided?: true }` (regrades) |
 | POST | `/api/admin/ten-count` | `{ weekId, count, firstAthlete?, firstEvent? }` manual override, or `{ weekId, clear: true }` |
 | POST | `/api/admin/score` | `{ weekId? }` force a regrade (default: all locked, non-final weeks) |
 
-Example (publish next weekend's auto slate):
+Example (review the suggestions, then publish the meets you approve):
 
 ```sh
-curl -X POST https://live-scoreboard-pickem.thefivegym.workers.dev/api/admin/slate \
+API=https://live-scoreboard-pickem.thefivegym.workers.dev
+curl "$API/api/admin/suggest?date=2027-01-15" -H "X-Admin-Token: $PICKEM_ADMIN_TOKEN"   # look, edit the list
+curl -X POST "$API/api/admin/slate" \
   -H "X-Admin-Token: $PICKEM_ADMIN_TOKEN" -H 'Content-Type: application/json' \
-  -d '{"date":"2027-01-15","auto":true}'
+  -d '{"date":"2027-01-15","meetIds":[101,102,103],"slots":{"101":"SEC","102":"Big Ten","103":"wildcard"}}'
 ```
 
 CORS allows `https://thefivegym.github.io` and `http://localhost:*` / `http://127.0.0.1:*`.
@@ -89,7 +95,7 @@ npm run check       # wrangler deploy --dry-run (bundles only; uploads nothing)
 curl http://localhost:8787/cdn-cgi/handler/scheduled   # fire the grading cron locally
 ```
 
-## Deploy (not done yet — run when ready)
+## Deploy (done Nov 30, 2026 — for reference / redeploys)
 
 ### 1. Resend (magic-link email)
 
@@ -106,8 +112,8 @@ cd worker-pickem
 npm install
 npx wrangler d1 create live-scoreboard-pickem
 #   paste the printed database_id into wrangler.jsonc (replace the 0000… placeholder)
-npx wrangler d1 migrations apply live-scoreboard-pickem --remote
-npx wrangler deploy                       # first deploy creates the Worker
+npx wrangler d1 migrations apply live-scoreboard-pickem --remote   # 0001 + 0002 (conference slots)
+npx wrangler deploy                       # first deploy creates the Worker; later deploys keep secrets
 npx wrangler secret put ADMIN_TOKEN       # long random string; used in X-Admin-Token
 npx wrangler secret put RESEND_API_KEY    # from step 1 (each secret put deploys a new version)
 curl https://live-scoreboard-pickem.thefivegym.workers.dev/api/health

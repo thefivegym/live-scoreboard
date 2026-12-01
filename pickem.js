@@ -1,4 +1,4 @@
-/* The Five That Score — Weekend Pick'em page.
+/* The Five That Score — The Pick'em Challenge page.
    Talks to the live-scoreboard-pickem Worker. No build step. */
 (() => {
   'use strict';
@@ -89,7 +89,7 @@
   function renderHeader() {
     const s = state.slate;
     const w = s && s.week;
-    $('#week-title').textContent = w ? `Week ${w.weekNum} · ${w.season} season` : (state.config ? state.config.game.name : "Weekend Pick'em");
+    $('#week-title').textContent = w ? `Week ${w.weekNum} · ${w.season} season` : (state.config ? state.config.game.name : "The Pick'em Challenge");
     $('#week-dates').textContent = w ? `Thursday–Sunday, ${dateRange(w.startDate, w.endDate)}` : 'No slate published yet';
     $('#prev-week').disabled = !(s && s.prevWeek);
     $('#next-week').disabled = !(s && s.nextWeek);
@@ -111,7 +111,7 @@
     else copy.append(`Picks lock ${lockText}`);
     const sub = state.slate.myScore
       ? `Your score: ${state.slate.myScore.total} pts${state.slate.myScore.rank ? ` · #${state.slate.myScore.rank} this week` : ''}`
-      : `${state.slate.meets.length} marquee meets · score bonus · weekend perfect 10s`;
+      : `${state.slate.meets.length} meets, one per D1 conference · 100 points up for grabs`;
     copy.append(el('span', { text: sub }));
     const uc = $('#user-chip');
     if (state.me) { uc.textContent = `Signed in as ${state.me.displayName}`; uc.classList.remove('signed-out'); uc.title = 'Sign out'; }
@@ -135,14 +135,22 @@
       empty.textContent = '';
       empty.append(
         el('h2', { text: 'The first slate is coming soon' }),
-        el('p', { text: 'The 2027 season opens Friday, Jan 8. Five marquee meets go up early that week.' }),
+        el('p', { text: 'The 2027 season opens Friday, Jan 8. That weekend\'s slate (one meet from every D1 conference) goes up early that week.' }),
         el('p', {}, 'Meanwhile, follow every meet on the ', el('a', { href: './', text: 'live scoreboard' }), '.'));
       return;
     }
     empty.hidden = true;
     box.hidden = false;
     const locked = s.week.locked;
+    let group = null;
     for (const m of s.meets) {
+      const slotName = m.slotName || 'Meets';
+      if (slotName !== (group && group.dataset.slot)) {
+        group = el('section', { class: `conf-group${m.slot === 'wildcard' ? ' wildcard' : ''}`, 'data-slot': slotName },
+          el('h3', { class: 'conf-head' }, el('span', { class: 'conf-name', text: slotName }),
+            el('span', { class: 'conf-pts', text: m.points ? `${m.points.winner} + ${m.points.bonus} pts` : '' })));
+        box.append(group);
+      }
       const mine = state.draft.meets[m.meetId] || {};
       const start = m.startUtc ? new Date(m.startUtc) : null;
       let badge;
@@ -154,7 +162,7 @@
       let verdict = null;
       if (m.final && mine.winner) {
         const hit = winners.includes(String(mine.winner).toLowerCase());
-        verdict = el('span', { class: `pick-verdict ${hit ? 'hit' : 'miss'}`, text: hit ? `✓ +${state.config.points.winner}` : '✗ 0' });
+        verdict = el('span', { class: `pick-verdict ${hit ? 'hit' : 'miss'}`, text: hit ? `✓ +${m.points ? m.points.winner : 0}` : '✗ 0' });
       }
       const teams = el('div', { class: `teams${m.teams.length === 2 ? ' dual' : ''}`, role: 'radiogroup', 'aria-label': `Pick the winner of ${m.title}` },
         m.teams.map(t => el('button', {
@@ -174,7 +182,7 @@
         value: mine.scoreGuess === null || mine.scoreGuess === undefined ? '' : score3(mine.scoreGuess), disabled: locked,
         oninput: e => { const v = e.target.value; state.draft.meets[m.meetId] = { ...(state.draft.meets[m.meetId] || {}), scoreGuess: v === '' ? null : Number(v) }; state.draft.saved = false; storeDraft(); renderSaveNote(); },
       });
-      box.append(el('article', { class: 'meet' },
+      group.append(el('article', { class: 'meet' },
         el('div', { class: 'meta' }, badge,
           start ? `${fmtWeekday.format(start)} · ${fmtTime.format(start)} CT` : (m.date || ''),
           m.location ? el('span', { text: m.location.split('|')[0].trim() }) : null,
@@ -183,7 +191,7 @@
           m.event ? el('small', { class: 'mevent', text: m.event }) : null),
         teams,
         el('div', { class: 'score-guess' },
-          el('label', { for: guessId, text: `Winning team score (+${state.config.points.scoreBonus} if within ${state.config.scoreBonusWindow})` }),
+          el('label', { for: guessId, text: `Winning team score (+${m.points ? m.points.bonus : 0} if within ${state.config.scoreBonusWindow})` }),
           input)));
     }
     const tc = $('#tens-card');
@@ -194,8 +202,8 @@
     $('#first-ten').disabled = locked;
     $('#save').disabled = locked;
     $('#save').textContent = locked ? 'Picks are locked' : state.me ? 'Save my picks' : 'Sign in to save picks';
-    const p = state.config.points;
-    $('#ten-scale').textContent = `Exact = ${p.tenExact} pts · off by 1 = ${p.tenOffBy1} · off by 2 = ${p.tenOffBy2}. In 2026 most weekends had 0–4 tens; conference championships and regionals hit 8.`
+    const tp = s.week.tenPoints || state.config.points.ten;
+    $('#ten-scale').textContent = `Exact = ${tp.exact} pts · off by 1 = ${tp.offBy1} · off by 2 = ${tp.offBy2}. In 2026 most weekends had 0–4 tens; conference championships and regionals hit 8.`
       + (s.week.tenCount !== null && s.week.tenCount !== undefined ? ` Official count this weekend: ${s.week.tenCount}.` : '');
     renderSaveNote();
   }
@@ -246,28 +254,29 @@
     const short = $('#rules-short');
     short.textContent = '';
     [
-      ['Correct meet winner: ', `${p.winner} points`, '.'],
-      [`Winning team score within ${c.scoreBonusWindow}: `, `+${p.scoreBonus} bonus`, '.'],
-      ['Weekend 10.0 count: ', `${p.tenExact} / ${p.tenOffBy1} / ${p.tenOffBy2}`, ' for exact, off by 1, or off by 2.'],
+      ['A perfect week is ', `${p.weekTotal} points`, ', however many meets are on the slate.'],
+      ['Weekend 10.0 count: ', `${p.ten.exact} / ${p.ten.offBy1} / ${p.ten.offBy2}`, ' for exact, off by 1, or off by 2.'],
+      ['Each meet: ', 'winner pick + score bonus', ` (within ${c.scoreBonusWindow}), sharing the other ${p.meetPool} points. Each card shows its values.`],
       ['Weekly ties: ', 'closest 10.0 count', ', then the first-10.0 guess.'],
       ['Season total is ', 'every regular-season week', '. A Regionals & Nationals bracket comes later.'],
     ].forEach(([a, b, z]) => short.append(el('li', {}, a, el('strong', { text: b }), z)));
     const full = $('#rules-full');
     full.textContent = '';
     [
-      `Every weekend (Thursday–Sunday, Central time) we pick ${c.slateSize} marquee meets. Pick the winner of each: the higher team score in a dual, the highest listed D1 team score in a tri or quad.`,
-      `Each correct winner is worth ${p.winner} points. Ties count for anyone who picked a tied team.`,
-      `Optional: guess the winning team's final score. Within ${c.scoreBonusWindow} (inclusive) earns +${p.scoreBonus}.`,
-      `Guess the weekend's total of official 10.0s across ${c.tenScope === 'all' ? 'all D1 meets' : 'the slate meets'}: exact ${p.tenExact}, off by one ${p.tenOffBy1}, off by two ${p.tenOffBy2}.`,
+      `Every weekend (Thursday–Sunday, Central time) the slate has one meet from each D1 conference (${(c.conferences || []).map(x => x.name).join(', ')}). The organizer approves every slate.`,
+      'If a conference has no meet that weekend, its slot becomes a wildcard: the next-best ranked matchup not already on the slate. So the number of meets can change from week to week.',
+      `Pick the winner of each meet: the higher team score in a dual, the highest listed D1 team score in a tri or quad. Ties count for anyone who picked a tied team.`,
+      `Optional: guess the winning team's final score. Within ${c.scoreBonusWindow} (inclusive) earns that meet's score bonus.`,
+      `Guess the weekend's total of official 10.0s across ${c.tenScope === 'all' ? 'all D1 meets' : 'the slate meets'}: exact ${p.ten.exact}, off by one ${p.ten.offBy1}, off by two ${p.ten.offBy2}.`,
+      `Every week is worth exactly ${p.weekTotal} points. The 10.0 count is worth ${p.ten.exact}; the other ${p.meetPool} are split evenly across the meets in whole points, and any leftover points go one each to the first meets on the slate. Within a meet, a third (rounded) is the score bonus and the rest is the winner pick. Example: 7 meets = three meets at 8 + 4 and four at 7 + 4; 9 meets = eight at 6 + 3 and one at 5 + 3.`,
       `Picks lock once a week: Friday 5:00 PM CT, or ${c.lock.minutesBeforeFirstMeet} minutes before the first slate meet if that is earlier. Change your picks as often as you like before then.`,
       'A canceled meet, or one that never posts an official final, is voided: no points either way.',
       'Weekly ties: closest 10.0 count, then who named the first official 10.0 of the weekend (athlete and event), then whoever last saved earlier.',
       'Season ties: weeks won, then exact 10.0 counts, then score bonuses.',
       'Only official finals count. Exhibition scores are excluded, the same as on the live scoreboard.',
       'Your display name is public on the leaderboard. Your email never is.',
+      c.game.prizeNote || "No prizes. Each week's top scorer gets a shoutout from @TheFiveGym.",
     ].forEach(t => full.append(el('li', { text: t })));
-    $('#ff-link').href = c.game.fantasyFiveUrl;
-    $('#prize-note').textContent = c.game.prizeNote;
   }
 
   function showTab(tab) {
