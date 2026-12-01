@@ -64,6 +64,27 @@ const dupe = await signIn('cam@example.com', 'stickit');
 ok('duplicate display name gets a suffix', dupe.me.displayName.toLowerCase() === 'stickit-2');
 ok('me endpoint works', (await call('/api/me', { token: a.token })).json.me.displayName === 'StickIt');
 
+if (process.env.MOCK_RESEND_URL) {
+  console.log('resend provider (against scripts/mock-resend.mjs)');
+  const reqs = await (await fetch(`${process.env.MOCK_RESEND_URL}/_requests`)).json();
+  const last = reqs[reqs.length - 1];
+  ok('Resend got POST /emails with bearer key', reqs.length >= 3 && last.auth === 'Bearer re_***');
+  ok('sender is Pick\'em Challenge <picks@thefivethatscore.com>', last.body.from === "Pick'em Challenge <picks@thefivethatscore.com>");
+  ok('text + html carry the sign-in link', /login=/.test(last.body.text) && /login=/.test(last.body.html));
+  const err = async e => (await call('/api/auth/email/start', { method: 'POST', body: { email: e } }));
+  const q = await err('quota@example.com');
+  ok('Resend daily quota -> friendly 429', q.status === 429 && q.json.error === 'mail_rate_limited');
+  const busy = await err('busy@example.com');
+  ok('Resend rate limit -> 429', busy.status === 429);
+  const inv = await err('invalid@example.com');
+  ok('Resend 422 -> 400 bad_email', inv.status === 400 && inv.json.error === 'bad_email');
+  const unv = await err('unverified@example.com');
+  ok('Resend 403 (domain/key) -> 503', unv.status === 503 && unv.json.error === 'mail_unavailable');
+  const throttled = [];
+  for (let i = 0; i < 6; i++) throttled.push((await err('repeat@example.com')).status);
+  ok(`per-address limit: 6th link in an hour is 429 (${throttled.join(',')})`, throttled.slice(0, 5).every(x => x === 200) && throttled[5] === 429);
+}
+
 // Truth from the same published files the Worker reads.
 const cache = data('virtius-score-cache.json').sessions;
 const meets = new Map(data('seasons/2026.json').meets.map(m => [m.id, m]));

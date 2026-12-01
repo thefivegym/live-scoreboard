@@ -69,7 +69,8 @@ export const AUTH = {
   providers: ['email'],
   magicLinkMinutes: 15,
   sessionDays: 30,
-  // Per-email throttle for magic-link requests.
+  // Per-address throttle for magic-link requests (protects the Resend free
+  // tier: 100 emails/day, 3,000/month).
   magicPerHour: 5,
 };
 
@@ -90,11 +91,11 @@ export const DEFAULTS = {
   DATA_BASE_URL: 'https://thefivegym.github.io/live-scoreboard/data',
   // Page the magic link opens.
   PICKEM_URL: 'https://thefivegym.github.io/live-scoreboard/pickem.html',
-  // Cloudflare Email Service (send_email binding `EMAIL`). 'console' = log only.
-  MAIL_PROVIDER: 'cloudflare',
-  // Sender: Pick'em Challenge <picks@thefivethatscore.com>. The address must be on
-  // a domain onboarded to Cloudflare Email Sending, and must match the binding's
-  // allowed_sender_addresses in wrangler.jsonc.
+  // Magic-link mailer: 'resend' (Resend HTTPS API, needs RESEND_API_KEY secret)
+  // or 'console' (log only, local dev).
+  MAIL_PROVIDER: 'resend',
+  RESEND_API_URL: 'https://api.resend.com',
+  // Sender: Pick'em Challenge <picks@thefivethatscore.com> (domain verified in Resend).
   MAIL_FROM_EMAIL: 'picks@thefivethatscore.com',
   MAIL_FROM_NAME: "Pick'em Challenge",
 };

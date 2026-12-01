@@ -1,42 +1,72 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { magicLinkMessage, sendMail } from '../src/mail.js';
+import { fromHeader, magicLinkMessage, sendMail } from '../src/mail.js';
 
 const msg = magicLinkMessage('fan@example.com', 'https://thefivegym.github.io/live-scoreboard/pickem.html?login=abc', 15);
+const KEY = 're_test_123';
 
-function fakeBinding(impl) {
+function stubFetch(status, body) {
   const calls = [];
-  return { calls, send: async m => { calls.push(m); return impl(m); } };
+  const orig = globalThis.fetch;
+  globalThis.fetch = async (url, init) => { calls.push({ url, init }); return new Response(JSON.stringify(body), { status }); };
+  return { calls, restore: () => { globalThis.fetch = orig; } };
 }
 
-test('cloudflare is the default provider and sends via the EMAIL binding', async () => {
-  const EMAIL = fakeBinding(() => ({ messageId: 'msg-1' }));
-  const r = await sendMail({ EMAIL }, msg);
-  assert.deepEqual(r, { delivered: true, provider: 'cloudflare', messageId: 'msg-1' });
-  const sent = EMAIL.calls[0];
-  assert.equal(sent.to, 'fan@example.com');
-  assert.deepEqual(sent.from, { email: 'picks@thefivethatscore.com', name: "Pick'em Challenge" });
-  assert.match(sent.subject, /sign-in link/);
-  assert.ok(sent.text.includes('login=abc') && sent.html.includes('login=abc'), 'text and html both carry the link');
+test('resend is the default provider and posts the documented request', async () => {
+  const f = stubFetch(200, { id: 'em_1' });
+  try {
+    const r = await sendMail({ RESEND_API_KEY: KEY }, msg);
+    assert.deepEqual(r, { delivered: true, provider: 'resend', messageId: 'em_1' });
+    const { url, init } = f.calls[0];
+    assert.equal(url, 'https://api.resend.com/emails');
+    assert.equal(init.method, 'POST');
+    assert.equal(init.headers.Authorization, `Bearer ${KEY}`);
+    const body = JSON.parse(init.body);
+    assert.equal(body.from, "Pick'em Challenge <picks@thefivethatscore.com>");
+    assert.deepEqual(body.to, ['fan@example.com']);
+    assert.match(body.subject, /sign-in link/);
+    assert.ok(body.text.includes('login=abc') && body.html.includes('login=abc'), 'text and html both carry the link');
+  } finally { f.restore(); }
 });
 
-test('sender is configurable through vars', async () => {
-  const EMAIL = fakeBinding(() => ({ messageId: 'x' }));
-  await sendMail({ EMAIL, MAIL_FROM_EMAIL: 'hi@thefivethatscore.com', MAIL_FROM_NAME: 'TFTS' }, msg);
-  assert.deepEqual(EMAIL.calls[0].from, { email: 'hi@thefivethatscore.com', name: 'TFTS' });
+test('sender comes from config vars', () => {
+  assert.equal(fromHeader({}), "Pick'em Challenge <picks@thefivethatscore.com>");
+  assert.equal(fromHeader({ MAIL_FROM_EMAIL: 'hi@thefivethatscore.com', MAIL_FROM_NAME: 'TFTS' }), 'TFTS <hi@thefivethatscore.com>');
 });
 
-test('missing binding is a 503, not a crash', async () => {
-  await assert.rejects(sendMail({}, msg), e => e.status === 503 && e.code === 'mail_unavailable');
+test('missing RESEND_API_KEY is a 503 and makes no request', async () => {
+  const f = stubFetch(200, {});
+  try {
+    await assert.rejects(sendMail({}, msg), e => e.status === 503 && e.code === 'mail_unavailable');
+    assert.equal(f.calls.length, 0);
+  } finally { f.restore(); }
 });
 
-test('Email Service error codes map to friendly HTTP errors', async () => {
-  const fail = code => fakeBinding(() => { const e = new Error(code); e.code = code; throw e; });
-  await assert.rejects(sendMail({ EMAIL: fail('E_RATE_LIMIT_EXCEEDED') }, msg), e => e.status === 429);
-  await assert.rejects(sendMail({ EMAIL: fail('E_DAILY_LIMIT_EXCEEDED') }, msg), e => e.status === 429);
-  await assert.rejects(sendMail({ EMAIL: fail('E_VALIDATION_ERROR') }, msg), e => e.status === 400);
-  await assert.rejects(sendMail({ EMAIL: fail('E_RECIPIENT_NOT_ALLOWED') }, msg), e => e.status === 503);
-  await assert.rejects(sendMail({ EMAIL: fail('E_SENDER_DOMAIN_NOT_AVAILABLE') }, msg), e => e.status === 503);
+test('Resend errors map to friendly HTTP errors', async () => {
+  const cases = [
+    [429, 'daily_quota_exceeded', 429, /6 PM CT/],
+    [429, 'monthly_quota_exceeded', 429, /limit/],
+    [429, 'rate_limit_exceeded', 429, /minute/],
+    [422, 'validation_error', 400, /email address/],
+    [400, 'validation_error', 400, /email address/],
+    [401, 'validation_error', 503, /Try again later/],
+    [403, 'validation_error', 503, /Try again later/],
+    [500, 'application_error', 503, /Try again later/],
+  ];
+  for (const [status, name, want, re] of cases) {
+    const f = stubFetch(status, { statusCode: status, name, message: 'x' });
+    try {
+      await assert.rejects(sendMail({ RESEND_API_KEY: KEY }, msg), e => e.status === want && re.test(e.message), `${status} ${name}`);
+    } finally { f.restore(); }
+  }
+});
+
+test('network failure is a 503', async () => {
+  const orig = globalThis.fetch;
+  globalThis.fetch = async () => { throw new TypeError('fetch failed'); };
+  try {
+    await assert.rejects(sendMail({ RESEND_API_KEY: KEY }, msg), e => e.status === 503);
+  } finally { globalThis.fetch = orig; }
 });
 
 test('console provider logs only', async () => {

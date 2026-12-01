@@ -1,8 +1,9 @@
 # Copy to .dev.vars for `npm run dev` (git-ignored). Local only.
 DATA_BASE_URL=http://localhost:8080/data
 PICKEM_URL=http://localhost:8080/pickem.html
-# cloudflare = the EMAIL binding, simulated by wrangler dev (logged, never sent).
-# Use console to skip the binding entirely.
-MAIL_PROVIDER=cloudflare
+# console = log the link only (no email). To exercise the Resend code path
+# without sending, point it at the local mock: MAIL_PROVIDER=resend,
+# RESEND_API_URL=http://localhost:8799, RESEND_API_KEY=re_test_local (see scripts/mock-resend.mjs).
+MAIL_PROVIDER=console
 DEV_RETURN_MAGIC_LINK=1
 ADMIN_TOKEN=local-admin-token
