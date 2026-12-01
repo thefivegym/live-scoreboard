@@ -594,9 +594,9 @@ const PROGRAMS = [
   {
     "school": "Illinois State",
     "conference": "MIC",
-    "ticketUrl": "https://goredbirds.com/sports/womens-gymnastics",
-    "ticketKind": "General page",
-    "price": "",
+    "ticketUrl": "https://goredbirds.evenue.net/#:~:text=Regular%20season%20admission%20is%20free-,Gymnastics",
+    "ticketKind": "Gymnastics tickets",
+    "price": "Free admission",
     "campUrl": "https://goredbirds.com/sports/womens-gymnastics",
     "campKind": "General page",
     "campDates": ""
