@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Pick'em Challenge — The Five That Score</title>
-<meta name="description" content="Pick the winner of one NCAA D1 women's gymnastics meet from every conference each weekend, guess the winning team scores and the weekend's perfect 10s. 100 points a week. Free, from The Five That Score.">
+<meta name="description" content="Pick the winner of one NCAA D1 women's gymnastics meet from every conference each weekend, plus all the quads. 1 point per correct pick. Free, from The Five That Score.">
 <meta property="og:title" content="The Pick'em Challenge — The Five That Score">
-<meta property="og:description" content="One meet from every D1 conference, one weekend perfect-10 guess, 100 points a week. Free season-long pick'em.">
+<meta property="og:description" content="One meet from every D1 conference plus all the quads. 1 point per correct pick. Free season-long pick'em.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://thefivegym.github.io/live-scoreboard/pickem.html">
 <meta property="og:image" content="https://thefivegym.github.io/live-scoreboard/og-image.png?v=2">
@@ -16,7 +16,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<link rel="stylesheet" href="pickem.css?v=20261201c">
+<link rel="stylesheet" href="pickem.css?v=20261201d">
 </head>
 <body>
 <header class="site-header">
@@ -88,19 +88,7 @@
         <div id="slate-empty" class="empty-card" hidden></div>
         <section class="card" id="slate" aria-label="This weekend's meets, one per conference"></section>
 
-        <section class="tens-card" id="tens-card" style="margin-top:14px" hidden>
-          <h2>Weekend perfect 10s</h2>
-          <p class="tens-lead">How many official 10.0s land across all D1 meets this weekend?</p>
-          <div class="tens-row">
-            <button class="step" type="button" data-step="-1" aria-label="One fewer">−</button>
-            <span class="ten-value" id="ten-value" aria-live="polite">2</span>
-            <button class="step" type="button" data-step="1" aria-label="One more">+</button>
-          </div>
-          <p class="ten-scale" id="ten-scale"></p>
-          <div class="tiebreak">
-            <label for="first-ten">Tie-break (optional): first official 10.0 of the weekend</label>
-            <input id="first-ten" type="text" maxlength="80" placeholder="Athlete — event, e.g. Jordan Chiles — floor">
-          </div>
+        <section class="save-card" id="save-card" style="margin-top:14px" hidden>
           <button class="submit" id="save" type="button">Save my picks</button>
           <p class="msg" id="save-msg" role="status"></p>
           <p class="save-note" id="save-note"></p>
@@ -126,7 +114,7 @@
   <div id="tab-leaderboard" hidden>
     <section class="card panel">
       <h2>Season standings</h2>
-      <p class="sub" id="lb-sub">Cumulative points across regular-season weeks. Ties: weeks won, exact 10.0 counts, then score bonuses.</p>
+      <p class="sub" id="lb-sub">Cumulative points across regular-season weeks. Ties: weeks won, then a shared rank.</p>
       <table class="lb-table">
         <thead><tr><th class="num">#</th><th>Player</th><th class="num">Weeks</th><th class="num">Won</th><th class="num">Pts</th></tr></thead>
         <tbody id="lb-full"><tr><td colspan="5" class="muted">No weeks scored yet.</td></tr></tbody>
@@ -149,6 +137,11 @@
     <p>Built by The Five That Score · <a href="https://www.instagram.com/TheFiveThatScore/" target="_blank" rel="noopener">Instagram</a> · <a href="https://x.com/TheFiveGym" target="_blank" rel="noopener">X</a> · <a href="./">Live scoreboard</a></p>
   </div>
 </footer>
-<script src="pickem.js?v=20261201c" defer></script>
+
+<div id="signin-banner" class="signin-banner" hidden role="status">
+  <p>Your picks aren't saved until you sign in</p>
+  <button type="button" id="signin-banner-btn">Sign in</button>
+</div>
+<script src="pickem.js?v=20261201d" defer></script>
 </body>
 </html>

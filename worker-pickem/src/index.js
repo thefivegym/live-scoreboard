@@ -1,6 +1,6 @@
 // The Five That Score — The Pick'em Challenge API (Cloudflare Worker + D1).
 // Separate from the Fan Polls Worker (../worker); a standalone game.
-import { ALLOWED_ORIGINS, AUTH, GAME, LOCAL_ORIGIN_RE, LOCK, POINTS, SCORE_BONUS_WINDOW, SLATE } from './config.js';
+import { ALLOWED_ORIGINS, AUTH, GAME, LOCAL_ORIGIN_RE, LOCK, POINTS, SLATE } from './config.js';
 import { conferencesFor } from './conferences.js';
 
 // Season whose conference list /api/config shows (the verified 2027 map).
@@ -46,13 +46,10 @@ async function requireAdmin(env, request) {
 function publicConfig() {
   return {
     game: GAME,
-    points: { weekTotal: POINTS.weekTotal, ten: POINTS.ten, meetPool: POINTS.weekTotal - POINTS.ten.exact, bonusRequiresCorrectWinner: POINTS.bonusRequiresCorrectWinner },
-    scoreBonusWindow: SCORE_BONUS_WINDOW,
+    points: { perMeet: POINTS.perMeet },
     slate: 'one-per-conference',
     maxSlateSize: SLATE.maxSize,
     conferences: conferencesFor(CURRENT_SEASON).map(c => ({ key: c.key, name: c.name })),
-    maxTenGuess: SLATE.maxTenGuess,
-    tenScope: SLATE.tenScope,
     lock: { weekday: LOCK.weekday, time: LOCK.time, timeZone: LOCK.timeZone, minutesBeforeFirstMeet: LOCK.minutesBeforeFirstMeet },
     auth: { providers: auth.enabledProviders(), magicLinkMinutes: AUTH.magicLinkMinutes },
   };
@@ -146,12 +143,11 @@ async function route(request, env) {
         note: 'Suggestion only. Nothing is published until you POST /api/admin/slate with the meetIds you approve.',
         meetIds: sug.slate.map(s => Number(s.meet.id)),
         slots: Object.fromEntries(sug.slate.map(s => [s.meet.id, s.slot])),
-        meets: sug.slate.map((s, i) => ({
+        meets: sug.slate.map((s) => ({
           id: s.meet.id, slot: s.slot, slotName: s.slotName, wildcardFor: s.wildcardFor || null,
           date: s.meet.date, teams: s.meet.d1_teams, start_utc: s.meet.start_utc,
-          points: { winner: sug.points.meets[i].winner, bonus: sug.points.meets[i].bonus },
+          points: { winner: sug.points.perMeet },
         })),
-        tenPoints: sug.points.ten,
         perfect: sug.points.perfect,
       };
     }
