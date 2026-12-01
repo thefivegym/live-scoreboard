@@ -67,7 +67,7 @@ curl -X POST "$API/api/admin/slate" \
   -d '{"date":"2027-01-15","meetIds":[101,102,103],"slots":{"101":"SEC","102":"Big Ten","103":"wildcard"}}'
 ```
 
-CORS allows `https://thefivegym.github.io` and `http://localhost:*` / `http://127.0.0.1:*`.
+CORS allows `https://thefivethatscore.com` (and www, and the legacy `https://thefivegym.github.io`) and `http://localhost:*` / `http://127.0.0.1:*`.
 
 ## Local development
 

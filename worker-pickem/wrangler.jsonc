@@ -22,8 +22,8 @@
     "crons": ["*/15 0-5,16-23 * 1-4 *", "45 12 * * *"]
   },
   "vars": {
-    "DATA_BASE_URL": "https://thefivegym.github.io/live-scoreboard/data",
-    "PICKEM_URL": "https://thefivegym.github.io/live-scoreboard/pickem.html",
+    "DATA_BASE_URL": "https://thefivethatscore.com/data",
+    "PICKEM_URL": "https://thefivethatscore.com/pickem.html",
     // "resend" = Resend HTTPS API (secret RESEND_API_KEY); "console" = log only.
     "MAIL_PROVIDER": "resend",
     "MAIL_FROM_EMAIL": "picks@thefivethatscore.com",

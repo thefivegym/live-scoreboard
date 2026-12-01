@@ -9,7 +9,7 @@ Cloudflare Worker + D1 backend for the in-page Fan Polls on the live scoreboard.
 - `GET /api/polls` — active polls, options, carried-over baselines + live votes, sorted counts. Pass `?voterId=` (or `X-Voter-Id`) to include `myVote`.
 - `POST /api/polls/:pollId/vote` — body `{ "optionId", "voterId" }`. One locked vote per poll (voter id **and** a hashed IP fingerprint). Duplicate attempts return `200` with `{ alreadyVoted: true, lockedOptionId, poll }`.
 
-CORS allows `https://thefivegym.github.io` and `http://localhost:*` / `http://127.0.0.1:*`.
+CORS allows `https://thefivethatscore.com` (and www, and the legacy `https://thefivegym.github.io`) and `http://localhost:*` / `http://127.0.0.1:*`.
 
 ## Add a poll later (e.g. Championships)
 

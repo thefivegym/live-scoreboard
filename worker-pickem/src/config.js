@@ -112,14 +112,14 @@ export const TEN_COUNT_GRACE_HOURS = 14;
 // it is flagged for the organizer (manual void keeps humans in the loop).
 export const STALE_FINAL_HOURS = 30;
 
-export const ALLOWED_ORIGINS = ['https://thefivegym.github.io'];
+export const ALLOWED_ORIGINS = ['https://thefivethatscore.com', 'https://www.thefivethatscore.com', 'https://thefivegym.github.io'];
 export const LOCAL_ORIGIN_RE = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i;
 
 export const DEFAULTS = {
   // Where the Worker reads the scoreboard's published JSON (read-only).
-  DATA_BASE_URL: 'https://thefivegym.github.io/live-scoreboard/data',
+  DATA_BASE_URL: 'https://thefivethatscore.com/data',
   // Page the magic link opens.
-  PICKEM_URL: 'https://thefivegym.github.io/live-scoreboard/pickem.html',
+  PICKEM_URL: 'https://thefivethatscore.com/pickem.html',
   // Magic-link mailer: 'resend' (Resend HTTPS API, needs RESEND_API_KEY secret)
   // or 'console' (log only, local dev).
   MAIL_PROVIDER: 'resend',

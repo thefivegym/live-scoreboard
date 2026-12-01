@@ -3244,7 +3244,7 @@
   document.addEventListener('visibilitychange', () => { if (!document.hidden && (state.date || state.view === 'meet')) poll(); });
 
   // ---------- share cards ----------
-  const SHARE_SITE = 'thefivegym.github.io/live-scoreboard';
+  const SHARE_SITE = 'thefivethatscore.com';
   let sharePayload = null;
   function meetShareUrl(meet) {
     const p = new URLSearchParams();

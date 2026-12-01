@@ -5,7 +5,7 @@ import { MAX_WEEK_POINTS, rankSeason, rankWeek, scorePick } from './scoring.js';
 import { addDays, fridayFor, seasonFor, zonedDate, zonedToUtcIso } from './time.js';
 import { HttpError, nowIso } from './util.js';
 
-const SCOREBOARD = 'https://thefivegym.github.io/live-scoreboard/';
+const SCOREBOARD = 'https://thefivethatscore.com/';
 
 // ---------- weeks ----------
 

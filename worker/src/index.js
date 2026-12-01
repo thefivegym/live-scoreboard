@@ -18,7 +18,7 @@ function corsHeaders(request) {
 
 function originAllowed(origin) {
   if (!origin) return false;
-  if (origin === 'https://thefivegym.github.io') return true;
+  if (['https://thefivethatscore.com', 'https://www.thefivethatscore.com', 'https://thefivegym.github.io'].includes(origin)) return true;
   return /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(origin);
 }
 

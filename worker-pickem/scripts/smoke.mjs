@@ -39,6 +39,7 @@ const h = await call('/api/health');
 ok('health 200', h.status === 200 && h.json.ok);
 ok('CORS echoes localhost origin', h.cors === ORIGIN);
 ok('CORS allows github.io', (await call('/api/health', { origin: 'https://thefivegym.github.io' })).cors === 'https://thefivegym.github.io');
+ok('CORS allows thefivethatscore.com', (await call('/api/health', { origin: 'https://thefivethatscore.com' })).cors === 'https://thefivethatscore.com');
 ok('CORS refuses other origins', (await call('/api/health', { origin: 'https://evil.example' })).cors === null);
 
 console.log('config (game decisions)');

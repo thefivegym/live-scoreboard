@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { fromHeader, magicLinkMessage, sendMail } from '../src/mail.js';
 
-const msg = magicLinkMessage('fan@example.com', 'https://thefivegym.github.io/live-scoreboard/pickem.html?login=abc', 15);
+const msg = magicLinkMessage('fan@example.com', 'https://thefivethatscore.com/pickem.html?login=abc', 15);
 const KEY = 're_test_123';
 
 function stubFetch(status, body) {
