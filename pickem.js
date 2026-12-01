@@ -101,8 +101,6 @@
     $('#week-dates').textContent = w ? `Thursday–Sunday, ${dateRange(w.startDate, w.endDate)}` : 'No slate published yet';
     $('#prev-week').disabled = !(s && s.prevWeek);
     $('#next-week').disabled = !(s && s.nextWeek);
-    const chip = $('#players-chip');
-    if (w && w.players) { chip.hidden = false; chip.textContent = `${w.players.toLocaleString()} playing`; } else chip.hidden = true;
 
     const banner = $('#lock-banner');
     banner.hidden = !w;
@@ -268,7 +266,7 @@
         el('td', { class: 'num', text: r.rank }), el('td', { text: r.displayName }),
         el('td', { class: 'num', text: r.weeksPlayed }), el('td', { class: 'num', text: r.weeksWon }), el('td', { class: 'num', text: r.perfectWeeks || 0 }), el('td', { class: 'num', text: r.total })));
     }
-    $('#lb-sub').textContent = `${lb.players.toLocaleString()} player${lb.players === 1 ? '' : 's'}. Cumulative points across regular-season weeks. Ties: weeks won, then a shared rank.`;
+    $('#lb-sub').textContent = 'Cumulative points across regular-season weeks. Ties: weeks won, then a shared rank.';
   }
 
   function renderRules() {
