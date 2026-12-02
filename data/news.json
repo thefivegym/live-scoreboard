@@ -1,17 +1,18 @@
 {
-  "updated_at": "2026-12-01T19:38:39-06:00",
+  "updated_at": "2026-12-01T19:45:00-06:00",
   "note": "Breaking News feed for the scoreboard. Every item must link a real source (school athletics site, reputable outlet, or the athlete's or program's own post). Never add an item without a source URL. Newest first.",
   "categories": {
-    "transfer": "Transfer",
-    "recruit": "Recruit",
-    "injury": "Injury",
-    "coaching": "Coaching",
-    "other": "Other"
+    "transfer": "Transfers",
+    "commitment": "Commitments & signings",
+    "injury": "Injuries & returns",
+    "coaching": "Coaching & staff",
+    "roster": "Retirements & roster",
+    "program": "Program news"
   },
   "items": [
     {
       "date": "2026-12-01",
-      "category": "recruit",
+      "category": "commitment",
       "headline": "Canadian Level 10 Jada Vergie commits to Pitt, starting in January",
       "summary": "Vergie, who trains at Calgary Gym Centre, committed to a full scholarship at Pitt and will start in January 2027, ahead of her original Class of 2027 timeline. Single-sourced to CollegeGymFans so far.",
       "teams": [
@@ -29,7 +30,7 @@
     {
       "id": "2026-12-01-bullock-lsu",
       "date": "2026-12-01",
-      "category": "recruit",
+      "category": "commitment",
       "headline": "U.S. Senior National Team member Charleigh Bullock commits to LSU",
       "summary": "The Capital-trained elite and World Championships team silver medalist committed to LSU for 2028-29. She placed 3rd all-around at the 2026 U.S. Championships.",
       "teams": [
@@ -46,7 +47,7 @@
     {
       "id": "2026-12-01-fontaine-georgia",
       "date": "2026-12-01",
-      "category": "recruit",
+      "category": "commitment",
       "headline": "Canadian champion Lia-Monica Fontaine commits to Georgia",
       "summary": "The 2026 Canadian all-around, vault and floor champion committed to Georgia for 2028-29 and will defer a year to train for the Olympics.",
       "teams": [
@@ -97,7 +98,7 @@
     {
       "id": "2026-11-25-coleman-florida",
       "date": "2026-11-25",
-      "category": "recruit",
+      "category": "commitment",
       "headline": "Aaliyah Coleman flips from Ohio State to Florida",
       "summary": "The 2026 Development Program Level 10 national all-around champion signed with Florida for 2027-28. She had been set to sign with Ohio State before its coaching change.",
       "teams": [
@@ -150,7 +151,7 @@
     {
       "id": "2026-11-23-ucla-utah-dual",
       "date": "2026-11-23",
-      "category": "other",
+      "category": "program",
       "headline": "UCLA vs. Utah dual meet returns in 2028 and 2029",
       "summary": "The rivalry dual resumes in Salt Lake City in 2028, then in Los Angeles in 2029.",
       "teams": [
@@ -166,7 +167,7 @@
     {
       "id": "2026-11-16-irvine-auburn",
       "date": "2026-11-16",
-      "category": "other",
+      "category": "roster",
       "headline": "Auburn senior Alex Irvine retires to focus on nursing school",
       "summary": "Irvine, a regular on bars, beam and floor last season and Auburn's top bars scorer, announced she is stepping away from gymnastics.",
       "teams": [
@@ -183,7 +184,7 @@
     {
       "id": "2026-11-11-lsu-signing-class",
       "date": "2026-11-11",
-      "category": "recruit",
+      "category": "commitment",
       "headline": "LSU signs the nation's No. 1 class, led by Hezly Rivera and Reese Esponda",
       "summary": "The 10-member class was ranked No. 1 by College Gym News. Five signees, including Rivera and Esponda, will defer until fall 2028 after the Olympics.",
       "teams": [
@@ -201,7 +202,7 @@
     {
       "id": "2026-11-11-texas-state-first-class",
       "date": "2026-11-11",
-      "category": "recruit",
+      "category": "commitment",
       "headline": "Texas State announces its first-ever signing class",
       "summary": "Texas's first NCAA D1 gymnastics program signed athletes from Texas, South Carolina and Virginia. The Bobcats start competing in January 2028.",
       "teams": [],

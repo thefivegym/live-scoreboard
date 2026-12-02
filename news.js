@@ -3,20 +3,37 @@
    Every item in news.json must carry a real source link; this file only renders it. */
 (function () {
   // Legacy/short route: ?view=news on the scoreboard opens the news page.
+  // Old category slugs (recruit, other) are rewritten to the current ones.
+  var CAT_ALIAS = { recruit: 'commitment', other: 'program' };
+  var CAT_SLUGS = { transfer: 1, commitment: 1, injury: 1, coaching: 1, roster: 1, program: 1 };
   try {
     var qp = new URLSearchParams(location.search);
     if ((qp.get('view') || '').toLowerCase() === 'news' && !document.getElementById('news-page')) {
-      var cat = qp.get('cat');
-      location.replace('news.html' + (cat ? '?cat=' + encodeURIComponent(cat) : ''));
+      var cat = CAT_ALIAS[(qp.get('cat') || '').toLowerCase()] || (qp.get('cat') || '').toLowerCase();
+      location.replace('news.html' + (CAT_SLUGS[cat] ? '?cat=' + encodeURIComponent(cat) : ''));
       return;
     }
   } catch (e) { /* ignore */ }
 
   var API = 'https://api.thefivethatscore.com';
-  var LABELS = { all: 'All', transfer: 'Transfers', recruit: 'Recruits', injury: 'Injuries', coaching: 'Coaching', other: 'Other' };
-  var CHIP = { transfer: 'Transfer', recruit: 'Recruit', injury: 'Injury', coaching: 'Coaching', other: 'News' };
-  var ORDER = ['all', 'transfer', 'recruit', 'injury', 'coaching', 'other'];
+  // Short slugs are stable in the feed and in ?cat= links. Old slugs (recruit, other) still resolve.
+  var LABELS = { all: 'All', transfer: 'Transfers', commitment: 'Commits', injury: 'Injuries', coaching: 'Coaching', roster: 'Roster', program: 'Programs' };
+  var FULL = {
+    all: 'All news',
+    transfer: 'Transfers',
+    commitment: 'Commitments & signings',
+    injury: 'Injuries & returns',
+    coaching: 'Coaching & staff',
+    roster: 'Retirements & roster',
+    program: 'Program news'
+  };
+  var CHIP = { transfer: 'Transfers', commitment: 'Commits', injury: 'Injuries', coaching: 'Coaching', roster: 'Roster', program: 'Programs' };
+  var ORDER = ['all', 'transfer', 'commitment', 'injury', 'coaching', 'roster', 'program'];
   var HOME_LIMIT = 5;
+  function resolveCat(c) {
+    c = String(c || '').toLowerCase();
+    return CAT_ALIAS[c] || c;
+  }
 
   var card = document.getElementById('breaking-news');
   var page = document.getElementById('news-page');
@@ -51,13 +68,20 @@
     }).join(' ');
   }
   function validItem(it) {
+    if (it) it.category = resolveCat(it.category);
     return it && it.id && it.headline && it.date && it.source && /^https:\/\//.test(it.source.url || '') && CHIP[it.category];
   }
 
   var state = { items: [], cat: 'all', teamNames: {} };
   try {
     var c0 = new URLSearchParams(location.search).get('cat');
-    if (c0 && LABELS[c0]) state.cat = c0;
+    if (c0) {
+      var resolved = resolveCat(c0);
+      if (LABELS[resolved]) state.cat = resolved;
+      if (isPage && resolved !== c0 && LABELS[resolved]) {
+        try { history.replaceState(null, '', resolved === 'all' ? 'news.html' : 'news.html?cat=' + resolved); } catch (e) { /* ignore */ }
+      }
+    }
   } catch (e) { /* ignore */ }
 
   function itemHtml(it) {
@@ -65,7 +89,7 @@
       return '<a class="bn-team" href="./?team=' + encodeURIComponent(s) + '">' + esc(teamName(s, state.teamNames)) + '</a>';
     }).concat((it.teamNames || []).map(function (n) { return '<span class="bn-team bn-team-plain">' + esc(n) + '</span>'; })).join('');
     return '<li class="bn-item bn-' + esc(it.category) + '">' +
-      '<div class="bn-meta"><span class="bn-chip bn-chip-' + esc(it.category) + '">' + esc(CHIP[it.category]) + '</span>' +
+      '<div class="bn-meta"><span class="bn-chip bn-chip-' + esc(it.category) + '" title="' + esc(FULL[it.category] || CHIP[it.category]) + '">' + esc(CHIP[it.category]) + '</span>' +
       '<time class="bn-date" datetime="' + esc(it.date) + '">' + esc(ago(it.date)) + '</time></div>' +
       '<a class="bn-headline" href="' + esc(it.source.url) + '" target="_blank" rel="noopener">' + esc(it.headline) + '</a>' +
       (it.summary ? '<p class="bn-summary">' + esc(it.summary) + '</p>' : '') +
@@ -78,7 +102,7 @@
     var counts = {};
     state.items.forEach(function (it) { counts[it.category] = (counts[it.category] || 0) + 1; });
     return ORDER.filter(function (k) { return k === 'all' || counts[k]; }).map(function (k) {
-      return '<button type="button" class="bn-filter' + (state.cat === k ? ' is-on' : '') + '" data-bn-cat="' + k + '" aria-pressed="' + (state.cat === k) + '">' + esc(LABELS[k]) + '</button>';
+      return '<button type="button" class="bn-filter' + (state.cat === k ? ' is-on' : '') + '" data-bn-cat="' + k + '" aria-pressed="' + (state.cat === k) + '" title="' + esc(FULL[k] || LABELS[k]) + '">' + esc(LABELS[k]) + '</button>';
     }).join('');
   }
 
@@ -120,7 +144,7 @@
     card.innerHTML =
       '<div class="bn-head">' +
       '<h2 class="bn-title"><span class="bn-pulse" aria-hidden="true"></span>Breaking News</h2>' +
-      '<span class="bn-sub">Transfers · recruits · injuries · coaching</span></div>' +
+      '<span class="bn-sub">Transfers · commits · injuries · coaching · roster · programs</span></div>' +
       '<div class="bn-filters" role="group" aria-label="Filter news"></div>' +
       '<ul class="bn-list"></ul>' +
       '<a class="bn-more" href="news.html">See all news →</a>' +

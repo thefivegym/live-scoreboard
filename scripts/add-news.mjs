@@ -9,7 +9,7 @@
 //
 // Item shape (all fields required unless marked optional):
 //   { "date": "2026-12-01",                       // YYYY-MM-DD, not in the future
-//     "category": "transfer|recruit|injury|coaching|other",
+//     "category": "transfer|commitment|injury|coaching|roster|program",
 //     "headline": "...",                          // <= 140 chars
 //     "summary": "1-2 sentences in your own words", // <= 320 chars
 //     "teams": ["lsu"],                           // slugs from data/team-meta.json (may be [] if teamNames is set)
@@ -27,7 +27,16 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const FEED = path.join(ROOT, 'data', 'news.json');
-const CATS = ['transfer', 'recruit', 'injury', 'coaching', 'other'];
+const CATS = ['transfer', 'commitment', 'injury', 'coaching', 'roster', 'program'];
+const CAT_ALIAS = { recruit: 'commitment', other: 'program' };
+const CAT_FULL = {
+  transfer: 'Transfers (portal entries, landing spots, grad transfers)',
+  commitment: 'Commitments & signings (verbals, flips, decommits, signing-day classes)',
+  injury: 'Injuries & returns (season-ending injuries, comebacks, medical redshirts)',
+  coaching: 'Coaching & staff (hires, firings, interims, assistant moves)',
+  roster: 'Retirements & roster (retirements, medical retirements, roster removals/changes)',
+  program: 'Program news (new/cut programs, schedules, conference moves, records, awards)',
+};
 const MAX_AGE_DAYS = 60;
 const MAX_ITEMS = 50;
 
@@ -66,7 +75,7 @@ function validate(raw) {
   it.date = str(raw.date);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(it.date) || Number.isNaN(Date.parse(it.date))) errs.push('date must be YYYY-MM-DD');
   else if (it.date > todayChicago()) errs.push('date is in the future');
-  it.category = str(raw.category).toLowerCase();
+  it.category = CAT_ALIAS[str(raw.category).toLowerCase()] || str(raw.category).toLowerCase();
   if (!CATS.includes(it.category)) errs.push(`category must be one of ${CATS.join('|')}`);
   it.headline = str(raw.headline);
   if (it.headline.length < 10 || it.headline.length > 140) errs.push('headline must be 10-140 chars');

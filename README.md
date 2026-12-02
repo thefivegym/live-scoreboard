@@ -132,11 +132,12 @@ Live scores: [Virtius](https://virti.us). Schedule, national rankings (NQS) and 
 ## Breaking News
 
 - Feed: `data/news.json` (newest first). Each item: `id`, `date` (YYYY-MM-DD), `category`
-  (`transfer` | `recruit` | `injury` | `coaching` | `other`), `headline`, `summary` (1-2 sentences), `teams`
+  (`transfer` | `commitment` | `injury` | `coaching` | `roster` | `program`), `headline`, `summary` (1-2 sentences), `teams`
   (team slugs, linked to `?team=`), optional `teamNames` (unlinked, e.g. programs not yet competing), `people`,
   and `source` `{name, url}`. Items without an https source URL are not shown. Never add an item without a real source.
+  Category meanings: **transfer** = portal entries, landing spots, grad transfers; **commitment** = verbals, flips, decommits, signing-day classes; **injury** = season-ending injuries, comebacks, medical redshirts; **coaching** = hires, firings, interims, assistant moves; **roster** = retirements, medical retirements, roster removals/changes; **program** = new or cut programs, schedules, conference moves, records, awards.
 - UI: `news.js` + `news.css`. Home card `#breaking-news` (latest 5, category filters, "See all") and the full page
-  `news.html` (`?cat=` filter; `?view=news` on the home page redirects there).
+  `news.html` (`?cat=` filter; `?view=news` on the home page redirects there). Old slugs `recruit` and `other` in `?cat=` still work and are rewritten to `commitment` and `program`.
 - Email sign-up posts `{email, topics: ["breaking","daily"]}` to `https://api.thefivethatscore.com/subscribe` only after
   that Worker's `/health` lists `topics`; until then the form shows "starts soon" and sends nothing.
 
