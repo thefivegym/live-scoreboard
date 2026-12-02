@@ -478,6 +478,7 @@ const newsUpd = exists('data/news.json') ? (rd('data/news.json').updated_at || '
 const staticPages = [
   ['/', TODAY, '1.0'],
   ['/news.html', newsUpd || TODAY, '0.8'],
+  ['/newsletter/', TODAY, '0.7'],
   ['/tickets-camps.html', scheduleGen, '0.6'],
   ['/pickem.html', scheduleGen, '0.6'],
 ];

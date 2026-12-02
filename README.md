@@ -155,3 +155,8 @@ show a rich preview. The image is a branded 1200x630 text card (`/recap/<weekend
 Add stories with `node scripts/add-recap.mjs stories.json` (validates team slug, sources, photo credit, no hashtags, no future dates; see the
 header of the script, plus `--list`, `--update <weekend>/<id> --x-url/--ig-url`, `--newsletter <weekend> id1,id2`).
 Never add athletes, meets or scores that are not in a linked source.
+
+## Weekly newsletter sign-up page
+
+`/newsletter/` (`newsletter/index.html`) is a dedicated, mobile-first sign-up page for The Five That Score Weekly, meant for Instagram story links. `/newsletter.html` redirects there and keeps any query string (`?src=ig`). The form reuses `newsletter.js` and posts to the same `https://api.thefivethatscore.com/subscribe` endpoint as the home-page band (double opt-in, honeypot, identical success and error messages). Optional `?src=ig` is sent as the existing `source` field; anything else is left alone. The home-page band still defaults to `source=scoreboard`.
+

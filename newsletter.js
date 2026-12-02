@@ -11,11 +11,16 @@
     e.preventDefault();
     var email = form.email.value.trim();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { show('Please enter a valid email address.', 'err'); form.email.focus(); return; }
+    var source = (form.source && form.source.value) || 'scoreboard';
+    try {
+      var srcParam = new URLSearchParams(location.search).get('src');
+      if (srcParam === 'ig') source = 'ig';
+    } catch (e) { /* ignore */ }
     btn.disabled = true; show('Signing you up…');
     fetch(ENDPOINT, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email: email, website: form.website.value, source: 'scoreboard' })
+      body: JSON.stringify({ email: email, website: form.website.value, source: source })
     }).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, d: d }; });
     }).then(function (res) {
