@@ -73,7 +73,7 @@ const PROGRAMS = [
     "campKind": "Camp registration",
     "campDates": "",
     "ticketsConfirmed": true,
-    "campsConfirmed": false
+    "campsConfirmed": true
   },
   {
     "school": "LSU",
@@ -597,11 +597,11 @@ const PROGRAMS = [
     "ticketUrl": "https://usnh.evenue.net/events/NGYS",
     "ticketKind": "Tickets",
     "price": "",
-    "campUrl": "https://unhwildcats.com/sports/2018/1/25/unh-gymnastics-camps",
+    "campUrl": "https://www.unh.edu/youthprograms/course/gymnastics-high-performance-clinic",
     "campKind": "Camp registration",
     "campDates": "",
     "ticketsConfirmed": true,
-    "campsConfirmed": false
+    "campsConfirmed": true
   },
   {
     "school": "Temple",
