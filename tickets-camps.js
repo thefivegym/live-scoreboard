@@ -18,8 +18,8 @@ const PROGRAMS = [
   {
     "school": "Arkansas",
     "conference": "SEC",
-    "ticketUrl": "https://arkansasrazorbacks.com/sport/w-gym/tickets/",
-    "ticketKind": "Tickets",
+    "ticketUrl": "https://arkansasrazorbacks.evenue.net/events/GST",
+    "ticketKind": "Season tickets",
     "price": "",
     "campUrl": "https://www.arkansasgymnasticscamp.com/",
     "campKind": "Camp registration",
@@ -294,14 +294,14 @@ const PROGRAMS = [
   {
     "school": "Denver",
     "conference": "Big 12",
-    "ticketUrl": "https://denverpioneers.evenue.net/events/G",
-    "ticketKind": "Season tickets",
+    "ticketUrl": "https://denverpioneers.evenue.net/list/G",
+    "ticketKind": "Tickets",
     "price": "",
     "campUrl": "https://www.active.com/orgs/melissa-kutcher-gymnastics-camp-llc",
     "campKind": "Camp info",
     "campDates": "",
-    "ticketsConfirmed": false,
-    "campsConfirmed": false
+    "ticketsConfirmed": true,
+    "campsConfirmed": true
   },
   {
     "school": "Utah",
@@ -337,7 +337,7 @@ const PROGRAMS = [
     "campKind": "Camp registration",
     "campDates": "",
     "ticketsConfirmed": true,
-    "campsConfirmed": false
+    "campsConfirmed": true
   },
   {
     "school": "Clemson",
@@ -421,7 +421,7 @@ const PROGRAMS = [
     "campKind": "Camp registration",
     "campDates": "",
     "ticketsConfirmed": true,
-    "campsConfirmed": false
+    "campsConfirmed": true
   },
   {
     "school": "Southern Utah",
