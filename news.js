@@ -143,7 +143,7 @@
 
   function shell() {
     if (isPage) return; // news.html ships its own markup
-    // Home: one prominent button into the full page. Headlines ride the live ticker.
+    // Home: one prominent button into the full page.
     card.innerHTML =
       '<a class="bn-all" href="news.html">' +
       '<span class="bn-pulse" aria-hidden="true"></span>' +
