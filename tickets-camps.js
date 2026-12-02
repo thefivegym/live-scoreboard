@@ -537,11 +537,11 @@ const PROGRAMS = [
     "ticketUrl": "https://emueagles.evenue.net/list/ATH#:~:text=Admission%20for%20all%20regular%20season%20events%20are%20free-,Gymnastics",
     "ticketKind": "Gymnastics tickets",
     "price": "Free admission",
-    "campUrl": "https://emugymnasticscamps.totalcamps.com/",
+    "campUrl": "https://emugymnasticscamps.totalcamps.com/About%20Us",
     "campKind": "Camp registration",
     "campDates": "",
     "ticketsConfirmed": false,
-    "campsConfirmed": false
+    "campsConfirmed": true
   },
   {
     "school": "Kent State",
