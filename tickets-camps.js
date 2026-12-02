@@ -390,8 +390,8 @@ const PROGRAMS = [
   {
     "school": "Stanford",
     "conference": "ACC",
-    "ticketUrl": "https://tickets.gostanford.com/events/2027-womens-gymnastics-season-tickets-hikrzs",
-    "ticketKind": "Season tickets",
+    "ticketUrl": "https://tickets.gostanford.com/p/womens-gymnastics",
+    "ticketKind": "Tickets",
     "price": "",
     "campUrl": "https://stanfordwomensgymnasticscamps.totalcamps.com/",
     "campKind": "Camp registration",
