@@ -306,7 +306,7 @@ const PROGRAMS = [
   {
     "school": "Utah",
     "conference": "Big 12",
-    "ticketUrl": "https://utahtickets.com/gymnastics/",
+    "ticketUrl": "https://utahutes.evenue.net/event/GY26/FST",
     "ticketKind": "Gymnastics tickets",
     "price": "",
     "campUrl": "https://www.utahgymnasticscamps.com/",
