@@ -1,0 +1,32 @@
+/* Styles for the prerendered SEO pages (meets/, day/, teams/, schedule/, rankings/). Builds on styles.css tokens. */
+.seo-brand { margin: 0; font-size: 1.05rem; font-weight: 700; line-height: 1.25; }
+.seo-main { padding-top: 14px; padding-bottom: 30px; }
+.seo-crumbs { font-size: .8rem; color: var(--muted); margin: 0 0 10px; line-height: 1.6; }
+.seo-crumbs a { color: var(--muted); }
+.seo-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px 16px 18px; }
+.seo-card h1 { margin: 0 0 8px; font-size: 1.5rem; line-height: 1.2; }
+.seo-card h2 { margin: 22px 0 8px; font-size: 1.1rem; }
+.seo-card h3 { margin: 16px 0 6px; font-size: .95rem; color: var(--muted); }
+.seo-lead { font-size: 1rem; line-height: 1.55; margin: 0 0 12px; }
+.seo-facts { margin: 12px 0; display: grid; gap: 6px; }
+.seo-facts div { display: flex; gap: 10px; flex-wrap: wrap; border-bottom: 1px solid var(--line); padding: 6px 0; }
+.seo-facts dt { font-weight: 700; min-width: 8.5rem; color: var(--muted); }
+.seo-facts dd { margin: 0; flex: 1 1 200px; }
+.seo-table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.seo-table th, .seo-table td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.seo-table th { color: var(--muted); font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; }
+.seo-win { display: inline-block; font-size: .68rem; font-weight: 800; background: var(--accent); color: var(--brand); border-radius: 999px; padding: 1px 8px; margin-left: 4px; vertical-align: middle; }
+.seo-list { padding-left: 18px; margin: 8px 0; line-height: 1.6; }
+.seo-meets li { margin-bottom: 8px; }
+.seo-score { color: var(--muted); font-size: .88rem; }
+.seo-cols { columns: 2 220px; list-style: none; padding: 0; }
+.seo-cols li { break-inside: avoid; }
+.seo-n { color: var(--muted); font-size: .8rem; }
+.seo-pager { display: flex; justify-content: space-between; margin: 14px 0 0; }
+.seo-cta-row { margin: 20px 0 0; }
+.seo-cta { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 18px; border-radius: 999px; background: var(--accent); color: var(--brand); font-weight: 800; text-decoration: none; }
+.seo-cta:hover, .seo-cta:focus-visible { background: #ffe389; }
+.seo-hubs { display: flex; flex-wrap: wrap; gap: 8px 14px; margin: 16px 0 0; font-size: .85rem; }
+.seo-hubs a { color: var(--muted); font-weight: 600; }
+.footer-explore { margin: 6px 0; }
+@media (max-width: 520px) { .seo-card h1 { font-size: 1.3rem; } .seo-facts dt { min-width: 100%; } }

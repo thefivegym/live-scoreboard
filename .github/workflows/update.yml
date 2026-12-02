@@ -103,8 +103,22 @@ jobs:
         with:
           ref: ${{ github.ref_name }}   # picks up the data commit made by the update job
       - uses: actions/configure-pages@v5
+      # SEO: prerender crawlable /meets/, /day/, /teams/ pages plus sitemap.xml from the
+      # data files. Generated here on every deploy (including news-scan pushes) and never committed.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Build SEO pages and sitemap
+        env:
+          SEO_FRESH_OUT: ${{ runner.temp }}/seo-fresh.json
+        run: node scripts/build-seo.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
       - id: deployment
         uses: actions/deploy-pages@v4
+      # IndexNow (Bing, Yandex): ping today's fresh URLs. Best effort; never fails the deploy.
+      - name: Ping IndexNow
+        if: ${{ success() && (github.event_name == 'push' || github.event_name == 'workflow_dispatch' || github.event.schedule == '15 11 * * *') }}
+        continue-on-error: true
+        run: node scripts/indexnow.mjs "${{ runner.temp }}/seo-fresh.json"

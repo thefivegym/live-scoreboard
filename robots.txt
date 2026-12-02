@@ -1,0 +1,5 @@
+# The Five That Score: everything public is crawlable.
+User-agent: *
+Allow: /
+
+Sitemap: https://thefivethatscore.com/sitemap.xml

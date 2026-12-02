@@ -3,10 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>The Five That Score — Live D1 Scoreboard</title>
-<meta name="description" content="Live NCAA Division I women's gymnastics scores: every meet, every rotation, every athlete. By The Five That Score (@thefivethatscore).">
-<meta property="og:title" content="The Five That Score — Live D1 Scoreboard">
-<meta property="og:description" content="Live NCAA D1 women's gymnastics scores, rotation by rotation.">
+<title>College Gymnastics Live Scores, Rankings &amp; Meets | The Five That Score</title>
+<meta name="description" content="Live NCAA Division I women's gymnastics scores today, rotation by rotation. Meet schedules, national rankings and results for every D1 college gymnastics team.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://thefivethatscore.com/" id="canonical-link">
+<meta property="og:title" content="College Gymnastics Live Scores, Rankings &amp; Meets | The Five That Score">
+<meta property="og:description" content="Live NCAA Division I women's gymnastics scores, meet schedules and national rankings, rotation by rotation.">
+<meta property="og:site_name" content="The Five That Score">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://thefivethatscore.com/">
 <meta property="og:image" content="https://thefivethatscore.com/og-image.png?v=3">
@@ -14,12 +17,29 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="D1 Women's Gymnastics Scoreboard by The Five That Score">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="College Gymnastics Live Scores, Rankings &amp; Meets | The Five That Score">
+<meta name="twitter:description" content="Live NCAA Division I women's gymnastics scores, meet schedules and national rankings, rotation by rotation.">
 <meta name="twitter:image" content="https://thefivethatscore.com/og-image.png?v=3">
 <meta name="twitter:site" content="@TheFiveGym">
 <meta name="theme-color" content="#14112b">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="FiveThatScore">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://thefivethatscore.com/#website","url":"https://thefivethatscore.com/","name":"The Five That Score","alternateName":"The Five That Score Live D1 Scoreboard","description":"Live NCAA Division I women's gymnastics scores, meet schedules and national rankings.","inLanguage":"en-US","publisher":{"@id":"https://thefivethatscore.com/#org"}},{"@type":"Organization","@id":"https://thefivethatscore.com/#org","name":"The Five That Score","url":"https://thefivethatscore.com/","logo":{"@type":"ImageObject","url":"https://thefivethatscore.com/icons/icon-512.png","width":512,"height":512},"sameAs":["https://www.instagram.com/thefivethatscore/","https://x.com/TheFiveGym"]}]}</script>
+<script>
+/* Keep the canonical on the clean, prerendered path for query-string app URLs
+   (?meet= / ?day= / ?team=), so Google consolidates them. Pages: /meets/<id>/, /day/<date>/, /teams/<slug>/ */
+(function(){try{
+  var q=new URLSearchParams(location.search),el=document.getElementById('canonical-link');if(!el)return;
+  var base='https://thefivethatscore.com',set=function(p){el.href=base+p;};
+  var t=q.get('team'),d=q.get('day'),m=(q.get('meet')||'').trim();
+  if(t&&/^[a-z0-9-]+$/.test(t))set('/teams/'+t+'/');
+  else if(d&&/^\d{4}-\d{2}-\d{2}$/.test(d))set('/day/'+d+'/');
+  else if(m){var r=/^rtn-(.+)$/.exec(m);
+    if(r)set('/meets/'+encodeURIComponent(r[1])+'/');
+    else fetch('data/seo-meets.json').then(function(x){return x.ok?x.json():{};}).then(function(j){if(j[m])set('/meets/'+j[m]+'/');}).catch(function(){});}
+}catch(e){}})();
+</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -40,9 +60,9 @@
 </style>
 <!-- Asset URLs carry ?v=: bump it whenever styles.css / app.js / newsletter.js change,
      so a new index.html never pairs with a cached older file. -->
-<link rel="stylesheet" href="styles.css?v=20261202e">
-<link rel="stylesheet" href="news.css?v=20261202d">
-<link rel="stylesheet" href="ticker.css?v=20261202d">
+<link rel="stylesheet" href="styles.css?v=20261202f">
+<link rel="stylesheet" href="news.css?v=20261202f">
+<link rel="stylesheet" href="ticker.css?v=20261202f">
 </head>
 <body>
 <header class="site-header">
@@ -99,6 +119,7 @@
   </div>
 </div>
 
+<noscript><section class="wrap" style="padding:14px"><h2>College gymnastics live scores, rankings &amp; meets</h2><p>The Five That Score is a free live scoreboard for NCAA Division I women's gymnastics: scores, rotations, schedules and rankings. Enable JavaScript for live scores, or browse: <a href="/rankings/">rankings</a>, <a href="/schedule/">2027 meet schedule</a>, <a href="/teams/">all teams</a>, <a href="news.html">breaking news</a>.</p></section></noscript>
 <main class="wrap">
 
   <div id="banner" class="banner" hidden></div>
@@ -168,6 +189,7 @@
       <a class="handle handle-x" href="https://x.com/TheFiveGym" target="_blank" rel="noopener" title="X @TheFiveGym">@TheFiveGym</a>
       <p id="visit-count" class="visit-count" aria-live="polite">Visits</p>
     </div>
+    <p class="footer-explore"><a href="/rankings/">NCAA gymnastics rankings</a> · <a href="/schedule/">College gymnastics meets 2027</a> · <a href="/teams/">All D1 teams</a> · <a href="news.html">Breaking news</a></p>
     <p>Live scores courtesy of <a href="https://virti.us" target="_blank" rel="noopener">Virtius</a>. Schedule, national rankings (NQS), final championship standings and backup results courtesy of <a href="https://www.roadtonationals.com" target="_blank" rel="noopener">Road to Nationals</a>. Preseason rankings from the <a href="https://usagym.org/college/national-rankings/" target="_blank" rel="noopener">WCGA / CGA coaches poll</a>. Start times are shown in your local timezone.</p>
     <p>Scores belong to their original sources. This is a free, ad-free fan project and is not affiliated with the NCAA, Virtius, Road to Nationals or any school. Data owners with questions or removal requests can reach us at <a href="https://x.com/TheFiveGym" target="_blank" rel="noopener">@TheFiveGym</a> on X or <a href="https://www.instagram.com/TheFiveThatScore/" target="_blank" rel="noopener">@TheFiveThatScore</a> on Instagram.</p>
     <p>Built by The Five That Score · <a href="https://www.instagram.com/TheFiveThatScore/" target="_blank" rel="noopener">Instagram</a> · <a href="https://x.com/TheFiveGym" target="_blank" rel="noopener">X</a> · Unofficial; always confirm with official results. · <a href="?view=scoring" data-view="scoring">How scoring works</a> · <a id="demo-link" href="?demo">Demo</a></p>
@@ -198,9 +220,9 @@
     <div id="poll-modal-body"></div>
   </div>
 </div>
-<script src="news.js?v=20261202d" defer></script>
-<script src="app.js?v=20261202e" defer></script>
-<script src="ticker.js?v=20261202d" defer></script>
+<script src="news.js?v=20261202f" defer></script>
+<script src="app.js?v=20261202f" defer></script>
+<script src="ticker.js?v=20261202f" defer></script>
 <script src="newsletter.js?v=20261201a" defer></script>
 </body>
 </html>

@@ -122,6 +122,25 @@
     }
   }
 
+
+  // ItemList of NewsArticle entries (each pointing at the original story) for search engines.
+  function renderJsonLd() {
+    try {
+      var items = state.items.slice(0, 25).map(function (it, i) {
+        return { '@type': 'ListItem', position: i + 1, item: {
+          '@type': 'NewsArticle', headline: it.headline, description: it.summary || undefined,
+          datePublished: it.date, url: it.source.url, mainEntityOfPage: it.source.url,
+          publisher: { '@type': 'Organization', name: it.source.name }
+        } };
+      });
+      if (!items.length) return;
+      var el = document.getElementById('news-jsonld') || document.createElement('script');
+      el.type = 'application/ld+json'; el.id = 'news-jsonld';
+      el.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'ItemList', name: 'College gymnastics breaking news', url: 'https://thefivethatscore.com/news.html', numberOfItems: items.length, itemListElement: items }).replace(/</g, '\\u003c');
+      document.head.appendChild(el);
+    } catch (e) { /* SEO extra only */ }
+  }
+
   function shell() {
     if (isPage) return; // news.html ships its own markup
     // Home: one prominent button into the full page. Headlines ride the live ticker.
@@ -172,6 +191,7 @@
       var d = new Date(data.updated_at);
       if (!isNaN(d)) upd.textContent = 'Updated ' + d.toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'America/Chicago', timeZoneName: 'short' });
     }
+    renderJsonLd();
     render();
   }).catch(function () {
     var l = root.querySelector('.bn-list');

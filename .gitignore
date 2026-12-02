@@ -8,3 +8,12 @@ worker/node_modules/
 worker/.dev.vars
 
 data/rosters/.cache/
+
+# SEO output is generated at deploy time by scripts/build-seo.mjs (never committed)
+/meets/
+/day/
+/teams/
+/schedule/
+/rankings/
+/sitemap.xml
+/data/seo-meets.json
