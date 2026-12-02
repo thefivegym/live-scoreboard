@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-02T13:10:19-06:00",
+  "updated_at": "2026-12-02T16:06:14-06:00",
   "note": "Breaking News feed for the scoreboard. Every item must link a real source (school athletics site, reputable outlet, or the athlete's or program's own post). Never add an item without a source URL. Newest first.",
   "categories": {
     "transfer": "Transfers",
@@ -10,6 +10,23 @@
     "program": "Program news"
   },
   "items": [
+    {
+      "date": "2026-12-02",
+      "category": "commitment",
+      "headline": "Level 10 Raegan Leary commits to North Carolina for 2027-28",
+      "summary": "Raegan Leary, a Level 10 from Sonshine Gymnastics, has committed to UNC and will join the Tar Heels in 2027-28. At 2026 WDP Level 10 Nationals she was 18th in the all-around, per CollegeGymFans.",
+      "teams": [
+        "north-carolina"
+      ],
+      "people": [
+        "Raegan Leary"
+      ],
+      "source": {
+        "name": "CollegeGymFans",
+        "url": "https://collegegymfans.com/recruiting-news/item/16905-2027-2028-leary-to-unc.html"
+      },
+      "id": "2026-12-02-raegan-leary-north-carolina-commitment"
+    },
     {
       "date": "2026-12-02",
       "category": "program",
