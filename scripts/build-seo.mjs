@@ -127,7 +127,7 @@ function page({ title, desc, path: p, h1, crumbList, body, ld = [], ogType = 'we
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:type" content="${ogType}">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="${SITE}/og-image.png?v=3">
+<meta property="og:image" content="${SITE}/og-image.png?v=4">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The Five That Score: live NCAA D1 women's gymnastics scoreboard">
@@ -135,7 +135,7 @@ function page({ title, desc, path: p, h1, crumbList, body, ld = [], ogType = 'we
 <meta name="twitter:site" content="@TheFiveGym">
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(desc)}">
-<meta name="twitter:image" content="${SITE}/og-image.png?v=3">
+<meta name="twitter:image" content="${SITE}/og-image.png?v=4">
 <meta name="theme-color" content="#14112b">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
