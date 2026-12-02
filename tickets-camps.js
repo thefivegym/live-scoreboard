@@ -733,7 +733,7 @@ const PROGRAMS = [
     "campKind": "Camp info",
     "campDates": "",
     "ticketsConfirmed": true,
-    "campsConfirmed": false
+    "campsConfirmed": true
   }
 ];
 
