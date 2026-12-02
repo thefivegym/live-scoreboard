@@ -570,13 +570,13 @@ const PROGRAMS = [
   {
     "school": "George Washington",
     "conference": "EAGL",
-    "ticketUrl": "https://am.ticketmaster.com/gwathletics/buy/quickbuy?id=49fcb3e9-99bf-442b-8b7a-985b4719c792",
-    "ticketKind": "Season tickets",
+    "ticketUrl": "https://am.ticketmaster.com/gwathletics/buy",
+    "ticketKind": "Tickets",
     "price": "",
     "campUrl": "",
     "campKind": "No camps",
     "campDates": "",
-    "ticketsConfirmed": false,
+    "ticketsConfirmed": true,
     "campsConfirmed": false
   },
   {
