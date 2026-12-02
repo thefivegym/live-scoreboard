@@ -6,7 +6,7 @@ const PROGRAMS = [
   {
     "school": "Alabama",
     "conference": "SEC",
-    "ticketUrl": "https://rolltide.evenue.net/list/GYM",
+    "ticketUrl": "https://rolltide.evenue.net/events/GYM-SR",
     "ticketKind": "Season tickets",
     "price": "",
     "campUrl": "https://www.alabamagymnasticscamp.com/",
