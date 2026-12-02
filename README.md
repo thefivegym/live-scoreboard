@@ -139,3 +139,6 @@ Live scores: [Virtius](https://virti.us). Schedule, national rankings (NQS) and 
   `news.html` (`?cat=` filter; `?view=news` on the home page redirects there).
 - Email sign-up posts `{email, topics: ["breaking","daily"]}` to `https://api.thefivethatscore.com/subscribe` only after
   that Worker's `/health` lists `topics`; until then the form shows "starts soon" and sends nothing.
+
+Add items with `node scripts/add-news.mjs items.json` (validates, dedupes, sorts, caps at 60 days / 50 items). The
+scheduled scrapers never touch `data/news.json`. See /workspace/live-gym-scoreboard-notes/breaking-news-scan.md for the scan runbook.

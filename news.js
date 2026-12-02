@@ -68,9 +68,9 @@
       '<div class="bn-meta"><span class="bn-chip bn-chip-' + esc(it.category) + '">' + esc(CHIP[it.category]) + '</span>' +
       '<time class="bn-date" datetime="' + esc(it.date) + '">' + esc(ago(it.date)) + '</time></div>' +
       '<a class="bn-headline" href="' + esc(it.source.url) + '" target="_blank" rel="noopener">' + esc(it.headline) + '</a>' +
-      (isPage && it.summary ? '<p class="bn-summary">' + esc(it.summary) + '</p>' : '') +
+      (it.summary ? '<p class="bn-summary">' + esc(it.summary) + '</p>' : '') +
       '<div class="bn-foot">' + (teams ? '<span class="bn-teams">' + teams + '</span>' : '') +
-      '<a class="bn-source" href="' + esc(it.source.url) + '" target="_blank" rel="noopener">' + esc(it.source.name || 'Source') + ' <span aria-hidden="true">↗</span></a></div>' +
+      '<a class="bn-source" href="' + esc(it.source.url) + '" target="_blank" rel="noopener" aria-label="Read original story: ' + esc(it.headline) + ' (' + esc(it.source.name || 'source') + ')">Read original story <span aria-hidden="true">↗</span><span class="bn-source-name"> · ' + esc(it.source.name || 'Source') + '</span></a></div>' +
       '</li>';
   }
 

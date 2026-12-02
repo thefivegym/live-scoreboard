@@ -68,15 +68,20 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           # data/giveaway.json is hand-edited (guess tallies). Never let a scrape
           # overwrite it or include it in the automated data commit.
-          if git rev-parse --verify HEAD:data/giveaway.json >/dev/null 2>&1; then
-            git checkout HEAD -- data/giveaway.json
-          fi
+          # data/news.json (Breaking News) is curated by the news scan, not the scrapers.
+          for f in data/giveaway.json data/news.json; do
+            if git rev-parse --verify HEAD:$f >/dev/null 2>&1; then
+              git checkout HEAD -- $f
+            fi
+          done
           git add data
-          git reset HEAD -- data/giveaway.json 2>/dev/null || true
+          git reset HEAD -- data/giveaway.json data/news.json 2>/dev/null || true
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
             git commit -m "data: update $(date -u +%Y-%m-%dT%H:%MZ)"
+            # A news-scan commit may have landed while the scrapers ran.
+            git pull --rebase origin "${GITHUB_REF_NAME}"
             git push
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
