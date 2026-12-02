@@ -225,11 +225,11 @@ const PROGRAMS = [
     "ticketUrl": "https://scarletknights.evenue.net/events/GYM2",
     "ticketKind": "Tickets",
     "price": "",
-    "campUrl": "https://scarletknights.com/sports/2026/8/21/scarlet-knights-gymnastics-camps",
+    "campUrl": "https://knightupgymnastics.framer.website/fallclinics",
     "campKind": "Camp registration",
     "campDates": "",
     "ticketsConfirmed": true,
-    "campsConfirmed": false
+    "campsConfirmed": true
   },
   {
     "school": "UCLA",
