@@ -14,7 +14,7 @@ export const GAME = {
   // Decided: a standalone game with its own accounts. No links to or from
   // any other game.
   // Decided: shoutout only. No prizes, so no eligibility rules in code.
-  prizeNote: "No prizes: each week's top scorer gets a shoutout from @TheFiveGym, plus bragging rights.",
+  prizeNote: "No prizes: each week's top scorer gets a shoutout from @FiveThatScore, plus bragging rights.",
 };
 
 // Decided (Dec 1, 2026): a true pick'em. Players pick only the winner of each

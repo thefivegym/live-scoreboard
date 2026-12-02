@@ -105,7 +105,7 @@ const chip = x => x.final ? `Final: ${x.sc.map(s => `${s.team} ${score(s.score)}
 const ORG = {
   '@type': 'Organization', '@id': `${SITE}/#org`, name: 'The Five That Score', url: `${SITE}/`,
   logo: { '@type': 'ImageObject', url: `${SITE}/icons/icon-512.png`, width: 512, height: 512 },
-  sameAs: ['https://www.instagram.com/thefivethatscore/', 'https://x.com/TheFiveGym'],
+  sameAs: ['https://www.instagram.com/thefivethatscore/', 'https://x.com/FiveThatScore'],
 };
 function crumbs(items) {
   return { '@type': 'BreadcrumbList', itemListElement: items.map(([name, url], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE + url })) };
@@ -132,7 +132,7 @@ function page({ title, desc, path: p, h1, crumbList, body, ld = [], ogType = 'we
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The Five That Score: live NCAA D1 women's gymnastics scoreboard">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:site" content="@TheFiveGym">
+<meta name="twitter:site" content="@FiveThatScore">
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(desc)}">
 <meta name="twitter:image" content="${SITE}/og-image.png?v=4">
@@ -164,7 +164,7 @@ ${cta ? `<p class="seo-cta-row"><a class="seo-cta" href="${esc(cta.href)}">${esc
 </main>
 <footer class="site-footer">
   <div class="wrap">
-    <p>Built by The Five That Score · <a href="https://www.instagram.com/TheFiveThatScore/" target="_blank" rel="noopener">Instagram</a> · <a href="https://x.com/TheFiveGym" target="_blank" rel="noopener">X</a></p>
+    <p>Built by The Five That Score · <a href="https://www.instagram.com/TheFiveThatScore/" target="_blank" rel="noopener">Instagram</a> · <a href="https://x.com/FiveThatScore" target="_blank" rel="noopener">X</a></p>
     <p>Schedules and scores courtesy of <a href="https://www.roadtonationals.com" target="_blank" rel="noopener">Road to Nationals</a> and <a href="https://virti.us" target="_blank" rel="noopener">Virtius</a>. Unofficial fan project; always confirm with official results.</p>
   </div>
 </footer>

@@ -295,7 +295,7 @@
       'Season standings add up every regular-season week. Season ties: weeks won, then a shared rank.',
       'Only official finals count. Exhibition scores are excluded, the same as on the live scoreboard.',
       'Your display name is public on the leaderboard. Your email never is.',
-      c.game.prizeNote || "No prizes. Each week's top scorer gets a shoutout from @TheFiveGym.",
+      c.game.prizeNote || "No prizes. Each week's top scorer gets a shoutout from @FiveThatScore.",
     ].forEach(t => full.append(el('li', { text: t })));
   }
 

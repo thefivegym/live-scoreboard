@@ -2,7 +2,7 @@
 
 Cloudflare Worker + D1 backend for `pickem.html` — The Five That Score's weekly pick'em game, **The Pick'em Challenge**. It is a **sibling** of the Fan Polls Worker in [`../worker`](../worker) (same account, same CORS origins) and is a fully standalone game with its own accounts.
 
-**Game decisions:** name “The Pick'em Challenge” (the scoreboard button reads “Play the Pick'em Challenge”); one meet from every D1 conference each weekend (wildcards fill empty conferences), plus every quad meet; **1 point per correct unique winner**, plus **+10 for a perfect week**; tied or voided meets score 0 and do not count toward the bonus; no prizes, only a weekly shoutout from @TheFiveGym for the top scorer; no links to or from any other game; every slate is organizer-approved.
+**Game decisions:** name “The Pick'em Challenge” (the scoreboard button reads “Play the Pick'em Challenge”); one meet from every D1 conference each weekend (wildcards fill empty conferences), plus every quad meet; **1 point per correct unique winner**, plus **+10 for a perfect week**; tied or voided meets score 0 and do not count toward the bonus; no prizes, only a weekly shoutout from @FiveThatScore for the top scorer; no links to or from any other game; every slate is organizer-approved.
 
 **Production URL:** `https://live-scoreboard-pickem.thefivegym.workers.dev` (deployed Nov 30, 2026; D1 `live-scoreboard-pickem`).
 
