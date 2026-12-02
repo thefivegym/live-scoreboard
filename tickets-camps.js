@@ -307,12 +307,12 @@ const PROGRAMS = [
     "school": "Utah",
     "conference": "Big 12",
     "ticketUrl": "https://utahutes.evenue.net/event/GY26/FST",
-    "ticketKind": "Gymnastics tickets",
+    "ticketKind": "Season Tickets",
     "price": "",
     "campUrl": "https://www.utahgymnasticscamps.com/",
     "campKind": "Camp registration",
     "campDates": "",
-    "ticketsConfirmed": false,
+    "ticketsConfirmed": true,
     "campsConfirmed": true
   },
   {
