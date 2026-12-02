@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-02T12:19:05-06:00",
+  "updated_at": "2026-12-02T13:10:19-06:00",
   "note": "Breaking News feed for the scoreboard. Every item must link a real source (school athletics site, reputable outlet, or the athlete's or program's own post). Never add an item without a source URL. Newest first.",
   "categories": {
     "transfer": "Transfers",
@@ -10,6 +10,41 @@
     "program": "Program news"
   },
   "items": [
+    {
+      "date": "2026-12-02",
+      "category": "program",
+      "headline": "LSU board authorizes president Wade Rousse to take 'any and all' actions in SEC dispute",
+      "summary": "After a closed session Wednesday, LSU's Board of Supervisors cleared Rousse to act as needed to protect the school in its fight with the SEC; the board chair said LSU wants to remain in the conference. The SEC vote on expelling LSU is still set for Monday.",
+      "teams": [
+        "lsu"
+      ],
+      "people": [
+        "Wade Rousse"
+      ],
+      "source": {
+        "name": "The Advocate",
+        "url": "https://www.theadvocate.com/baton_rouge/sports/lsu/lsu-sec-rousse-board-of-supervisors/article_1b20c133-fb8c-476a-8959-f6e7ab865145.html"
+      },
+      "id": "2026-12-02-wade-rousse-lsu-program"
+    },
+    {
+      "date": "2026-12-02",
+      "category": "transfer",
+      "headline": "Ohio State's Ava Jackson transfers to Utah",
+      "summary": "Ava Jackson, a Riverton, Utah native who competed bars and beam as an Ohio State freshman in 2026, is joining the Red Rocks as a late transfer, per On3's UteZone, which shared Utah Gymnastics' commitment graphic.",
+      "teams": [
+        "utah",
+        "ohio-state"
+      ],
+      "people": [
+        "Ava Jackson"
+      ],
+      "source": {
+        "name": "Sammy Mora (On3 UteZone) on X",
+        "url": "https://x.com/s_moraOn3/status/2128199913997750689"
+      },
+      "id": "2026-12-02-ava-jackson-utah-transfer"
+    },
     {
       "date": "2026-12-02",
       "category": "program",
