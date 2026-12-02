@@ -2541,7 +2541,8 @@
   function liveSeasonExtras(season, asOf) {
     const tens = [];
     const aas = [];
-    if (seasonFor(todayChicago()) !== season) return { tens, aas };
+    const events = [];
+    if (seasonFor(todayChicago()) !== season) return { tens, aas, events };
     const meetByKey = new Map();
     const pushMeet = m => { if (m) meetByKey.set(meetKey(m), m); };
     (state.meets || []).forEach(pushMeet);
@@ -2567,6 +2568,7 @@
             const rec = byAthlete.get(g.name) || { events: {} };
             if (rec.events[event] == null) rec.events[event] = g.score;
             byAthlete.set(g.name, rec);
+            events.push({ athlete: g.name, team: team.name, event, score: g.score, date, meet: title, virtius: meet && meet.virtius || key, live: true });
           }
         }
         for (const [name, rec] of byAthlete) {
@@ -2577,7 +2579,7 @@
         }
       }
     }
-    return { tens, aas };
+    return { tens, aas, events };
   }
   function tenKey(p) { return `${p.date}|${p.virtius || ''}|${p.athlete}|${p.event}|${p.team}`; }
   function mergePerfect10s(stored, live) {
@@ -2647,6 +2649,68 @@
     }
     return top;
   }
+  function evPerfKey(e) {
+    return `${e.date || ''}|${e.virtius || ''}|${e.athlete}|${e.team}|${e.event}`;
+  }
+  function collectEventScores(block, asOf, liveEvents) {
+    const out = [];
+    const seen = new Set();
+    const push = e => {
+      if (!e || e.score == null || !e.athlete || !EVENT_LABEL[e.event]) return;
+      if (asOf && e.date && e.date > asOf) return;
+      const k = evPerfKey(e);
+      if (seen.has(k)) return;
+      seen.add(k);
+      out.push(e);
+    };
+    const stored = (block && block.eventScores) || [];
+    if (stored.length) {
+      for (const e of stored) push(e);
+    } else {
+      for (const a of (block && block.allArounds) || []) {
+        const evs = a.events || {};
+        for (const event of ['vault', 'bars', 'beam', 'floor']) {
+          if (evs[event] == null) continue;
+          push({ athlete: a.athlete, team: a.team, event, score: evs[event], date: a.date, meet: a.meet, meet_id: a.meet_id, virtius: a.virtius });
+        }
+      }
+      for (const w of (block && block.weekends) || []) {
+        const highs = (w && w.eventHighs) || {};
+        for (const event of ['vault', 'bars', 'beam', 'floor']) {
+          for (const e of highs[event] || []) push(e);
+        }
+      }
+    }
+    for (const e of liveEvents || []) push(e);
+    return out;
+  }
+  function eventTopAsOf(block, asOf, liveEvents, event, n = 3) {
+    const all = collectEventScores(block, asOf, liveEvents).filter(e => e.event === event);
+    if (!all.length) return [];
+    const best = new Map();
+    for (const a of all) {
+      const k = `${a.athlete}|${a.team}`;
+      const cur = best.get(k);
+      if (!cur || a.score > cur.score + 1e-9
+          || (Math.abs(a.score - cur.score) < 1e-9 && (a.date || '') < (cur.date || ''))) {
+        best.set(k, a);
+      }
+    }
+    const rows = [...best.values()].sort((a, b) =>
+      b.score - a.score || (a.date || '').localeCompare(b.date || '') || (a.athlete || '').localeCompare(b.athlete || ''));
+    const top = [];
+    let rank = 0, last = null, i = 0;
+    for (const a of rows) {
+      i += 1;
+      if (last == null || Math.abs(a.score - last) > 1e-9) {
+        rank = i;
+        last = a.score;
+      }
+      if (rank > n) break;
+      top.push({ ...a, rank });
+    }
+    return top;
+  }
   const seenTenKeys = new Set();
   let tensInitialized = false;
   function flagNewTens(tens) {
@@ -2670,6 +2734,12 @@
     let tens = mergePerfect10s((blockS && blockS.perfect10s) || [], live.tens).filter(p => !asOf || (p.date && p.date <= asOf));
     tens = flagNewTens(tens).slice().sort((a, b) => (b.date || '').localeCompare(a.date || '') || a.athlete.localeCompare(b.athlete));
     const aa = aaTopAsOf(blockS, asOf, live.aas);
+    const eventTops = {
+      vault: eventTopAsOf(blockS, asOf, live.events, 'vault'),
+      bars: eventTopAsOf(blockS, asOf, live.events, 'bars'),
+      beam: eventTopAsOf(blockS, asOf, live.events, 'beam'),
+      floor: eventTopAsOf(blockS, asOf, live.events, 'floor'),
+    };
     const preview = SEASON_OVERRIDE || NOW_OVERRIDE
       ? `<p class="hero-preview muted">${SEASON_OVERRIDE && seasonFor(todayChicago()) !== season ? `Showing the ${season} season.` : ''}${NOW_OVERRIDE ? ` Preview date ${esc(NOW_OVERRIDE)} (noon CT).` : ''} <a class="jump" href="./">Back to today</a></p>`
       : '';
@@ -2678,7 +2748,7 @@
       : '';
     if (el.hero && !el.hero.hidden) {
       state.heroTens = tens;
-      el.hero.innerHTML = `${preview}${viewLast}${seasonHeroHtml(tens, aa, season)}`;
+      el.hero.innerHTML = `${preview}${viewLast}${seasonHeroHtml(tens, aa, eventTops, season)}`;
     }
     const onHome = !state.team && !state.view;
     if (onHome) {
@@ -2932,7 +3002,7 @@
     const label = [when, meet].filter(Boolean).join(' · ');
     return href ? `<a class="jump" href="${esc(href)}" data-date="${esc(p.date || '')}" data-meet="${esc(p.virtius || '')}">${label}</a>` : esc(label);
   }
-  function seasonHeroHtml(tens, aa, season) {
+  function seasonHeroHtml(tens, aa, eventTops, season) {
     const n = tens.length;
     const hasNew = tens.some(p => p.isNew);
     const items = p => `<li class="${p.isNew ? 'is-new' : ''}"><span class="who">${esc(p.athlete)}${p.isNew ? ' <span class="hero-new-badge">NEW</span>' : ''}</span><span class="meta"><span>${teamLink(p.team, season)} · ${esc(EVENT_LABEL[p.event] || p.event)}</span> ${personMeet(p)}</span><button type="button" class="share-mini" data-share-ten="${esc(tenKey(p))}" aria-label="Share ${esc(p.athlete)}'s perfect 10">Share</button></li>`;
@@ -2971,10 +3041,32 @@
         <ol class="aa-top">${rows}</ol>
       </div>`;
     }
+    const evRow = (p) => `<li>
+          <span class="aa-rank">${p.rank}</span>
+          <span class="aa-who"><strong>${esc(p.athlete)}</strong> · ${teamLink(p.team, season)}</span>
+          <span class="aa-score">${fmtScore(p.score)}</span>
+          <span class="aa-meet">${personMeet(p)}</span>
+        </li>`;
+    const evCards = ['vault', 'bars', 'beam', 'floor'].map(event => {
+      const list = (eventTops && eventTops[event]) || [];
+      const label = EVENT_LABEL[event];
+      const body = list.length
+        ? `<ol class="aa-top">${list.map(evRow).join('')}</ol>`
+        : `<p class="hero-empty">No ${esc(label.toLowerCase())} scores yet this season. The first ones will show up here.</p>`;
+      return `<div class="hero-ev" id="event-top-${event}">
+        <p class="hero-kicker">${esc(label)}</p>
+        ${body}
+      </div>`;
+    }).join('');
+    const evSection = `<div class="hero-events">
+        <p class="hero-kicker hero-events-kicker">Top 3 by event</p>
+        <div class="hero-event-grid">${evCards}</div>
+      </div>`;
     return `<div class="hero-banner${hasNew ? ' has-new' : ''}">
       <span class="sparkle"></span><span class="sparkle"></span><span class="sparkle"></span>
       <span class="sparkle"></span><span class="sparkle"></span><span class="sparkle"></span>
       <div class="hero-grid">${tenCol}${aaCol}</div>
+      ${evSection}
     </div>`;
   }
   function teamRankHtml(team, season) {

@@ -683,7 +683,7 @@ async function loadSeasonMeets(season) {
 
 function extractSession(json, meet) {
   const m = json && json.meet;
-  if (!m) return { perfect10s: [], allArounds: [], teamScores: [], eventHighs: [], gymnastScores: [] };
+  if (!m) return { perfect10s: [], allArounds: [], teamScores: [], eventHighs: [], eventScores: [], gymnastScores: [] };
   const title = meet.desc || m.name || [ ...(meet.home || []), ...(meet.away || []) ].join(' vs ');
   const date = isYmd(meet.date) ? meet.date : (isYmd(m.meet_date) ? m.meet_date : null);
   const perfect10s = [];
@@ -761,6 +761,7 @@ function extractSession(json, meet) {
     }
   }
   const eventHighs = [];
+  const eventScores = [];
   for (const event of EVENTS) {
     const list = eventBest[event];
     if (!list.length) continue;
@@ -768,6 +769,13 @@ function extractSession(json, meet) {
     const tied = list.filter(x => Math.abs(x.score - best) < 1e-9)
       .filter((x, i, arr) => arr.findIndex(y => y.athlete === x.athlete && y.team === x.team) === i);
     eventHighs.push(...tied);
+    const seenE = new Set();
+    for (const e of list) {
+      const k = `${e.athlete}|${e.team}`;
+      if (seenE.has(k)) continue;
+      seenE.add(k);
+      eventScores.push(e);
+    }
   }
   const gymnastScores = [...aaMap.values()].map(rec => ({
     athlete: rec.athlete, team: rec.team,
@@ -777,7 +785,7 @@ function extractSession(json, meet) {
       ? Number(EVENTS.reduce((s, e) => s + rec.events[e], 0).toFixed(4))
       : null,
   }));
-  return { perfect10s, allArounds, teamScores, eventHighs, gymnastScores };
+  return { perfect10s, allArounds, teamScores, eventHighs, eventScores, gymnastScores };
 }
 
 async function fetchVirtius(key, attempt = 1) {
@@ -815,9 +823,25 @@ async function pool(items, limit, fn) {
 function summarizeSeason(sessions) {
   const perfect10s = [];
   const allArounds = [];
+  const eventScores = [];
   for (const s of Object.values(sessions)) {
     for (const p of s.perfect10s || []) perfect10s.push(p);
     for (const a of s.allArounds || []) allArounds.push(a);
+    if (s.eventScores && s.eventScores.length) {
+      for (const e of s.eventScores) eventScores.push(e);
+    } else {
+      for (const a of s.allArounds || []) {
+        const evs = a.events || {};
+        for (const event of EVENTS) {
+          if (evs[event] == null) continue;
+          eventScores.push({
+            athlete: a.athlete, team: a.team, event, score: evs[event],
+            date: a.date, meet: a.meet, meet_id: a.meet_id ?? null, virtius: a.virtius || null,
+          });
+        }
+      }
+      for (const e of s.eventHighs || []) eventScores.push(e);
+    }
   }
   const tenKey = p => `${p.date}|${p.virtius}|${p.athlete}|${p.event}|${p.team}`;
   const seen = new Set();
@@ -854,9 +878,19 @@ function summarizeSeason(sessions) {
     return true;
   }).sort((a, b) => (a.date || '').localeCompare(b.date || '') || b.score - a.score || (a.athlete || '').localeCompare(b.athlete || ''))
     .map(publicAA);
+  const evSeen = new Set();
+  const eventScoreList = eventScores.filter(e => {
+    if (!e || !e.athlete || !e.event || e.score == null) return false;
+    const k = `${e.date || ''}|${e.virtius || ''}|${e.athlete}|${e.team}|${e.event}`;
+    if (evSeen.has(k)) return false;
+    evSeen.add(k);
+    return true;
+  }).sort((a, b) => (a.event || '').localeCompare(b.event || '') || (a.date || '').localeCompare(b.date || '') || b.score - a.score || (a.athlete || '').localeCompare(b.athlete || ''))
+    .map(publicEventHigh);
   return {
     perfect10s: tens.map(publicTen),
     allArounds: allAroundList,
+    eventScores: eventScoreList,
     allAroundHigh: best >= 0 ? { score: best, tied: finalTied } : { score: null, tied: [] },
     allAroundHighByDate: highByDate,
     weekends: summarizeWeekends(sessions),
@@ -970,7 +1004,7 @@ async function buildSeasonStats() {
           date: meet.date, meet_id: meet.id ?? null, name: meet.desc || meet.name || null,
           perfect10s: extracted.perfect10s, allArounds: extracted.allArounds,
           teamScores: extracted.teamScores, eventHighs: extracted.eventHighs,
-          gymnastScores: extracted.gymnastScores,
+          eventScores: extracted.eventScores, gymnastScores: extracted.gymnastScores,
           fetched_at: new Date().toISOString(),
         };
         ok++;
@@ -989,7 +1023,7 @@ async function buildSeasonStats() {
     }
     const summary = summarizeSeason(seasonSessions);
     const n197 = summary.weekends.reduce((n, w) => n + w.team197.length, 0);
-    log(`  perfect 10s: ${summary.perfect10s.length}; AA performances: ${summary.allArounds.length}; AA high: ${summary.allAroundHigh.score ?? 'none'}${summary.allAroundHigh.tied.length ? ' (' + summary.allAroundHigh.tied.map(t => t.athlete).join(', ') + ')' : ''}; weekends: ${summary.weekends.length} (${n197} scores of 197+)`);
+    log(`  perfect 10s: ${summary.perfect10s.length}; AA performances: ${summary.allArounds.length}; event scores: ${(summary.eventScores || []).length}; AA high: ${summary.allAroundHigh.score ?? 'none'}${summary.allAroundHigh.tied.length ? ' (' + summary.allAroundHigh.tied.map(t => t.athlete).join(', ') + ')' : ''}; weekends: ${summary.weekends.length} (${n197} scores of 197+)`);
     seasons[String(season)] = {
       meets: meets.length,
       meets_with_virtius: withKey.length,

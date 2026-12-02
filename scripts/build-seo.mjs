@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://thefivethatscore.com';
-const V = '20261202g';                       // asset ?v= (keep in step with index.html)
+const V = '20261202h';                       // asset ?v= (keep in step with index.html)
 const GENERATED = ['meets', 'day', 'teams', 'schedule', 'rankings'];
 const rd = f => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
 const exists = f => fs.existsSync(path.join(ROOT, f));

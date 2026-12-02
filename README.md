@@ -38,7 +38,7 @@ A static, no-build live scoreboard for NCAA Division I women's gymnastics, by
 | Schedule (dates, teams, times, Virtius keys, video links) | GitHub Actions → `data/schedule.json`, `data/seasons/{year}.json` | Road to Nationals `GET /api/women/schedule/{year}/1` |
 | D1 team list | GitHub Actions → `data/d1-teams.json` | Road to Nationals national rankings `GET /api/women/results/{year}/{week}/0/5`, rows with `div = "Div I"` |
 | National rankings | GitHub Actions → `data/rankings.json` | WCGA preseason poll (when published); in season, RTN weekly NQS `GET /api/women/results/{year}/{week}/0/5`; after championships, RTN `GET /api/women/finalresults/{year}` |
-| Perfect 10s, top 3 all-around, weekend 197+ / event highs (stats file) | GitHub Actions → `data/season-stats.json` | Virtius session JSON for official season meets; the browser also detects 10s/AA and weekend highs in today’s live meets |
+| Perfect 10s, top 3 all-around, top 3 by event, weekend 197+ / event highs (stats file) | GitHub Actions → `data/season-stats.json` | Virtius session JSON for official season meets; the browser also detects 10s/AA/event scores in today’s live meets |
 | Coaching staff bios | Weekly / manual Actions → `data/coaches.json` | Official school athletics staff/roster pages (`scripts/build-coaches.mjs`) |
 | Rosters & event season highs | `data/rosters/{year}.json` | 2026 names, class years, and season highs from Road to Nationals (`dashboard` + `rostermain/.../2`); 2027 rosters from RTN and official school pages (scores start as `n/a`, then fill from Virtius when `build-stats.mjs` runs) |
 | Live scores | Visitor's browser, every 30 s | Virtius `GET https://api.virti.us/session/{key}/json` (public, CORS `*`) |
@@ -66,7 +66,7 @@ For RTN fallback meets, RTN's `info.live` flag is used.
 ```
 index.html, app.js, styles.css     the site (vanilla JS, no build step)
 scripts/build-schedule.mjs         Node 18+ schedule builder, no npm deps
-scripts/build-stats.mjs            rankings, perfect 10s, all-around performances / top 3, season AA high; also merges Virtius event highs into rosters
+scripts/build-stats.mjs            rankings, perfect 10s, all-around and event performances / top 3, season AA high; also merges Virtius event highs into rosters
 scripts/build-rosters.mjs          D1 rosters + event season highs (RTN; optional school roster scrape)
 scripts/build-coaches.mjs          coaching staff names, titles, and 1–2 sentence official bios
 scripts/lib-schools.mjs            official athletics site map shared by the school scrapers
@@ -79,7 +79,7 @@ data/results/{meet_id}.json        RTN fallback results for non-Virtius meets
 data/d1-teams.json                 D1 team list (from RTN rankings)
 data/d1-overrides.json             manual include/exclude corrections
 data/rankings.json                 preseason poll + weekly RTN NQS rankings
-data/season-stats.json             perfect 10s, all-around performances (for the top 3 list), highest all-around, and weekend 197+ / event highs
+data/season-stats.json             perfect 10s, all-around and event performances (for the top 3 lists), highest all-around, and weekend 197+ / event highs
 data/virtius-score-cache.json      extracted Virtius scores so stats can update incrementally
 data/giveaway.json                hand-edited Guess the 10s giveaway tallies (not overwritten by the data refresh workflow)
 pickem.html, pickem.js, pickem.css  The Pick'em Challenge page (API: worker-pickem/)
