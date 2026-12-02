@@ -600,7 +600,7 @@ a.open-meet-cta:hover, a.open-meet-cta:focus-visible { color: var(--brand); text
   .pulse-side { display: grid; gap: 10px; }
 }
 
-/* Season highlights hero — Perfect 10s + highest AA, above rankings */
+/* Season highlights hero — Perfect 10s + top 3 all-around, above rankings */
 .hero { margin: 8px 0 12px; }
 .hero:empty, .hero[hidden] { display: none; }
 .hero-banner {
@@ -697,19 +697,72 @@ a.open-meet-cta:hover, a.open-meet-cta:focus-visible { color: var(--brand); text
   vertical-align: middle;
   filter: drop-shadow(0 0 8px color-mix(in srgb, var(--accent) 55%, transparent));
 }
+.hero-aa .aa-top {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.hero-aa .aa-top li {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr) auto;
+  grid-template-areas:
+    "rank who score"
+    "rank meet score";
+  column-gap: 8px;
+  row-gap: 1px;
+  align-items: center;
+  padding: 7px 8px 7px 6px;
+  background: color-mix(in srgb, #14112b 55%, #3a3360);
+  border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
+  border-radius: 10px;
+  min-width: 0;
+}
+.hero-aa .aa-rank {
+  grid-area: rank;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+  font-size: 1.05rem;
+  text-align: center;
+  line-height: 1;
+}
+.hero-aa .aa-who {
+  grid-area: who;
+  margin: 0;
+  font-size: .88rem;
+  color: #f8f4ff;
+  min-width: 0;
+  line-height: 1.25;
+}
+.hero-aa .aa-who a { color: var(--accent); }
 .hero-aa .aa-score {
-  margin: 4px 0 8px;
-  font-size: clamp(2.1rem, 9vw, 2.7rem);
+  grid-area: score;
+  margin: 0;
+  font-size: 1.15rem;
   font-weight: 900;
   color: var(--accent);
   font-variant-numeric: tabular-nums;
-  letter-spacing: -.04em;
-  text-shadow: 0 0 24px color-mix(in srgb, var(--accent) 40%, transparent);
+  letter-spacing: -.03em;
   line-height: 1;
+  white-space: nowrap;
 }
-.hero-aa .aa-who { margin: 6px 0 0; font-size: .95rem; color: #f8f4ff; }
-.hero-aa .aa-who a { color: var(--accent); }
-.hero-aa .tie-note { margin: 8px 0 0; font-size: .8rem; color: #cfcaf5; }
+.hero-aa .aa-meet {
+  grid-area: meet;
+  font-size: .72rem;
+  color: #cfcaf5;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hero-aa .aa-meet a { color: var(--accent); }
+@media (max-width: 520px) {
+  .hero-aa .aa-top li { padding: 6px 7px 6px 4px; column-gap: 6px; }
+  .hero-aa .aa-who { font-size: .84rem; }
+  .hero-aa .aa-score { font-size: 1.05rem; }
+}
 .hero-preview { margin: 0 0 8px; font-size: .8rem; color: var(--muted); }
 
 .sparkle, .sparkle-burst span {
@@ -793,33 +846,6 @@ a.tv-badge:hover { border-color: var(--up); color: var(--up); }
 .team-opt { display: flex; align-items: center; gap: 4px; }
 .team-opt-main { display: flex; flex: 1; align-items: center; gap: 10px; min-width: 0; }
 .team-list li.team-opt .star-btn { margin-right: 6px; }
-
-.weekend-watch {
-  margin: 10px 0 0;
-  background: var(--card);
-  border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--line));
-  border-radius: 16px;
-  box-shadow: var(--shadow);
-  padding: 14px 14px 12px;
-}
-.weekend-watch h2 { margin: 0; font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 800; }
-.ww-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-.ww-when { margin: 0; font-size: .8rem; font-weight: 700; color: var(--ink); }
-.ww-empty { margin: 8px 0 0; font-size: .92rem; color: var(--muted); line-height: 1.45; }
-.ww-count { margin: 8px 0 6px; font-size: .9rem; }
-.ww-count strong { color: var(--ink); font-variant-numeric: tabular-nums; }
-.ww-197 { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 4px; }
-.ww-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 6px 8px; border-radius: 10px; background: color-mix(in srgb, var(--accent) 10%, var(--card)); text-decoration: none; color: inherit; font-weight: 600; }
-a.ww-row:hover { background: color-mix(in srgb, var(--accent) 22%, var(--card)); }
-.ww-score { font-weight: 800; font-variant-numeric: tabular-nums; }
-.ww-more { margin: 0 0 10px; font-size: .8rem; }
-.ww-events { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-@media (max-width: 520px) { .ww-events { grid-template-columns: repeat(2, 1fr); } }
-.ww-ev { display: flex; flex-direction: column; gap: 2px; padding: 8px; border: 1px solid var(--line); border-radius: 10px; text-decoration: none; color: inherit; min-width: 0; }
-a.ww-ev:hover { border-color: var(--accent); }
-.ww-abbr { font-size: .68rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-.ww-ev-score { font-size: 1.05rem; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--ink); }
-.ww-ev-who, .ww-tie, .ww-ev-empty { font-size: .72rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 .hero-list li { grid-template-columns: 1fr auto; align-items: start; }
 .hero-list .who, .hero-list .meta { grid-column: 1; }

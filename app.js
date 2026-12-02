@@ -2135,94 +2135,6 @@
     if (!date) return null;
     return key ? meetPagePath(key, date) : dateHref(date);
   }
-  function sundayOf(ymd) {
-    const d = new Date(ymd + 'T12:00:00Z');
-    const add = d.getUTCDay() === 0 ? 0 : 7 - d.getUTCDay();
-    d.setUTCDate(d.getUTCDate() + add);
-    return d.toISOString().slice(0, 10);
-  }
-  function weekendHasHighs(w) {
-    if (!w) return false;
-    if ((w.team197 || []).length) return true;
-    const eh = w.eventHighs || {};
-    return EVENTS.some(e => (eh[e.key] || []).length);
-  }
-  function liveWeekendBits(season, asOf) {
-    const today = todayChicago();
-    if (seasonFor(today) !== season) return null;
-    const team197 = [];
-    const eventHighs = { vault: [], bars: [], beam: [], floor: [] };
-    let start = null, end = null;
-    const consider = (date, meet, title, virtius, teams) => {
-      if (!date || (asOf && date > asOf)) return;
-      if (seasonFor(date) !== season) return;
-      start = start ? (date < start ? date : start) : date;
-      end = end ? (date > end ? date : end) : date;
-      for (const t of teams || []) {
-        if (t.score != null && t.score >= 197 - 1e-9) {
-          team197.push({ team: t.name, score: t.score, date, meet: title, virtius });
-        }
-        for (const r of t.rotations || []) {
-          if (!eventHighs[r.event]) continue;
-          for (const g of r.gymnasts || []) {
-            if (g.exhibition || g.score == null) continue;
-            eventHighs[r.event].push({ athlete: g.name, team: t.name, event: r.event, score: g.score, date, meet: title, virtius });
-          }
-        }
-      }
-    };
-    for (const meet of state.meets || []) {
-      const d = state.details[meetKey(meet)];
-      if (!d || !d.teams) continue;
-      consider(meet.date, meet, d.name || meetTitle(meet), meet.virtius, d.teams);
-    }
-    if (!start) return null;
-    // Keep only the current (latest) weekend's live scores.
-    const id = sundayOf(end || start);
-    const inWeek = x => x.date && sundayOf(x.date) === id;
-    const trim = list => {
-      const best = list.length ? Math.max(...list.map(x => x.score)) : null;
-      return best == null ? [] : list.filter(x => inWeek(x) && Math.abs(x.score - best) < 1e-9);
-    };
-    return {
-      id, start, end, label: '',
-      team197: team197.filter(inWeek).sort((a, b) => b.score - a.score),
-      eventHighs: Object.fromEntries(EVENTS.map(e => [e.key, trim(eventHighs[e.key])])),
-    };
-  }
-  function pickWeekend(block, asOf, season) {
-    const list = ((block && block.weekends) || []).filter(w => !asOf || (w.start && w.start <= asOf));
-    let w = list.length ? { ...list[list.length - 1] } : null;
-    const live = liveWeekendBits(season, asOf);
-    if (live && (!w || live.id === w.id || live.end >= (w.end || ''))) {
-      if (!w || live.id !== w.id) w = { id: live.id, start: live.start, end: live.end, label: '', team197: [], eventHighs: { vault: [], bars: [], beam: [], floor: [] } };
-      const byKey = (arr, x) => `${x.date}|${x.virtius || ''}|${x.team}|${x.athlete || ''}|${x.score}`;
-      const merge197 = [...(w.team197 || [])];
-      for (const t of live.team197) if (!merge197.some(x => byKey(merge197, x) === byKey(merge197, t))) merge197.push(t);
-      const eh = { ...(w.eventHighs || {}) };
-      for (const e of EVENTS) {
-        const cur = [...(eh[e.key] || [])];
-        for (const x of (live.eventHighs[e.key] || [])) if (!cur.some(y => byKey(cur, y) === byKey(cur, x))) cur.push(x);
-        const best = cur.length ? Math.max(...cur.map(x => x.score)) : null;
-        eh[e.key] = best == null ? [] : cur.filter(x => Math.abs(x.score - best) < 1e-9);
-      }
-      w = { ...w, start: !w.start || live.start < w.start ? live.start : w.start, end: !w.end || live.end > w.end ? live.end : w.end, team197: merge197.sort((a, b) => b.score - a.score), eventHighs: eh };
-    }
-    if (!w) return null;
-    if (asOf) {
-      w = {
-        ...w,
-        team197: (w.team197 || []).filter(t => !t.date || t.date <= asOf),
-        eventHighs: Object.fromEntries(EVENTS.map(e => {
-          const list = (w.eventHighs && w.eventHighs[e.key]) || [];
-          const cut = list.filter(x => !x.date || x.date <= asOf);
-          const best = cut.length ? Math.max(...cut.map(x => x.score)) : null;
-          return [e.key, best == null ? [] : cut.filter(x => Math.abs(x.score - best) < 1e-9)];
-        })),
-      };
-    }
-    return w;
-  }
   const POLL_API = 'https://live-scoreboard-polls.thefivegym.workers.dev';
   const POLL_STORE_KEY = 'tf_poll_votes_v1';
 
@@ -2548,65 +2460,6 @@
       paintPollModal();
     }
   }
-  function weekendWatchHtml(block, asOf, season) {
-    const stored = (block && block.weekends) || [];
-    const w = pickWeekend(block, asOf, season);
-    const label = (w && (w.label || weekendRangeLabel(w.start, w.end))) || '';
-    if (!stored.length && !weekendHasHighs(w)) {
-      return `<section class="weekend-watch" id="weekend-watch" aria-label="Weekend Highs and 197+ Watch">
-        <div class="ww-head"><h2>Weekend Highs &amp; 197+ Watch</h2></div>
-        <p class="ww-empty">The first 197+ team score and event highs of the season will land here.</p>
-      </section>`;
-    }
-    if (!w) {
-      return `<section class="weekend-watch" id="weekend-watch" aria-label="Weekend Highs and 197+ Watch">
-        <div class="ww-head"><h2>Weekend Highs &amp; 197+ Watch</h2></div>
-        <p class="ww-empty">The first 197+ team score and event highs of the season will land here.</p>
-      </section>`;
-    }
-    const scores = w.team197 || [];
-    const n197 = scores.length;
-    const shown = scores.slice(0, 8);
-    const rest197 = n197 - shown.length;
-    const top = shown.map(t => {
-      const href = meetJumpHref(t.date, t.virtius);
-      const body = `<span class="ww-team">${esc(t.team)}</span><span class="ww-score">${fmtScore(t.score)}</span>`;
-      return href
-        ? `<li><a class="jump ww-row" href="${esc(href)}" data-date="${esc(t.date || '')}" data-meet="${esc(t.virtius || '')}">${body}</a></li>`
-        : `<li><span class="ww-row">${body}</span></li>`;
-    }).join('');
-    const evCells = EVENTS.map(e => {
-      const tied = (w.eventHighs && w.eventHighs[e.key]) || [];
-      if (!tied.length) return `<div class="ww-ev"><span class="ww-abbr">${e.abbr}</span><span class="ww-ev-empty">—</span></div>`;
-      const first = tied[0];
-      const extra = tied.length > 1 ? `<span class="ww-tie">+${tied.length - 1} tied</span>` : '';
-      const href = meetJumpHref(first.date, first.virtius);
-      const who = `${esc(first.athlete)} · ${esc(first.team)}`;
-      const inner = `<span class="ww-abbr">${e.abbr}</span><span class="ww-ev-score">${fmtScore(first.score)}</span><span class="ww-ev-who">${who}</span>${extra}`;
-      return href
-        ? `<a class="ww-ev jump" href="${esc(href)}" data-date="${esc(first.date || '')}" data-meet="${esc(first.virtius || '')}">${inner}</a>`
-        : `<div class="ww-ev">${inner}</div>`;
-    }).join('');
-    const countLine = n197
-      ? `<p class="ww-count"><strong>${n197}</strong> team score${n197 === 1 ? '' : 's'} of 197+</p>`
-      : `<p class="ww-count muted">No 197+ team scores this weekend.</p>`;
-    return `<section class="weekend-watch" id="weekend-watch" aria-label="Weekend Highs and 197+ Watch">
-      <div class="ww-head"><h2>Weekend Highs &amp; 197+ Watch</h2>${label ? `<p class="ww-when">${esc(label)}</p>` : ''}</div>
-      ${countLine}
-      ${n197 ? `<ol class="ww-197">${top}</ol>${rest197 > 0 ? `<p class="ww-more muted">+${rest197} more</p>` : ''}` : ''}
-      <div class="ww-events">${evCells}</div>
-    </section>`;
-  }
-  function weekendRangeLabel(start, end) {
-    if (!start) return '';
-    if (!end || start === end) return shortDate(start);
-    const a = new Date(start + 'T12:00:00Z');
-    const b = new Date(end + 'T12:00:00Z');
-    const sameMonth = a.getUTCMonth() === b.getUTCMonth();
-    const left = a.toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric' });
-    const right = b.toLocaleDateString('en-US', { timeZone: 'UTC', month: sameMonth ? undefined : 'short', day: 'numeric' });
-    return `${left}–${right}`;
-  }
   function liveSeasonExtras(season, asOf) {
     const tens = [];
     const aas = [];
@@ -2660,27 +2513,61 @@
     }
     return out.sort((a, b) => (a.date || '').localeCompare(b.date || '') || a.athlete.localeCompare(b.athlete) || a.event.localeCompare(b.event));
   }
-  function aaHighAsOf(block, asOf, liveAAs) {
-    let candidates = [];
-    if (block && block.allAroundHighByDate && block.allAroundHighByDate.length) {
+  function aaPerfKey(a) {
+    return `${a.date || ''}|${a.virtius || ''}|${a.athlete}|${a.team}`;
+  }
+  function collectAllArounds(block, asOf, liveAAs) {
+    const out = [];
+    const seen = new Set();
+    const push = a => {
+      if (!a || a.score == null || !a.athlete) return;
+      if (asOf && a.date && a.date > asOf) return;
+      const k = aaPerfKey(a);
+      if (seen.has(k)) return;
+      seen.add(k);
+      out.push(a);
+    };
+    const stored = (block && block.allArounds) || [];
+    if (stored.length) {
+      for (const a of stored) push(a);
+    } else if (block && block.allAroundHighByDate && block.allAroundHighByDate.length) {
       const rows = asOf
         ? block.allAroundHighByDate.filter(r => r.as_of && r.as_of <= asOf)
         : block.allAroundHighByDate;
       const last = rows[rows.length - 1];
-      if (last) candidates = (last.tied || []).map(t => ({ ...t, score: last.score }));
+      if (last) for (const t of last.tied || []) push({ ...t, score: last.score });
     } else if (block && block.allAroundHigh && block.allAroundHigh.score != null) {
-      candidates = (block.allAroundHigh.tied || []).filter(t => !asOf || (t.date && t.date <= asOf));
+      for (const t of (block.allAroundHigh.tied || []).filter(x => !asOf || (x.date && x.date <= asOf))) push(t);
     }
-    for (const a of liveAAs || []) {
-      if (asOf && a.date > asOf) continue;
-      candidates.push(a);
+    for (const a of liveAAs || []) push(a);
+    return out;
+  }
+  function aaTopAsOf(block, asOf, liveAAs, n = 3) {
+    const all = collectAllArounds(block, asOf, liveAAs);
+    if (!all.length) return [];
+    const best = new Map();
+    for (const a of all) {
+      const k = `${a.athlete}|${a.team}`;
+      const cur = best.get(k);
+      if (!cur || a.score > cur.score + 1e-9
+          || (Math.abs(a.score - cur.score) < 1e-9 && (a.date || '') < (cur.date || ''))) {
+        best.set(k, a);
+      }
     }
-    if (!candidates.length) return { score: null, tied: [] };
-    const best = Math.max(...candidates.map(a => a.score));
-    const tied = candidates.filter(a => Math.abs(a.score - best) < 1e-9)
-      .filter((a, i, arr) => arr.findIndex(x => x.athlete === a.athlete && x.team === a.team && x.date === a.date && (x.virtius || '') === (a.virtius || '')) === i)
-      .sort((a, b) => (a.date || '').localeCompare(b.date || '') || a.athlete.localeCompare(b.athlete));
-    return { score: best, tied };
+    const rows = [...best.values()].sort((a, b) =>
+      b.score - a.score || (a.date || '').localeCompare(b.date || '') || (a.athlete || '').localeCompare(b.athlete || ''));
+    const top = [];
+    let rank = 0, last = null, i = 0;
+    for (const a of rows) {
+      i += 1;
+      if (last == null || Math.abs(a.score - last) > 1e-9) {
+        rank = i;
+        last = a.score;
+      }
+      if (rank > n) break;
+      top.push({ ...a, rank });
+    }
+    return top;
   }
   const seenTenKeys = new Set();
   let tensInitialized = false;
@@ -2704,7 +2591,7 @@
     const live = liveSeasonExtras(season, asOf);
     let tens = mergePerfect10s((blockS && blockS.perfect10s) || [], live.tens).filter(p => !asOf || (p.date && p.date <= asOf));
     tens = flagNewTens(tens).slice().sort((a, b) => (b.date || '').localeCompare(a.date || '') || a.athlete.localeCompare(b.athlete));
-    const aa = aaHighAsOf(blockS, asOf, live.aas);
+    const aa = aaTopAsOf(blockS, asOf, live.aas);
     const preview = SEASON_OVERRIDE || NOW_OVERRIDE
       ? `<p class="hero-preview muted">${SEASON_OVERRIDE && seasonFor(todayChicago()) !== season ? `Showing the ${season} season.` : ''}${NOW_OVERRIDE ? ` Preview date ${esc(NOW_OVERRIDE)} (noon CT).` : ''} <a class="jump" href="./">Back to today</a></p>`
       : '';
@@ -2715,7 +2602,7 @@
       state.heroTens = tens;
       const scoringEntry = document.getElementById('scoring-entry');
       if (scoringEntry) scoringEntry.remove();
-      el.hero.innerHTML = `${preview}${viewLast}${seasonHeroHtml(tens, aa, season)}${weekendWatchHtml(blockS, asOf, season)}${giveawayHtml()}${fanPollsHtml()}`;
+      el.hero.innerHTML = `${preview}${viewLast}${seasonHeroHtml(tens, aa, season)}${giveawayHtml()}${fanPollsHtml()}`;
       if (scoringEntry) placeScoringEntry(scoringEntry);
       loadGiveaway();
       if (!state.polls && !state.pollLoading) loadFanPolls();
@@ -2987,18 +2874,21 @@
         ${list}
       </div>`;
     let aaCol;
-    if (!aa || aa.score == null || !aa.tied.length) {
+    if (!aa || !aa.length) {
       aaCol = `<div class="hero-aa" id="aa-card">
-        <p class="hero-kicker"><span class="aa-crown" aria-hidden="true">👑</span>Highest all-around</p>
-        <p class="hero-empty">No all-around scores yet this season. The first 4-event total will take this crown.</p>
+        <p class="hero-kicker"><span class="aa-crown" aria-hidden="true">👑</span>Top 3 all-around</p>
+        <p class="hero-empty">No all-around scores yet this season. The first 4-event totals will show up here.</p>
       </div>`;
     } else {
-      const listAa = aa.tied.map(p => `<p class="aa-who"><strong>${esc(p.athlete)}</strong> · ${teamLink(p.team, season)} · ${personMeet(p)}</p>`).join('');
-      const tieNote = aa.tied.length > 1 ? `<p class="tie-note">Tied for the season high.</p>` : '';
+      const rows = aa.map(p => `<li>
+          <span class="aa-rank">${p.rank}</span>
+          <span class="aa-who"><strong>${esc(p.athlete)}</strong> · ${teamLink(p.team, season)}</span>
+          <span class="aa-score">${fmtScore(p.score)}</span>
+          <span class="aa-meet">${personMeet(p)}</span>
+        </li>`).join('');
       aaCol = `<div class="hero-aa" id="aa-card">
-        <p class="hero-kicker"><span class="aa-crown" aria-hidden="true">👑</span>Highest all-around</p>
-        <p class="aa-score">${fmtScore(aa.score)}</p>
-        ${listAa}${tieNote}
+        <p class="hero-kicker"><span class="aa-crown" aria-hidden="true">👑</span>Top 3 all-around</p>
+        <ol class="aa-top">${rows}</ol>
       </div>`;
     }
     return `<div class="hero-banner${hasNew ? ' has-new' : ''}">

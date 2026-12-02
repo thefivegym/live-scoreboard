@@ -846,8 +846,17 @@ function summarizeSeason(sessions) {
       .sort((a, b) => (a.date || '').localeCompare(b.date || '') || a.athlete.localeCompare(b.athlete))
       .map(publicAA)
     : [];
+  const aaSeen = new Set();
+  const allAroundList = allArounds.filter(a => {
+    const k = `${a.date || ''}|${a.virtius || ''}|${a.athlete}|${a.team}`;
+    if (aaSeen.has(k)) return false;
+    aaSeen.add(k);
+    return true;
+  }).sort((a, b) => (a.date || '').localeCompare(b.date || '') || b.score - a.score || (a.athlete || '').localeCompare(b.athlete || ''))
+    .map(publicAA);
   return {
     perfect10s: tens.map(publicTen),
+    allArounds: allAroundList,
     allAroundHigh: best >= 0 ? { score: best, tied: finalTied } : { score: null, tied: [] },
     allAroundHighByDate: highByDate,
     weekends: summarizeWeekends(sessions),
@@ -980,7 +989,7 @@ async function buildSeasonStats() {
     }
     const summary = summarizeSeason(seasonSessions);
     const n197 = summary.weekends.reduce((n, w) => n + w.team197.length, 0);
-    log(`  perfect 10s: ${summary.perfect10s.length}; AA high: ${summary.allAroundHigh.score ?? 'none'}${summary.allAroundHigh.tied.length ? ' (' + summary.allAroundHigh.tied.map(t => t.athlete).join(', ') + ')' : ''}; weekends: ${summary.weekends.length} (${n197} scores of 197+)`);
+    log(`  perfect 10s: ${summary.perfect10s.length}; AA performances: ${summary.allArounds.length}; AA high: ${summary.allAroundHigh.score ?? 'none'}${summary.allAroundHigh.tied.length ? ' (' + summary.allAroundHigh.tied.map(t => t.athlete).join(', ') + ')' : ''}; weekends: ${summary.weekends.length} (${n197} scores of 197+)`);
     seasons[String(season)] = {
       meets: meets.length,
       meets_with_virtius: withKey.length,
