@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-02T07:16:25-06:00",
+  "updated_at": "2026-12-02T12:07:34-06:00",
   "note": "Breaking News feed for the scoreboard. Every item must link a real source (school athletics site, reputable outlet, or the athlete's or program's own post). Never add an item without a source URL. Newest first.",
   "categories": {
     "transfer": "Transfers",
@@ -10,6 +10,23 @@
     "program": "Program news"
   },
   "items": [
+    {
+      "date": "2026-12-02",
+      "category": "commitment",
+      "headline": "World floor champion Claire Pease will defer Utah enrollment to train for LA28",
+      "summary": "Inside Gymnastics confirmed with WOGA that Pease, a 2027 Utah signee, will graduate high school in May 2027 and join the Red Rocks in fall 2028.",
+      "teams": [
+        "utah"
+      ],
+      "people": [
+        "Claire Pease"
+      ],
+      "source": {
+        "name": "Inside Gymnastics",
+        "url": "https://x.com/InsideGym/status/2128145314242781264"
+      },
+      "id": "2026-12-02-claire-pease-utah-commitment"
+    },
     {
       "date": "2026-12-01",
       "category": "commitment",
