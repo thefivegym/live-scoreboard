@@ -33,7 +33,7 @@ const PROGRAMS = [
     "ticketUrl": "https://auburntigers.com/tickets/gymnastics",
     "ticketKind": "Season tickets",
     "price": "",
-    "campUrl": "https://www.mcwhortergymcamps.com/",
+    "campUrl": "https://auburngymnasticscamp.com/About%20Us",
     "campKind": "Camp registration",
     "campDates": "",
     "ticketsConfirmed": true,
