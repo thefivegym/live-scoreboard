@@ -174,8 +174,8 @@ const PROGRAMS = [
   {
     "school": "Minnesota",
     "conference": "Big Ten",
-    "ticketUrl": "https://gophersports.evenue.net/events/WGY-SEA",
-    "ticketKind": "Season tickets",
+    "ticketUrl": "https://gophersports.evenue.net/events/WGY-SG",
+    "ticketKind": "Tickets",
     "price": "",
     "campUrl": "https://www.minnesotagymnasticscamps.com/",
     "campKind": "Camp registration",
@@ -282,8 +282,8 @@ const PROGRAMS = [
   {
     "school": "BYU",
     "conference": "Big 12",
-    "ticketUrl": "https://tickets.byu.edu/womens-gymnastics",
-    "ticketKind": "Tickets",
+    "ticketUrl": "https://byutickets.evenue.net/events/GYMS",
+    "ticketKind": "Season tickets",
     "price": "",
     "campUrl": "https://www.byusportscamps.com/gymnastics",
     "campKind": "Camp registration",
@@ -429,11 +429,11 @@ const PROGRAMS = [
     "ticketUrl": "https://www.tbirdtickets.com/event/2027-gymnastics-season-tickets-rf2z0o",
     "ticketKind": "Season tickets",
     "price": "",
-    "campUrl": "https://www.scottybaumangymnasticscamp.com/register",
+    "campUrl": "https://scottybaumangymnasticscamp.com/",
     "campKind": "Camp registration",
     "campDates": "",
     "ticketsConfirmed": true,
-    "campsConfirmed": false
+    "campsConfirmed": true
   },
   {
     "school": "Utah State",
