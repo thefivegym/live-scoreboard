@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-01T19:45:00-06:00",
+  "updated_at": "2026-12-01T22:14:59-06:00",
   "note": "Breaking News feed for the scoreboard. Every item must link a real source (school athletics site, reputable outlet, or the athlete's or program's own post). Never add an item without a source URL. Newest first.",
   "categories": {
     "transfer": "Transfers",
@@ -94,6 +94,57 @@
         "name": "College Gym News injury tracker",
         "url": "https://collegegymnews.com/injury-updates/"
       }
+    },
+    {
+      "date": "2026-11-28",
+      "category": "commitment",
+      "headline": "Level 10 Layla Baker commits to Air Force for 2027-28",
+      "summary": "Layla Baker, a first-year Level 10 from Georgia All-Stars, has verbally committed to Air Force, with her college career set to begin in 2027-28, per CollegeGymFans.",
+      "teams": [
+        "air-force"
+      ],
+      "people": [
+        "Layla Baker"
+      ],
+      "source": {
+        "name": "CollegeGymFans",
+        "url": "https://collegegymfans.com/recruiting-news/item/16900-2027-2028-baker-to-air-force.html"
+      },
+      "id": "2026-11-28-layla-baker-air-force-commitment"
+    },
+    {
+      "date": "2026-11-28",
+      "category": "commitment",
+      "headline": "Level 10 Ella Lyle commits to Boise State for 2028-29",
+      "summary": "Ella Lyle of Aftershock, who won the 2025 Region One Level 9 floor title, has committed to Boise State on a full athletic scholarship offer for 2028-29, per CollegeGymFans.",
+      "teams": [
+        "boise-state"
+      ],
+      "people": [
+        "Ella Lyle"
+      ],
+      "source": {
+        "name": "CollegeGymFans",
+        "url": "https://collegegymfans.com/recruiting-news/item/16899-2028-2029-lyle-to-boise-state.html"
+      },
+      "id": "2026-11-28-ella-lyle-boise-state-commitment"
+    },
+    {
+      "date": "2026-11-25",
+      "category": "commitment",
+      "headline": "Sydney Fazio, formerly a Nebraska commit, picks Illinois State",
+      "summary": "Level 10 Sydney Fazio of Premier Gymnastics West has committed to Illinois State for 2027-28. She had previously been committed to Nebraska before its coaching staff change, per CollegeGymFans.",
+      "teams": [
+        "illinois-state"
+      ],
+      "people": [
+        "Sydney Fazio"
+      ],
+      "source": {
+        "name": "CollegeGymFans",
+        "url": "https://collegegymfans.com/recruiting-news/item/16895-2027-2028-fazio-to-illinois-state.html"
+      },
+      "id": "2026-11-25-sydney-fazio-illinois-state-commitment"
     },
     {
       "id": "2026-11-25-coleman-florida",
