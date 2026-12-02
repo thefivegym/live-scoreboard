@@ -13,7 +13,7 @@
   if (!B) return;
 
   var MIN_KEY = 'tfts_ticker_min_v1';
-  var SPEED = 58;            // px per second; duration scales with content length
+  var SPEED = 50;            // px per second; a bit slower than before so larger type stays readable
   var NEWS_EVERY = 3;        // one headline after every N score items
   var MAX_SCORES = 24;
   var MAX_NEWS = 8;
