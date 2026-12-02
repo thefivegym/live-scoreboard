@@ -61,7 +61,7 @@ const PROGRAMS = [
     "campKind": "Camp registration",
     "campDates": "Dec 12–13, 2026 (holiday camp)",
     "ticketsConfirmed": true,
-    "campsConfirmed": false
+    "campsConfirmed": true
   },
   {
     "school": "Kentucky",
