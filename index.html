@@ -60,7 +60,7 @@
 </style>
 <!-- Asset URLs carry ?v=: bump it whenever styles.css / app.js / newsletter.js change,
      so a new index.html never pairs with a cached older file. -->
-<link rel="stylesheet" href="styles.css?v=20261202i">
+<link rel="stylesheet" href="styles.css?v=20261202j">
 <link rel="stylesheet" href="news.css?v=20261202f">
 <link rel="stylesheet" href="recap.css?v=20261203a">
 <link rel="stylesheet" href="ticker.css?v=20261202g">
@@ -138,6 +138,19 @@
     </span>
     <span class="pickem-cta">Play the Pick'em Challenge <span aria-hidden="true">→</span></span>
   </a>
+  <section class="newsletter-band" id="newsletter" aria-labelledby="newsletter-title">
+    <div class="nl-inner">
+      <h2 id="newsletter-title" class="nl-title"><span class="nl-brand">The Five That Score Weekly Newsletter</span><span class="nl-tag"> — get it every Monday</span></h2>
+      <form class="nl-form" id="nl-form" action="https://api.thefivethatscore.com/subscribe" method="post" novalidate>
+        <label for="nl-email" class="nl-sr">Email address</label>
+        <input id="nl-email" class="nl-email" type="email" name="email" placeholder="Your email" autocomplete="email" inputmode="email" required>
+        <div class="nl-hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <input type="hidden" name="source" value="scoreboard">
+        <button type="submit" class="nl-btn">Subscribe</button>
+      </form>
+      <p class="nl-msg" id="nl-msg" role="status" aria-live="polite"></p>
+    </div>
+  </section>
   <section id="season-hero" class="hero" aria-label="Perfect 10s and top 3 all-around"></section>
   <section id="season-pulse" class="pulse" aria-label="National rankings"></section>
   <div id="giveaway-slot"></div>
@@ -157,19 +170,6 @@
     <div class="camps-entry-foot">
       <p class="camps-entry-programs">Programs: partner with us, or share this board with your fans.</p>
       <button type="button" class="camps-share" data-camps-share>Share the board</button>
-    </div>
-  </section>
-  <section class="newsletter-band" id="newsletter" aria-labelledby="newsletter-title">
-    <div class="nl-inner">
-      <h2 id="newsletter-title" class="nl-title"><span class="nl-brand">The Five That Score Weekly Newsletter</span><span class="nl-tag"> — get it every Monday</span></h2>
-      <form class="nl-form" id="nl-form" action="https://api.thefivethatscore.com/subscribe" method="post" novalidate>
-        <label for="nl-email" class="nl-sr">Email address</label>
-        <input id="nl-email" class="nl-email" type="email" name="email" placeholder="Your email" autocomplete="email" inputmode="email" required>
-        <div class="nl-hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-        <input type="hidden" name="source" value="scoreboard">
-        <button type="submit" class="nl-btn">Subscribe</button>
-      </form>
-      <p class="nl-msg" id="nl-msg" role="status" aria-live="polite"></p>
     </div>
   </section>
   <div id="scoring-entry" class="scoring-entry">

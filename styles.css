@@ -1741,7 +1741,7 @@ body.view-day #giveaway-slot { display: none !important; }
   .conf-table td, .conf-table th { padding-right: 4px; }
 }
 
-/* ---- The Five That Score Weekly newsletter signup band, directly under the Top 25 card (self-contained; see newsletter.js) ---- */
+/* ---- The Five That Score Weekly newsletter signup band, directly under the Pick'em Challenge entry (self-contained; see newsletter.js) ---- */
 .newsletter-band {
   background: var(--brand);
   color: #fff;
