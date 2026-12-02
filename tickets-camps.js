@@ -201,11 +201,11 @@ const PROGRAMS = [
     "ticketUrl": "https://ohiostatebuckeyes.com/feature/womens-gymnastics-tickets",
     "ticketKind": "Season tickets",
     "price": "",
-    "campUrl": "https://ohiostatebuckeyes.com/sports/2021/5/13/high-performance-camps",
+    "campUrl": "https://ohiostatebuckeyes.com/sports/2018/6/30/ohio-state-womens-gymnastics-camps",
     "campKind": "Camp registration",
     "campDates": "",
     "ticketsConfirmed": true,
-    "campsConfirmed": false
+    "campsConfirmed": true
   },
   {
     "school": "Penn State",
