@@ -222,8 +222,8 @@ const PROGRAMS = [
   {
     "school": "Rutgers",
     "conference": "Big Ten",
-    "ticketUrl": "https://scarletknights.evenue.net/events/GYM1",
-    "ticketKind": "Season tickets",
+    "ticketUrl": "https://scarletknights.evenue.net/events/GYM2",
+    "ticketKind": "Tickets",
     "price": "",
     "campUrl": "https://scarletknights.com/sports/2026/8/21/scarlet-knights-gymnastics-camps",
     "campKind": "Camp registration",
