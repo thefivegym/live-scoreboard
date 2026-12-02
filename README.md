@@ -128,3 +128,14 @@ on it, since the browser fetches them directly; only the fallback results and ne
 Live scores: [Virtius](https://virti.us). Schedule, national rankings (NQS) and fallback results:
 [Road to Nationals](https://www.roadtonationals.com). Preseason rankings: WCGA / CGA coaches poll
 (via [USA Gymnastics](https://usagym.org/college/national-rankings/)). Unofficial; not affiliated with the NCAA, Virtius, RTN or WCGA.
+
+## Breaking News
+
+- Feed: `data/news.json` (newest first). Each item: `id`, `date` (YYYY-MM-DD), `category`
+  (`transfer` | `recruit` | `injury` | `coaching` | `other`), `headline`, `summary` (1-2 sentences), `teams`
+  (team slugs, linked to `?team=`), optional `teamNames` (unlinked, e.g. programs not yet competing), `people`,
+  and `source` `{name, url}`. Items without an https source URL are not shown. Never add an item without a real source.
+- UI: `news.js` + `news.css`. Home card `#breaking-news` (latest 5, category filters, "See all") and the full page
+  `news.html` (`?cat=` filter; `?view=news` on the home page redirects there).
+- Email sign-up posts `{email, topics: ["breaking","daily"]}` to `https://api.thefivethatscore.com/subscribe` only after
+  that Worker's `/health` lists `topics`; until then the form shows "starts soon" and sends nothing.

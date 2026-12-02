@@ -1,0 +1,134 @@
+{
+  "updated_at": "2026-12-01T19:45:00-06:00",
+  "note": "Breaking News feed for the scoreboard. Every item must link a real source (school athletics site, reputable outlet, or the athlete's or program's own post). Never add an item without a source URL. Newest first.",
+  "categories": {
+    "transfer": "Transfer",
+    "recruit": "Recruit",
+    "injury": "Injury",
+    "coaching": "Coaching",
+    "other": "Other"
+  },
+  "items": [
+    {
+      "id": "2026-12-01-bullock-lsu",
+      "date": "2026-12-01",
+      "category": "recruit",
+      "headline": "U.S. Senior National Team member Charleigh Bullock commits to LSU",
+      "summary": "The Capital-trained elite and World Championships team silver medalist committed to LSU for 2028-29. She placed 3rd all-around at the 2026 U.S. Championships.",
+      "teams": ["lsu"],
+      "people": ["Charleigh Bullock"],
+      "source": { "name": "CollegeGymFans", "url": "https://collegegymfans.com/recruiting-news/item/16902-2028-2029-bullock-to-lsu.html" }
+    },
+    {
+      "id": "2026-12-01-fontaine-georgia",
+      "date": "2026-12-01",
+      "category": "recruit",
+      "headline": "Canadian champion Lia-Monica Fontaine commits to Georgia",
+      "summary": "The 2026 Canadian all-around, vault and floor champion committed to Georgia for 2028-29 and will defer a year to train for the Olympics.",
+      "teams": ["georgia"],
+      "people": ["Lia-Monica Fontaine"],
+      "source": { "name": "CollegeGymFans", "url": "https://collegegymfans.com/recruiting-news/item/16901-2028-2029-fontaine-to-georgia.html" }
+    },
+    {
+      "id": "2026-11-29-snyder-georgia",
+      "date": "2026-11-29",
+      "category": "injury",
+      "headline": "Georgia senior Holly Snyder out for the season with an Achilles injury",
+      "summary": "College Gym News lists Snyder's torn Achilles as a season-ending, long-term injury, added Nov. 29.",
+      "teams": ["georgia"],
+      "people": ["Holly Snyder"],
+      "source": { "name": "College Gym News injury tracker", "url": "https://collegegymnews.com/injury-updates/" }
+    },
+    {
+      "id": "2026-11-25-coleman-florida",
+      "date": "2026-11-25",
+      "category": "recruit",
+      "headline": "Aaliyah Coleman flips from Ohio State to Florida",
+      "summary": "The 2026 Development Program Level 10 national all-around champion signed with Florida for 2027-28. She had been set to sign with Ohio State before its coaching change.",
+      "teams": ["florida", "ohio-state"],
+      "people": ["Aaliyah Coleman"],
+      "source": { "name": "CollegeGymFans", "url": "https://collegegymfans.com/recruiting-news/item/16893-2027-2028-a-coleman-flips-commit-to-florida.html" }
+    },
+    {
+      "id": "2026-11-23-draser-arizona",
+      "date": "2026-11-23",
+      "category": "transfer",
+      "headline": "Arizona adds Florida transfer Skylar Draser",
+      "summary": "Draser joins the GymCats for 2027 after three seasons and a 2026 SEC title with the Gators. Her career highs include 9.95 on vault and beam.",
+      "teams": ["arizona", "florida"],
+      "people": ["Skylar Draser"],
+      "source": { "name": "Arizona Athletics", "url": "https://arizonawildcats.com/news/2026/11/23/arizona-gymnastics-adds-transfer-skylar-draser" }
+    },
+    {
+      "id": "2026-11-23-air-force-loeser",
+      "date": "2026-11-23",
+      "category": "coaching",
+      "headline": "Air Force names men's coach Josh Loeser interim head coach of its women's program",
+      "summary": "Air Force's 2027 women's staff lists Loeser as interim head coach, with Eddie Penev and Lt Col Jessa Liegl as assistants.",
+      "teams": ["air-force"],
+      "people": ["Josh Loeser"],
+      "source": { "name": "Air Force Athletics", "url": "https://goairforcefalcons.com/sports/womens-gymnastics/coaches" }
+    },
+    {
+      "id": "2026-11-23-ucla-utah-dual",
+      "date": "2026-11-23",
+      "category": "other",
+      "headline": "UCLA vs. Utah dual meet returns in 2028 and 2029",
+      "summary": "The rivalry dual resumes in Salt Lake City in 2028, then in Los Angeles in 2029.",
+      "teams": ["ucla", "utah"],
+      "people": [],
+      "source": { "name": "College Gym News", "url": "https://collegegymnews.com/2026/11/23/last-week-in-college-gym-november-23-2/" }
+    },
+    {
+      "id": "2026-11-16-irvine-auburn",
+      "date": "2026-11-16",
+      "category": "other",
+      "headline": "Auburn senior Alex Irvine retires to focus on nursing school",
+      "summary": "Irvine, a regular on bars, beam and floor last season and Auburn's top bars scorer, announced she is stepping away from gymnastics.",
+      "teams": ["auburn"],
+      "people": ["Alex Irvine"],
+      "source": { "name": "The Auburn Torch", "url": "https://www.auburntorch.com/p/auburns-alex-irvine-retires-from" }
+    },
+    {
+      "id": "2026-11-11-lsu-signing-class",
+      "date": "2026-11-11",
+      "category": "recruit",
+      "headline": "LSU signs the nation's No. 1 class, led by Hezly Rivera and Reese Esponda",
+      "summary": "The 10-member class was ranked No. 1 by College Gym News. Five signees, including Rivera and Esponda, will defer until fall 2028 after the Olympics.",
+      "teams": ["lsu"],
+      "people": ["Hezly Rivera", "Reese Esponda"],
+      "source": { "name": "LSU Athletics", "url": "https://lsusports.net/news/2026/11/11/lsu-gymnastics-signs-nations-no-1-recruiting-class-for-2027" }
+    },
+    {
+      "id": "2026-11-11-texas-state-first-class",
+      "date": "2026-11-11",
+      "category": "recruit",
+      "headline": "Texas State announces its first-ever signing class",
+      "summary": "Texas's first NCAA D1 gymnastics program signed athletes from Texas, South Carolina and Virginia. The Bobcats start competing in January 2028.",
+      "teams": [],
+      "teamNames": ["Texas State"],
+      "people": [],
+      "source": { "name": "Texas State Athletics", "url": "https://txst.com/news/2026/11/11/texas-state-gymnastics-makes-history-with-inaugural-signing-class.aspx" }
+    },
+    {
+      "id": "2026-11-10-ohio-state-paulicivic",
+      "date": "2026-11-10",
+      "category": "coaching",
+      "headline": "Ohio State parts ways with head coach Meredith Paulicivic",
+      "summary": "Associate head coach Randy Monahan will be interim head coach for 2027. Paulicivic led the Buckeyes for nine seasons and five NCAA regional finals.",
+      "teams": ["ohio-state"],
+      "people": ["Meredith Paulicivic", "Randy Monahan"],
+      "source": { "name": "Ohio State Athletics", "url": "https://ohiostatebuckeyes.com/news/2026/11/10/womens-gymnastics-ohio-state-announces-change-in-womens-gymnastics-leadership" }
+    },
+    {
+      "id": "2026-11-06-espinoza-kent-state",
+      "date": "2026-11-06",
+      "category": "injury",
+      "headline": "Kent State junior Gabby Espinoza will miss 2027 with a ruptured Achilles",
+      "summary": "College Gym News reported the left Achilles rupture, which rules her out for the 2027 season.",
+      "teams": ["kent-state"],
+      "people": ["Gabby Espinoza"],
+      "source": { "name": "College Gym News", "url": "https://collegegymnews.com/2026/11/09/last-week-in-college-gym-november-9-2/" }
+    }
+  ]
+}
