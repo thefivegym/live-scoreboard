@@ -836,14 +836,12 @@
     if (el.meetPage) el.meetPage.hidden = !meetView;
     if (el.dayPage) el.dayPage.hidden = !dayView;
     if (el.meets) el.meets.hidden = hideHome;
-    const entry = document.getElementById('scoring-entry');
-    if (entry) entry.hidden = hideHome || !!state.team;
-    const pickem = document.getElementById('pickem-entry');
-    if (pickem) pickem.hidden = hideHome || !!state.team;
-    const camps = document.getElementById('camps-entry');
-    if (camps) camps.hidden = hideHome || !!state.team;
-    const newsletter = document.getElementById('newsletter');
-    if (newsletter) newsletter.hidden = hideHome || !!state.team;
+    const hideWidgets = hideHome || !!state.team;
+    ['scoring-entry', 'pickem-entry', 'camps-entry', 'newsletter', 'fav-strip', 'fan-polls-slot', 'giveaway-slot'].forEach(id => {
+      const n = document.getElementById(id);
+      if (n) n.hidden = hideWidgets;
+    });
+    if (!hideWidgets) renderFavStrip();
     document.querySelectorAll('a[data-view="scoring"]').forEach(a => {
       a.setAttribute('aria-current', scoring ? 'page' : 'false');
     });
@@ -1300,6 +1298,7 @@
       return;
     }
     const shown = visibleMeets();
+    if (el.status) el.status.hidden = false;
     if (!shown.length) {
       renderFilters();
       el.status.innerHTML = statusLineHtml();
@@ -1375,26 +1374,75 @@
     box.innerHTML = html;
   }
 
+  function meetMatchup(m) {
+    const home = m.home || [], away = m.away || [];
+    if (home.length === 1 && away.length === 1) return `${away[0]} at ${home[0]}`;
+    const all = away.concat(home);
+    if (all.length) return all.join(' / ');
+    return m.desc || 'Meet';
+  }
+  function meetTimeCt(m) {
+    if (!m.start_utc) return '';
+    const t = Date.parse(m.start_utc);
+    if (!t) return '';
+    return new Date(t).toLocaleTimeString('en-US', { timeZone: TZ, hour: 'numeric', minute: '2-digit' }) + ' CT';
+  }
+  function allKnownMeets() {
+    const seen = new Set();
+    const out = [];
+    const add = m => {
+      if (!m || !m.date) return;
+      const k = meetKey(m);
+      if (seen.has(k)) return;
+      seen.add(k);
+      out.push(m);
+    };
+    ((state.currentSchedule && state.currentSchedule.meets) || []).forEach(add);
+    ((state.main && state.main.meets) || []).forEach(add);
+    Object.values(state.adhoc || {}).flat().forEach(add);
+    return out;
+  }
   function emptyHtml() {
-    el.status.textContent = '';
+    if (el.status) { el.status.textContent = ''; el.status.hidden = true; }
+    const known = allKnownMeets();
+    const dates = [...new Set(known.map(m => m.date))].sort();
+    const next = dates.find(d => d > state.date) || (state.main && state.main.next_date && state.main.next_date > state.date ? state.main.next_date : null);
+    const prev = [...dates].reverse().find(d => d < state.date);
+    const dateLink = (ymd, label) => `<a class="jump" href="${dateHref(ymd)}" data-date="${ymd}">${esc(label || shortDate(ymd))}</a>`;
+    if (next) {
+      const dayMeets = known.filter(m => m.date === next).slice().sort((a, b) => (a.start_utc || '').localeCompare(b.start_utc || '') || meetMatchup(a).localeCompare(meetMatchup(b)));
+      const rows = dayMeets.map(m => {
+        const time = meetTimeCt(m);
+        return `<li>
+          <a class="jump nm-meet" href="${esc(meetPagePath(m, next))}" data-date="${esc(next)}" data-meet="${esc(meetKey(m))}">
+            <span class="nm-names">${esc(meetMatchup(m))}</span>${time ? `<span class="nm-time">${esc(time)}</span>` : ''}
+          </a>
+        </li>`;
+      }).join('');
+      const isToday = state.date === todayChicago();
+      const note = isToday
+        ? `<p class="nm-note">No D1 meets today. Here’s what’s up next.</p>`
+        : `<p class="nm-note">No D1 meets on ${esc(shortDate(state.date))}.</p>`;
+      return `<div class="next-meets">
+        <div class="nm-head">
+          <h2>Next meets</h2>
+          <a class="jump nm-date" href="${esc(dayPagePath(next))}" data-date="${esc(next)}">${esc(longDate(next))}</a>
+        </div>
+        ${note}
+        <ul class="nm-list">${rows}</ul>
+        <a class="jump nm-all" href="${esc(dayPagePath(next))}" data-date="${esc(next)}">View all ${dayMeets.length} meet${dayMeets.length === 1 ? '' : 's'} <span aria-hidden="true">→</span></a>
+      </div>`;
+    }
+    let html = `<div class="empty"><h2>No D1 meets on ${esc(shortDate(state.date))}</h2>`;
     const sched = state.currentSchedule;
     const main = state.main;
-    const dateLink = (ymd, label) => `<a class="jump" href="${dateHref(ymd)}" data-date="${ymd}">${esc(label || shortDate(ymd))}</a>`;
-    let html = `<div class="empty"><h2>No D1 meets on ${esc(shortDate(state.date))}</h2>`;
-    const src = sched || main;
-    const dates = [...new Set([...(src ? src.meets : []), ...Object.values(state.adhoc).flat()].map(m => m.date))].sort();
-    const next = dates.find(d => d > state.date);
-    const prev = [...dates].reverse().find(d => d < state.date);
-    if (next) html += `<p>Next meet day: ${dateLink(next, longDate(next))}</p>`;
-    if (!next) {
-      const season = seasonFor(state.date);
-      if (main && main.season_published === false && main.requested_season >= season) {
-        html += `<p>Road to Nationals hasn't published the ${main.requested_season} schedule yet. The season usually starts in early January — check back soon.</p>`;
-      } else if (!sched) {
-        html += `<p>No schedule data for the ${season} season.</p>`;
-      }
-      html += `<p>Preview the scoreboard with real data: <a class="jump" href="?demo">2026 NCAA Championship final</a> · <a class="jump" href="?demo&date=${DEMO.regular}">a 2026 regular-season Friday</a></p>`;
+    const season = seasonFor(state.date);
+    if (main && main.season_published === false && main.requested_season >= season) {
+      html += `<p>Road to Nationals hasn't published the ${main.requested_season} schedule yet. The season usually starts in early January — check back soon.</p>`;
+    } else if (!sched) {
+      html += `<p>No schedule data for the ${season} season.</p>`;
     }
+    html += `<p>Preview the scoreboard with real data: <a class="jump" href="?demo">2026 NCAA Championship final</a> · <a class="jump" href="?demo&date=${DEMO.regular}">a 2026 regular-season Friday</a></p>`;
     if (prev) html += `<p class="muted">Previous meet day: ${dateLink(prev, longDate(prev))}</p>`;
     return html + '</div>';
   }
@@ -1986,6 +2034,28 @@
     if (restTeams.length) html += `<li class="fav-group-label">${favTeams.length || favAths.length ? 'All teams' : 'Teams'}</li>` + restTeams.map(favRow).join('');
     if (!html) html = `<li class="muted fav-empty">No teams or athletes match.</li>`;
     list.innerHTML = html;
+    renderFavStrip();
+  }
+  function renderFavStrip() {
+    const box = document.getElementById('fav-strip');
+    if (!box) return;
+    const hide = !!state.team || !!state.view;
+    box.hidden = hide;
+    if (hide) return;
+    const teams = ((state.d1 && state.d1.teams) || []).filter(t => state.favs.has(t.slug)).sort((a, b) => a.name.localeCompare(b.name));
+    const aths = (state.favAthletes || []).slice().sort((a, b) => a.name.localeCompare(b.name) || (a.teamName || '').localeCompare(b.teamName || ''));
+    if (!teams.length && !aths.length) {
+      box.innerHTML = `<div class="fs-empty">
+        <span class="fs-star" aria-hidden="true">★</span>
+        <p>Star teams and gymnasts to pin them here.</p>
+        <button type="button" class="fs-add" data-open-fav-picker>Star teams</button>
+      </div>`;
+      return;
+    }
+    const teamChips = teams.map(t => `<a class="fs-chip" href="${esc(teamHref(t.slug))}" data-team="${esc(t.slug)}"><span class="crest tiny" style="background:${esc(t.color)};color:${esc(crestInk(t))}">${esc(t.abbr)}</span><span class="fs-name">${esc(t.name)}</span></a>`).join('');
+    const athChips = aths.map(a => `<a class="fs-chip is-athlete" href="${esc(teamHref(a.teamSlug, a.season, a.slug))}" data-team="${esc(a.teamSlug)}" data-athlete="${esc(a.slug)}"><span class="fs-name">${esc(a.name)}</span><span class="fs-team">${esc(a.teamName)}</span></a>`).join('');
+    box.innerHTML = `<div class="fs-head"><h2>Favorites</h2><button type="button" class="fs-edit" data-open-fav-picker>Edit</button></div>
+      <div class="fs-row">${athChips}${teamChips}</div>`;
   }
   function closeFavPicker() {
     const box = document.getElementById('fav-picker');
@@ -2006,6 +2076,13 @@
       ensureRostersForSearch().then(() => { if (!box.hidden) renderFavPicker(); });
     };
     btn.addEventListener('click', e => { e.stopPropagation(); box.hidden ? open() : closeFavPicker(); });
+    document.addEventListener('click', e => {
+      const add = e.target.closest('[data-open-fav-picker]');
+      if (!add) return;
+      e.preventDefault();
+      e.stopPropagation();
+      open();
+    });
     if (search) search.addEventListener('input', () => {
       renderFavPicker();
       if ((search.value || '').trim().length >= 2) ensureRostersForSearch().then(() => { if (!box.hidden) renderFavPicker(); });
@@ -2231,7 +2308,8 @@
     </section>`;
   }
   function paintGiveaway() {
-    if (el.hero && el.hero.hidden) return;
+    const slot = document.getElementById('giveaway-slot');
+    if (!slot) return;
     const card = document.getElementById('giveaway-card');
     const html = giveawayHtml();
     if (card) {
@@ -2241,10 +2319,8 @@
         const next = document.getElementById('giveaway-rules');
         if (next) next.open = true;
       }
-    } else if (el.hero && !el.hero.hidden && el.hero.innerHTML) {
-      const polls = document.getElementById('fan-polls');
-      if (polls) polls.insertAdjacentHTML('beforebegin', html);
-      else el.hero.insertAdjacentHTML('beforeend', html);
+    } else {
+      slot.innerHTML = html;
     }
   }
   async function loadGiveaway() {
@@ -2283,11 +2359,12 @@
     </section>`;
   }
   function paintFanPolls() {
-    if (el.hero && el.hero.hidden) return;
+    const slot = document.getElementById('fan-polls-slot');
+    if (!slot) return;
     const card = document.getElementById('fan-polls');
     const html = fanPollsHtml();
     if (card) card.outerHTML = html;
-    else if (el.hero && !el.hero.hidden && el.hero.innerHTML) el.hero.insertAdjacentHTML('beforeend', html);
+    else slot.innerHTML = html;
   }
   async function loadFanPolls() {
     if (state.pollLoading) return;
@@ -2601,12 +2678,14 @@
       : '';
     if (el.hero && !el.hero.hidden) {
       state.heroTens = tens;
-      const scoringEntry = document.getElementById('scoring-entry');
-      if (scoringEntry) scoringEntry.remove();
-      el.hero.innerHTML = `${preview}${viewLast}${seasonHeroHtml(tens, aa, season)}${giveawayHtml()}${fanPollsHtml()}`;
-      if (scoringEntry) placeScoringEntry(scoringEntry);
+      el.hero.innerHTML = `${preview}${viewLast}${seasonHeroHtml(tens, aa, season)}`;
+    }
+    const onHome = !state.team && !state.view;
+    if (onHome) {
+      paintGiveaway();
       loadGiveaway();
       if (!state.polls && !state.pollLoading) loadFanPolls();
+      else paintFanPolls();
     }
     const box = el.pulse;
     if (box && !box.hidden) {

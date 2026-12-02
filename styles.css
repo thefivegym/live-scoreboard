@@ -433,9 +433,11 @@ main.wrap { flex: 1; padding-top: 10px; padding-bottom: 30px; }
 .banner { background: #fff6d6; color: #4a3b00; border: 1px solid #f0dc8c; border-radius: 12px; padding: 10px 12px; margin: 6px 0 10px; font-size: .9rem; line-height: 1.5; }
 .banner a { color: #6b4e00; font-weight: 600; }
 .status-line { font-size: .85rem; color: var(--muted); margin: 6px 2px 10px; min-height: 1.2em; }
+.status-line[hidden] { display: none !important; }
 .livecount { color: var(--live); }
 
 .meets { display: grid; gap: 12px; }
+.meets[hidden] { display: none !important; }
 .card { position: relative; background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); border: 1px solid var(--line); overflow: hidden; }
 .card.live { border-color: color-mix(in srgb, var(--live) 45%, var(--line)); }
 .card-head { display: block; width: 100%; text-align: left; background: none; border: 0; color: inherit; font: inherit; padding: 12px 14px 10px; cursor: pointer; text-decoration: none; box-sizing: border-box; }
@@ -852,8 +854,9 @@ a.tv-badge:hover { border-color: var(--up); color: var(--up); }
 .share-mini { grid-column: 2; grid-row: 1 / span 2; align-self: center; border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); background: transparent; color: var(--accent); font-size: .68rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; padding: 3px 7px; border-radius: 8px; cursor: pointer; }
 .share-mini:hover { background: color-mix(in srgb, var(--accent) 20%, transparent); }
 
+#fan-polls-slot { margin: 0 0 12px; }
 .fan-polls {
-  margin: 10px 0 0;
+  margin: 0;
   background: var(--card);
   border: 1px solid color-mix(in srgb, var(--accent) 55%, var(--line));
   border-radius: 16px;
@@ -907,8 +910,9 @@ a.tv-badge:hover { border-color: var(--up); color: var(--up); }
 
 
 /* Guess the 10s Giveaway — dark/gold promo card near Fan Polls */
+#giveaway-slot { margin: 0 0 12px; }
 .giveaway-card {
-  margin: 10px 0 0;
+  margin: 0;
   background: linear-gradient(165deg, #1c1735 0%, #14112b 58%, #2c2154 100%);
   color: #f8f4ff;
   border: 1px solid color-mix(in srgb, var(--accent) 60%, #14112b);
@@ -1493,6 +1497,129 @@ body.view-day .camps-entry,
   .scoring-banner { font-size: .82rem; padding: 8px 10px; gap: 7px; }
 }
 
+
+/* Compact next-meet-day block (home, when today / the selected date has no meets). */
+.next-meets {
+  background: var(--card);
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line));
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 12px 14px 10px;
+}
+.nm-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px 14px; flex-wrap: wrap; }
+.next-meets h2 {
+  margin: 0;
+  font-size: .78rem;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--muted);
+  font-weight: 800;
+}
+.nm-date {
+  font-weight: 800;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: .95rem;
+}
+.nm-date:hover, .nm-date:focus-visible { color: inherit; text-decoration: underline; }
+.nm-note { margin: 6px 0 8px; font-size: .82rem; color: var(--muted); }
+.nm-list { list-style: none; margin: 0; padding: 0; display: grid; }
+.nm-meet {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 0;
+  border-top: 1px solid var(--line);
+  color: inherit;
+  text-decoration: none;
+  min-height: 36px;
+}
+.nm-meet:hover, .nm-meet:focus-visible { color: inherit; }
+.nm-meet:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+.nm-names { font-weight: 700; font-size: .9rem; min-width: 0; }
+.nm-time { flex: 0 0 auto; font-variant-numeric: tabular-nums; font-size: .78rem; font-weight: 700; color: var(--muted); white-space: nowrap; }
+.nm-all {
+  display: inline-flex;
+  margin-top: 8px;
+  font-weight: 800;
+  font-size: .85rem;
+  color: inherit;
+  text-decoration: none;
+}
+.nm-all:hover, .nm-all:focus-visible { text-decoration: underline; }
+
+/* Home favorites strip — starred teams and gymnasts, or a compact prompt. */
+.fav-strip {
+  margin: 0 0 12px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 10px 12px;
+}
+.fav-strip[hidden] { display: none !important; }
+.fs-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 0 0 8px; }
+.fav-strip h2 {
+  margin: 0;
+  font-size: .78rem;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--muted);
+  font-weight: 800;
+}
+.fs-edit, .fs-add {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: .78rem;
+  font-weight: 800;
+  cursor: pointer;
+  padding: 4px 0;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.fs-edit:hover, .fs-add:hover, .fs-edit:focus-visible, .fs-add:focus-visible { color: inherit; }
+.fs-edit:focus-visible, .fs-add:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.fs-row { display: flex; gap: 8px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: thin; padding-bottom: 2px; }
+.fs-chip {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 220px;
+  min-height: 36px;
+  padding: 4px 10px 4px 6px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg);
+  color: inherit;
+  text-decoration: none;
+  font-size: .82rem;
+  font-weight: 700;
+}
+.fs-chip.is-athlete { padding-left: 10px; }
+.fs-chip:hover, .fs-chip:focus-visible { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, var(--card)); text-decoration: none; }
+.fs-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.fs-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fs-team { font-size: .7rem; font-weight: 700; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fs-empty { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.fs-empty p { margin: 0; flex: 1 1 160px; font-size: .85rem; color: var(--muted); }
+.fs-star { color: var(--accent); font-size: 1.05rem; line-height: 1; }
+.fs-add {
+  flex: 0 0 auto;
+  border: 1px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 18%, var(--card));
+  text-decoration: none;
+  border-radius: 999px;
+  padding: 6px 12px;
+  min-height: 36px;
+}
+
+#fan-polls-slot[hidden], #giveaway-slot[hidden] { display: none !important; }
+#meets { margin-bottom: 12px; }
+
 body.view-scoring .datebar,
 body.view-scoring .team-bar,
 body.view-scoring .hero,
@@ -1519,7 +1646,16 @@ body.view-day .status-line,
 body.view-day .filters,
 body.view-day .scoring-entry,
 body.view-day #banner,
-body.view-day .newsletter-band { display: none !important; }
+body.view-day .newsletter-band,
+body.view-scoring .fav-strip,
+body.view-meet .fav-strip,
+body.view-day .fav-strip,
+body.view-scoring #fan-polls-slot,
+body.view-meet #fan-polls-slot,
+body.view-day #fan-polls-slot,
+body.view-scoring #giveaway-slot,
+body.view-meet #giveaway-slot,
+body.view-day #giveaway-slot { display: none !important; }
 
 .scoring-guide { margin: 0 0 24px; }
 .scoring-guide[hidden] { display: none !important; }
