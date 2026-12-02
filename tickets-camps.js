@@ -222,14 +222,14 @@ const PROGRAMS = [
   {
     "school": "Rutgers",
     "conference": "Big Ten",
-    "ticketUrl": "https://scarletknights.evenue.net/events/GYM1",
-    "ticketKind": "Season tickets",
+    "ticketUrl": "https://scarletknights.evenue.net/events/GYM2",
+    "ticketKind": "Tickets",
     "price": "",
-    "campUrl": "https://scarletknights.com/sports/2026/8/21/scarlet-knights-gymnastics-camps",
+    "campUrl": "https://knightupgymnastics.framer.website/fallclinics",
     "campKind": "Camp registration",
     "campDates": "",
     "ticketsConfirmed": true,
-    "campsConfirmed": false
+    "campsConfirmed": true
   },
   {
     "school": "UCLA",
@@ -481,7 +481,7 @@ const PROGRAMS = [
     "campKind": "Camp registration",
     "campDates": "Dec. 13, 2026 (winter clinic)",
     "ticketsConfirmed": false,
-    "campsConfirmed": false
+    "campsConfirmed": true
   },
   {
     "school": "UC Davis",
@@ -489,11 +489,11 @@ const PROGRAMS = [
     "ticketUrl": "https://ucdavisaggies.evenue.net/events/GYM",
     "ticketKind": "Tickets",
     "price": "",
-    "campUrl": "http://www.totalcamps.com/UCDAVISGYMNASTICSCAMPS",
+    "campUrl": "https://ucdavisgymnasticscamps.totalcamps.com/shop/EVENT",
     "campKind": "Camp registration",
     "campDates": "",
     "ticketsConfirmed": true,
-    "campsConfirmed": false
+    "campsConfirmed": true
   },
   {
     "school": "Ball State",
@@ -510,13 +510,13 @@ const PROGRAMS = [
   {
     "school": "Bowling Green",
     "conference": "MAC",
-    "ticketUrl": "https://bgsufalcons.com/news/2026/11/6/bgsu-announces-2027-gymnastics-schedule#:~:text=Gymnastics%20tickets%20will%20go%20on%20sale",
-    "ticketKind": "Ticket info",
+    "ticketUrl": "https://bgsufalcons.evenue.net/list/GYM",
+    "ticketKind": "Tickets",
     "price": "",
     "campUrl": "https://www.bgsugymnasticscamps.com/",
     "campKind": "Camp registration",
     "campDates": "",
-    "ticketsConfirmed": false,
+    "ticketsConfirmed": true,
     "campsConfirmed": true
   },
   {
@@ -570,13 +570,13 @@ const PROGRAMS = [
   {
     "school": "George Washington",
     "conference": "EAGL",
-    "ticketUrl": "https://am.ticketmaster.com/gwathletics/buy/quickbuy?id=49fcb3e9-99bf-442b-8b7a-985b4719c792",
-    "ticketKind": "Season tickets",
+    "ticketUrl": "https://am.ticketmaster.com/gwathletics/buy",
+    "ticketKind": "Tickets",
     "price": "",
     "campUrl": "",
     "campKind": "No camps",
     "campDates": "",
-    "ticketsConfirmed": false,
+    "ticketsConfirmed": true,
     "campsConfirmed": false
   },
   {
@@ -645,22 +645,22 @@ const PROGRAMS = [
     "ticketUrl": "https://hornettickets.evenue.net/events/GYM",
     "ticketKind": "Tickets",
     "price": "",
-    "campUrl": "",
-    "campKind": "No camps",
+    "campUrl": "https://sacstategymnasticscamps.totalcamps.com/About%20Us",
+    "campKind": "Camp registration",
     "campDates": "",
     "ticketsConfirmed": true,
-    "campsConfirmed": false
+    "campsConfirmed": true
   },
   {
     "school": "Brown",
     "conference": "GEC",
-    "ticketUrl": "https://tickets.brown.edu/athletics/Online/default.asp#:~:text=Ice%20Hockey%2C%20Gymnastics",
-    "ticketKind": "Gymnastics tickets",
-    "price": "$13 adult balcony; $10 adult lower level; $10 youth balcony; $7 youth lower level. Faculty, staff and students free with Brown ID. On sale Dec 14",
+    "ticketUrl": "https://tickets.brown.edu/athletics/Online/default.asp?doWork::WScontent::loadArticle=Load&BOparam::WScontent::loadArticle::article_id=4428EA5E-EB35-4936-8AE9-7E92ABF3D9F3&menu_id=5397A458-4356-4792-AC59-A00FE804762F",
+    "ticketKind": "Tickets",
+    "price": "",
     "campUrl": "https://www.brittanyharrisgymnasticscamps.com/",
     "campKind": "Camp registration",
     "campDates": "",
-    "ticketsConfirmed": false,
+    "ticketsConfirmed": true,
     "campsConfirmed": true
   },
   {
