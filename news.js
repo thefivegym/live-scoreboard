@@ -15,7 +15,6 @@
     }
   } catch (e) { /* ignore */ }
 
-  var API = 'https://api.thefivethatscore.com';
   // Short slugs are stable in the feed and in ?cat= links. Old slugs (recruit, other) still resolve.
   var LABELS = { all: 'All', transfer: 'Transfers', commitment: 'Commits', injury: 'Injuries', coaching: 'Coaching', roster: 'Roster', program: 'Programs' };
   var FULL = {
@@ -106,22 +105,6 @@
     }).join('');
   }
 
-  function signupHtml(id) {
-    return '<form class="bn-signup" id="' + id + '" novalidate>' +
-      '<p class="bn-signup-title"><span class="bn-bell" aria-hidden="true">🔔</span> Get breaking news by email</p>' +
-      '<div class="bn-signup-row">' +
-      '<label class="bn-sr" for="' + id + '-email">Email address</label>' +
-      '<input id="' + id + '-email" class="bn-email" type="email" name="email" placeholder="Your email" autocomplete="email" inputmode="email" required>' +
-      '<button type="submit" class="bn-btn">Sign me up</button></div>' +
-      '<div class="bn-opts" role="group" aria-label="What to send">' +
-      '<label class="bn-opt"><input type="checkbox" name="topic" value="breaking" checked> <span><b>Breaking alerts</b> as it happens</span></label>' +
-      '<label class="bn-opt"><input type="checkbox" name="topic" value="daily" checked> <span><b>Daily digest</b> each morning</span></label>' +
-      '</div>' +
-      '<div class="bn-hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>' +
-      '<p class="bn-msg" role="status" aria-live="polite"></p>' +
-      '</form>';
-  }
-
   function render() {
     var list = state.items.filter(function (it) { return state.cat === 'all' || it.category === state.cat; });
     var shown = isPage ? list : list.slice(0, HOME_LIMIT);
@@ -141,14 +124,12 @@
 
   function shell() {
     if (isPage) return; // news.html ships its own markup
+    // Home: one prominent button into the full page. Headlines ride the live ticker.
     card.innerHTML =
-      '<div class="bn-head">' +
-      '<h2 class="bn-title"><span class="bn-pulse" aria-hidden="true"></span>Breaking News</h2>' +
-      '<span class="bn-sub">Transfers · commits · injuries · coaching · roster · programs</span></div>' +
-      '<div class="bn-filters" role="group" aria-label="Filter news"></div>' +
-      '<ul class="bn-list"></ul>' +
-      '<a class="bn-more" href="news.html">See all news →</a>' +
-      signupHtml('bn-signup-home');
+      '<a class="bn-all" href="news.html">' +
+      '<span class="bn-pulse" aria-hidden="true"></span>' +
+      '<span class="bn-all-text">All breaking news</span>' +
+      '<span class="bn-all-arrow" aria-hidden="true">→</span></a>';
   }
 
   root.addEventListener('click', function (e) {
@@ -161,57 +142,20 @@
     render();
   });
 
-  // Sign-up. The live newsletter Worker only learns about topics in a later
-  // deploy; until /health reports topics support, this form sends nothing.
-  var topicsReady = null;
-  function checkTopics() {
-    if (topicsReady) return topicsReady;
-    topicsReady = fetch(API + '/health', { cache: 'no-store' }).then(function (r) { return r.json(); })
-      .then(function (d) { return !!(d && d.topics && d.topics.indexOf('breaking') !== -1); })
-      .catch(function () { return false; });
-    return topicsReady;
-  }
-  root.addEventListener('submit', function (e) {
-    var form = e.target.closest('.bn-signup');
-    if (!form) return;
-    e.preventDefault();
-    var msg = form.querySelector('.bn-msg');
-    var btn = form.querySelector('.bn-btn');
-    function show(t, cls) { msg.textContent = t; msg.className = 'bn-msg' + (cls ? ' ' + cls : ''); }
-    var email = form.email.value.trim();
-    var topics = Array.prototype.slice.call(form.querySelectorAll('input[name="topic"]:checked')).map(function (i) { return i.value; });
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { show('Please enter a valid email address.', 'err'); form.email.focus(); return; }
-    if (!topics.length) { show('Pick breaking alerts, the daily digest, or both.', 'err'); return; }
-    btn.disabled = true; show('Signing you up…');
-    checkTopics().then(function (ready) {
-      if (!ready) { show('Breaking news emails start soon. Check back shortly!', 'err'); return null; }
-      return fetch(API + '/subscribe', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: email, website: form.website.value, source: isPage ? 'news-page' : 'breaking-news', topics: topics })
-      }).then(function (r) {
-        return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, d: d }; });
-      }).then(function (res) {
-        if (res.ok && res.d.ok) { form.reset(); show(res.d.message && !/check your inbox/i.test(res.d.message) ? res.d.message : 'Check your inbox to confirm. 📬', 'ok'); }
-        else show(res.d.message || 'Something went wrong. Please try again.', 'err');
-      });
-    }).catch(function () { show('Network error. Please try again.', 'err'); })
-      .then(function () { btn.disabled = false; });
-  });
-
   // Home card follows the newsletter band's visibility, which app.js already
   // hides on the scoring, meet, day and team views.
   function mirrorVisibility() {
     if (isPage) return;
     var nl = document.getElementById('newsletter');
     if (!nl) return;
-    var sync = function () { card.hidden = nl.hidden || card.dataset.empty === '1'; };
+    var sync = function () { card.hidden = nl.hidden; };
     sync();
     new MutationObserver(sync).observe(nl, { attributes: true, attributeFilter: ['hidden'] });
   }
 
   shell();
   mirrorVisibility();
+  if (!isPage) return; // the home button needs no feed
   Promise.all([
     fetch('data/news.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }),
     fetch('data/team-meta.json').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
@@ -223,7 +167,6 @@
       (Array.isArray(teams) ? teams : Object.values(teams)).forEach(function (t) { if (t && t.slug && t.name) state.teamNames[t.slug] = t.name; });
     }
     state.items = (data.items || []).filter(validItem).sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
-    if (!state.items.length && !isPage) { card.dataset.empty = '1'; card.hidden = true; return; }
     var upd = root.querySelector('.bn-updated');
     if (upd && data.updated_at) {
       var d = new Date(data.updated_at);
@@ -231,12 +174,8 @@
     }
     render();
   }).catch(function () {
-    if (!isPage) { card.dataset.empty = '1'; card.hidden = true; }
-    else { var l = root.querySelector('.bn-list'); if (l) l.innerHTML = '<li class="bn-empty">News is unavailable right now. Please try again shortly.</li>'; }
+    var l = root.querySelector('.bn-list');
+    if (l) l.innerHTML = '<li class="bn-empty">News is unavailable right now. Please try again shortly.</li>';
   });
 
-  if (isPage) {
-    var slot = document.getElementById('news-signup-slot');
-    if (slot) slot.outerHTML = signupHtml('bn-signup-page');
-  }
 })();

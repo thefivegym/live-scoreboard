@@ -136,10 +136,28 @@ Live scores: [Virtius](https://virti.us). Schedule, national rankings (NQS) and 
   (team slugs, linked to `?team=`), optional `teamNames` (unlinked, e.g. programs not yet competing), `people`,
   and `source` `{name, url}`. Items without an https source URL are not shown. Never add an item without a real source.
   Category meanings: **transfer** = portal entries, landing spots, grad transfers; **commitment** = verbals, flips, decommits, signing-day classes; **injury** = season-ending injuries, comebacks, medical redshirts; **coaching** = hires, firings, interims, assistant moves; **roster** = retirements, medical retirements, roster removals/changes; **program** = new or cut programs, schedules, conference moves, records, awards.
-- UI: `news.js` + `news.css`. Home card `#breaking-news` (latest 5, category filters, "See all") and the full page
-  `news.html` (`?cat=` filter; `?view=news` on the home page redirects there). Old slugs `recruit` and `other` in `?cat=` still work and are rewritten to `commitment` and `program`.
-- Email sign-up posts `{email, topics: ["breaking","daily"]}` to `https://api.thefivethatscore.com/subscribe` only after
-  that Worker's `/health` lists `topics`; until then the form shows "starts soon" and sends nothing.
+- UI: `news.js` + `news.css`. The home page `#breaking-news` is now a single navy/gold **"All breaking news"** button
+  (red pulsing dot) linking to `news.html`; the full page `news.html` has the `?cat=` filters and item list (`?view=news`
+  on the home page redirects there). Old slugs `recruit` and `other` in `?cat=` still work and are rewritten to
+  `commitment` and `program`. There is no breaking-news email sign-up (removed); only the weekly newsletter sign-up
+  (`#newsletter`, `newsletter.js`) remains. Headlines also crawl in the bottom ticker (below).
 
 Add items with `node scripts/add-news.mjs items.json` (validates, dedupes, sorts, caps at 60 days / 50 items). The
 scheduled scrapers never touch `data/news.json`. See /workspace/live-gym-scoreboard-notes/breaking-news-scan.md for the scan runbook.
+
+## Live ticker
+
+`ticker.js` + `ticker.css` draw a thin navy/gold bar pinned to the bottom of the scoreboard (home, day, meet, team and
+scoring-guide views; not on `news.html`, `pickem.html` or `tickets-camps.html`). It only uses data the site already has:
+
+- Live meets first (red LIVE pill, teams with running scores, rotation), then today's finals. Scores only show once
+  Virtius / Road to Nationals has one; nothing is invented.
+- With no scored meets today: the next meet day's matchups (e.g. `JAN 8 Ohio State at Kentucky · 6:00 PM CT`, plus "+N more"
+  linking to that day) and the most recent finals.
+- Headlines from `data/news.json` (BREAKING for items up to 3 days old, otherwise NEWS, plus the category) after every 3
+  score items. Tapping a score opens that meet page; tapping a headline opens `news.html`.
+- Crawl is a Web Animations marquee (speed about 58 px/s, so the loop time follows the content length); it pauses on hover,
+  focus and touch. With `prefers-reduced-motion` it shows one static item at a time instead. The x button minimizes it to a
+  small "Scores & news" tab; the choice is kept in `localStorage` (`tfts_ticker_min_v1`).
+- `app.js` exposes a small `window.TFTS` API and fires `tfts:scores` after each live poll, so the ticker refreshes with the
+  page's own polling and keeps its crawl position when items change.

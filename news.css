@@ -1,5 +1,12 @@
 /* Breaking News card (home) and news.html. Navy/gold to match the board. */
-.breaking-news { margin: 0 0 12px; padding: 14px 14px 12px; background: var(--brand); color: #fff; border: 2px solid var(--accent); border-radius: var(--radius); box-shadow: var(--shadow); }
+.breaking-news { margin: 0 0 12px; }
+.news-page.breaking-news { padding: 14px 14px 12px; background: var(--brand); color: #fff; border: 2px solid var(--accent); border-radius: var(--radius); box-shadow: var(--shadow); }
+/* Home: a single prominent navy/gold button into news.html */
+.bn-all { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 56px; padding: 0 18px; background: linear-gradient(165deg, #1c1735 0%, #14112b 60%, #2c2154 100%); color: var(--accent); border: 2px solid var(--accent); border-radius: var(--radius); box-shadow: var(--shadow), 0 6px 18px color-mix(in srgb, var(--accent) 22%, transparent); text-decoration: none; font-family: Anton, Impact, "Arial Narrow Bold", sans-serif; font-weight: 400; font-size: 1.35rem; letter-spacing: .05em; text-transform: uppercase; line-height: 1.1; }
+.bn-all:hover, .bn-all:focus-visible { background: var(--accent); color: var(--brand); }
+.bn-all:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.bn-all:hover .bn-pulse, .bn-all:focus-visible .bn-pulse { box-shadow: none; }
+.bn-all-arrow { font-family: system-ui, sans-serif; font-weight: 800; }
 .breaking-news[hidden] { display: none !important; }
 body.view-scoring .breaking-news, body.view-meet .breaking-news, body.view-day .breaking-news { display: none !important; }
 .bn-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 10px; margin-bottom: 8px; }
@@ -39,25 +46,6 @@ a.bn-team:hover, a.bn-team:focus-visible { background: rgba(255,207,74,.25); col
 .bn-empty { padding: 10px 0; color: #cfcaf5; font-size: .9rem; }
 .bn-more { display: flex; align-items: center; justify-content: center; min-height: 40px; margin: 6px 0 0; border-radius: 999px; background: var(--accent); color: var(--brand); font-weight: 800; text-decoration: none; font-size: .92rem; }
 .bn-more:hover, .bn-more:focus-visible { background: #ffe389; }
-.bn-signup { margin: 12px 0 0; padding: 12px; border-radius: 12px; background: rgba(255,255,255,.07); border: 1px dashed rgba(255,207,74,.5); }
-.bn-signup-title { margin: 0 0 8px; font-weight: 800; color: var(--accent); font-size: .95rem; }
-.bn-signup-row { display: flex; gap: 6px; }
-.bn-email { flex: 1 1 auto; min-width: 0; height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(255,207,74,.55); background: #fff; color: #17142b; font: inherit; font-size: 16px; }
-.bn-email:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
-.bn-btn { flex: 0 0 auto; height: 40px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--accent); color: var(--brand); font: inherit; font-weight: 800; cursor: pointer; }
-.bn-btn:hover, .bn-btn:focus-visible { background: #ffe389; }
-.bn-btn:disabled { opacity: .6; cursor: default; }
-.bn-opts { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 8px; }
-.bn-opt { display: inline-flex; align-items: center; gap: 6px; font-size: .84rem; color: #e8e5f7; cursor: pointer; }
-.bn-opt input { width: 18px; height: 18px; accent-color: #ffcf4a; margin: 0; }
-.bn-opt b { color: #fff; }
-.bn-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-.bn-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.bn-msg { margin: 6px 0 0; min-height: 0; font-size: .84rem; }
-.bn-msg:empty { display: none; }
-.bn-msg.ok { color: #8ff0b8; }
-.bn-msg.err { color: #ffb4bd; }
-
 /* news.html */
 .news-page-wrap { padding-top: 14px; padding-bottom: 30px; }
 .news-page .bn-head { margin-bottom: 4px; }
@@ -70,11 +58,7 @@ a.bn-team:hover, a.bn-team:focus-visible { background: rgba(255,207,74,.25); col
 .bn-fine a { color: var(--accent); }
 @media (min-width: 760px) {
   .news-page .bn-list { columns: 1; }
-  .breaking-news { padding: 16px 18px 14px; }
-}
-@media (max-width: 380px) {
-  .bn-signup-row { flex-direction: column; }
-  .bn-btn { width: 100%; }
+  .news-page.breaking-news { padding: 16px 18px 14px; }
 }
 @media (max-width: 520px) {
   .bn-source { margin-left: 0; flex-basis: 100%; }

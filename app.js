@@ -1049,6 +1049,7 @@
     await pool(state.meets, 4, loadDetail);
     if (token !== state.renderToken) return;
     state.lastUpdate = new Date();
+    notifyScores();
     render();
     schedulePoll();
   }
@@ -3103,6 +3104,7 @@
     await pool(state.meets, 4, loadDetail);
     if (token !== state.renderToken) return;
     state.lastUpdate = new Date();
+    notifyScores();
     render();
     schedulePoll();
   }
@@ -3125,6 +3127,7 @@
     await pool(due, 4, loadDetail);
     if (token !== state.renderToken) return;
     state.lastUpdate = new Date();
+    notifyScores();
     render();
     if (state.view !== 'meet' && state.view !== 'day' && state.view !== 'scoring') {
       renderSeasonPulse();
@@ -3963,6 +3966,22 @@
     if (e.key === 'Escape' && state.pollOpen) closePollModal();
   });
   window.addEventListener('popstate', () => { applyFromUrl(); });
+
+  // ---------- live ticker bridge (ticker.js) ----------
+  // ticker.js builds the bottom scores + breaking news bar. It reads this app's
+  // schedule/detail cache through this small API and re-renders whenever the
+  // page's own live polling lands (the 'tfts:scores' event).
+  function notifyScores() {
+    try { document.dispatchEvent(new CustomEvent('tfts:scores')); } catch { /* ignore */ }
+  }
+  window.TFTS = {
+    todayChicago, seasonFor, scheduleFor, loadMain, loadDetail, statusOf, shouldPoll,
+    meetKey, meetPagePath, dayPagePath, fmtScore, nowMs, pool, isYmd,
+    POLL_MS, TZ,
+    details: () => state.details,
+    openMeet: (key, date) => openMeetPage(key, { date, push: true }),
+    openDay: ymd => openDayPage(ymd, { push: true }),
+  };
 
   // ---------- boot ----------
   loadFavs();

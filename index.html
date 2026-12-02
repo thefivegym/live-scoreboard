@@ -40,8 +40,9 @@
 </style>
 <!-- Asset URLs carry ?v=: bump it whenever styles.css / app.js / newsletter.js change,
      so a new index.html never pairs with a cached older file. -->
-<link rel="stylesheet" href="styles.css?v=20261201l">
-<link rel="stylesheet" href="news.css?v=20261202c">
+<link rel="stylesheet" href="styles.css?v=20261202d">
+<link rel="stylesheet" href="news.css?v=20261202d">
+<link rel="stylesheet" href="ticker.css?v=20261202d">
 </head>
 <body>
 <header class="site-header">
@@ -168,6 +169,12 @@
     <p>Built by The Five That Score · <a href="https://www.instagram.com/TheFiveThatScore/" target="_blank" rel="noopener">Instagram</a> · <a href="https://x.com/TheFiveGym" target="_blank" rel="noopener">X</a> · Unofficial; always confirm with official results. · <a href="?view=scoring" data-view="scoring">How scoring works</a> · <a id="demo-link" href="?demo">Demo</a></p>
   </div>
 </footer>
+<div id="ticker" class="ticker" role="region" aria-label="Live scores and breaking news" hidden>
+  <span class="tk-badge" aria-hidden="true">5</span>
+  <div class="tk-stage"><div class="tk-track"></div></div>
+  <button type="button" class="tk-close" aria-label="Minimize the ticker" title="Minimize the ticker">×</button>
+</div>
+<button type="button" id="ticker-open" class="ticker-open" hidden>▲ Scores &amp; news</button>
 <div id="share-modal" class="share-modal" hidden>
   <div class="share-dialog" role="dialog" aria-modal="true" aria-labelledby="share-title">
     <button type="button" class="share-close" data-share-close aria-label="Close share dialog">×</button>
@@ -187,8 +194,9 @@
     <div id="poll-modal-body"></div>
   </div>
 </div>
-<script src="news.js?v=20261202c" defer></script>
-<script src="app.js?v=20261201l" defer></script>
+<script src="news.js?v=20261202d" defer></script>
+<script src="app.js?v=20261202d" defer></script>
+<script src="ticker.js?v=20261202d" defer></script>
 <script src="newsletter.js?v=20261201a" defer></script>
 </body>
 </html>
