@@ -43,7 +43,6 @@
     var t = teams[s.team];
     var facts = [['Athlete', esc(s.athlete) + (t ? ', <a href="/teams/' + esc(s.team) + '/">' + esc(t) + '</a>' : '')], ['Meet', esc(s.meet)], ['Date', esc(longDate(s.meet_date))]];
     var scores = (s.scores || []).length ? '<ul class="rc-scores">' + s.scores.map(function (x) { return '<li><span class="rc-score-l">' + esc(x.label) + '</span> <strong>' + esc(x.value) + '</strong></li>'; }).join('') + '</ul>' : '';
-    var fig = s.image ? '<figure class="rc-fig"><img src="' + esc(s.image) + '" alt="' + esc(s.image_alt || s.headline) + '" loading="lazy"><figcaption>Photo: ' + esc(s.photo_credit) + '</figcaption></figure>' : '';
     var body = String(s.body || '').split(/\n\s*\n/).map(function (p) { return p.trim(); }).filter(Boolean).map(function (p) { return '<p>' + esc(p).replace(/\n/g, '<br>') + '</p>'; }).join('');
     var src = (s.sources || []).length ? '<p class="rc-sources">Sources: ' + s.sources.map(function (x) { return '<a href="' + esc(x.url) + '" target="_blank" rel="noopener nofollow">' + esc(x.name) + '</a>'; }).join(' · ') + '</p>' : '';
     var social = (s.x_url ? '<a class="rc-btn rc-btn-ghost" href="' + esc(s.x_url) + '" target="_blank" rel="noopener">View on X</a>' : '') + (s.ig_url ? '<a class="rc-btn rc-btn-ghost" href="' + esc(s.ig_url) + '" target="_blank" rel="noopener">View on Instagram</a>' : '');

@@ -6,7 +6,6 @@ import { fileURLToPath } from 'node:url';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const RECAP_FILE = path.join(ROOT, 'data', 'recap.json');
-export const IMAGE_DIR = 'recap-images';           // committed photos live at recap-images/<weekend>/<file>
 export const TYPES = {
   'meet-standout': 'Meet Standout',
   'gymnast-of-the-week': 'Gymnast of the Week',
@@ -88,14 +87,7 @@ export function validateStory(raw, { weekendOverride, allowExample = false } = {
   s.published = one(raw.published) || todayChicago();
   if (!isYmd(s.published)) errs.push('published must be YYYY-MM-DD');
   else if (s.published > todayChicago()) errs.push('published is in the future');
-  if (raw.image) {
-    s.image = one(raw.image).replace(/^\/+/, '');
-    if (!new RegExp(`^${IMAGE_DIR}/[a-z0-9/_.-]+\\.(jpe?g|png|webp)$`, 'i').test(s.image)) errs.push(`image must be a path like ${IMAGE_DIR}/<weekend>/<file>.jpg`);
-    s.photo_credit = one(raw.photo_credit);
-    if (!s.photo_credit) errs.push('photo_credit required when image is set (use exactly what the source credits, e.g. "Ohio State Athletics")');
-    s.image_alt = one(raw.image_alt);
-    if (!s.image_alt) errs.push('image_alt required when image is set');
-  }
+  // Photos are not used on the site (branded text cards are generated at build time); image fields in `raw` are ignored.
   for (const k of ['x_url', 'ig_url']) {
     if (raw[k]) {
       s[k] = one(raw[k]);
@@ -116,7 +108,7 @@ export function validateStory(raw, { weekendOverride, allowExample = false } = {
   s.id = one(raw.id) || base;
   if (!/^[a-z0-9-]+$/.test(s.id)) errs.push('id must be lowercase letters, digits and dashes');
   // Stable key order for clean diffs.
-  const order = ['id', 'type', 'headline', 'athlete', 'team', 'meet', 'meet_date', 'scores', 'body', 'sources', 'image', 'image_alt', 'photo_credit', 'published', 'in_newsletter', 'x_url', 'ig_url'];
+  const order = ['id', 'type', 'headline', 'athlete', 'team', 'meet', 'meet_date', 'scores', 'body', 'sources', 'published', 'in_newsletter', 'x_url', 'ig_url'];
   const story = {}; for (const k of order) if (s[k] !== undefined) story[k] = s[k];
   return { story, errs, weekend };
 }

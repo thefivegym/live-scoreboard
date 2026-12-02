@@ -8,6 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as RC from './lib-recap.mjs';
+import { loadResvg, makeCardRenderer } from './lib-recap-card.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://thefivethatscore.com';
@@ -382,7 +383,13 @@ const recapWeekends = (recap.weekends || []).filter(w => w && w.id && Array.isAr
 const RV = '20261203a';                       // recap asset ?v=
 const RC_CSS = [`/recap.css?v=${RV}`];
 const TYPE_LABEL = RC.TYPES;
-const storyImg = s => s.image ? { url: `${SITE}/${s.image}`, alt: s.image_alt || s.headline } : null;
+// Branded text card per story (no school/athletics photos on the site; any image fields in the data are ignored).
+// Needs @resvg/resvg-js (installed by the deploy workflow). If it is missing, pages fall back to the default og-image and show no card.
+const Resvg = recapWeekends.length ? await loadResvg() : null;
+const renderCard = Resvg ? makeCardRenderer(Resvg) : null;
+if (recapWeekends.length && !renderCard) console.warn('WARN: @resvg/resvg-js not installed; recap story cards skipped (default og-image used).');
+const cardPath = (w, s) => `${RC.storyPath(w.id, s.id)}card.png`;
+const storyImg = (w, s) => renderCard ? { url: `${SITE}${cardPath(w, s)}`, alt: `${s.headline}. The Five That Score weekend recap card.`, w: 1200, h: 630 } : null;
 const firstPara = s => (s.body || '').split(/\n\s*\n/)[0].replace(/\s+/g, ' ').trim();
 const paras = s => (s.body || '').split(/\n\s*\n/).map(x => x.trim()).filter(Boolean).map(x => `<p>${esc(x).replace(/\n/g, '<br>')}</p>`).join('');
 const orderStories = ss => [...ss].sort((a, b) => (a.type === 'gymnast-of-the-week') === (b.type === 'gymnast-of-the-week') ? 0 : a.type === 'gymnast-of-the-week' ? -1 : 1);
@@ -395,7 +402,7 @@ function storyCard(w, s, { full = false } = {}) {
     ['Date', esc(longDate(s.meet_date))],
   ];
   const scores = (s.scores || []).length ? `<ul class="rc-scores">${s.scores.map(x => `<li><span class="rc-score-l">${esc(x.label)}</span> <strong>${esc(x.value)}</strong></li>`).join('')}</ul>` : '';
-  const fig = s.image ? `<figure class="rc-fig"><img src="/${esc(s.image)}" alt="${esc(s.image_alt || s.headline)}" loading="lazy"><figcaption>Photo: ${esc(s.photo_credit)}</figcaption></figure>` : '';
+  const fig = full && renderCard ? `<figure class="rc-fig"><img src="${cardPath(w, s)}" width="1200" height="630" alt="${esc(s.headline)}. The Five That Score weekend recap card."></figure>` : '';
   const src = (s.sources || []).length ? `<p class="rc-sources">Sources: ${s.sources.map(x => `<a href="${esc(x.url)}" rel="noopener nofollow" target="_blank">${esc(x.name)}</a>`).join(' · ')}</p>` : '';
   const social = [s.x_url ? `<a class="rc-btn rc-btn-ghost" href="${esc(s.x_url)}" target="_blank" rel="noopener">View on X</a>` : '', s.ig_url ? `<a class="rc-btn rc-btn-ghost" href="${esc(s.ig_url)}" target="_blank" rel="noopener">View on Instagram</a>` : ''].join('');
   return `<article class="rc-card${full ? ' rc-full' : ''}" id="${esc(s.id)}">
@@ -438,7 +445,7 @@ for (const w of recapWeekends) {
   write(`recap/${w.id}/index.html`, page({
     title: `${w.title}: College Gymnastics Recap | The Five That Score`, desc: wdesc,
     path: RC.weekendPath(w.id), h1: `${w.title}: Recap`, css: RC_CSS, crumbList: rcCrumbs([w.title, RC.weekendPath(w.id)]),
-    image: storyImg(stories[0]),
+    image: storyImg(w, stories[0]),
     body: `<p class="seo-lead">Meet Standouts and the Gymnast of the Week from NCAA D1 women's gymnastics, ${esc(w.title.replace('Weekend of ', ''))}. Copy any story's link to share it.</p>` +
       (split ? sec('More from the weekend', more) + sec('Also in this week’s newsletter', inNl) : stories.map(s => storyCard(w, s)).join('')) +
       `${meetsByDate.has(w.id) ? `<p class="seo-cta-row"><a class="seo-cta" href="/day/${w.id}/">All meets on ${esc(longDate(w.id))} <span aria-hidden="true">→</span></a></p>` : ''}${rcScript}`,
@@ -450,13 +457,14 @@ for (const w of recapWeekends) {
   for (const s of stories) {
     const team = teamMeta.find(t => t.slug === s.team);
     const sdesc = clip(firstPara(s), 200);
+    if (renderCard) write(`recap/${w.id}/${s.id}/card.png`, renderCard({ type: s.type, athlete: s.athlete, teamName: team ? team.name : '', meet: s.meet, dateText: fullDate(s.meet_date), scores: s.scores || [], weekendTitle: w.title }));
     write(`recap/${w.id}/${s.id}/index.html`, page({
       title: clip(s.headline, 90) + ' | The Five That Score', desc: sdesc,
-      path: RC.storyPath(w.id, s.id), h1: s.headline, css: RC_CSS, ogType: 'article', published: s.published, image: storyImg(s),
+      path: RC.storyPath(w.id, s.id), h1: s.headline, css: RC_CSS, ogType: 'article', published: s.published, image: storyImg(w, s),
       crumbList: rcCrumbs([w.title, RC.weekendPath(w.id)], [s.athlete, RC.storyPath(w.id, s.id)]),
       body: storyCard(w, s, { full: true }).replace(/<h2 class="rc-headline">.*?<\/h2>\n/, '') +
         `<ul class="seo-list"><li><a href="${RC.weekendPath(w.id)}">More from ${esc(w.title)}</a></li>${team ? `<li><a href="/teams/${team.slug}/">${esc(team.name)} gymnastics schedule, scores and ranking</a></li>` : ''}</ul>${rcScript}`,
-      ld: [{ '@type': 'Article', headline: s.headline, description: sdesc, datePublished: s.published, dateModified: s.published, mainEntityOfPage: SITE + RC.storyPath(w.id, s.id), author: { '@id': `${SITE}/#org` }, publisher: { '@id': `${SITE}/#org` }, ...(s.image ? { image: `${SITE}/${s.image}` } : {}), about: { '@type': 'Person', name: s.athlete, ...(team ? { affiliation: { '@type': 'SportsTeam', name: `${team.name} women's gymnastics`, url: `${SITE}/teams/${team.slug}/` } } : {}) } }],
+      ld: [{ '@type': 'Article', headline: s.headline, description: sdesc, datePublished: s.published, dateModified: s.published, mainEntityOfPage: SITE + RC.storyPath(w.id, s.id), author: { '@id': `${SITE}/#org` }, publisher: { '@id': `${SITE}/#org` }, ...(renderCard ? { image: `${SITE}${cardPath(w, s)}` } : {}), about: { '@type': 'Person', name: s.athlete, ...(team ? { affiliation: { '@type': 'SportsTeam', name: `${team.name} women's gymnastics`, url: `${SITE}/teams/${team.slug}/` } } : {}) } }],
       cta: { href: `/?team=${encodeURIComponent(s.team)}`, label: `Open ${team ? team.name : 'the team'} on the scoreboard` },
     }));
     sitemap.push({ loc: RC.storyPath(w.id, s.id), lastmod: s.published, priority: '0.6' });

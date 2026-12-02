@@ -18,8 +18,7 @@
 //     "scores": [{"label": "Floor", "value": "10.000"}],            // optional, only what the source says
 //     "body": "Paragraph one.\n\nParagraph two.",                   // the IG caption text without hashtags / Sources block
 //     "sources": [{"name": "Ohio State Athletics", "url": "https://..."}],
-//     "image": "recap-images/2027-01-10/jj-coleman.jpg",            // optional; or pass image_file (a local path) and it is copied there
-//     "image_alt": "...", "photo_credit": "Ohio State Athletics",   // required with an image
+//     (no photo fields: the site shows a branded text card per story; image/image_file/photo_credit are ignored)
 //     "published": "2027-01-11",                                    // optional, defaults to today (America/Chicago)
 //     "in_newsletter": false, "x_url": "...", "ig_url": "..." }     // optional
 // Story permalink: https://thefivethatscore.com/recap/<weekend>/<id>/  (id defaults to <type>-<athlete>).
@@ -27,7 +26,7 @@
 // Rejected stories are reported and skipped; valid ones still go in. Exit 0 if written/nothing to write, 1 if all submitted were rejected, 2 on bad input.
 import fs from 'node:fs';
 import path from 'node:path';
-import { ROOT, RECAP_FILE, IMAGE_DIR, TYPES, validateStory, weekendFor, weekendInfo, readRecap, slugify, storyPath, weekendPath, isYmd, dow } from './lib-recap.mjs';
+import { RECAP_FILE, TYPES, validateStory, weekendFor, weekendInfo, readRecap, slugify, storyPath, weekendPath, isYmd, dow } from './lib-recap.mjs';
 
 const SITE = 'https://thefivethatscore.com';
 const args = process.argv.slice(2);
@@ -96,23 +95,12 @@ const weekendOverride = val('--weekend');
 if (weekendOverride && (!isYmd(weekendOverride) || dow(weekendOverride) !== 0)) { console.error('--weekend must be a Sunday, YYYY-MM-DD'); process.exit(2); }
 const allowExample = flag('--allow-example');
 
-const added = [], rejected = [], copies = [];
+const added = [], rejected = [];
 for (const raw of submitted) {
   const r = validateStory(raw || {}, { weekendOverride, allowExample });
   const label = (r.story && r.story.headline) || JSON.stringify(raw).slice(0, 60);
-  let { story, errs, weekend } = r;
-  if (raw && raw.image_file && !raw.image && weekend) {   // convenience: copy a local photo into the repo
-    const src = path.resolve(String(raw.image_file));
-    const ext = path.extname(src).toLowerCase();
-    if (!fs.existsSync(src)) errs.push(`image_file not found: ${src}`);
-    else if (!['.jpg', '.jpeg', '.png', '.webp'].includes(ext)) errs.push('image_file must be jpg/png/webp');
-    else if (fs.statSync(src).size > 3 * 1024 * 1024) errs.push('image_file is over 3 MB; resize it first (2000px wide JPEG is plenty)');
-    else {
-      const rel = `${IMAGE_DIR}/${weekend.id}/${story.id}${ext}`;
-      const re = validateStory({ ...raw, image: rel }, { weekendOverride, allowExample });
-      story = re.story; errs = re.errs; copies.push([src, rel]);
-    }
-  }
+  const { story, errs, weekend } = r;
+  if (raw && (raw.image || raw.image_file || raw.photo_credit || raw.image_alt)) console.log(`  note: photo fields ignored for "${label}" (the site uses branded text cards, no photos)`);
   if (errs.length) { rejected.push({ label, why: errs.join('; ') }); continue; }
   let wk = feed.weekends.find(w => w.id === weekend.id) || added.map(a => a.wk).find(w => w.id === weekend.id);
   if (!wk) { wk = { ...weekendInfo(weekend.id), stories: [] }; }
@@ -130,7 +118,6 @@ for (const w of weekendsTouched) console.log(`  Weekend link (for the newsletter
 
 if (dry) { console.log('Dry run: nothing written.'); process.exit(submitted.length && !added.length ? 1 : 0); }
 if (added.length) {
-  for (const [src, rel] of copies) { fs.mkdirSync(path.dirname(path.join(ROOT, rel)), { recursive: true }); fs.copyFileSync(src, path.join(ROOT, rel)); }
   for (const a of added) { if (!feed.weekends.includes(a.wk)) feed.weekends.push(a.wk); a.wk.stories.push(a.story); }
   save();
 }

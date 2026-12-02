@@ -150,9 +150,10 @@ scheduled scrapers never touch `data/news.json`. See /workspace/live-gym-scorebo
 `recap.html` + `recap.js` + `recap.css` list every weekend in `data/recap.json` (newest first; empty state until the season starts). Each story is
 a Meet Standout / Gymnast of the Week write-up with a permalink and a Copy link button. `scripts/build-seo.mjs` (deploy job, never committed)
 prerenders `/recap/`, `/recap/<weekend>/` and `/recap/<weekend>/<story>/` with per-story title, description, `og:image` and Twitter card so X/IG
-show a rich preview, and adds them to `sitemap.xml`. A weekend is keyed by its Sunday (`2027-01-10` = "Weekend of Jan 8-10, 2027").
+show a rich preview. The image is a branded 1200x630 text card (`/recap/<weekend>/<story>/card.png`, rendered at deploy time by
+`scripts/lib-recap-card.mjs` with `@resvg/resvg-js` and the fonts in `fonts/card/`); **no school/athletics photos are used on the site**, and adds them to `sitemap.xml`. A weekend is keyed by its Sunday (`2027-01-10` = "Weekend of Jan 8-10, 2027").
 Add stories with `node scripts/add-recap.mjs stories.json` (validates team slug, sources, photo credit, no hashtags, no future dates; see the
-header of the script, plus `--list`, `--update <weekend>/<id> --x-url/--ig-url`, `--newsletter <weekend> id1,id2`). Photos go in `recap-images/<weekend>/`.
+header of the script, plus `--list`, `--update <weekend>/<id> --x-url/--ig-url`, `--newsletter <weekend> id1,id2`).
 Never add athletes, meets or scores that are not in a linked source.
 
 ## Live ticker

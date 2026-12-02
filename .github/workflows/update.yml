@@ -108,10 +108,18 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
+      # Weekend Recap story cards (1200x630 PNG per story) are drawn at build time with @resvg/resvg-js (prebuilt binary, no secrets).
+      # If this install fails the build still succeeds: recap pages just fall back to the default og-image.
+      - name: Install card renderer (@resvg/resvg-js)
+        continue-on-error: true
+        run: npm install --no-save --no-audit --no-fund --no-package-lock @resvg/resvg-js@2.6.2
       - name: Build SEO pages and sitemap
         env:
           SEO_FRESH_OUT: ${{ runner.temp }}/seo-fresh.json
         run: node scripts/build-seo.mjs
+      # Keep node_modules out of the published Pages artifact (path: .).
+      - name: Remove build-only dependencies
+        run: rm -rf node_modules package.json package-lock.json
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .

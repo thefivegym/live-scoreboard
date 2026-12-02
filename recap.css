@@ -56,3 +56,4 @@
 body.view-scoring .rc-entry, body.view-meet .rc-entry, body.view-day .rc-entry { display: none !important; }
 @media (max-width: 520px) { .rc-title { font-size: 1.25rem; } }
 .seo-card > .rc-card.rc-full { border: 0; padding: 0; margin: 0 0 10px; }
+.rc-fig img { height: auto; max-height: none; object-fit: contain; aspect-ratio: 1200 / 630; }
