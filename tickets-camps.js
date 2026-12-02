@@ -481,7 +481,7 @@ const PROGRAMS = [
     "campKind": "Camp registration",
     "campDates": "Dec. 13, 2026 (winter clinic)",
     "ticketsConfirmed": false,
-    "campsConfirmed": false
+    "campsConfirmed": true
   },
   {
     "school": "UC Davis",
