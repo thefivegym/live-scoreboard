@@ -6,8 +6,10 @@ Cloudflare Worker + D1 backend for the in-page Fan Polls on the live scoreboard.
 
 ## Endpoints
 
-- `GET /api/polls` — active polls, options, carried-over baselines + live votes, sorted counts. Pass `?voterId=` (or `X-Voter-Id`) to include `myVote`.
-- `POST /api/polls/:pollId/vote` — body `{ "optionId", "voterId" }`. One locked vote per poll (voter id **and** a hashed IP fingerprint). Duplicate attempts return `200` with `{ alreadyVoted: true, lockedOptionId, poll }`.
+Voting is **closed**. Stored vote data in D1 is kept. The Fan Polls section has been removed from the live scoreboard.
+
+- `GET /api/polls` — poll results (baselines + live votes, sorted counts). `votingClosed` is `true`. Pass `?voterId=` (or `X-Voter-Id`) to include `myVote`.
+- `POST /api/polls/:pollId/vote` — rejected with `403` and `{ closed: true }`. Existing votes are not changed or deleted.
 
 CORS allows `https://thefivethatscore.com` (and www, and the legacy `https://thefivegym.github.io`) and `http://localhost:*` / `http://127.0.0.1:*`.
 

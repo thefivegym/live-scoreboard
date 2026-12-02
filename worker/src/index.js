@@ -1,5 +1,9 @@
 import { POLLS, CATALOG_META } from './catalog.js';
 
+// Voting is closed. GET /api/polls still returns results. POST /vote is rejected.
+// Stored D1 votes and baselines are left intact.
+const VOTING_CLOSED = true;
+
 const POLL_IDS = new Set(POLLS.map(p => p.id));
 
 function corsHeaders(request) {
@@ -210,9 +214,10 @@ async function pollSnapshot(db, poll, myVote) {
     season: poll.season,
     kind: poll.kind,
     status: poll.status || 'active',
-    note: poll.note || 'One vote per poll — your pick is final.',
+    note: VOTING_CLOSED ? 'Voting has closed.' : (poll.note || 'One vote per poll — your pick is final.'),
     searchable: poll.searchable !== false,
     resultsPreview: poll.resultsPreview || 15,
+    votingClosed: VOTING_CLOSED,
     totalVotes,
     leader,
     myVote: myVote || null,
@@ -231,10 +236,13 @@ async function getPolls(env, request, url) {
     const mine = await myVoteFor(env.DB, poll.id, vidHash, fpHash);
     out.push(await pollSnapshot(env.DB, poll, mine));
   }
-  return { polls: out, capturedAt: CATALOG_META.capturedAt };
+  return { polls: out, capturedAt: CATALOG_META.capturedAt, votingClosed: VOTING_CLOSED };
 }
 
 async function castVote(env, request, pollId) {
+  if (VOTING_CLOSED) {
+    return { error: 'Voting on this poll has closed.', alreadyVoted: false, closed: true };
+  }
   const poll = findPoll(pollId);
   if (!poll || (poll.status && poll.status !== 'active')) {
     return { error: 'Unknown or inactive poll.', alreadyVoted: false };
@@ -295,17 +303,20 @@ export default {
       }
       const voteMatch = url.pathname.match(/^\/api\/polls\/([^/]+)\/vote\/?$/);
       if (request.method === 'POST' && voteMatch) {
+        if (VOTING_CLOSED) {
+          return json({ error: 'Voting on this poll has closed.', alreadyVoted: false, closed: true }, cors, 403);
+        }
         if (!POLL_IDS.has(voteMatch[1]) && !findPoll(voteMatch[1])) {
           return json({ error: 'Unknown or inactive poll.', alreadyVoted: false }, cors, 404);
         }
         const result = await castVote(env, request, voteMatch[1]);
         const status = result.error && !result.alreadyVoted
-          ? (result.error.startsWith('Unknown') || result.error.includes('not a valid option') ? 400 : 400)
+          ? (result.closed ? 403 : 400)
           : 200;
         return json(result, cors, status);
       }
       if (request.method === 'GET' && (url.pathname === '/' || url.pathname === '/health')) {
-        return json({ ok: true, service: 'live-scoreboard-polls' }, cors);
+        return json({ ok: true, service: 'live-scoreboard-polls', votingClosed: VOTING_CLOSED }, cors);
       }
       return json({ error: 'Not found' }, cors, 404);
     } catch (err) {
