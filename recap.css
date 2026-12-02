@@ -1,0 +1,58 @@
+/* Weekend Recap: recap.html (client-rendered) and the prerendered /recap/ pages. Navy/gold to match the board. */
+.recap-body .recap-page { padding: 14px 14px 12px; background: var(--brand); color: #fff; border: 2px solid var(--accent); border-radius: var(--radius); box-shadow: var(--shadow); }
+.rc-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 10px; margin-bottom: 8px; }
+.rc-title { margin: 0; font-family: Anton, Impact, "Arial Narrow Bold", sans-serif; font-weight: 400; font-size: 1.45rem; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); line-height: 1.1; }
+.rc-sub { font-size: .78rem; color: #cfcaf5; font-weight: 600; }
+.rc-intro { margin: 0 0 12px; font-size: .92rem; line-height: 1.5; color: #e7e4fb; }
+.rc-weekend { margin: 18px 0 0; }
+.rc-weekend:first-of-type { margin-top: 6px; }
+.rc-weekend-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; margin: 0 0 8px; padding-bottom: 6px; border-bottom: 1px solid rgba(255,207,74,.35); }
+.rc-weekend-title { margin: 0; font-size: 1.05rem; font-weight: 800; color: #fff; }
+.rc-weekend-title a { color: inherit; text-decoration: none; }
+.rc-weekend-title a:hover { color: var(--accent); }
+.rc-empty { padding: 6px 0 4px; color: #e7e4fb; line-height: 1.55; }
+.recap-body .rc-empty .rc-empty-lead { font-size: 1.05rem; font-weight: 800; color: var(--accent); margin: 0 0 6px; }
+.recap-body .rc-empty a { color: var(--accent); }
+.rc-fine { margin: 14px 0 0; font-size: .78rem; color: #b9b4dc; line-height: 1.5; }
+.rc-fine a { color: var(--accent); }
+
+/* Story card: self-contained (light card) so it reads on the navy panel and on the light SEO pages. */
+.rc-card { background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: 12px; padding: 14px 14px 12px; margin: 0 0 12px; scroll-margin-top: 12px; }
+.rc-card:target, .rc-card.is-target { outline: 3px solid var(--accent); outline-offset: 2px; }
+.rc-meta { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.rc-meta time { font-size: .74rem; color: var(--muted); font-weight: 600; }
+.rc-chip { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: .66rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; line-height: 1.5; background: #3a6df0; color: #fff; }
+.rc-chip-gymnast-of-the-week { background: var(--accent); color: var(--brand); }
+.rc-chip-highlight { background: #2eb8c8; color: #0a1a24; }
+.rc-chip-nl { background: transparent; color: var(--muted); border: 1px solid var(--line); text-transform: none; letter-spacing: 0; font-weight: 700; }
+.rc-headline { margin: 0 0 8px; font-size: 1.15rem; line-height: 1.25; font-weight: 800; color: var(--ink); }
+.rc-headline a { color: inherit; text-decoration: none; }
+.rc-headline a:hover, .rc-headline a:focus-visible { text-decoration: underline; }
+.rc-fig { margin: 0 0 10px; }
+.rc-fig img { display: block; width: 100%; height: auto; max-height: 420px; object-fit: cover; border-radius: 10px; background: var(--line); }
+.rc-fig figcaption { margin-top: 4px; font-size: .74rem; color: var(--muted); }
+.rc-facts { margin: 0 0 8px; display: grid; gap: 2px; font-size: .88rem; }
+.rc-facts div { display: flex; gap: 8px; flex-wrap: wrap; }
+.rc-facts dt { font-weight: 700; color: var(--muted); min-width: 4.2rem; }
+.rc-facts dd { margin: 0; flex: 1 1 180px; }
+.rc-scores { list-style: none; margin: 0 0 10px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.rc-scores li { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 3px 9px; font-size: .84rem; }
+.rc-score-l { color: var(--muted); font-weight: 600; }
+.rc-body p { margin: 0 0 9px; line-height: 1.55; font-size: .95rem; }
+.rc-sources { margin: 4px 0 10px; font-size: .78rem; color: var(--muted); }
+.rc-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.rc-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 38px; padding: 0 14px; border-radius: 999px; border: 2px solid var(--accent); background: var(--accent); color: var(--brand); font: inherit; font-size: .84rem; font-weight: 800; cursor: pointer; text-decoration: none; }
+.rc-btn:hover, .rc-btn:focus-visible { background: #ffe389; }
+.rc-btn:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.rc-btn.is-copied { background: #19a974; border-color: #19a974; color: #fff; }
+.rc-btn-ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+.rc-btn-ghost:hover, .rc-btn-ghost:focus-visible { background: var(--bg); border-color: var(--accent); }
+.rc-group-title { margin: 18px 0 8px; font-size: 1rem; }
+.rc-weekends { list-style: none; padding: 0; margin: 12px 0; display: grid; gap: 8px; }
+.rc-weekends li { padding: 8px 0; border-bottom: 1px solid var(--line); }
+.rc-weekends a { font-weight: 800; }
+.seo-page .rc-card .rc-headline { font-size: 1.25rem; }
+.rc-entry { margin: 0 0 12px; }
+body.view-scoring .rc-entry, body.view-meet .rc-entry, body.view-day .rc-entry { display: none !important; }
+@media (max-width: 520px) { .rc-title { font-size: 1.25rem; } }
+.seo-card > .rc-card.rc-full { border: 0; padding: 0; margin: 0 0 10px; }

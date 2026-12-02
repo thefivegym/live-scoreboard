@@ -145,6 +145,16 @@ Live scores: [Virtius](https://virti.us). Schedule, national rankings (NQS) and 
 Add items with `node scripts/add-news.mjs items.json` (validates, dedupes, sorts, caps at 60 days / 50 items). The
 scheduled scrapers never touch `data/news.json`. See /workspace/live-gym-scoreboard-notes/breaking-news-scan.md for the scan runbook.
 
+## Weekend Recap
+
+`recap.html` + `recap.js` + `recap.css` list every weekend in `data/recap.json` (newest first; empty state until the season starts). Each story is
+a Meet Standout / Gymnast of the Week write-up with a permalink and a Copy link button. `scripts/build-seo.mjs` (deploy job, never committed)
+prerenders `/recap/`, `/recap/<weekend>/` and `/recap/<weekend>/<story>/` with per-story title, description, `og:image` and Twitter card so X/IG
+show a rich preview, and adds them to `sitemap.xml`. A weekend is keyed by its Sunday (`2027-01-10` = "Weekend of Jan 8-10, 2027").
+Add stories with `node scripts/add-recap.mjs stories.json` (validates team slug, sources, photo credit, no hashtags, no future dates; see the
+header of the script, plus `--list`, `--update <weekend>/<id> --x-url/--ig-url`, `--newsletter <weekend> id1,id2`). Photos go in `recap-images/<weekend>/`.
+Never add athletes, meets or scores that are not in a linked source.
+
 ## Live ticker
 
 `ticker.js` + `ticker.css` draw a thin navy/gold bar pinned to the bottom of the scoreboard (home, day, meet, team and
