@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-02T12:07:34-06:00",
+  "updated_at": "2026-12-02T12:19:05-06:00",
   "note": "Breaking News feed for the scoreboard. Every item must link a real source (school athletics site, reputable outlet, or the athlete's or program's own post). Never add an item without a source URL. Newest first.",
   "categories": {
     "transfer": "Transfers",
@@ -10,6 +10,21 @@
     "program": "Program news"
   },
   "items": [
+    {
+      "date": "2026-12-02",
+      "category": "program",
+      "headline": "SEC postpones vote on whether to expel LSU until Monday, Dec. 7",
+      "summary": "The SEC moved the meeting from Thursday, Dec. 3, to Monday and directed commissioner Greg Sankey, joined by Tennessee chancellor Donde Plowman, to pursue a resolution with LSU president Wade Rousse. LSU has not been expelled.",
+      "teams": [
+        "lsu"
+      ],
+      "people": [],
+      "source": {
+        "name": "ESPN",
+        "url": "https://www.espn.com/college-football/story/_/id/50664226/sec-postpones-vote-whether-expel-lsu-monday"
+      },
+      "id": "2026-12-02-lsu-program"
+    },
     {
       "date": "2026-12-02",
       "category": "commitment",
