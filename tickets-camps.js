@@ -277,7 +277,7 @@ const PROGRAMS = [
     "campKind": "Camp registration",
     "campDates": "",
     "ticketsConfirmed": true,
-    "campsConfirmed": false
+    "campsConfirmed": true
   },
   {
     "school": "BYU",
