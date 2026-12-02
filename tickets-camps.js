@@ -550,10 +550,10 @@ const PROGRAMS = [
     "ticketKind": "Ticket info",
     "price": "",
     "campUrl": "https://kentstategymnasticcamps.totalcamps.com/About%20Us",
-    "campKind": "Camp info",
+    "campKind": "Camp registration",
     "campDates": "",
     "ticketsConfirmed": false,
-    "campsConfirmed": false
+    "campsConfirmed": true
   },
   {
     "school": "Western Michigan",
