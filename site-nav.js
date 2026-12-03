@@ -21,6 +21,7 @@
     if (href === '/recap/') return path.indexOf('/recap') === 0 || /\/recap\.html$/.test(path);
     if (href === '/athlete-directory/') return path.indexOf('/athlete-directory') === 0;
     if (href === '/tickets-camps.html') return /tickets-camps/.test(path);
+    if (href === '/giveaway/') return path.indexOf('/giveaway') === 0;
     if (href === '/contact/') return path.indexOf('/contact') === 0;
     return false;
   }

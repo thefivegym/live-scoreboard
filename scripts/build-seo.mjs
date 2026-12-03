@@ -12,7 +12,7 @@ import { loadResvg, makeCardRenderer } from './lib-recap-card.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://thefivethatscore.com';
-const V = '20261202h';                       // asset ?v= (keep in step with index.html)
+const V = '20261203e';                       // asset ?v= (keep in step with index.html)
 const GENERATED = ['meets', 'day', 'teams', 'schedule', 'rankings', 'recap'];
 const rd = f => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
 const exists = f => fs.existsSync(path.join(ROOT, f));
@@ -145,7 +145,7 @@ ${published ? `<meta property="article:published_time" content="${published}">\n
 <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
 <link rel="stylesheet" href="/styles.css?v=${V}">
 <link rel="stylesheet" href="/seo.css?v=${V}">
-<link rel="stylesheet" href="/site-nav.css?v=20261203d">
+<link rel="stylesheet" href="/site-nav.css?v=20261203e">
 ${css.map(c => `<link rel="stylesheet" href="${c}">`).join('\n')}
 ${jsonLd({ '@context': 'https://schema.org', '@graph': [ORG, crumbs(crumbList), ...ld] })}
 </head>
@@ -173,6 +173,7 @@ ${jsonLd({ '@context': 'https://schema.org', '@graph': [ORG, crumbs(crumbList), 
         <a href="/recap/">Weekend Recap</a>
         <a href="/athlete-directory/">Athlete Directory</a>
         <a href="/tickets-camps.html">Tickets &amp; Camps</a>
+        <a href="/giveaway/">Guess the 10s</a>
         <a href="/contact/">Contact</a>
       </div>
     </div>
@@ -193,7 +194,7 @@ ${cta ? `<p class="seo-cta-row"><a class="seo-cta" href="${esc(cta.href)}">${esc
     <p>Schedules and scores courtesy of <a href="https://www.roadtonationals.com" target="_blank" rel="noopener">Road to Nationals</a> and <a href="https://virti.us" target="_blank" rel="noopener">Virtius</a>. Unofficial fan project; always confirm with official results.</p>
   </div>
 </footer>
-<script src="/site-nav.js?v=20261203d" defer></script>
+<script src="/site-nav.js?v=20261203e" defer></script>
 </body>
 </html>
 `;
@@ -503,6 +504,7 @@ const staticPages = [
   ['/news.html', newsUpd || TODAY, '0.8'],
   ['/athlete-directory/', directoryUpd || TODAY, '0.7'],
   ['/newsletter/', TODAY, '0.7'],
+  ['/giveaway/', TODAY, '0.5'],
   ['/contact/', TODAY, '0.4'],
   ['/tickets-camps.html', scheduleGen, '0.6'],
   ['/pickem.html', scheduleGen, '0.6'],

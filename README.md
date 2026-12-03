@@ -86,6 +86,7 @@ data/rankings.json                 preseason poll + weekly RTN NQS rankings
 data/season-stats.json             perfect 10s, all-around and event performances (for the top 3 lists), highest all-around, and weekend 197+ / event highs
 data/virtius-score-cache.json      extracted Virtius scores so stats can update incrementally
 data/giveaway.json                hand-edited Guess the 10s giveaway tallies (not overwritten by the data refresh workflow)
+giveaway/index.html, giveaway.js, giveaway-page.css  Guess the 10s giveaway page (site menu only; not on the home page)
 pickem.html, pickem.js, pickem.css  The Pick'em Challenge page (API: worker-pickem/)
 athlete-directory/index.html, athlete-directory.css, data/athletes.json  D1 athlete directory
 tickets-camps.html, tickets-camps.js, tickets-camps.css  2027 season tickets and camp sign-up links
@@ -166,4 +167,8 @@ Never add athletes, meets or scores that are not in a linked source.
 ## Weekly newsletter sign-up page
 
 `/newsletter/` (`newsletter/index.html`) is a dedicated, mobile-first sign-up page for The Five That Score Weekly, meant for Instagram story links. `/newsletter.html` redirects there and keeps any query string (`?src=ig`). The form reuses `newsletter.js` and posts to the same `https://api.thefivethatscore.com/subscribe` endpoint as the home-page band (double opt-in, honeypot, identical success and error messages). Optional `?src=ig` is sent as the existing `source` field; anything else is left alone. The home-page band still defaults to `source=scoreboard`.
+
+## Guess the 10s giveaway
+
+`/giveaway/` (`giveaway/index.html`) is the Guess the 10s giveaway page, linked from the site menu just before Contact. It shows the giveaway card — rules, the guess range from `data/giveaway.json`, and the Enter on Instagram link to the pinned post, or the closed-state copy after entries close. The card is not on the home page. `?giveaway=open` or `?giveaway=closed` previews the CTA vs. closed copy. Entries stay open until January 1, 2027.
 
