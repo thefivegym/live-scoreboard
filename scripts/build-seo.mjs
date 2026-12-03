@@ -403,7 +403,7 @@ if (rk) {
 // comes from that file. Empty file => only the friendly empty-state hub is written (and not added to the sitemap).
 const recap = exists('data/recap.json') ? rd('data/recap.json') : { weekends: [] };
 const recapWeekends = (recap.weekends || []).filter(w => w && w.id && Array.isArray(w.stories) && w.stories.length).sort((a, b) => (a.id < b.id ? 1 : -1));
-const RV = '20261203a';                       // recap asset ?v=
+const RV = '20261203h';                       // recap asset ?v=
 const RC_CSS = [`/recap.css?v=${RV}`];
 const TYPE_LABEL = RC.TYPES;
 // Branded text card per story (no school/athletics photos on the site; any image fields in the data are ignored).
@@ -450,7 +450,7 @@ write('recap/index.html', page({
   path: '/recap/', h1: 'Weekend Recap', crumbList: [['Home', '/'], ['Weekend Recap', '/recap/']], css: RC_CSS,
   body: recapWeekends.length
     ? `<p class="seo-lead">Meet Standouts and the Gymnast of the Week from every college gymnastics weekend, each with its own link to share.</p><ul class="rc-weekends">${recapWeekends.map(w => `<li><a href="${RC.weekendPath(w.id)}">${esc(w.title)}</a> <span class="seo-n">${w.stories.length} ${w.stories.length === 1 ? 'story' : 'stories'}</span></li>`).join('')}</ul>${rcScript}`
-    : `<div class="rc-empty"><p class="seo-lead">Weekend recaps start with the first meets Jan 8–10, 2027.</p><p>Each Monday during the season you'll find a Meet Standout for each meet and the Gymnast of the Week here, every one with its own link. Until then, follow the <a href="/schedule/">2027 schedule</a> and the live scoreboard.</p></div>`,
+    : `<div class="rc-empty"><p class="seo-lead">Weekend Recap is coming after the first meets of the 2027 season on January 8.</p><p>Each Monday during the season you'll find a Meet Standout for each meet and the Gymnast of the Week here, every one with its own link. Until then, follow the <a href="/schedule/">2027 schedule</a> and the live scoreboard.</p></div>`,
   ld: recapWeekends.length ? [{ '@type': 'ItemList', name: 'Weekend Recap', itemListElement: recapWeekends.map((w, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + RC.weekendPath(w.id), name: w.title })) }] : [],
   cta: { href: '/', label: 'Open the live scoreboard' },
 }));

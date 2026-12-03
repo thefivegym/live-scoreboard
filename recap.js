@@ -57,7 +57,7 @@
   function render(data) {
     var weekends = (data.weekends || []).filter(function (w) { return w && w.id && (w.stories || []).length; }).sort(function (a, b) { return a.id < b.id ? 1 : -1; });
     if (!weekends.length) {
-      root.innerHTML = '<div class="rc-empty"><p class="rc-empty-lead">Weekend recaps start with the first meets Jan 8–10, 2027.</p>' +
+      root.innerHTML = '<div class="rc-empty"><p class="rc-empty-lead">Weekend Recap is coming after the first meets of the 2027 season on January 8.</p>' +
         '<p>Each Monday during the season you’ll find a Meet Standout for each meet and the Gymnast of the Week here, every one with its own link to share. Until then, check the <a href="/schedule/">2027 schedule</a> and the <a href="./">live scoreboard</a>.</p></div>';
       return;
     }
