@@ -1420,7 +1420,7 @@
         : `<p class="nm-note">No D1 meets on ${esc(shortDate(state.date))}.</p>`;
       return `<div class="next-meets">
         <div class="nm-head">
-          <h2>Next meets</h2>
+          <h2>Upcoming meets</h2>
           <a class="jump nm-date" href="${esc(dayPagePath(next))}" data-date="${esc(next)}">${esc(longDate(next))}</a>
         </div>
         ${note}
