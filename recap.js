@@ -1,4 +1,4 @@
-/* Weekend Recap. Two jobs:
+/* Week in Review. Two jobs:
    1) Copy-link buttons ([data-copy]) on recap.html and on the prerendered /recap/ pages.
    2) On recap.html, render data/recap.json (weekends newest first, each story a card with a permalink).
    Self-contained: never touches app.js state or live scores. Only renders what is in data/recap.json. */
@@ -48,7 +48,7 @@
     var social = (s.x_url ? '<a class="rc-btn rc-btn-ghost" href="' + esc(s.x_url) + '" target="_blank" rel="noopener">View on X</a>' : '') + (s.ig_url ? '<a class="rc-btn rc-btn-ghost" href="' + esc(s.ig_url) + '" target="_blank" rel="noopener">View on Instagram</a>' : '');
     return '<article class="rc-card" id="' + esc(s.id) + '">' +
       '<div class="rc-meta"><span class="rc-chip rc-chip-' + esc(s.type) + '">' + esc(TYPES[s.type] || s.type) + '</span>' + (s.in_newsletter ? '<span class="rc-chip rc-chip-nl">In the newsletter</span>' : '') + '<time datetime="' + esc(s.published) + '">' + esc(longDate(s.published)) + '</time></div>' +
-      '<h3 class="rc-headline"><a href="/recap/' + esc(w.id) + '/' + esc(s.id) + '/">' + esc(s.headline) + '</a></h3>' + fig +
+      '<h3 class="rc-headline"><a href="/recap/' + esc(w.id) + '/' + esc(s.id) + '/">' + esc(s.headline) + '</a></h3>' +
       '<dl class="rc-facts">' + facts.map(function (f) { return '<div><dt>' + f[0] + '</dt><dd>' + f[1] + '</dd></div>'; }).join('') + '</dl>' + scores +
       '<div class="rc-body">' + body + '</div>' + src +
       '<div class="rc-actions"><button type="button" class="rc-btn" data-copy="' + esc(storyUrl(w, s)) + '">Copy link</button>' +
@@ -57,7 +57,7 @@
   function render(data) {
     var weekends = (data.weekends || []).filter(function (w) { return w && w.id && (w.stories || []).length; }).sort(function (a, b) { return a.id < b.id ? 1 : -1; });
     if (!weekends.length) {
-      root.innerHTML = '<div class="rc-empty"><p class="rc-empty-lead">Weekend Recap is coming after the first meets of the 2027 season on January 8.</p>' +
+      root.innerHTML = '<div class="rc-empty"><p class="rc-empty-lead">Week in Review is coming after the first meets of the 2027 season on January 8.</p>' +
         '<p>Each Monday during the season you’ll find a Meet Standout for each meet and the Gymnast of the Week here, every one with its own link to share. Until then, check the <a href="/schedule/">2027 schedule</a> and the <a href="./">live scoreboard</a>.</p></div>';
       return;
     }
@@ -74,5 +74,5 @@
   fetchJson('data/team-meta.json').then(function (m) { (m.teams || []).forEach(function (t) { teams[t.slug] = t.name; }); }).catch(function () {})
     .then(function () { return fetchJson('data/recap.json'); })
     .then(render)
-    .catch(function () { root.innerHTML = '<div class="rc-empty"><p>Weekend recaps couldn’t load right now. Try again in a minute.</p></div>'; });
+    .catch(function () { root.innerHTML = '<div class="rc-empty"><p>Week in Review couldn’t load right now. Try again in a minute.</p></div>'; });
 })();

@@ -1,4 +1,4 @@
-// Shared helpers for the Weekend Recap (data/recap.json): used by scripts/add-recap.mjs (validation + writes)
+// Shared helpers for the Week in Review (data/recap.json): used by scripts/add-recap.mjs (validation + writes)
 // and scripts/build-seo.mjs (prerendering /recap/ pages). Pure functions, no I/O except reading team-meta.
 import fs from 'node:fs';
 import path from 'node:path';

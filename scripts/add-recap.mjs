@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Add (or update) Weekend Recap stories in data/recap.json. One command per weekend handoff from Meet Season drafts.
+// Add (or update) Week in Review stories in data/recap.json. One command per weekend handoff from Meet Season drafts.
 //
 // Usage:
 //   node scripts/add-recap.mjs stories.json [--dry-run]            # file holding one story or an array (or {stories:[...]})
@@ -38,7 +38,7 @@ const input = args.find((a, i) => (!a.startsWith('--') || a === '-') && !valued.
 const nowIso = () => new Date().toLocaleString('sv-SE', { timeZone: 'America/Chicago' }).replace(' ', 'T');
 
 const feed = readRecap();
-feed.note = feed.note || 'Weekend Recap stories (Meet Standout, Gymnast of the Week). Add with scripts/add-recap.mjs. Every story needs a real source link; never invent athletes, meets or scores. Weekends are keyed by their Sunday.';
+feed.note = feed.note || 'Week in Review stories (Meet Standout, Gymnast of the Week). Add with scripts/add-recap.mjs. Every story needs a real source link; never invent athletes, meets or scores. Weekends are keyed by their Sunday.';
 const find = key => { const [w, id] = String(key).split('/'); const wk = feed.weekends.find(x => x.id === w); return { wk, st: wk && wk.stories.find(s => s.id === id) }; };
 const save = () => {
   feed.weekends.sort((a, b) => (a.id < b.id ? 1 : -1));

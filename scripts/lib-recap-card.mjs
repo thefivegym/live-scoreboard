@@ -1,4 +1,4 @@
-// Branded 1200x630 story card (PNG) for Weekend Recap pages: used as og:image / twitter:image and shown on the story page.
+// Branded 1200x630 story card (PNG) for Week in Review pages: used as og:image / twitter:image and shown on the story page.
 // No photos: only text from data/recap.json on The Five That Score's navy/gold. Rendered with @resvg/resvg-js
 // (prebuilt binary, `npm install --no-save @resvg/resvg-js`, no secrets). Fonts are committed in fonts/card/.
 // loadResvg() returns null when the package is missing so the SEO build still works (pages then use the default og-image).
@@ -49,7 +49,7 @@ export function makeCardRenderer(Resvg) {
 
   return function renderCard({ type, athlete, teamName, meet, dateText, scores = [], weekendTitle }) {
     const L = 64, R = W - 64, MAXW = R - L;
-    const typeLabel = { 'meet-standout': 'MEET STANDOUT', 'gymnast-of-the-week': 'GYMNAST OF THE WEEK', 'highlight': 'WEEKEND HIGHLIGHT' }[type] || 'WEEKEND RECAP';
+    const typeLabel = { 'meet-standout': 'MEET STANDOUT', 'gymnast-of-the-week': 'GYMNAST OF THE WEEK', 'highlight': 'WEEKEND HIGHLIGHT' }[type] || 'WEEK IN REVIEW';
     const gold = type === 'gymnast-of-the-week';
     const parts = [];
     // background: flat navy (flat keeps each PNG ~65 KB; hundreds of cards are published per season)
@@ -57,7 +57,7 @@ export function makeCardRenderer(Resvg) {
     // header: logo + brand + label
     parts.push(`<rect x="${L}" y="36" width="64" height="64" rx="14" fill="${GOLD}"/><text x="${L + 32}" y="88" text-anchor="middle" font-family="${ANTON}" font-size="54" fill="${NAVY}">5</text>`);
     parts.push(`<text x="${L + 82}" y="82" font-family="${ANTON}" font-size="40" letter-spacing="1.5" fill="${GOLD}">THE FIVE THAT SCORE</text>`);
-    const lab = 'WEEKEND RECAP', lw = measure(lab, INTER, 20, 700, 2);
+    const lab = 'WEEK IN REVIEW', lw = measure(lab, INTER, 20, 700, 2);
     parts.push(`<rect x="${R - lw - 36}" y="50" width="${lw + 36}" height="38" rx="19" fill="none" stroke="${GOLD}" stroke-opacity=".7" stroke-width="2"/><text x="${R - 18}" y="76" text-anchor="end" font-family="${INTER}" font-size="20" font-weight="700" letter-spacing="2" fill="#fff">${lab}</text>`);
     // type pill
     const tw = measure(typeLabel, INTER, 24, 700, 2) + 44;

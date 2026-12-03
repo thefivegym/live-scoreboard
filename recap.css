@@ -1,4 +1,4 @@
-/* Weekend Recap: recap.html (client-rendered) and the prerendered /recap/ pages. Navy/gold to match the board. */
+/* Week in Review: recap.html (client-rendered) and the prerendered /recap/ pages. Navy/gold to match the board. */
 .recap-body .recap-page { padding: 14px 14px 12px; background: var(--brand); color: #fff; border: 2px solid var(--accent); border-radius: var(--radius); box-shadow: var(--shadow); }
 .rc-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 10px; margin-bottom: 8px; }
 .rc-title { margin: 0; font-family: Anton, Impact, "Arial Narrow Bold", sans-serif; font-weight: 400; font-size: 1.45rem; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); line-height: 1.1; }

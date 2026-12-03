@@ -153,7 +153,7 @@ Live scores: [Virtius](https://virti.us). Schedule, national rankings (NQS) and 
 Add items with `node scripts/add-news.mjs items.json` (validates, dedupes, sorts, caps at 60 days / 50 items). The
 scheduled scrapers never touch `data/news.json`. See /workspace/live-gym-scoreboard-notes/breaking-news-scan.md for the scan runbook.
 
-## Weekend Recap
+## Week in Review
 
 `recap.html` + `recap.js` + `recap.css` list every weekend in `data/recap.json` (newest first; empty state until the season starts). Each story is
 a Meet Standout / Gymnast of the Week write-up with a permalink and a Copy link button. `scripts/build-seo.mjs` (deploy job, never committed)

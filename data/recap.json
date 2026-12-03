@@ -1,5 +1,5 @@
 {
   "updated_at": "",
-  "note": "Weekend Recap stories (Meet Standout, Gymnast of the Week). Add with scripts/add-recap.mjs. Every story needs a real source link; never invent athletes, meets or scores. Weekends are keyed by their Sunday.",
+  "note": "Week in Review stories (Meet Standout, Gymnast of the Week). Add with scripts/add-recap.mjs. Every story needs a real source link; never invent athletes, meets or scores. Weekends are keyed by their Sunday.",
   "weekends": []
 }
