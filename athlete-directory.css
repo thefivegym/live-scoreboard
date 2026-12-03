@@ -19,13 +19,15 @@ body.aa-page .wrap { max-width: 960px; }
   letter-spacing: .04em;
   text-transform: uppercase;
   color: var(--ink);
-  line-height: 1.1;
+  line-height: 1.45;
 }
 .aa-title .gold {
   color: var(--brand);
   background: var(--accent);
   padding: 0 .25em;
   border-radius: 6px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 .aa-sub { margin: 8px 0 0; color: var(--muted); font-size: .9rem; line-height: 1.5; }
 .aa-stats { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; padding: 0; list-style: none; }
