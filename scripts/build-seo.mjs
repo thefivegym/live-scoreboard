@@ -145,6 +145,7 @@ ${published ? `<meta property="article:published_time" content="${published}">\n
 <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
 <link rel="stylesheet" href="/styles.css?v=${V}">
 <link rel="stylesheet" href="/seo.css?v=${V}">
+<link rel="stylesheet" href="/site-nav.css?v=20261203c">
 ${css.map(c => `<link rel="stylesheet" href="${c}">`).join('\n')}
 ${jsonLd({ '@context': 'https://schema.org', '@graph': [ORG, crumbs(crumbList), ...ld] })}
 </head>
@@ -155,7 +156,26 @@ ${jsonLd({ '@context': 'https://schema.org', '@graph': [ORG, crumbs(crumbList), 
       <a class="home-btn" href="/" title="Back to the live scoreboard"><span class="home-label">Scoreboard</span></a>
       <p class="seo-brand"><a class="title-home" href="/"><span class="brand">The Five That Score</span> <span class="dash">—</span> <span class="sub">Live D1 Scoreboard</span></a></p>
     </div>
+    <button type="button" class="site-nav-toggle" id="site-nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open site menu">
+      <svg class="site-nav-toggle-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false">
+        <path fill="currentColor" d="M2 3.75A.75.75 0 0 1 2.75 3h10.5a.75.75 0 0 1 0 1.5H2.75A.75.75 0 0 1 2 3.75Zm0 4.25c0-.41.34-.75.75-.75h10.5a.75.75 0 0 1 0 1.5H2.75A.75.75 0 0 1 2 8Zm.75 3.5a.75.75 0 0 0 0 1.5h10.5a.75.75 0 0 0 0-1.5H2.75Z"/>
+      </svg>
+      <span class="site-nav-toggle-label">Menu</span>
+    </button>
   </div>
+  <nav class="site-nav" id="site-nav" aria-label="Site">
+    <div class="wrap">
+      <div class="site-nav-links">
+        <a href="/">Home</a>
+        <a href="/news.html">Breaking News</a>
+        <a href="/pickem.html">Pick'em</a>
+        <a href="/newsletter/">Newsletter</a>
+        <a href="/recap/">Weekend Recap</a>
+        <a href="/tickets-camps.html">Tickets &amp; Camps</a>
+        <a href="/contact/">Contact</a>
+      </div>
+    </div>
+  </nav>
 </header>
 <main class="wrap seo-main">
 <nav class="seo-crumbs" aria-label="Breadcrumb">${nav}</nav>
@@ -172,6 +192,7 @@ ${cta ? `<p class="seo-cta-row"><a class="seo-cta" href="${esc(cta.href)}">${esc
     <p>Schedules and scores courtesy of <a href="https://www.roadtonationals.com" target="_blank" rel="noopener">Road to Nationals</a> and <a href="https://virti.us" target="_blank" rel="noopener">Virtius</a>. Unofficial fan project; always confirm with official results.</p>
   </div>
 </footer>
+<script src="/site-nav.js?v=20261203c" defer></script>
 </body>
 </html>
 `;

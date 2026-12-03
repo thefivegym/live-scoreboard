@@ -22,6 +22,7 @@
 <link rel="stylesheet" href="styles.css?v=20261203b">
 <link rel="stylesheet" href="news.css?v=20261202f">
 <link rel="stylesheet" href="recap.css?v=20261203a">
+<link rel="stylesheet" href="/site-nav.css?v=20261203c">
 </head>
 <body class="news-body recap-body">
 <header class="site-header">
@@ -41,7 +42,26 @@
         </a>
       </h1>
     </div>
+      <button type="button" class="site-nav-toggle" id="site-nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open site menu">
+      <svg class="site-nav-toggle-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false">
+        <path fill="currentColor" d="M2 3.75A.75.75 0 0 1 2.75 3h10.5a.75.75 0 0 1 0 1.5H2.75A.75.75 0 0 1 2 3.75Zm0 4.25c0-.41.34-.75.75-.75h10.5a.75.75 0 0 1 0 1.5H2.75A.75.75 0 0 1 2 8Zm.75 3.5a.75.75 0 0 0 0 1.5h10.5a.75.75 0 0 0 0-1.5H2.75Z"/>
+      </svg>
+      <span class="site-nav-toggle-label">Menu</span>
+    </button>
   </div>
+  <nav class="site-nav" id="site-nav" aria-label="Site">
+    <div class="wrap">
+      <div class="site-nav-links">
+        <a href="/">Home</a>
+        <a href="/news.html">Breaking News</a>
+        <a href="/pickem.html">Pick'em</a>
+        <a href="/newsletter/">Newsletter</a>
+        <a href="/recap/">Weekend Recap</a>
+        <a href="/tickets-camps.html">Tickets &amp; Camps</a>
+        <a href="/contact/">Contact</a>
+      </div>
+    </div>
+  </nav>
 </header>
 <main class="wrap news-page-wrap">
   <section class="recap-page" aria-labelledby="recap-title">
@@ -61,5 +81,6 @@
   </div>
 </footer>
 <script src="recap.js?v=20261203a" defer></script>
+<script src="/site-nav.js?v=20261203c" defer></script>
 </body>
 </html>

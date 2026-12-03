@@ -23,6 +23,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314112b'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='34' font-weight='700' text-anchor='middle' fill='%23ffcf4a'%3E5%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css?v=20261203b">
 <link rel="stylesheet" href="tickets-camps.css?v=20261201a">
+<link rel="stylesheet" href="/site-nav.css?v=20261203c">
 </head>
 <body class="tc-page">
 <header class="site-header">
@@ -42,7 +43,26 @@
         </a>
       </h1>
     </div>
+      <button type="button" class="site-nav-toggle" id="site-nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open site menu">
+      <svg class="site-nav-toggle-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false">
+        <path fill="currentColor" d="M2 3.75A.75.75 0 0 1 2.75 3h10.5a.75.75 0 0 1 0 1.5H2.75A.75.75 0 0 1 2 3.75Zm0 4.25c0-.41.34-.75.75-.75h10.5a.75.75 0 0 1 0 1.5H2.75A.75.75 0 0 1 2 8Zm.75 3.5a.75.75 0 0 0 0 1.5h10.5a.75.75 0 0 0 0-1.5H2.75Z"/>
+      </svg>
+      <span class="site-nav-toggle-label">Menu</span>
+    </button>
   </div>
+  <nav class="site-nav" id="site-nav" aria-label="Site">
+    <div class="wrap">
+      <div class="site-nav-links">
+        <a href="/">Home</a>
+        <a href="/news.html">Breaking News</a>
+        <a href="/pickem.html">Pick'em</a>
+        <a href="/newsletter/">Newsletter</a>
+        <a href="/recap/">Weekend Recap</a>
+        <a href="/tickets-camps.html">Tickets &amp; Camps</a>
+        <a href="/contact/">Contact</a>
+      </div>
+    </div>
+  </nav>
 </header>
 
 <div class="tc-pin">
@@ -86,5 +106,6 @@
   </footer>
 </main>
 <script src="tickets-camps.js?v=20261202s" defer></script>
+<script src="/site-nav.js?v=20261203c" defer></script>
 </body>
 </html>

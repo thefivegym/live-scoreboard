@@ -1,0 +1,32 @@
+(function () {
+  var header = document.querySelector('.site-header');
+  var btn = document.getElementById('site-nav-toggle');
+  var label = btn && btn.querySelector('.site-nav-toggle-label');
+  if (btn && header) {
+    btn.addEventListener('click', function () {
+      var open = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!open));
+      btn.setAttribute('aria-label', open ? 'Open site menu' : 'Close site menu');
+      header.classList.toggle('is-nav-open', !open);
+      if (label) label.textContent = open ? 'Menu' : 'Close';
+    });
+  }
+
+  var path = location.pathname || '/';
+  function current(href) {
+    if (href === '/') return path === '/' || path === '/index.html';
+    if (href === '/news.html') return /\/news\.html$/.test(path);
+    if (href === '/pickem.html') return /\/pickem\.html$/.test(path);
+    if (href === '/newsletter/') return path.indexOf('/newsletter') === 0;
+    if (href === '/recap/') return path.indexOf('/recap') === 0 || /\/recap\.html$/.test(path);
+    if (href === '/tickets-camps.html') return /tickets-camps/.test(path);
+    if (href === '/contact/') return path.indexOf('/contact') === 0;
+    return false;
+  }
+  document.querySelectorAll('.site-nav-links a').forEach(function (a) {
+    if (current(a.getAttribute('href'))) {
+      a.classList.add('is-current');
+      a.setAttribute('aria-current', 'page');
+    }
+  });
+})();
