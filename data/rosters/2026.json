@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-27T17:00:48.702Z",
+ "generated_at": "2026-12-03T17:17:44.213Z",
  "season": 2026,
  "teams": {
   "air-force": {
@@ -1031,7 +1031,7 @@
      "yearRaw": 1,
      "hometown": "Annandale, NJ",
      "vt": null,
-     "ub": 9.75,
+     "ub": 9.775,
      "bb": 9.8,
      "fx": null,
      "aa": null
@@ -1042,9 +1042,9 @@
      "year": "Jr.",
      "yearRaw": 3,
      "hometown": "San Marino, CA",
-     "vt": null,
+     "vt": 9.775,
      "ub": null,
-     "bb": 9.7,
+     "bb": 9.75,
      "fx": null,
      "aa": null
     },
@@ -1078,8 +1078,8 @@
      "year": "So.",
      "yearRaw": 2,
      "hometown": "Morehead, MN",
-     "vt": 9.85,
-     "ub": 9.775,
+     "vt": 9.875,
+     "ub": 9.8,
      "bb": null,
      "fx": 9.9,
      "aa": null
@@ -2966,7 +2966,7 @@
      "year": "Sr.",
      "yearRaw": 4,
      "hometown": "Albany, CA",
-     "vt": 9.875,
+     "vt": 9.9,
      "ub": 9.925,
      "bb": null,
      "fx": 9.875,
@@ -4466,7 +4466,7 @@
      "year": "Sr.",
      "yearRaw": 4,
      "hometown": "Las Vegas, NV",
-     "vt": 9.95,
+     "vt": 9.975,
      "ub": 10,
      "bb": 10,
      "fx": 9.975,
@@ -4479,7 +4479,7 @@
      "yearRaw": 2,
      "hometown": "Frisco, TX",
      "vt": 9.9,
-     "ub": 9.975,
+     "ub": 10,
      "bb": 10,
      "fx": 9.975,
      "aa": 39.75
@@ -4490,7 +4490,7 @@
      "year": "Fr.",
      "yearRaw": 1,
      "hometown": "South Hintington, NY",
-     "vt": 9.875,
+     "vt": 9.9,
      "ub": 9.825,
      "bb": 9.95,
      "fx": null,
@@ -10240,9 +10240,9 @@
      "hometown": "Raleigh, NC",
      "vt": 9.825,
      "ub": 9.9,
-     "bb": 9.8,
+     "bb": 9.9,
      "fx": 9.85,
-     "aa": 39.25
+     "aa": 39.35
     },
     {
      "id": 33124,
@@ -14942,6 +14942,6 @@
   "withAnyHigh": 922,
   "failed": [],
   "highs_source": "Road to Nationals rostermain/{year}/{tid}/2",
-  "virtius_highs_merged": 42
+  "virtius_highs_merged": 11
  }
 }

@@ -1,0 +1,1337 @@
+{
+ "generated_at": "2026-12-03T17:17:41.495Z",
+ "source": "https://www.roadtonationals.com/api/women/meetresults/32741",
+ "meet_id": 32741,
+ "live": false,
+ "host": "",
+ "teams": [
+  {
+   "name": "Florida",
+   "tid": 22,
+   "home": false,
+   "final_score": 198.125,
+   "events": [
+    {
+     "event": "vault",
+     "score": 49.6,
+     "gymnasts": [
+      {
+       "name": "Kayla DiCello",
+       "score": 9.95
+      },
+      {
+       "name": "Skylar Draser",
+       "score": 9.9
+      },
+      {
+       "name": "Danie Ferris",
+       "score": 9.875
+      },
+      {
+       "name": "eMjae Frazier",
+       "score": 9.875
+      },
+      {
+       "name": "Selena Harris-Miranda",
+       "score": 9.975
+      },
+      {
+       "name": "Anya Pilgrim",
+       "score": 9.9
+      }
+     ]
+    },
+    {
+     "event": "bars",
+     "score": 49.625,
+     "gymnasts": [
+      {
+       "name": "Skye Blakely",
+       "score": 10
+      },
+      {
+       "name": "Kayla DiCello",
+       "score": 9.875
+      },
+      {
+       "name": "eMjae Frazier",
+       "score": 9.85
+      },
+      {
+       "name": "Selena Harris-Miranda",
+       "score": 9.975
+      },
+      {
+       "name": "Riley McCusker",
+       "score": 9.925
+      },
+      {
+       "name": "Anya Pilgrim",
+       "score": 9.8
+      }
+     ]
+    },
+    {
+     "event": "beam",
+     "score": 49.45,
+     "gymnasts": [
+      {
+       "name": "Alyssa Arana",
+       "score": 9.9
+      },
+      {
+       "name": "Skye Blakely",
+       "score": 9.875
+      },
+      {
+       "name": "Kayla DiCello",
+       "score": 9.9
+      },
+      {
+       "name": "Skylar Draser",
+       "score": 9.825
+      },
+      {
+       "name": "eMjae Frazier",
+       "score": 9.8
+      },
+      {
+       "name": "Selena Harris-Miranda",
+       "score": 9.95
+      }
+     ]
+    },
+    {
+     "event": "floor",
+     "score": 49.45,
+     "gymnasts": [
+      {
+       "name": "Skye Blakely",
+       "score": 9.9
+      },
+      {
+       "name": "Jayla Booker",
+       "score": 9.8
+      },
+      {
+       "name": "Gabby Disidore",
+       "score": 9.875
+      },
+      {
+       "name": "Amelia Disidore",
+       "score": 9.9
+      },
+      {
+       "name": "Danie Ferris",
+       "score": 9.85
+      },
+      {
+       "name": "Selena Harris-Miranda",
+       "score": 9.925
+      }
+     ]
+    }
+   ],
+   "all_around": [
+    {
+     "name": "Selena Harris-Miranda",
+     "score": 39.825
+    }
+   ],
+   "place": 1
+  },
+  {
+   "name": "California",
+   "tid": 15,
+   "home": false,
+   "final_score": 196.675,
+   "events": [
+    {
+     "event": "vault",
+     "score": 49.05,
+     "gymnasts": [
+      {
+       "name": "Casey Brown",
+       "score": 9.9
+      },
+      {
+       "name": "Annalise Newman-Achee",
+       "score": 9.775
+      },
+      {
+       "name": "Tonya Paulsson",
+       "score": 9.7
+      },
+      {
+       "name": "Jayden Silvers",
+       "score": 9.825
+      },
+      {
+       "name": "Kyen Snow",
+       "score": 9.85
+      },
+      {
+       "name": "Mya Wiley",
+       "score": 9.675
+      }
+     ]
+    },
+    {
+     "event": "bars",
+     "score": 49.2,
+     "gymnasts": [
+      {
+       "name": "Miki Aderinto",
+       "score": 9.725
+      },
+      {
+       "name": "Casey Brown",
+       "score": 9.825
+      },
+      {
+       "name": "Sage Melkonian",
+       "score": 9.85
+      },
+      {
+       "name": "Annalise Newman-Achee",
+       "score": 9.875
+      },
+      {
+       "name": "Tonya Paulsson",
+       "score": 9.9
+      },
+      {
+       "name": "Mya Wiley",
+       "score": 9.75
+      }
+     ]
+    },
+    {
+     "event": "beam",
+     "score": 49.05,
+     "gymnasts": [
+      {
+       "name": "Miki Aderinto",
+       "score": 9.8
+      },
+      {
+       "name": "Sarah Lee",
+       "score": 9.8
+      },
+      {
+       "name": "Sage Melkonian",
+       "score": 9.75
+      },
+      {
+       "name": "Annalise Newman-Achee",
+       "score": 9.3
+      },
+      {
+       "name": "Tonya Paulsson",
+       "score": 9.9
+      },
+      {
+       "name": "Abbey Scanlon",
+       "score": 9.8
+      }
+     ]
+    },
+    {
+     "event": "floor",
+     "score": 49.375,
+     "gymnasts": [
+      {
+       "name": "Casey Brown",
+       "score": 9.85
+      },
+      {
+       "name": "CJ Keuneke",
+       "score": 9.9
+      },
+      {
+       "name": "Annalise Newman-Achee",
+       "score": 9.85
+      },
+      {
+       "name": "Tonya Paulsson",
+       "score": 9.9
+      },
+      {
+       "name": "Jayden Silvers",
+       "score": 9.85
+      },
+      {
+       "name": "Kyen Snow",
+       "score": 9.875
+      }
+     ]
+    }
+   ],
+   "all_around": [
+    {
+     "name": "Annalise Newman-Achee",
+     "score": 38.8
+    },
+    {
+     "name": "Tonya Paulsson",
+     "score": 39.4
+    }
+   ],
+   "place": 2
+  },
+  {
+   "name": "Penn State",
+   "tid": 49,
+   "home": false,
+   "final_score": 196.2,
+   "events": [
+    {
+     "event": "vault",
+     "score": 49.025,
+     "gymnasts": [
+      {
+       "name": "Ava Cash",
+       "score": 9.775
+      },
+      {
+       "name": "Jessica Johanson",
+       "score": 9.825
+      },
+      {
+       "name": "Allison Kaempfer",
+       "score": 9.775
+      },
+      {
+       "name": "Dani Latronica",
+       "score": 9.775
+      },
+      {
+       "name": "Elizabeth Leary",
+       "score": 9.8
+      },
+      {
+       "name": "Ava Piedrahita",
+       "score": 9.85
+      }
+     ]
+    },
+    {
+     "event": "bars",
+     "score": 48.8,
+     "gymnasts": [
+      {
+       "name": "Ava Cash",
+       "score": 9.825
+      },
+      {
+       "name": "Jessica Johanson",
+       "score": 9.625
+      },
+      {
+       "name": "Dani Latronica",
+       "score": 9.775
+      },
+      {
+       "name": "Elizabeth Leary",
+       "score": 9.825
+      },
+      {
+       "name": "Ellie Monahan",
+       "score": 9.525
+      },
+      {
+       "name": "Ava Piedrahita",
+       "score": 9.75
+      }
+     ]
+    },
+    {
+     "event": "beam",
+     "score": 49.225,
+     "gymnasts": [
+      {
+       "name": "Alyssa Kramer",
+       "score": 9.775
+      },
+      {
+       "name": "Dani Latronica",
+       "score": 9.9
+      },
+      {
+       "name": "Elizabeth Leary",
+       "score": 9.9
+      },
+      {
+       "name": "Ashley Maul",
+       "score": 9.775
+      },
+      {
+       "name": "Kalea McElligott",
+       "score": 9.8
+      },
+      {
+       "name": "Ellie Monahan",
+       "score": 9.85
+      }
+     ]
+    },
+    {
+     "event": "floor",
+     "score": 49.15,
+     "gymnasts": [
+      {
+       "name": "Jessica Johanson",
+       "score": 9.825
+      },
+      {
+       "name": "Alyssa Kramer",
+       "score": 9.875
+      },
+      {
+       "name": "Elizabeth Leary",
+       "score": 9.825
+      },
+      {
+       "name": "Kalea McElligott",
+       "score": 9.825
+      },
+      {
+       "name": "Bella Misiura",
+       "score": 9.8
+      },
+      {
+       "name": "Ellie Monahan",
+       "score": 9.75
+      }
+     ]
+    }
+   ],
+   "all_around": [
+    {
+     "name": "Elizabeth Leary",
+     "score": 39.35
+    }
+   ],
+   "place": 3
+  },
+  {
+   "name": "Arizona State",
+   "tid": 5,
+   "home": false,
+   "final_score": 196.05,
+   "events": [
+    {
+     "event": "vault",
+     "score": 48.975,
+     "gymnasts": [
+      {
+       "name": "Halle Braaflat",
+       "score": 9.725
+      },
+      {
+       "name": "Safia El Mammann",
+       "score": 9.85
+      },
+      {
+       "name": "Halle Gregoire",
+       "score": 9.875
+      },
+      {
+       "name": "Caroline  Lichtman",
+       "score": 9.775
+      },
+      {
+       "name": "Lilia Purler",
+       "score": 9.75
+      },
+      {
+       "name": "Robyn Wilson",
+       "score": 9.725
+      }
+     ]
+    },
+    {
+     "event": "bars",
+     "score": 49,
+     "gymnasts": [
+      {
+       "name": "Kylee Bromley",
+       "score": 9.825
+      },
+      {
+       "name": "Halle Gregoire",
+       "score": 9.8
+      },
+      {
+       "name": "Reese Grolla",
+       "score": 9.825
+      },
+      {
+       "name": "Delanie Kelly",
+       "score": 9.575
+      },
+      {
+       "name": "Isabella Kowan",
+       "score": 9.775
+      },
+      {
+       "name": "Adele Ossi",
+       "score": 9.775
+      }
+     ]
+    },
+    {
+     "event": "beam",
+     "score": 49.1,
+     "gymnasts": [
+      {
+       "name": "Kylee Bromley",
+       "score": 9.775
+      },
+      {
+       "name": "Safia El Mammann",
+       "score": 9.85
+      },
+      {
+       "name": "Reese Grolla",
+       "score": 9.825
+      },
+      {
+       "name": "Isabella Kowan",
+       "score": 9.775
+      },
+      {
+       "name": "Kayla Lee",
+       "score": 9.875
+      },
+      {
+       "name": "Caroline  Lichtman",
+       "score": 9.75
+      }
+     ]
+    },
+    {
+     "event": "floor",
+     "score": 48.975,
+     "gymnasts": [
+      {
+       "name": "Halle Braaflat",
+       "score": 9.7
+      },
+      {
+       "name": "Kylee Bromley",
+       "score": 9.775
+      },
+      {
+       "name": "Halle Gregoire",
+       "score": 9.85
+      },
+      {
+       "name": "Delanie Kelly",
+       "score": 9.825
+      },
+      {
+       "name": "Kayla Lee",
+       "score": 9.775
+      },
+      {
+       "name": "Lilia Purler",
+       "score": 9.75
+      }
+     ]
+    }
+   ],
+   "all_around": [],
+   "place": 4
+  },
+  {
+   "name": "Arizona",
+   "tid": 4,
+   "home": false,
+   "final_score": 68.85,
+   "events": [
+    {
+     "event": "vault",
+     "score": 19.6,
+     "gymnasts": [
+      {
+       "name": "Jessa Janicke",
+       "score": 9.8
+      },
+      {
+       "name": "Abigayle Martin",
+       "score": 9.8
+      }
+     ]
+    },
+    {
+     "event": "bars",
+     "score": 9.8,
+     "gymnasts": [
+      {
+       "name": "Abigayle Martin",
+       "score": 9.8
+      }
+     ]
+    },
+    {
+     "event": "beam",
+     "score": 19.725,
+     "gymnasts": [
+      {
+       "name": "Abigayle Martin",
+       "score": 9.925
+      },
+      {
+       "name": "Tirzah Wise",
+       "score": 9.8
+      }
+     ]
+    },
+    {
+     "event": "floor",
+     "score": 19.725,
+     "gymnasts": [
+      {
+       "name": "Abigayle Martin",
+       "score": 9.85
+      },
+      {
+       "name": "Emma Strom",
+       "score": 9.875
+      }
+     ]
+    }
+   ],
+   "all_around": [
+    {
+     "name": "Abigayle Martin",
+     "score": 39.375
+    }
+   ],
+   "place": 5
+  },
+  {
+   "name": "Texas Woman's",
+   "tid": 63,
+   "home": false,
+   "final_score": 28.6,
+   "events": [
+    {
+     "event": "vault",
+     "score": 9.775,
+     "gymnasts": [
+      {
+       "name": "Sophia Isbell",
+       "score": 9.775
+      }
+     ]
+    },
+    {
+     "event": "bars",
+     "score": 0,
+     "gymnasts": []
+    },
+    {
+     "event": "beam",
+     "score": 0,
+     "gymnasts": []
+    },
+    {
+     "event": "floor",
+     "score": 18.825,
+     "gymnasts": [
+      {
+       "name": "Kyleigh Ghanbari",
+       "score": 9.575
+      },
+      {
+       "name": "Sophie Hernandez",
+       "score": 9.25
+      }
+     ]
+    }
+   ],
+   "all_around": [],
+   "place": 6
+  }
+ ],
+ "leaderboards": {
+  "vault": [
+   {
+    "name": "Selena Harris-Miranda",
+    "team": "Florida",
+    "score": 9.975,
+    "place": 1
+   },
+   {
+    "name": "Kayla DiCello",
+    "team": "Florida",
+    "score": 9.95,
+    "place": 2
+   },
+   {
+    "name": "Casey Brown",
+    "team": "California",
+    "score": 9.9,
+    "place": 3
+   },
+   {
+    "name": "Anya Pilgrim",
+    "team": "Florida",
+    "score": 9.9,
+    "place": 3
+   },
+   {
+    "name": "Skylar Draser",
+    "team": "Florida",
+    "score": 9.9,
+    "place": 3
+   },
+   {
+    "name": "Halle Gregoire",
+    "team": "Arizona State",
+    "score": 9.875,
+    "place": 6
+   },
+   {
+    "name": "Danie Ferris",
+    "team": "Florida",
+    "score": 9.875,
+    "place": 6
+   },
+   {
+    "name": "eMjae Frazier",
+    "team": "Florida",
+    "score": 9.875,
+    "place": 6
+   },
+   {
+    "name": "Safia El Mammann",
+    "team": "Arizona State",
+    "score": 9.85,
+    "place": 9
+   },
+   {
+    "name": "Kyen Snow",
+    "team": "California",
+    "score": 9.85,
+    "place": 9
+   },
+   {
+    "name": "Ava Piedrahita",
+    "team": "Penn State",
+    "score": 9.85,
+    "place": 9
+   },
+   {
+    "name": "Jayden Silvers",
+    "team": "California",
+    "score": 9.825,
+    "place": 12
+   },
+   {
+    "name": "Jessica Johanson",
+    "team": "Penn State",
+    "score": 9.825,
+    "place": 12
+   },
+   {
+    "name": "Abigayle Martin",
+    "team": "Arizona",
+    "score": 9.8,
+    "place": 14
+   },
+   {
+    "name": "Jessa Janicke",
+    "team": "Arizona",
+    "score": 9.8,
+    "place": 14
+   },
+   {
+    "name": "Elizabeth Leary",
+    "team": "Penn State",
+    "score": 9.8,
+    "place": 14
+   },
+   {
+    "name": "Caroline  Lichtman",
+    "team": "Arizona State",
+    "score": 9.775,
+    "place": 17
+   },
+   {
+    "name": "Annalise Newman-Achee",
+    "team": "California",
+    "score": 9.775,
+    "place": 17
+   },
+   {
+    "name": "Allison Kaempfer",
+    "team": "Penn State",
+    "score": 9.775,
+    "place": 17
+   },
+   {
+    "name": "Ava Cash",
+    "team": "Penn State",
+    "score": 9.775,
+    "place": 17
+   },
+   {
+    "name": "Dani Latronica",
+    "team": "Penn State",
+    "score": 9.775,
+    "place": 17
+   },
+   {
+    "name": "Sophia Isbell",
+    "team": "Texas Woman's",
+    "score": 9.775,
+    "place": 17
+   },
+   {
+    "name": "Lilia Purler",
+    "team": "Arizona State",
+    "score": 9.75,
+    "place": 23
+   },
+   {
+    "name": "Halle Braaflat",
+    "team": "Arizona State",
+    "score": 9.725,
+    "place": 24
+   },
+   {
+    "name": "Robyn Wilson",
+    "team": "Arizona State",
+    "score": 9.725,
+    "place": 24
+   },
+   {
+    "name": "Tonya Paulsson",
+    "team": "California",
+    "score": 9.7,
+    "place": 26
+   },
+   {
+    "name": "Mya Wiley",
+    "team": "California",
+    "score": 9.675,
+    "place": 27
+   }
+  ],
+  "bars": [
+   {
+    "name": "Skye Blakely",
+    "team": "Florida",
+    "score": 10,
+    "place": 1
+   },
+   {
+    "name": "Selena Harris-Miranda",
+    "team": "Florida",
+    "score": 9.975,
+    "place": 2
+   },
+   {
+    "name": "Riley McCusker",
+    "team": "Florida",
+    "score": 9.925,
+    "place": 3
+   },
+   {
+    "name": "Tonya Paulsson",
+    "team": "California",
+    "score": 9.9,
+    "place": 4
+   },
+   {
+    "name": "Annalise Newman-Achee",
+    "team": "California",
+    "score": 9.875,
+    "place": 5
+   },
+   {
+    "name": "Kayla DiCello",
+    "team": "Florida",
+    "score": 9.875,
+    "place": 5
+   },
+   {
+    "name": "Sage Melkonian",
+    "team": "California",
+    "score": 9.85,
+    "place": 7
+   },
+   {
+    "name": "eMjae Frazier",
+    "team": "Florida",
+    "score": 9.85,
+    "place": 7
+   },
+   {
+    "name": "Kylee Bromley",
+    "team": "Arizona State",
+    "score": 9.825,
+    "place": 9
+   },
+   {
+    "name": "Reese Grolla",
+    "team": "Arizona State",
+    "score": 9.825,
+    "place": 9
+   },
+   {
+    "name": "Casey Brown",
+    "team": "California",
+    "score": 9.825,
+    "place": 9
+   },
+   {
+    "name": "Ava Cash",
+    "team": "Penn State",
+    "score": 9.825,
+    "place": 9
+   },
+   {
+    "name": "Elizabeth Leary",
+    "team": "Penn State",
+    "score": 9.825,
+    "place": 9
+   },
+   {
+    "name": "Abigayle Martin",
+    "team": "Arizona",
+    "score": 9.8,
+    "place": 14
+   },
+   {
+    "name": "Halle Gregoire",
+    "team": "Arizona State",
+    "score": 9.8,
+    "place": 14
+   },
+   {
+    "name": "Anya Pilgrim",
+    "team": "Florida",
+    "score": 9.8,
+    "place": 14
+   },
+   {
+    "name": "Adele Ossi",
+    "team": "Arizona State",
+    "score": 9.775,
+    "place": 17
+   },
+   {
+    "name": "Isabella Kowan",
+    "team": "Arizona State",
+    "score": 9.775,
+    "place": 17
+   },
+   {
+    "name": "Dani Latronica",
+    "team": "Penn State",
+    "score": 9.775,
+    "place": 17
+   },
+   {
+    "name": "Mya Wiley",
+    "team": "California",
+    "score": 9.75,
+    "place": 20
+   },
+   {
+    "name": "Ava Piedrahita",
+    "team": "Penn State",
+    "score": 9.75,
+    "place": 20
+   },
+   {
+    "name": "Miki Aderinto",
+    "team": "California",
+    "score": 9.725,
+    "place": 22
+   },
+   {
+    "name": "Jessica Johanson",
+    "team": "Penn State",
+    "score": 9.625,
+    "place": 23
+   },
+   {
+    "name": "Delanie Kelly",
+    "team": "Arizona State",
+    "score": 9.575,
+    "place": 24
+   },
+   {
+    "name": "Ellie Monahan",
+    "team": "Penn State",
+    "score": 9.525,
+    "place": 25
+   }
+  ],
+  "beam": [
+   {
+    "name": "Selena Harris-Miranda",
+    "team": "Florida",
+    "score": 9.95,
+    "place": 1
+   },
+   {
+    "name": "Abigayle Martin",
+    "team": "Arizona",
+    "score": 9.925,
+    "place": 2
+   },
+   {
+    "name": "Tonya Paulsson",
+    "team": "California",
+    "score": 9.9,
+    "place": 3
+   },
+   {
+    "name": "Alyssa Arana",
+    "team": "Florida",
+    "score": 9.9,
+    "place": 3
+   },
+   {
+    "name": "Kayla DiCello",
+    "team": "Florida",
+    "score": 9.9,
+    "place": 3
+   },
+   {
+    "name": "Dani Latronica",
+    "team": "Penn State",
+    "score": 9.9,
+    "place": 3
+   },
+   {
+    "name": "Elizabeth Leary",
+    "team": "Penn State",
+    "score": 9.9,
+    "place": 3
+   },
+   {
+    "name": "Kayla Lee",
+    "team": "Arizona State",
+    "score": 9.875,
+    "place": 8
+   },
+   {
+    "name": "Skye Blakely",
+    "team": "Florida",
+    "score": 9.875,
+    "place": 8
+   },
+   {
+    "name": "Safia El Mammann",
+    "team": "Arizona State",
+    "score": 9.85,
+    "place": 10
+   },
+   {
+    "name": "Ellie Monahan",
+    "team": "Penn State",
+    "score": 9.85,
+    "place": 10
+   },
+   {
+    "name": "Reese Grolla",
+    "team": "Arizona State",
+    "score": 9.825,
+    "place": 12
+   },
+   {
+    "name": "Skylar Draser",
+    "team": "Florida",
+    "score": 9.825,
+    "place": 12
+   },
+   {
+    "name": "Tirzah Wise",
+    "team": "Arizona",
+    "score": 9.8,
+    "place": 14
+   },
+   {
+    "name": "Abbey Scanlon",
+    "team": "California",
+    "score": 9.8,
+    "place": 14
+   },
+   {
+    "name": "Miki Aderinto",
+    "team": "California",
+    "score": 9.8,
+    "place": 14
+   },
+   {
+    "name": "Sarah Lee",
+    "team": "California",
+    "score": 9.8,
+    "place": 14
+   },
+   {
+    "name": "eMjae Frazier",
+    "team": "Florida",
+    "score": 9.8,
+    "place": 14
+   },
+   {
+    "name": "Kalea McElligott",
+    "team": "Penn State",
+    "score": 9.8,
+    "place": 14
+   },
+   {
+    "name": "Isabella Kowan",
+    "team": "Arizona State",
+    "score": 9.775,
+    "place": 20
+   },
+   {
+    "name": "Kylee Bromley",
+    "team": "Arizona State",
+    "score": 9.775,
+    "place": 20
+   },
+   {
+    "name": "Alyssa Kramer",
+    "team": "Penn State",
+    "score": 9.775,
+    "place": 20
+   },
+   {
+    "name": "Ashley Maul",
+    "team": "Penn State",
+    "score": 9.775,
+    "place": 20
+   },
+   {
+    "name": "Caroline  Lichtman",
+    "team": "Arizona State",
+    "score": 9.75,
+    "place": 24
+   },
+   {
+    "name": "Sage Melkonian",
+    "team": "California",
+    "score": 9.75,
+    "place": 24
+   },
+   {
+    "name": "Annalise Newman-Achee",
+    "team": "California",
+    "score": 9.3,
+    "place": 26
+   }
+  ],
+  "floor": [
+   {
+    "name": "Selena Harris-Miranda",
+    "team": "Florida",
+    "score": 9.925,
+    "place": 1
+   },
+   {
+    "name": "CJ Keuneke",
+    "team": "California",
+    "score": 9.9,
+    "place": 2
+   },
+   {
+    "name": "Tonya Paulsson",
+    "team": "California",
+    "score": 9.9,
+    "place": 2
+   },
+   {
+    "name": "Amelia Disidore",
+    "team": "Florida",
+    "score": 9.9,
+    "place": 2
+   },
+   {
+    "name": "Skye Blakely",
+    "team": "Florida",
+    "score": 9.9,
+    "place": 2
+   },
+   {
+    "name": "Emma Strom",
+    "team": "Arizona",
+    "score": 9.875,
+    "place": 6
+   },
+   {
+    "name": "Kyen Snow",
+    "team": "California",
+    "score": 9.875,
+    "place": 6
+   },
+   {
+    "name": "Gabby Disidore",
+    "team": "Florida",
+    "score": 9.875,
+    "place": 6
+   },
+   {
+    "name": "Alyssa Kramer",
+    "team": "Penn State",
+    "score": 9.875,
+    "place": 6
+   },
+   {
+    "name": "Abigayle Martin",
+    "team": "Arizona",
+    "score": 9.85,
+    "place": 10
+   },
+   {
+    "name": "Halle Gregoire",
+    "team": "Arizona State",
+    "score": 9.85,
+    "place": 10
+   },
+   {
+    "name": "Annalise Newman-Achee",
+    "team": "California",
+    "score": 9.85,
+    "place": 10
+   },
+   {
+    "name": "Casey Brown",
+    "team": "California",
+    "score": 9.85,
+    "place": 10
+   },
+   {
+    "name": "Jayden Silvers",
+    "team": "California",
+    "score": 9.85,
+    "place": 10
+   },
+   {
+    "name": "Danie Ferris",
+    "team": "Florida",
+    "score": 9.85,
+    "place": 10
+   },
+   {
+    "name": "Delanie Kelly",
+    "team": "Arizona State",
+    "score": 9.825,
+    "place": 16
+   },
+   {
+    "name": "Elizabeth Leary",
+    "team": "Penn State",
+    "score": 9.825,
+    "place": 16
+   },
+   {
+    "name": "Jessica Johanson",
+    "team": "Penn State",
+    "score": 9.825,
+    "place": 16
+   },
+   {
+    "name": "Kalea McElligott",
+    "team": "Penn State",
+    "score": 9.825,
+    "place": 16
+   },
+   {
+    "name": "Jayla Booker",
+    "team": "Florida",
+    "score": 9.8,
+    "place": 20
+   },
+   {
+    "name": "Bella Misiura",
+    "team": "Penn State",
+    "score": 9.8,
+    "place": 20
+   },
+   {
+    "name": "Kayla Lee",
+    "team": "Arizona State",
+    "score": 9.775,
+    "place": 22
+   },
+   {
+    "name": "Kylee Bromley",
+    "team": "Arizona State",
+    "score": 9.775,
+    "place": 22
+   },
+   {
+    "name": "Lilia Purler",
+    "team": "Arizona State",
+    "score": 9.75,
+    "place": 24
+   },
+   {
+    "name": "Ellie Monahan",
+    "team": "Penn State",
+    "score": 9.75,
+    "place": 24
+   },
+   {
+    "name": "Halle Braaflat",
+    "team": "Arizona State",
+    "score": 9.7,
+    "place": 26
+   },
+   {
+    "name": "Kyleigh Ghanbari",
+    "team": "Texas Woman's",
+    "score": 9.575,
+    "place": 27
+   },
+   {
+    "name": "Sophie Hernandez",
+    "team": "Texas Woman's",
+    "score": 9.25,
+    "place": 28
+   }
+  ],
+  "aa": [
+   {
+    "name": "Selena Harris-Miranda",
+    "team": "Florida",
+    "score": 39.825,
+    "place": 1
+   },
+   {
+    "name": "Tonya Paulsson",
+    "team": "California",
+    "score": 39.4,
+    "place": 2
+   },
+   {
+    "name": "Abigayle Martin",
+    "team": "Arizona",
+    "score": 39.375,
+    "place": 3
+   },
+   {
+    "name": "Elizabeth Leary",
+    "team": "Penn State",
+    "score": 39.349999999999994,
+    "place": 4
+   },
+   {
+    "name": "Annalise Newman-Achee",
+    "team": "California",
+    "score": 38.8,
+    "place": 5
+   }
+  ]
+ }
+}

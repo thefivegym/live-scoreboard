@@ -1,0 +1,1160 @@
+{
+ "generated_at": "2026-12-03T17:17:41.482Z",
+ "source": "https://www.roadtonationals.com/api/women/meetresults/32612",
+ "meet_id": 32612,
+ "live": false,
+ "host": "",
+ "teams": [
+  {
+   "name": "Oklahoma",
+   "tid": 47,
+   "home": false,
+   "final_score": 198.175,
+   "events": [
+    {
+     "event": "vault",
+     "score": 49.725,
+     "gymnasts": [
+      {
+       "name": "Elizabeth Blessey",
+       "score": 9.85
+      },
+      {
+       "name": "Mackenzie Estep",
+       "score": 10
+      },
+      {
+       "name": "Addison Fatta",
+       "score": 9.975
+      },
+      {
+       "name": "Elle Mueller",
+       "score": 9.95
+      },
+      {
+       "name": "Faith Torrez",
+       "score": 9.825
+      },
+      {
+       "name": "Keira Wells",
+       "score": 9.95
+      }
+     ]
+    },
+    {
+     "event": "bars",
+     "score": 49.25,
+     "gymnasts": [
+      {
+       "name": "Mackenzie Estep",
+       "score": 9.875
+      },
+      {
+       "name": "Addison Fatta",
+       "score": 9.825
+      },
+      {
+       "name": "Ella Murphy",
+       "score": 9.825
+      },
+      {
+       "name": "Lily Pederson",
+       "score": 9.775
+      },
+      {
+       "name": "Hannah Scheible",
+       "score": 9.825
+      },
+      {
+       "name": "Faith Torrez",
+       "score": 9.9
+      }
+     ]
+    },
+    {
+     "event": "beam",
+     "score": 49.45,
+     "gymnasts": [
+      {
+       "name": "Addison Fatta",
+       "score": 9.9
+      },
+      {
+       "name": "Elle Mueller",
+       "score": 9.85
+      },
+      {
+       "name": "Ella Murphy",
+       "score": 9.9
+      },
+      {
+       "name": "Lily Pederson",
+       "score": 9.7
+      },
+      {
+       "name": "Faith Torrez",
+       "score": 9.925
+      },
+      {
+       "name": "Keira Wells",
+       "score": 9.875
+      }
+     ]
+    },
+    {
+     "event": "floor",
+     "score": 49.75,
+     "gymnasts": [
+      {
+       "name": "Mackenzie Estep",
+       "score": 9.95
+      },
+      {
+       "name": "Addison Fatta",
+       "score": 9.975
+      },
+      {
+       "name": "Elle Mueller",
+       "score": 9.95
+      },
+      {
+       "name": "Ella Murphy",
+       "score": 9.925
+      },
+      {
+       "name": "Kamila Pawlak",
+       "score": 9.95
+      },
+      {
+       "name": "Lily Pederson",
+       "score": 9.9
+      }
+     ]
+    }
+   ],
+   "all_around": [
+    {
+     "name": "Addison Fatta",
+     "score": 39.675
+    }
+   ],
+   "place": 1
+  },
+  {
+   "name": "Arkansas",
+   "tid": 6,
+   "home": false,
+   "final_score": 197.7,
+   "events": [
+    {
+     "event": "vault",
+     "score": 49.675,
+     "gymnasts": [
+      {
+       "name": "Allison Cucci",
+       "score": 9.9
+      },
+      {
+       "name": "Hailey Klein",
+       "score": 9.975
+      },
+      {
+       "name": "Ja'Leigh Lang",
+       "score": 9.825
+      },
+      {
+       "name": "Morgan Price",
+       "score": 9.925
+      },
+      {
+       "name": "Leah Smith",
+       "score": 9.9
+      },
+      {
+       "name": "Lauren Williams",
+       "score": 9.975
+      }
+     ]
+    },
+    {
+     "event": "bars",
+     "score": 49.375,
+     "gymnasts": [
+      {
+       "name": "Avalon Campbell",
+       "score": 9.85
+      },
+      {
+       "name": "Allison Cucci",
+       "score": 9.85
+      },
+      {
+       "name": "Hailey Klein",
+       "score": 9.8
+      },
+      {
+       "name": "Morgan Price",
+       "score": 9.975
+      },
+      {
+       "name": "Joscelyn Roberson",
+       "score": 9.9
+      },
+      {
+       "name": "Leah Smith",
+       "score": 9.8
+      }
+     ]
+    },
+    {
+     "event": "beam",
+     "score": 49.25,
+     "gymnasts": [
+      {
+       "name": "Allison Cucci",
+       "score": 9.8
+      },
+      {
+       "name": "Madison Gustitus",
+       "score": 9.15
+      },
+      {
+       "name": "Hailey Klein",
+       "score": 9.775
+      },
+      {
+       "name": "Priscilla Park",
+       "score": 9.825
+      },
+      {
+       "name": "Morgan Price",
+       "score": 9.9
+      },
+      {
+       "name": "Joscelyn Roberson",
+       "score": 9.95
+      }
+     ]
+    },
+    {
+     "event": "floor",
+     "score": 49.4,
+     "gymnasts": [
+      {
+       "name": "Allison Cucci",
+       "score": 9.35
+      },
+      {
+       "name": "Hailey Klein",
+       "score": 9.875
+      },
+      {
+       "name": "Frankie Price",
+       "score": 9.825
+      },
+      {
+       "name": "Joscelyn Roberson",
+       "score": 9.9
+      },
+      {
+       "name": "Leah Smith",
+       "score": 9.9
+      },
+      {
+       "name": "Lauren Williams",
+       "score": 9.9
+      }
+     ]
+    }
+   ],
+   "all_around": [
+    {
+     "name": "Allison Cucci",
+     "score": 38.9
+    },
+    {
+     "name": "Hailey Klein",
+     "score": 39.425
+    }
+   ],
+   "place": 2
+  },
+  {
+   "name": "Arizona",
+   "tid": 4,
+   "home": false,
+   "final_score": 195.825,
+   "events": [
+    {
+     "event": "vault",
+     "score": 49.175,
+     "gymnasts": [
+      {
+       "name": "Sophie Derr",
+       "score": 9.825
+      },
+      {
+       "name": "Ainsley Greever",
+       "score": 9.525
+      },
+      {
+       "name": "Jessa Janicke",
+       "score": 9.825
+      },
+      {
+       "name": "Abigayle Martin",
+       "score": 9.85
+      },
+      {
+       "name": "Emma Strom",
+       "score": 9.825
+      },
+      {
+       "name": "Tirzah Wise",
+       "score": 9.85
+      }
+     ]
+    },
+    {
+     "event": "bars",
+     "score": 49.275,
+     "gymnasts": [
+      {
+       "name": "Sophie Derr",
+       "score": 9.55
+      },
+      {
+       "name": "Aubrey Krohnfeldt",
+       "score": 9.825
+      },
+      {
+       "name": "Abigayle Martin",
+       "score": 9.925
+      },
+      {
+       "name": "Delaney Mead",
+       "score": 9.875
+      },
+      {
+       "name": "Hillary Puleo",
+       "score": 9.8
+      },
+      {
+       "name": "Sadie Smith",
+       "score": 9.85
+      }
+     ]
+    },
+    {
+     "event": "beam",
+     "score": 48.1,
+     "gymnasts": [
+      {
+       "name": "Jessa Janicke",
+       "score": 9.5
+      },
+      {
+       "name": "Gianna Lenczner",
+       "score": 9.4
+      },
+      {
+       "name": "Abigayle Martin",
+       "score": 9.775
+      },
+      {
+       "name": "Emma Strom",
+       "score": 9.475
+      },
+      {
+       "name": "Teagan White",
+       "score": 9.575
+      },
+      {
+       "name": "Tirzah Wise",
+       "score": 9.775
+      }
+     ]
+    },
+    {
+     "event": "floor",
+     "score": 49.275,
+     "gymnasts": [
+      {
+       "name": "Sophie Derr",
+       "score": 9.85
+      },
+      {
+       "name": "Aubrey Krohnfeldt",
+       "score": 9.8
+      },
+      {
+       "name": "Abigayle Martin",
+       "score": 9.825
+      },
+      {
+       "name": "Hillary Puleo",
+       "score": 9.85
+      },
+      {
+       "name": "Emma Strom",
+       "score": 9.95
+      },
+      {
+       "name": "Tirzah Wise",
+       "score": 9.775
+      }
+     ]
+    }
+   ],
+   "all_around": [
+    {
+     "name": "Abigayle Martin",
+     "score": 39.375
+    }
+   ],
+   "place": 3
+  },
+  {
+   "name": "Texas Woman's",
+   "tid": 63,
+   "home": false,
+   "final_score": 195.025,
+   "events": [
+    {
+     "event": "vault",
+     "score": 48.925,
+     "gymnasts": [
+      {
+       "name": "Kyleigh Ghanbari",
+       "score": 9.775
+      },
+      {
+       "name": "Sophie Hernandez",
+       "score": 9.25
+      },
+      {
+       "name": "Sophia Isbell",
+       "score": 9.85
+      },
+      {
+       "name": "Jordan Loock",
+       "score": 9.725
+      },
+      {
+       "name": "Maddy Murphy",
+       "score": 9.8
+      },
+      {
+       "name": "Alaina Reid",
+       "score": 9.775
+      }
+     ]
+    },
+    {
+     "event": "bars",
+     "score": 48.75,
+     "gymnasts": [
+      {
+       "name": "Juliaunna Baker",
+       "score": 9.55
+      },
+      {
+       "name": "Bailey Bourgeois",
+       "score": 9.875
+      },
+      {
+       "name": "Caroline Bowns",
+       "score": 9.1
+      },
+      {
+       "name": "Brooke Ferrari",
+       "score": 9.825
+      },
+      {
+       "name": "Alaina Reid",
+       "score": 9.75
+      },
+      {
+       "name": "Kami Zarlengo",
+       "score": 9.75
+      }
+     ]
+    },
+    {
+     "event": "beam",
+     "score": 48.175,
+     "gymnasts": [
+      {
+       "name": "Caroline Bowns",
+       "score": 9.725
+      },
+      {
+       "name": "Kyleigh Ghanbari",
+       "score": 9.7
+      },
+      {
+       "name": "Ruby Goad",
+       "score": 9.275
+      },
+      {
+       "name": "Sophie Hernandez",
+       "score": 9.75
+      },
+      {
+       "name": "Sophia Isbell",
+       "score": 9.725
+      },
+      {
+       "name": "Sofia Steffan",
+       "score": 8.25
+      }
+     ]
+    },
+    {
+     "event": "floor",
+     "score": 49.175,
+     "gymnasts": [
+      {
+       "name": "Bailey Bourgeois",
+       "score": 9.825
+      },
+      {
+       "name": "Kyleigh Ghanbari",
+       "score": 9.875
+      },
+      {
+       "name": "Sophie Hernandez",
+       "score": 9.875
+      },
+      {
+       "name": "Sophia Isbell",
+       "score": 9.85
+      },
+      {
+       "name": "Sofia Steffan",
+       "score": 9.7
+      },
+      {
+       "name": "Kami Zarlengo",
+       "score": 9.75
+      }
+     ]
+    }
+   ],
+   "all_around": [],
+   "place": 4
+  }
+ ],
+ "leaderboards": {
+  "vault": [
+   {
+    "name": "Mackenzie Estep",
+    "team": "Oklahoma",
+    "score": 10,
+    "place": 1
+   },
+   {
+    "name": "Hailey Klein",
+    "team": "Arkansas",
+    "score": 9.975,
+    "place": 2
+   },
+   {
+    "name": "Lauren Williams",
+    "team": "Arkansas",
+    "score": 9.975,
+    "place": 2
+   },
+   {
+    "name": "Addison Fatta",
+    "team": "Oklahoma",
+    "score": 9.975,
+    "place": 2
+   },
+   {
+    "name": "Elle Mueller",
+    "team": "Oklahoma",
+    "score": 9.95,
+    "place": 5
+   },
+   {
+    "name": "Keira Wells",
+    "team": "Oklahoma",
+    "score": 9.95,
+    "place": 5
+   },
+   {
+    "name": "Morgan Price",
+    "team": "Arkansas",
+    "score": 9.925,
+    "place": 7
+   },
+   {
+    "name": "Allison Cucci",
+    "team": "Arkansas",
+    "score": 9.9,
+    "place": 8
+   },
+   {
+    "name": "Leah Smith",
+    "team": "Arkansas",
+    "score": 9.9,
+    "place": 8
+   },
+   {
+    "name": "Abigayle Martin",
+    "team": "Arizona",
+    "score": 9.85,
+    "place": 10
+   },
+   {
+    "name": "Tirzah Wise",
+    "team": "Arizona",
+    "score": 9.85,
+    "place": 10
+   },
+   {
+    "name": "Elizabeth Blessey",
+    "team": "Oklahoma",
+    "score": 9.85,
+    "place": 10
+   },
+   {
+    "name": "Sophia Isbell",
+    "team": "Texas Woman's",
+    "score": 9.85,
+    "place": 10
+   },
+   {
+    "name": "Emma Strom",
+    "team": "Arizona",
+    "score": 9.825,
+    "place": 14
+   },
+   {
+    "name": "Jessa Janicke",
+    "team": "Arizona",
+    "score": 9.825,
+    "place": 14
+   },
+   {
+    "name": "Sophie Derr",
+    "team": "Arizona",
+    "score": 9.825,
+    "place": 14
+   },
+   {
+    "name": "Ja'Leigh Lang",
+    "team": "Arkansas",
+    "score": 9.825,
+    "place": 14
+   },
+   {
+    "name": "Faith Torrez",
+    "team": "Oklahoma",
+    "score": 9.825,
+    "place": 14
+   },
+   {
+    "name": "Maddy Murphy",
+    "team": "Texas Woman's",
+    "score": 9.8,
+    "place": 19
+   },
+   {
+    "name": "Alaina Reid",
+    "team": "Texas Woman's",
+    "score": 9.775,
+    "place": 20
+   },
+   {
+    "name": "Kyleigh Ghanbari",
+    "team": "Texas Woman's",
+    "score": 9.775,
+    "place": 20
+   },
+   {
+    "name": "Jordan Loock",
+    "team": "Texas Woman's",
+    "score": 9.725,
+    "place": 22
+   },
+   {
+    "name": "Ainsley Greever",
+    "team": "Arizona",
+    "score": 9.525,
+    "place": 23
+   },
+   {
+    "name": "Sophie Hernandez",
+    "team": "Texas Woman's",
+    "score": 9.25,
+    "place": 24
+   }
+  ],
+  "bars": [
+   {
+    "name": "Morgan Price",
+    "team": "Arkansas",
+    "score": 9.975,
+    "place": 1
+   },
+   {
+    "name": "Abigayle Martin",
+    "team": "Arizona",
+    "score": 9.925,
+    "place": 2
+   },
+   {
+    "name": "Joscelyn Roberson",
+    "team": "Arkansas",
+    "score": 9.9,
+    "place": 3
+   },
+   {
+    "name": "Faith Torrez",
+    "team": "Oklahoma",
+    "score": 9.9,
+    "place": 3
+   },
+   {
+    "name": "Delaney Mead",
+    "team": "Arizona",
+    "score": 9.875,
+    "place": 5
+   },
+   {
+    "name": "Mackenzie Estep",
+    "team": "Oklahoma",
+    "score": 9.875,
+    "place": 5
+   },
+   {
+    "name": "Bailey Bourgeois",
+    "team": "Texas Woman's",
+    "score": 9.875,
+    "place": 5
+   },
+   {
+    "name": "Sadie Smith",
+    "team": "Arizona",
+    "score": 9.85,
+    "place": 8
+   },
+   {
+    "name": "Allison Cucci",
+    "team": "Arkansas",
+    "score": 9.85,
+    "place": 8
+   },
+   {
+    "name": "Avalon Campbell",
+    "team": "Arkansas",
+    "score": 9.85,
+    "place": 8
+   },
+   {
+    "name": "Aubrey Krohnfeldt",
+    "team": "Arizona",
+    "score": 9.825,
+    "place": 11
+   },
+   {
+    "name": "Addison Fatta",
+    "team": "Oklahoma",
+    "score": 9.825,
+    "place": 11
+   },
+   {
+    "name": "Ella Murphy",
+    "team": "Oklahoma",
+    "score": 9.825,
+    "place": 11
+   },
+   {
+    "name": "Hannah Scheible",
+    "team": "Oklahoma",
+    "score": 9.825,
+    "place": 11
+   },
+   {
+    "name": "Brooke Ferrari",
+    "team": "Texas Woman's",
+    "score": 9.825,
+    "place": 11
+   },
+   {
+    "name": "Hillary Puleo",
+    "team": "Arizona",
+    "score": 9.8,
+    "place": 16
+   },
+   {
+    "name": "Hailey Klein",
+    "team": "Arkansas",
+    "score": 9.8,
+    "place": 16
+   },
+   {
+    "name": "Leah Smith",
+    "team": "Arkansas",
+    "score": 9.8,
+    "place": 16
+   },
+   {
+    "name": "Lily Pederson",
+    "team": "Oklahoma",
+    "score": 9.775,
+    "place": 19
+   },
+   {
+    "name": "Alaina Reid",
+    "team": "Texas Woman's",
+    "score": 9.75,
+    "place": 20
+   },
+   {
+    "name": "Kami Zarlengo",
+    "team": "Texas Woman's",
+    "score": 9.75,
+    "place": 20
+   },
+   {
+    "name": "Sophie Derr",
+    "team": "Arizona",
+    "score": 9.55,
+    "place": 22
+   },
+   {
+    "name": "Juliaunna Baker",
+    "team": "Texas Woman's",
+    "score": 9.55,
+    "place": 22
+   },
+   {
+    "name": "Caroline Bowns",
+    "team": "Texas Woman's",
+    "score": 9.1,
+    "place": 24
+   }
+  ],
+  "beam": [
+   {
+    "name": "Joscelyn Roberson",
+    "team": "Arkansas",
+    "score": 9.95,
+    "place": 1
+   },
+   {
+    "name": "Faith Torrez",
+    "team": "Oklahoma",
+    "score": 9.925,
+    "place": 2
+   },
+   {
+    "name": "Morgan Price",
+    "team": "Arkansas",
+    "score": 9.9,
+    "place": 3
+   },
+   {
+    "name": "Addison Fatta",
+    "team": "Oklahoma",
+    "score": 9.9,
+    "place": 3
+   },
+   {
+    "name": "Ella Murphy",
+    "team": "Oklahoma",
+    "score": 9.9,
+    "place": 3
+   },
+   {
+    "name": "Keira Wells",
+    "team": "Oklahoma",
+    "score": 9.875,
+    "place": 6
+   },
+   {
+    "name": "Elle Mueller",
+    "team": "Oklahoma",
+    "score": 9.85,
+    "place": 7
+   },
+   {
+    "name": "Priscilla Park",
+    "team": "Arkansas",
+    "score": 9.825,
+    "place": 8
+   },
+   {
+    "name": "Allison Cucci",
+    "team": "Arkansas",
+    "score": 9.8,
+    "place": 9
+   },
+   {
+    "name": "Abigayle Martin",
+    "team": "Arizona",
+    "score": 9.775,
+    "place": 10
+   },
+   {
+    "name": "Tirzah Wise",
+    "team": "Arizona",
+    "score": 9.775,
+    "place": 10
+   },
+   {
+    "name": "Hailey Klein",
+    "team": "Arkansas",
+    "score": 9.775,
+    "place": 10
+   },
+   {
+    "name": "Sophie Hernandez",
+    "team": "Texas Woman's",
+    "score": 9.75,
+    "place": 13
+   },
+   {
+    "name": "Caroline Bowns",
+    "team": "Texas Woman's",
+    "score": 9.725,
+    "place": 14
+   },
+   {
+    "name": "Sophia Isbell",
+    "team": "Texas Woman's",
+    "score": 9.725,
+    "place": 14
+   },
+   {
+    "name": "Lily Pederson",
+    "team": "Oklahoma",
+    "score": 9.7,
+    "place": 16
+   },
+   {
+    "name": "Kyleigh Ghanbari",
+    "team": "Texas Woman's",
+    "score": 9.7,
+    "place": 16
+   },
+   {
+    "name": "Teagan White",
+    "team": "Arizona",
+    "score": 9.575,
+    "place": 18
+   },
+   {
+    "name": "Jessa Janicke",
+    "team": "Arizona",
+    "score": 9.5,
+    "place": 19
+   },
+   {
+    "name": "Emma Strom",
+    "team": "Arizona",
+    "score": 9.475,
+    "place": 20
+   },
+   {
+    "name": "Gianna Lenczner",
+    "team": "Arizona",
+    "score": 9.4,
+    "place": 21
+   },
+   {
+    "name": "Ruby Goad",
+    "team": "Texas Woman's",
+    "score": 9.275,
+    "place": 22
+   },
+   {
+    "name": "Madison Gustitus",
+    "team": "Arkansas",
+    "score": 9.15,
+    "place": 23
+   },
+   {
+    "name": "Sofia Steffan",
+    "team": "Texas Woman's",
+    "score": 8.25,
+    "place": 24
+   }
+  ],
+  "floor": [
+   {
+    "name": "Addison Fatta",
+    "team": "Oklahoma",
+    "score": 9.975,
+    "place": 1
+   },
+   {
+    "name": "Emma Strom",
+    "team": "Arizona",
+    "score": 9.95,
+    "place": 2
+   },
+   {
+    "name": "Elle Mueller",
+    "team": "Oklahoma",
+    "score": 9.95,
+    "place": 2
+   },
+   {
+    "name": "Kamila Pawlak",
+    "team": "Oklahoma",
+    "score": 9.95,
+    "place": 2
+   },
+   {
+    "name": "Mackenzie Estep",
+    "team": "Oklahoma",
+    "score": 9.95,
+    "place": 2
+   },
+   {
+    "name": "Ella Murphy",
+    "team": "Oklahoma",
+    "score": 9.925,
+    "place": 6
+   },
+   {
+    "name": "Joscelyn Roberson",
+    "team": "Arkansas",
+    "score": 9.9,
+    "place": 7
+   },
+   {
+    "name": "Lauren Williams",
+    "team": "Arkansas",
+    "score": 9.9,
+    "place": 7
+   },
+   {
+    "name": "Leah Smith",
+    "team": "Arkansas",
+    "score": 9.9,
+    "place": 7
+   },
+   {
+    "name": "Lily Pederson",
+    "team": "Oklahoma",
+    "score": 9.9,
+    "place": 7
+   },
+   {
+    "name": "Hailey Klein",
+    "team": "Arkansas",
+    "score": 9.875,
+    "place": 11
+   },
+   {
+    "name": "Kyleigh Ghanbari",
+    "team": "Texas Woman's",
+    "score": 9.875,
+    "place": 11
+   },
+   {
+    "name": "Sophie Hernandez",
+    "team": "Texas Woman's",
+    "score": 9.875,
+    "place": 11
+   },
+   {
+    "name": "Hillary Puleo",
+    "team": "Arizona",
+    "score": 9.85,
+    "place": 14
+   },
+   {
+    "name": "Sophie Derr",
+    "team": "Arizona",
+    "score": 9.85,
+    "place": 14
+   },
+   {
+    "name": "Sophia Isbell",
+    "team": "Texas Woman's",
+    "score": 9.85,
+    "place": 14
+   },
+   {
+    "name": "Abigayle Martin",
+    "team": "Arizona",
+    "score": 9.825,
+    "place": 17
+   },
+   {
+    "name": "Frankie Price",
+    "team": "Arkansas",
+    "score": 9.825,
+    "place": 17
+   },
+   {
+    "name": "Bailey Bourgeois",
+    "team": "Texas Woman's",
+    "score": 9.825,
+    "place": 17
+   },
+   {
+    "name": "Aubrey Krohnfeldt",
+    "team": "Arizona",
+    "score": 9.8,
+    "place": 20
+   },
+   {
+    "name": "Tirzah Wise",
+    "team": "Arizona",
+    "score": 9.775,
+    "place": 21
+   },
+   {
+    "name": "Kami Zarlengo",
+    "team": "Texas Woman's",
+    "score": 9.75,
+    "place": 22
+   },
+   {
+    "name": "Sofia Steffan",
+    "team": "Texas Woman's",
+    "score": 9.7,
+    "place": 23
+   },
+   {
+    "name": "Allison Cucci",
+    "team": "Arkansas",
+    "score": 9.35,
+    "place": 24
+   }
+  ],
+  "aa": [
+   {
+    "name": "Addison Fatta",
+    "team": "Oklahoma",
+    "score": 39.675,
+    "place": 1
+   },
+   {
+    "name": "Hailey Klein",
+    "team": "Arkansas",
+    "score": 39.425,
+    "place": 2
+   },
+   {
+    "name": "Abigayle Martin",
+    "team": "Arizona",
+    "score": 39.375,
+    "place": 3
+   },
+   {
+    "name": "Allison Cucci",
+    "team": "Arkansas",
+    "score": 38.9,
+    "place": 4
+   }
+  ]
+ }
+}

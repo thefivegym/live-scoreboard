@@ -1,0 +1,1170 @@
+{
+ "generated_at": "2026-12-03T17:17:41.489Z",
+ "source": "https://www.roadtonationals.com/api/women/meetresults/32661",
+ "meet_id": 32661,
+ "live": false,
+ "host": "",
+ "teams": [
+  {
+   "name": "LSU",
+   "tid": 34,
+   "home": false,
+   "final_score": 198.2,
+   "events": [
+    {
+     "event": "vault",
+     "score": 49.475,
+     "gymnasts": [
+      {
+       "name": "Kailin Chio",
+       "score": 9.85
+      },
+      {
+       "name": "Amari Drayton",
+       "score": 9.95
+      },
+      {
+       "name": "Kaliya Lincoln",
+       "score": 9.85
+      },
+      {
+       "name": "Konnor McClain",
+       "score": 9.925
+      },
+      {
+       "name": "Victoria Roberts",
+       "score": 9.85
+      },
+      {
+       "name": "Lexi Zeiss",
+       "score": 9.9
+      }
+     ]
+    },
+    {
+     "event": "bars",
+     "score": 49.55,
+     "gymnasts": [
+      {
+       "name": "Kailin Chio",
+       "score": 9.95
+      },
+      {
+       "name": "Ashley Cowan",
+       "score": 9.925
+      },
+      {
+       "name": "Alexis Jeffrey",
+       "score": 9.875
+      },
+      {
+       "name": "Konnor McClain",
+       "score": 9.9
+      },
+      {
+       "name": "Haley Mustari",
+       "score": 9.775
+      },
+      {
+       "name": "Madison Ulrich",
+       "score": 9.9
+      }
+     ]
+    },
+    {
+     "event": "beam",
+     "score": 49.625,
+     "gymnasts": [
+      {
+       "name": "Kailin Chio",
+       "score": 10
+      },
+      {
+       "name": "Kylie Coen",
+       "score": 9.875
+      },
+      {
+       "name": "Amari Drayton",
+       "score": 9.925
+      },
+      {
+       "name": "Emily Innes",
+       "score": 9.725
+      },
+      {
+       "name": "Kaliya Lincoln",
+       "score": 9.875
+      },
+      {
+       "name": "Konnor McClain",
+       "score": 9.95
+      }
+     ]
+    },
+    {
+     "event": "floor",
+     "score": 49.55,
+     "gymnasts": [
+      {
+       "name": "Nina Ballou",
+       "score": 9.875
+      },
+      {
+       "name": "Kylie Coen",
+       "score": 9.975
+      },
+      {
+       "name": "Amari Drayton",
+       "score": 9.9
+      },
+      {
+       "name": "Emily Innes",
+       "score": 9.9
+      },
+      {
+       "name": "Madison Ulrich",
+       "score": 9.9
+      },
+      {
+       "name": "Lexi Zeiss",
+       "score": 9.85
+      }
+     ]
+    }
+   ],
+   "all_around": [],
+   "place": 1
+  },
+  {
+   "name": "Alabama",
+   "tid": 2,
+   "home": false,
+   "final_score": 197.65,
+   "events": [
+    {
+     "event": "vault",
+     "score": 49.375,
+     "gymnasts": [
+      {
+       "name": "Gabby Gladieux",
+       "score": 9.875
+      },
+      {
+       "name": "Kylee Kvamme",
+       "score": 9.825
+      },
+      {
+       "name": "Noella Marshall",
+       "score": 9.875
+      },
+      {
+       "name": "McKenzie Matters",
+       "score": 9.825
+      },
+      {
+       "name": "Jordyn Paradise",
+       "score": 9.925
+      },
+      {
+       "name": "Azaraya Ra-Akbar",
+       "score": 9.875
+      }
+     ]
+    },
+    {
+     "event": "bars",
+     "score": 49.5,
+     "gymnasts": [
+      {
+       "name": "Ryan Fuller",
+       "score": 9.875
+      },
+      {
+       "name": "Gabby Gladieux",
+       "score": 9.875
+      },
+      {
+       "name": "Chloe LaCoursiere",
+       "score": 9.925
+      },
+      {
+       "name": "Natalia Pawlak",
+       "score": 9.8
+      },
+      {
+       "name": "Azaraya Ra-Akbar",
+       "score": 9.975
+      },
+      {
+       "name": "Paityn Walker",
+       "score": 9.85
+      }
+     ]
+    },
+    {
+     "event": "beam",
+     "score": 49.175,
+     "gymnasts": [
+      {
+       "name": "Jasmine Cawley",
+       "score": 9.775
+      },
+      {
+       "name": "Ryan Fuller",
+       "score": 9.775
+      },
+      {
+       "name": "Gabby Gladieux",
+       "score": 9.875
+      },
+      {
+       "name": "Kylee Kvamme",
+       "score": 9.925
+      },
+      {
+       "name": "Chloe LaCoursiere",
+       "score": 9.825
+      },
+      {
+       "name": "Gabby Ladanyi",
+       "score": 9.775
+      }
+     ]
+    },
+    {
+     "event": "floor",
+     "score": 49.6,
+     "gymnasts": [
+      {
+       "name": "Jasmine Cawley",
+       "score": 9.8
+      },
+      {
+       "name": "Gabby Gladieux",
+       "score": 9.95
+      },
+      {
+       "name": "Chloe LaCoursiere",
+       "score": 9.9
+      },
+      {
+       "name": "McKenzie Matters",
+       "score": 9.9
+      },
+      {
+       "name": "Azaraya Ra-Akbar",
+       "score": 9.925
+      },
+      {
+       "name": "Jamison Sears",
+       "score": 9.925
+      }
+     ]
+    }
+   ],
+   "all_around": [
+    {
+     "name": "Gabby Gladieux",
+     "score": 39.575
+    }
+   ],
+   "place": 2
+  },
+  {
+   "name": "North Carolina",
+   "tid": 43,
+   "home": false,
+   "final_score": 195.95,
+   "events": [
+    {
+     "event": "vault",
+     "score": 49.2,
+     "gymnasts": [
+      {
+       "name": "Gwen Fink",
+       "score": 9.825
+      },
+      {
+       "name": "Kaya Forbes",
+       "score": 9.9
+      },
+      {
+       "name": "Neve King",
+       "score": 9.8
+      },
+      {
+       "name": "Paige Prejean",
+       "score": 9.85
+      },
+      {
+       "name": "Sydney Seabrooks",
+       "score": 9.825
+      },
+      {
+       "name": "JoJo Valahovic",
+       "score": 9.15
+      }
+     ]
+    },
+    {
+     "event": "bars",
+     "score": 49.225,
+     "gymnasts": [
+      {
+       "name": "Gwen Fink",
+       "score": 9.8
+      },
+      {
+       "name": "Paige Prejean",
+       "score": 9.825
+      },
+      {
+       "name": "Camryn Rueda",
+       "score": 9.9
+      },
+      {
+       "name": "Sydney Seabrooks",
+       "score": 9.85
+      },
+      {
+       "name": "Anna Pearl Stanley",
+       "score": 9.85
+      },
+      {
+       "name": "Claire Stippich",
+       "score": 9.8
+      }
+     ]
+    },
+    {
+     "event": "beam",
+     "score": 48.375,
+     "gymnasts": [
+      {
+       "name": "Gwen Fink",
+       "score": 9.075
+      },
+      {
+       "name": "Jessica Naranjo",
+       "score": 9.85
+      },
+      {
+       "name": "Camryn Rueda",
+       "score": 9.7
+      },
+      {
+       "name": "Sydney Seabrooks",
+       "score": 9.85
+      },
+      {
+       "name": "Claire Stippich",
+       "score": 8.825
+      },
+      {
+       "name": "JoJo Valahovic",
+       "score": 9.9
+      }
+     ]
+    },
+    {
+     "event": "floor",
+     "score": 49.25,
+     "gymnasts": [
+      {
+       "name": "Hannah Aoki",
+       "score": 9.725
+      },
+      {
+       "name": "Gwen Fink",
+       "score": 9.575
+      },
+      {
+       "name": "Kaya Forbes",
+       "score": 9.775
+      },
+      {
+       "name": "Jessica Naranjo",
+       "score": 9.925
+      },
+      {
+       "name": "Camryn Rueda",
+       "score": 9.875
+      },
+      {
+       "name": "Sydney Seabrooks",
+       "score": 9.95
+      }
+     ]
+    }
+   ],
+   "all_around": [
+    {
+     "name": "Gwen Fink",
+     "score": 38.275
+    },
+    {
+     "name": "Sydney Seabrooks",
+     "score": 39.475
+    }
+   ],
+   "place": 3
+  },
+  {
+   "name": "Arizona",
+   "tid": 4,
+   "home": false,
+   "final_score": 195,
+   "events": [
+    {
+     "event": "vault",
+     "score": 48.775,
+     "gymnasts": [
+      {
+       "name": "Sophie Derr",
+       "score": 9.75
+      },
+      {
+       "name": "Ainsley Greever",
+       "score": 9.775
+      },
+      {
+       "name": "Jessa Janicke",
+       "score": 9.725
+      },
+      {
+       "name": "Elizabeth LaRusso",
+       "score": 9.725
+      },
+      {
+       "name": "Abigayle Martin",
+       "score": 9.75
+      },
+      {
+       "name": "Emma Strom",
+       "score": 9.775
+      }
+     ]
+    },
+    {
+     "event": "bars",
+     "score": 48.95,
+     "gymnasts": [
+      {
+       "name": "Sophie Derr",
+       "score": 9.825
+      },
+      {
+       "name": "Aubrey Krohnfeldt",
+       "score": 9.8
+      },
+      {
+       "name": "Abigayle Martin",
+       "score": 9.775
+      },
+      {
+       "name": "Delaney Mead",
+       "score": 9.825
+      },
+      {
+       "name": "Hillary Puleo",
+       "score": 9.725
+      },
+      {
+       "name": "Sadie Smith",
+       "score": 9.675
+      }
+     ]
+    },
+    {
+     "event": "beam",
+     "score": 48.975,
+     "gymnasts": [
+      {
+       "name": "Sophie Derr",
+       "score": 9.625
+      },
+      {
+       "name": "Jessa Janicke",
+       "score": 9.8
+      },
+      {
+       "name": "Aubrey Krohnfeldt",
+       "score": 9.75
+      },
+      {
+       "name": "Gianna Lenczner",
+       "score": 9.775
+      },
+      {
+       "name": "Abigayle Martin",
+       "score": 9.875
+      },
+      {
+       "name": "Tirzah Wise",
+       "score": 9.775
+      }
+     ]
+    },
+    {
+     "event": "floor",
+     "score": 48.3,
+     "gymnasts": [
+      {
+       "name": "Riley Carman",
+       "score": 8.975
+      },
+      {
+       "name": "Sophie Derr",
+       "score": 9.8
+      },
+      {
+       "name": "Elizabeth LaRusso",
+       "score": 9.825
+      },
+      {
+       "name": "Abigayle Martin",
+       "score": 8.75
+      },
+      {
+       "name": "Emma Strom",
+       "score": 9.9
+      },
+      {
+       "name": "Tirzah Wise",
+       "score": 9.8
+      }
+     ]
+    }
+   ],
+   "all_around": [
+    {
+     "name": "Sophie Derr",
+     "score": 39
+    },
+    {
+     "name": "Abigayle Martin",
+     "score": 38.15
+    }
+   ],
+   "place": 4
+  }
+ ],
+ "leaderboards": {
+  "vault": [
+   {
+    "name": "Amari Drayton",
+    "team": "LSU",
+    "score": 9.95,
+    "place": 1
+   },
+   {
+    "name": "Jordyn Paradise",
+    "team": "Alabama",
+    "score": 9.925,
+    "place": 2
+   },
+   {
+    "name": "Konnor McClain",
+    "team": "LSU",
+    "score": 9.925,
+    "place": 2
+   },
+   {
+    "name": "Lexi Zeiss",
+    "team": "LSU",
+    "score": 9.9,
+    "place": 4
+   },
+   {
+    "name": "Kaya Forbes",
+    "team": "North Carolina",
+    "score": 9.9,
+    "place": 4
+   },
+   {
+    "name": "Azaraya Ra-Akbar",
+    "team": "Alabama",
+    "score": 9.875,
+    "place": 6
+   },
+   {
+    "name": "Gabby Gladieux",
+    "team": "Alabama",
+    "score": 9.875,
+    "place": 6
+   },
+   {
+    "name": "Noella Marshall",
+    "team": "Alabama",
+    "score": 9.875,
+    "place": 6
+   },
+   {
+    "name": "Kailin Chio",
+    "team": "LSU",
+    "score": 9.85,
+    "place": 9
+   },
+   {
+    "name": "Kaliya Lincoln",
+    "team": "LSU",
+    "score": 9.85,
+    "place": 9
+   },
+   {
+    "name": "Victoria Roberts",
+    "team": "LSU",
+    "score": 9.85,
+    "place": 9
+   },
+   {
+    "name": "Paige Prejean",
+    "team": "North Carolina",
+    "score": 9.85,
+    "place": 9
+   },
+   {
+    "name": "Kylee Kvamme",
+    "team": "Alabama",
+    "score": 9.825,
+    "place": 13
+   },
+   {
+    "name": "McKenzie Matters",
+    "team": "Alabama",
+    "score": 9.825,
+    "place": 13
+   },
+   {
+    "name": "Gwen Fink",
+    "team": "North Carolina",
+    "score": 9.825,
+    "place": 13
+   },
+   {
+    "name": "Sydney Seabrooks",
+    "team": "North Carolina",
+    "score": 9.825,
+    "place": 13
+   },
+   {
+    "name": "Neve King",
+    "team": "North Carolina",
+    "score": 9.8,
+    "place": 17
+   },
+   {
+    "name": "Ainsley Greever",
+    "team": "Arizona",
+    "score": 9.775,
+    "place": 18
+   },
+   {
+    "name": "Emma Strom",
+    "team": "Arizona",
+    "score": 9.775,
+    "place": 18
+   },
+   {
+    "name": "Abigayle Martin",
+    "team": "Arizona",
+    "score": 9.75,
+    "place": 20
+   },
+   {
+    "name": "Sophie Derr",
+    "team": "Arizona",
+    "score": 9.75,
+    "place": 20
+   },
+   {
+    "name": "Elizabeth LaRusso",
+    "team": "Arizona",
+    "score": 9.725,
+    "place": 22
+   },
+   {
+    "name": "Jessa Janicke",
+    "team": "Arizona",
+    "score": 9.725,
+    "place": 22
+   },
+   {
+    "name": "JoJo Valahovic",
+    "team": "North Carolina",
+    "score": 9.15,
+    "place": 24
+   }
+  ],
+  "bars": [
+   {
+    "name": "Azaraya Ra-Akbar",
+    "team": "Alabama",
+    "score": 9.975,
+    "place": 1
+   },
+   {
+    "name": "Kailin Chio",
+    "team": "LSU",
+    "score": 9.95,
+    "place": 2
+   },
+   {
+    "name": "Chloe LaCoursiere",
+    "team": "Alabama",
+    "score": 9.925,
+    "place": 3
+   },
+   {
+    "name": "Ashley Cowan",
+    "team": "LSU",
+    "score": 9.925,
+    "place": 3
+   },
+   {
+    "name": "Konnor McClain",
+    "team": "LSU",
+    "score": 9.9,
+    "place": 5
+   },
+   {
+    "name": "Madison Ulrich",
+    "team": "LSU",
+    "score": 9.9,
+    "place": 5
+   },
+   {
+    "name": "Camryn Rueda",
+    "team": "North Carolina",
+    "score": 9.9,
+    "place": 5
+   },
+   {
+    "name": "Gabby Gladieux",
+    "team": "Alabama",
+    "score": 9.875,
+    "place": 8
+   },
+   {
+    "name": "Ryan Fuller",
+    "team": "Alabama",
+    "score": 9.875,
+    "place": 8
+   },
+   {
+    "name": "Alexis Jeffrey",
+    "team": "LSU",
+    "score": 9.875,
+    "place": 8
+   },
+   {
+    "name": "Paityn Walker",
+    "team": "Alabama",
+    "score": 9.85,
+    "place": 11
+   },
+   {
+    "name": "Anna Pearl Stanley",
+    "team": "North Carolina",
+    "score": 9.85,
+    "place": 11
+   },
+   {
+    "name": "Sydney Seabrooks",
+    "team": "North Carolina",
+    "score": 9.85,
+    "place": 11
+   },
+   {
+    "name": "Delaney Mead",
+    "team": "Arizona",
+    "score": 9.825,
+    "place": 14
+   },
+   {
+    "name": "Sophie Derr",
+    "team": "Arizona",
+    "score": 9.825,
+    "place": 14
+   },
+   {
+    "name": "Paige Prejean",
+    "team": "North Carolina",
+    "score": 9.825,
+    "place": 14
+   },
+   {
+    "name": "Natalia Pawlak",
+    "team": "Alabama",
+    "score": 9.8,
+    "place": 17
+   },
+   {
+    "name": "Aubrey Krohnfeldt",
+    "team": "Arizona",
+    "score": 9.8,
+    "place": 17
+   },
+   {
+    "name": "Claire Stippich",
+    "team": "North Carolina",
+    "score": 9.8,
+    "place": 17
+   },
+   {
+    "name": "Gwen Fink",
+    "team": "North Carolina",
+    "score": 9.8,
+    "place": 17
+   },
+   {
+    "name": "Abigayle Martin",
+    "team": "Arizona",
+    "score": 9.775,
+    "place": 21
+   },
+   {
+    "name": "Haley Mustari",
+    "team": "LSU",
+    "score": 9.775,
+    "place": 21
+   },
+   {
+    "name": "Hillary Puleo",
+    "team": "Arizona",
+    "score": 9.725,
+    "place": 23
+   },
+   {
+    "name": "Sadie Smith",
+    "team": "Arizona",
+    "score": 9.675,
+    "place": 24
+   }
+  ],
+  "beam": [
+   {
+    "name": "Kailin Chio",
+    "team": "LSU",
+    "score": 10,
+    "place": 1
+   },
+   {
+    "name": "Konnor McClain",
+    "team": "LSU",
+    "score": 9.95,
+    "place": 2
+   },
+   {
+    "name": "Kylee Kvamme",
+    "team": "Alabama",
+    "score": 9.925,
+    "place": 3
+   },
+   {
+    "name": "Amari Drayton",
+    "team": "LSU",
+    "score": 9.925,
+    "place": 3
+   },
+   {
+    "name": "JoJo Valahovic",
+    "team": "North Carolina",
+    "score": 9.9,
+    "place": 5
+   },
+   {
+    "name": "Gabby Gladieux",
+    "team": "Alabama",
+    "score": 9.875,
+    "place": 6
+   },
+   {
+    "name": "Abigayle Martin",
+    "team": "Arizona",
+    "score": 9.875,
+    "place": 6
+   },
+   {
+    "name": "Kaliya Lincoln",
+    "team": "LSU",
+    "score": 9.875,
+    "place": 6
+   },
+   {
+    "name": "Kylie Coen",
+    "team": "LSU",
+    "score": 9.875,
+    "place": 6
+   },
+   {
+    "name": "Jessica Naranjo",
+    "team": "North Carolina",
+    "score": 9.85,
+    "place": 10
+   },
+   {
+    "name": "Sydney Seabrooks",
+    "team": "North Carolina",
+    "score": 9.85,
+    "place": 10
+   },
+   {
+    "name": "Chloe LaCoursiere",
+    "team": "Alabama",
+    "score": 9.825,
+    "place": 12
+   },
+   {
+    "name": "Jessa Janicke",
+    "team": "Arizona",
+    "score": 9.8,
+    "place": 13
+   },
+   {
+    "name": "Gabby Ladanyi",
+    "team": "Alabama",
+    "score": 9.775,
+    "place": 14
+   },
+   {
+    "name": "Jasmine Cawley",
+    "team": "Alabama",
+    "score": 9.775,
+    "place": 14
+   },
+   {
+    "name": "Ryan Fuller",
+    "team": "Alabama",
+    "score": 9.775,
+    "place": 14
+   },
+   {
+    "name": "Gianna Lenczner",
+    "team": "Arizona",
+    "score": 9.775,
+    "place": 14
+   },
+   {
+    "name": "Tirzah Wise",
+    "team": "Arizona",
+    "score": 9.775,
+    "place": 14
+   },
+   {
+    "name": "Aubrey Krohnfeldt",
+    "team": "Arizona",
+    "score": 9.75,
+    "place": 19
+   },
+   {
+    "name": "Emily Innes",
+    "team": "LSU",
+    "score": 9.725,
+    "place": 20
+   },
+   {
+    "name": "Camryn Rueda",
+    "team": "North Carolina",
+    "score": 9.7,
+    "place": 21
+   },
+   {
+    "name": "Sophie Derr",
+    "team": "Arizona",
+    "score": 9.625,
+    "place": 22
+   },
+   {
+    "name": "Gwen Fink",
+    "team": "North Carolina",
+    "score": 9.075,
+    "place": 23
+   },
+   {
+    "name": "Claire Stippich",
+    "team": "North Carolina",
+    "score": 8.825,
+    "place": 24
+   }
+  ],
+  "floor": [
+   {
+    "name": "Kylie Coen",
+    "team": "LSU",
+    "score": 9.975,
+    "place": 1
+   },
+   {
+    "name": "Gabby Gladieux",
+    "team": "Alabama",
+    "score": 9.95,
+    "place": 2
+   },
+   {
+    "name": "Sydney Seabrooks",
+    "team": "North Carolina",
+    "score": 9.95,
+    "place": 2
+   },
+   {
+    "name": "Azaraya Ra-Akbar",
+    "team": "Alabama",
+    "score": 9.925,
+    "place": 4
+   },
+   {
+    "name": "Jamison Sears",
+    "team": "Alabama",
+    "score": 9.925,
+    "place": 4
+   },
+   {
+    "name": "Jessica Naranjo",
+    "team": "North Carolina",
+    "score": 9.925,
+    "place": 4
+   },
+   {
+    "name": "Chloe LaCoursiere",
+    "team": "Alabama",
+    "score": 9.9,
+    "place": 7
+   },
+   {
+    "name": "McKenzie Matters",
+    "team": "Alabama",
+    "score": 9.9,
+    "place": 7
+   },
+   {
+    "name": "Emma Strom",
+    "team": "Arizona",
+    "score": 9.9,
+    "place": 7
+   },
+   {
+    "name": "Amari Drayton",
+    "team": "LSU",
+    "score": 9.9,
+    "place": 7
+   },
+   {
+    "name": "Emily Innes",
+    "team": "LSU",
+    "score": 9.9,
+    "place": 7
+   },
+   {
+    "name": "Madison Ulrich",
+    "team": "LSU",
+    "score": 9.9,
+    "place": 7
+   },
+   {
+    "name": "Nina Ballou",
+    "team": "LSU",
+    "score": 9.875,
+    "place": 13
+   },
+   {
+    "name": "Camryn Rueda",
+    "team": "North Carolina",
+    "score": 9.875,
+    "place": 13
+   },
+   {
+    "name": "Lexi Zeiss",
+    "team": "LSU",
+    "score": 9.85,
+    "place": 15
+   },
+   {
+    "name": "Elizabeth LaRusso",
+    "team": "Arizona",
+    "score": 9.825,
+    "place": 16
+   },
+   {
+    "name": "Jasmine Cawley",
+    "team": "Alabama",
+    "score": 9.8,
+    "place": 17
+   },
+   {
+    "name": "Sophie Derr",
+    "team": "Arizona",
+    "score": 9.8,
+    "place": 17
+   },
+   {
+    "name": "Tirzah Wise",
+    "team": "Arizona",
+    "score": 9.8,
+    "place": 17
+   },
+   {
+    "name": "Kaya Forbes",
+    "team": "North Carolina",
+    "score": 9.775,
+    "place": 20
+   },
+   {
+    "name": "Hannah Aoki",
+    "team": "North Carolina",
+    "score": 9.725,
+    "place": 21
+   },
+   {
+    "name": "Gwen Fink",
+    "team": "North Carolina",
+    "score": 9.575,
+    "place": 22
+   },
+   {
+    "name": "Riley Carman",
+    "team": "Arizona",
+    "score": 8.975,
+    "place": 23
+   },
+   {
+    "name": "Abigayle Martin",
+    "team": "Arizona",
+    "score": 8.75,
+    "place": 24
+   }
+  ],
+  "aa": [
+   {
+    "name": "Gabby Gladieux",
+    "team": "Alabama",
+    "score": 39.575,
+    "place": 1
+   },
+   {
+    "name": "Sydney Seabrooks",
+    "team": "North Carolina",
+    "score": 39.474999999999994,
+    "place": 2
+   },
+   {
+    "name": "Sophie Derr",
+    "team": "Arizona",
+    "score": 39,
+    "place": 3
+   },
+   {
+    "name": "Gwen Fink",
+    "team": "North Carolina",
+    "score": 38.275,
+    "place": 4
+   },
+   {
+    "name": "Abigayle Martin",
+    "team": "Arizona",
+    "score": 38.15,
+    "place": 5
+   }
+  ]
+ }
+}

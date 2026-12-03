@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-03T17:05:43.461Z",
+ "generated_at": "2026-12-03T17:17:44.167Z",
  "seasons": {
   "2026": {
    "meets": 342,
    "meets_with_virtius": 288,
-   "meets_scored": 288,
-   "meets_rtn_supplement": 1,
+   "meets_scored": 293,
+   "meets_rtn_supplement": 6,
    "meets_missing": [],
    "source": "Virtius session JSON for official D1 season meets (final scores only; exhibitions excluded); plus stored Road to Nationals results for meets listed in data/stats-rtn-supplement.json",
    "perfect10s": [
@@ -78,6 +78,16 @@
      "meet": "Minnesota vs UCLA",
      "meet_id": 31927,
      "virtius": "UK43F2OoT_"
+    },
+    {
+     "athlete": "Mackenzie Estep",
+     "team": "Oklahoma",
+     "event": "vault",
+     "score": 10,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
     },
     {
      "athlete": "Addison Fatta",
@@ -190,6 +200,16 @@
      "virtius": "81i9ZkWi9w"
     },
     {
+     "athlete": "Kailin Chio",
+     "team": "LSU",
+     "event": "beam",
+     "score": 10,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
+    },
+    {
      "athlete": "Jordan Chiles",
      "team": "UCLA",
      "event": "bars",
@@ -208,6 +228,16 @@
      "meet": "Illinois vs Alabama",
      "meet_id": 32327,
      "virtius": "rtn-32327"
+    },
+    {
+     "athlete": "JJ Coleman",
+     "team": "Ohio State",
+     "event": "floor",
+     "score": 10,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
     },
     {
      "athlete": "Selena Harris-Miranda",
@@ -310,6 +340,16 @@
      "virtius": "ehuT37YgcP"
     },
     {
+     "athlete": "Jordan Chiles",
+     "team": "UCLA",
+     "event": "floor",
+     "score": 10,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
+    },
+    {
      "athlete": "Selena Harris-Miranda",
      "team": "Florida",
      "event": "bars",
@@ -348,6 +388,16 @@
      "meet": "Tempe Regional - Round 2, Session I",
      "meet_id": 32720,
      "virtius": "uRGgiTHKkw"
+    },
+    {
+     "athlete": "Skye Blakely",
+     "team": "Florida",
+     "event": "bars",
+     "score": 10,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
     },
     {
      "athlete": "Aurélie Tran",
@@ -3310,6 +3360,15 @@
      "virtius": "HJ9-Fy2pTZ"
     },
     {
+     "athlete": "Addison Fatta",
+     "team": "Oklahoma",
+     "score": 39.675,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
+    },
+    {
      "athlete": "Nikki Smith",
      "team": "Michigan State",
      "score": 39.55,
@@ -3337,6 +3396,24 @@
      "virtius": "sLrDaLzAks"
     },
     {
+     "athlete": "Hailey Klein",
+     "team": "Arkansas",
+     "score": 39.425,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
+    },
+    {
+     "athlete": "Abigayle Martin",
+     "team": "Arizona",
+     "score": 39.375,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
+    },
+    {
      "athlete": "Gwen Fink",
      "team": "UNC",
      "score": 39.2,
@@ -3353,6 +3430,15 @@
      "meet": "UNH vs Temple",
      "meet_id": 31953,
      "virtius": "A3r-YlelnP"
+    },
+    {
+     "athlete": "Allison Cucci",
+     "team": "Arkansas",
+     "score": 38.9,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
     },
     {
      "athlete": "Luciana Alvarado-Reid",
@@ -4786,6 +4872,15 @@
      "virtius": "UgaSXGCcMl"
     },
     {
+     "athlete": "Gabby Gladieux",
+     "team": "Alabama",
+     "score": 39.575,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
+    },
+    {
      "athlete": "Allison Cucci",
      "team": "Arkansas",
      "score": 39.5,
@@ -4793,6 +4888,15 @@
      "meet": "Missouri vs Arkansas",
      "meet_id": 32228,
      "virtius": "EWgMgesmq2"
+    },
+    {
+     "athlete": "Sydney Seabrooks",
+     "team": "North Carolina",
+     "score": 39.475,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
     },
     {
      "athlete": "Nikki Smith",
@@ -4858,6 +4962,15 @@
      "virtius": "2gmfmzzXnD"
     },
     {
+     "athlete": "Sophie Derr",
+     "team": "Arizona",
+     "score": 39,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
+    },
+    {
      "athlete": "Kimberly Smith",
      "team": "Arizona State",
      "score": 38.45,
@@ -4865,6 +4978,24 @@
      "meet": "SJSU / Boise State / ASU / Sac State",
      "meet_id": 32232,
      "virtius": "2gmfmzzXnD"
+    },
+    {
+     "athlete": "Gwen Fink",
+     "team": "North Carolina",
+     "score": 38.275,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
+    },
+    {
+     "athlete": "Abigayle Martin",
+     "team": "Arizona",
+     "score": 38.15,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
     },
     {
      "athlete": "Niya Randolph",
@@ -5326,6 +5457,15 @@
      "virtius": "rtn-32327"
     },
     {
+     "athlete": "Tory Vetter",
+     "team": "Ohio State",
+     "score": 39.45,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
+    },
+    {
      "athlete": "Amelia Moneymaker",
      "team": "UC Davis",
      "score": 39.425,
@@ -5360,6 +5500,15 @@
      "meet": "UC Davis vs Sac State",
      "meet_id": 32333,
      "virtius": "BUIo3lqLMV"
+    },
+    {
+     "athlete": "Elizabeth Leary",
+     "team": "Penn State",
+     "score": 39.175,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
     },
     {
      "athlete": "Abigail Kenney",
@@ -5423,6 +5572,15 @@
      "meet": "UNH / Bowling Green / GW",
      "meet_id": 32320,
      "virtius": "16Rc-7yEMe"
+    },
+    {
+     "athlete": "Kyrie Lowe",
+     "team": "Eastern Michigan",
+     "score": 38.175,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
     },
     {
      "athlete": "Maggie Slife",
@@ -6136,6 +6294,15 @@
      "virtius": "bkWSTM_o1r"
     },
     {
+     "athlete": "Jordan Chiles",
+     "team": "UCLA",
+     "score": 39.825,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
+    },
+    {
      "athlete": "Kailin Chio",
      "team": "LSU",
      "score": 39.775,
@@ -6199,6 +6366,15 @@
      "virtius": "0L_12Cw45Q"
     },
     {
+     "athlete": "Arianna Ostrum",
+     "team": "Minnesota",
+     "score": 39.575,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
+    },
+    {
      "athlete": "Joscelyn Roberson",
      "team": "Arkansas",
      "score": 39.575,
@@ -6206,6 +6382,33 @@
      "meet": "SEC Conference",
      "meet_id": 32706,
      "virtius": "I6uRyuMJx3"
+    },
+    {
+     "athlete": "Nikki Smith",
+     "team": "Michigan State",
+     "score": 39.575,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
+    },
+    {
+     "athlete": "Tiana Sumanasekera",
+     "team": "UCLA",
+     "score": 39.575,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
+    },
+    {
+     "athlete": "Mika Webster-Longin",
+     "team": "UCLA",
+     "score": 39.55,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
     },
     {
      "athlete": "Ella Zirbes",
@@ -6233,6 +6436,15 @@
      "meet": "SEC Conference",
      "meet_id": 32710,
      "virtius": "ehuT37YgcP"
+    },
+    {
+     "athlete": "MaKayla Tucker",
+     "team": "Michigan State",
+     "score": 39.45,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
     },
     {
      "athlete": "Tonya Paulsson",
@@ -6658,6 +6870,15 @@
      "virtius": "zb45zMSdyR"
     },
     {
+     "athlete": "Selena Harris-Miranda",
+     "team": "Florida",
+     "score": 39.825,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
+    },
+    {
      "athlete": "Nikki Smith",
      "team": "Michigan State",
      "score": 39.625,
@@ -6701,6 +6922,33 @@
      "meet": "Tempe Regional - Round 2, Session I",
      "meet_id": 32720,
      "virtius": "uRGgiTHKkw"
+    },
+    {
+     "athlete": "Tonya Paulsson",
+     "team": "California",
+     "score": 39.4,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
+    },
+    {
+     "athlete": "Abigayle Martin",
+     "team": "Arizona",
+     "score": 39.375,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
+    },
+    {
+     "athlete": "Elizabeth Leary",
+     "team": "Penn State",
+     "score": 39.35,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
     },
     {
      "athlete": "Kylie Eaquinto",
@@ -6782,6 +7030,15 @@
      "meet": "Corvallis Regional - Round 1",
      "meet_id": 32729,
      "virtius": "q6ZQMmZ1-v"
+    },
+    {
+     "athlete": "Annalise Newman-Achee",
+     "team": "California",
+     "score": 38.8,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
     },
     {
      "athlete": "Julianne Huff",
@@ -11994,6 +12251,16 @@
      "virtius": "tYkvNiEnpf"
     },
     {
+     "athlete": "Morgan Price",
+     "team": "Arkansas",
+     "event": "bars",
+     "score": 9.975,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
+    },
+    {
      "athlete": "Ashley Szymanski",
      "team": "Ball State",
      "event": "bars",
@@ -12024,6 +12291,16 @@
      "virtius": "Y57w-ypYT9"
     },
     {
+     "athlete": "Abigayle Martin",
+     "team": "Arizona",
+     "event": "bars",
+     "score": 9.925,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
+    },
+    {
      "athlete": "Ava Cash",
      "team": "Penn State",
      "event": "bars",
@@ -12032,6 +12309,26 @@
      "meet": "Penn State vs Michigan State",
      "meet_id": 31955,
      "virtius": "sLrDaLzAks"
+    },
+    {
+     "athlete": "Faith Torrez",
+     "team": "Oklahoma",
+     "event": "bars",
+     "score": 9.9,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
+    },
+    {
+     "athlete": "Joscelyn Roberson",
+     "team": "Arkansas",
+     "event": "bars",
+     "score": 9.9,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
     },
     {
      "athlete": "Luciana Alvarado-Reid",
@@ -12054,6 +12351,36 @@
      "virtius": "sLrDaLzAks"
     },
     {
+     "athlete": "Bailey Bourgeois",
+     "team": "Texas Woman's",
+     "event": "bars",
+     "score": 9.875,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
+    },
+    {
+     "athlete": "Delaney Mead",
+     "team": "Arizona",
+     "event": "bars",
+     "score": 9.875,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
+    },
+    {
+     "athlete": "Mackenzie Estep",
+     "team": "Oklahoma",
+     "event": "bars",
+     "score": 9.875,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
+    },
+    {
      "athlete": "Sydney Seabrooks",
      "team": "UNC",
      "event": "bars",
@@ -12062,6 +12389,26 @@
      "meet": "NC State vs UNC",
      "meet_id": 31961,
      "virtius": "m7Xxpp0zAs"
+    },
+    {
+     "athlete": "Allison Cucci",
+     "team": "Arkansas",
+     "event": "bars",
+     "score": 9.85,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
+    },
+    {
+     "athlete": "Avalon Campbell",
+     "team": "Arkansas",
+     "event": "bars",
+     "score": 9.85,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
     },
     {
      "athlete": "MaKayla Tucker",
@@ -12084,6 +12431,16 @@
      "virtius": "sLrDaLzAks"
     },
     {
+     "athlete": "Sadie Smith",
+     "team": "Arizona",
+     "event": "bars",
+     "score": 9.85,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
+    },
+    {
      "athlete": "Serena Mullin",
      "team": "UNH",
      "event": "bars",
@@ -12092,6 +12449,86 @@
      "meet": "UNH vs Temple",
      "meet_id": 31953,
      "virtius": "A3r-YlelnP"
+    },
+    {
+     "athlete": "Addison Fatta",
+     "team": "Oklahoma",
+     "event": "bars",
+     "score": 9.825,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
+    },
+    {
+     "athlete": "Aubrey Krohnfeldt",
+     "team": "Arizona",
+     "event": "bars",
+     "score": 9.825,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
+    },
+    {
+     "athlete": "Brooke Ferrari",
+     "team": "Texas Woman's",
+     "event": "bars",
+     "score": 9.825,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
+    },
+    {
+     "athlete": "Ella Murphy",
+     "team": "Oklahoma",
+     "event": "bars",
+     "score": 9.825,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
+    },
+    {
+     "athlete": "Hannah Scheible",
+     "team": "Oklahoma",
+     "event": "bars",
+     "score": 9.825,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
+    },
+    {
+     "athlete": "Hailey Klein",
+     "team": "Arkansas",
+     "event": "bars",
+     "score": 9.8,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
+    },
+    {
+     "athlete": "Hillary Puleo",
+     "team": "Arizona",
+     "event": "bars",
+     "score": 9.8,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
+    },
+    {
+     "athlete": "Leah Smith",
+     "team": "Arkansas",
+     "event": "bars",
+     "score": 9.8,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
     },
     {
      "athlete": "Samantha Shannon",
@@ -12104,6 +12541,16 @@
      "virtius": "Y57w-ypYT9"
     },
     {
+     "athlete": "Lily Pederson",
+     "team": "Oklahoma",
+     "event": "bars",
+     "score": 9.775,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
+    },
+    {
      "athlete": "Zoe Middleton",
      "team": "Ball State",
      "event": "bars",
@@ -12112,6 +12559,26 @@
      "meet": "Ball State / Kent State / Illinois State",
      "meet_id": 31938,
      "virtius": "pdDgQYzwKp"
+    },
+    {
+     "athlete": "Alaina Reid",
+     "team": "Texas Woman's",
+     "event": "bars",
+     "score": 9.75,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
+    },
+    {
+     "athlete": "Kami Zarlengo",
+     "team": "Texas Woman's",
+     "event": "bars",
+     "score": 9.75,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
     },
     {
      "athlete": "Ciniah Rosby",
@@ -12144,6 +12611,26 @@
      "virtius": "MEIVM4lZPT"
     },
     {
+     "athlete": "Juliaunna Baker",
+     "team": "Texas Woman's",
+     "event": "bars",
+     "score": 9.55,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
+    },
+    {
+     "athlete": "Sophie Derr",
+     "team": "Arizona",
+     "event": "bars",
+     "score": 9.55,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
+    },
+    {
      "athlete": "Payton Greene",
      "team": "RIC",
      "event": "bars",
@@ -12152,6 +12639,16 @@
      "meet": "Springfield / Brown / RIC",
      "meet_id": 31943,
      "virtius": "MS4le1VZ5I"
+    },
+    {
+     "athlete": "Caroline Bowns",
+     "team": "Texas Woman's",
+     "event": "bars",
+     "score": 9.1,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
     },
     {
      "athlete": "Avery Neff",
@@ -14214,6 +14711,16 @@
      "virtius": "waBQt55a3S"
     },
     {
+     "athlete": "Azaraya Ra-Akbar",
+     "team": "Alabama",
+     "event": "bars",
+     "score": 9.975,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
+    },
+    {
      "athlete": "Avery Neff",
      "team": "Utah",
      "event": "bars",
@@ -14222,6 +14729,16 @@
      "meet": "Denver vs Utah",
      "meet_id": 32226,
      "virtius": "A3-0L0BRC6"
+    },
+    {
+     "athlete": "Kailin Chio",
+     "team": "LSU",
+     "event": "bars",
+     "score": 9.95,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
     },
     {
      "athlete": "Reese Grolla",
@@ -14244,6 +14761,16 @@
      "virtius": "UgaSXGCcMl"
     },
     {
+     "athlete": "Ashley Cowan",
+     "team": "LSU",
+     "event": "bars",
+     "score": 9.925,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
+    },
+    {
      "athlete": "Chloe Cho",
      "team": "Illinois",
      "event": "bars",
@@ -14252,6 +14779,16 @@
      "meet": "Big 4 Meet @ Minnesota",
      "meet_id": 32240,
      "virtius": "UgaSXGCcMl"
+    },
+    {
+     "athlete": "Chloe LaCoursiere",
+     "team": "Alabama",
+     "event": "bars",
+     "score": 9.925,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
     },
     {
      "athlete": "Hannah Horton",
@@ -14284,6 +14821,36 @@
      "virtius": "EWgMgesmq2"
     },
     {
+     "athlete": "Camryn Rueda",
+     "team": "North Carolina",
+     "event": "bars",
+     "score": 9.9,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
+    },
+    {
+     "athlete": "Konnor McClain",
+     "team": "LSU",
+     "event": "bars",
+     "score": 9.9,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
+    },
+    {
+     "athlete": "Madison Ulrich",
+     "team": "LSU",
+     "event": "bars",
+     "score": 9.9,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
+    },
+    {
      "athlete": "Nikki Smith",
      "team": "Michigan State",
      "event": "bars",
@@ -14294,6 +14861,16 @@
      "virtius": "UgaSXGCcMl"
     },
     {
+     "athlete": "Alexis Jeffrey",
+     "team": "LSU",
+     "event": "bars",
+     "score": 9.875,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
+    },
+    {
      "athlete": "Ella Zirbes",
      "team": "Utah",
      "event": "bars",
@@ -14302,6 +14879,16 @@
      "meet": "Denver vs Utah",
      "meet_id": 32226,
      "virtius": "A3-0L0BRC6"
+    },
+    {
+     "athlete": "Gabby Gladieux",
+     "team": "Alabama",
+     "event": "bars",
+     "score": 9.875,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
     },
     {
      "athlete": "Hailey Klein",
@@ -14324,6 +14911,26 @@
      "virtius": "2gmfmzzXnD"
     },
     {
+     "athlete": "Ryan Fuller",
+     "team": "Alabama",
+     "event": "bars",
+     "score": 9.875,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
+    },
+    {
+     "athlete": "Anna Pearl Stanley",
+     "team": "North Carolina",
+     "event": "bars",
+     "score": 9.85,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
+    },
+    {
      "athlete": "Gabrielle Dildy",
      "team": "Rutgers",
      "event": "bars",
@@ -14344,6 +14951,56 @@
      "virtius": "qSy0PUhjdU"
     },
     {
+     "athlete": "Paityn Walker",
+     "team": "Alabama",
+     "event": "bars",
+     "score": 9.85,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
+    },
+    {
+     "athlete": "Sydney Seabrooks",
+     "team": "North Carolina",
+     "event": "bars",
+     "score": 9.85,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
+    },
+    {
+     "athlete": "Delaney Mead",
+     "team": "Arizona",
+     "event": "bars",
+     "score": 9.825,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
+    },
+    {
+     "athlete": "Paige Prejean",
+     "team": "North Carolina",
+     "event": "bars",
+     "score": 9.825,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
+    },
+    {
+     "athlete": "Sophie Derr",
+     "team": "Arizona",
+     "event": "bars",
+     "score": 9.825,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
+    },
+    {
      "athlete": "Allison Cucci",
      "team": "Arkansas",
      "event": "bars",
@@ -14354,6 +15011,16 @@
      "virtius": "EWgMgesmq2"
     },
     {
+     "athlete": "Aubrey Krohnfeldt",
+     "team": "Arizona",
+     "event": "bars",
+     "score": 9.8,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
+    },
+    {
      "athlete": "Charlie Behner",
      "team": "Kent State",
      "event": "bars",
@@ -14362,6 +15029,26 @@
      "meet": "Kent State vs Bowling Green",
      "meet_id": 32219,
      "virtius": "WyMrcXUvyo"
+    },
+    {
+     "athlete": "Claire Stippich",
+     "team": "North Carolina",
+     "event": "bars",
+     "score": 9.8,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
+    },
+    {
+     "athlete": "Gwen Fink",
+     "team": "North Carolina",
+     "event": "bars",
+     "score": 9.8,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
     },
     {
      "athlete": "MaKayla Tucker",
@@ -14384,6 +15071,16 @@
      "virtius": "2gmfmzzXnD"
     },
     {
+     "athlete": "Natalia Pawlak",
+     "team": "Alabama",
+     "event": "bars",
+     "score": 9.8,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
+    },
+    {
      "athlete": "Sophie Patterson",
      "team": "San Jose State",
      "event": "bars",
@@ -14394,6 +15091,36 @@
      "virtius": "2gmfmzzXnD"
     },
     {
+     "athlete": "Abigayle Martin",
+     "team": "Arizona",
+     "event": "bars",
+     "score": 9.775,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
+    },
+    {
+     "athlete": "Haley Mustari",
+     "team": "LSU",
+     "event": "bars",
+     "score": 9.775,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
+    },
+    {
+     "athlete": "Hillary Puleo",
+     "team": "Arizona",
+     "event": "bars",
+     "score": 9.725,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
+    },
+    {
      "athlete": "Sarah Goetter",
      "team": "Cornell",
      "event": "bars",
@@ -14402,6 +15129,16 @@
      "meet": "Cornell vs SCSU",
      "meet_id": 32217,
      "virtius": "9oBHfJ3P6U"
+    },
+    {
+     "athlete": "Sadie Smith",
+     "team": "Arizona",
+     "event": "bars",
+     "score": 9.675,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
     },
     {
      "athlete": "Avery Bibbey",
@@ -15074,6 +15811,26 @@
      "virtius": "rtn-32327"
     },
     {
+     "athlete": "Ava Cash",
+     "team": "Penn State",
+     "event": "bars",
+     "score": 9.9,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
+    },
+    {
+     "athlete": "Dani Latronica",
+     "team": "Penn State",
+     "event": "bars",
+     "score": 9.9,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
+    },
+    {
      "athlete": "Gabby Gladieux",
      "team": "Alabama",
      "event": "bars",
@@ -15082,6 +15839,16 @@
      "meet": "Illinois vs Alabama",
      "meet_id": 32327,
      "virtius": "rtn-32327"
+    },
+    {
+     "athlete": "JJ Coleman",
+     "team": "Ohio State",
+     "event": "bars",
+     "score": 9.9,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
     },
     {
      "athlete": "Kailin Chio",
@@ -15104,6 +15871,16 @@
      "virtius": "BUIo3lqLMV"
     },
     {
+     "athlete": "Katie Harper",
+     "team": "North Carolina State",
+     "event": "bars",
+     "score": 9.9,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
+    },
+    {
      "athlete": "Kayla DiCello",
      "team": "Florida",
      "event": "bars",
@@ -15112,6 +15889,16 @@
      "meet": "Florida vs LSU",
      "meet_id": 32342,
      "virtius": "uk1Y2G_Tkw"
+    },
+    {
+     "athlete": "Sadie Jane Berry",
+     "team": "Ohio State",
+     "event": "bars",
+     "score": 9.9,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
     },
     {
      "athlete": "Deana Sheremeta",
@@ -15154,6 +15941,46 @@
      "virtius": "BUIo3lqLMV"
     },
     {
+     "athlete": "Ava Jackson",
+     "team": "Ohio State",
+     "event": "bars",
+     "score": 9.85,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
+    },
+    {
+     "athlete": "Ava Myers",
+     "team": "North Carolina State",
+     "event": "bars",
+     "score": 9.85,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
+    },
+    {
+     "athlete": "Ava Piedrahita",
+     "team": "Penn State",
+     "event": "bars",
+     "score": 9.85,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
+    },
+    {
+     "athlete": "Caroline Volk",
+     "team": "North Carolina State",
+     "event": "bars",
+     "score": 9.85,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
+    },
+    {
      "athlete": "Chloe Cho",
      "team": "Illinois",
      "event": "bars",
@@ -15162,6 +15989,66 @@
      "meet": "Illinois vs Alabama",
      "meet_id": 32327,
      "virtius": "rtn-32327"
+    },
+    {
+     "athlete": "Elle Hadrick",
+     "team": "North Carolina State",
+     "event": "bars",
+     "score": 9.85,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
+    },
+    {
+     "athlete": "Tory Vetter",
+     "team": "Ohio State",
+     "event": "bars",
+     "score": 9.85,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
+    },
+    {
+     "athlete": "Elizabeth Leary",
+     "team": "Penn State",
+     "event": "bars",
+     "score": 9.825,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
+    },
+    {
+     "athlete": "Ellie Monahan",
+     "team": "Penn State",
+     "event": "bars",
+     "score": 9.825,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
+    },
+    {
+     "athlete": "Emerson Fisk",
+     "team": "North Carolina State",
+     "event": "bars",
+     "score": 9.825,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
+    },
+    {
+     "athlete": "Jessica Johanson",
+     "team": "Penn State",
+     "event": "bars",
+     "score": 9.825,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
     },
     {
      "athlete": "Lola Montevago",
@@ -15204,6 +16091,36 @@
      "virtius": "rtn-32327"
     },
     {
+     "athlete": "Jaylyn Pomager",
+     "team": "Ohio State",
+     "event": "bars",
+     "score": 9.8,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
+    },
+    {
+     "athlete": "Maisyn Rader",
+     "team": "Ohio State",
+     "event": "bars",
+     "score": 9.8,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
+    },
+    {
+     "athlete": "Jacquelyn Patterson",
+     "team": "Eastern Michigan",
+     "event": "bars",
+     "score": 9.775,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
+    },
+    {
      "athlete": "Jordyn Paradise",
      "team": "Alabama",
      "event": "bars",
@@ -15214,6 +16131,26 @@
      "virtius": "rtn-32327"
     },
     {
+     "athlete": "Kyrie Lowe",
+     "team": "Eastern Michigan",
+     "event": "bars",
+     "score": 9.775,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
+    },
+    {
+     "athlete": "Madeline Reid",
+     "team": "North Carolina State",
+     "event": "bars",
+     "score": 9.75,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
+    },
+    {
      "athlete": "Sarah Lutrel",
      "team": "Sac State",
      "event": "bars",
@@ -15222,6 +16159,26 @@
      "meet": "UC Davis vs Sac State",
      "meet_id": 32333,
      "virtius": "BUIo3lqLMV"
+    },
+    {
+     "athlete": "Georgia Slack",
+     "team": "Eastern Michigan",
+     "event": "bars",
+     "score": 9.675,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
+    },
+    {
+     "athlete": "Keeley Kohler",
+     "team": "Eastern Michigan",
+     "event": "bars",
+     "score": 9.675,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
     },
     {
      "athlete": "Megan Dzialo",
@@ -15264,6 +16221,16 @@
      "virtius": "IAfP_V-PJY"
     },
     {
+     "athlete": "Gwendelyn Cantu",
+     "team": "Eastern Michigan",
+     "event": "bars",
+     "score": 9.65,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
+    },
+    {
      "athlete": "Kennedy Brown",
      "team": "Illinois",
      "event": "bars",
@@ -15282,6 +16249,16 @@
      "meet": "HBCU Classic",
      "meet_id": 32340,
      "virtius": "IAfP_V-PJY"
+    },
+    {
+     "athlete": "Genae Daniel",
+     "team": "Eastern Michigan",
+     "event": "bars",
+     "score": 9.625,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
     },
     {
      "athlete": "Raphaëlle Perreault",
@@ -16504,6 +17481,36 @@
      "virtius": "ehuT37YgcP"
     },
     {
+     "athlete": "Emma Slevin",
+     "team": "Minnesota",
+     "event": "bars",
+     "score": 9.95,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
+    },
+    {
+     "athlete": "Jordan Chiles",
+     "team": "UCLA",
+     "event": "bars",
+     "score": 9.95,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
+    },
+    {
+     "athlete": "Jordyn Lyden",
+     "team": "Minnesota",
+     "event": "bars",
+     "score": 9.95,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
+    },
+    {
      "athlete": "Kailin Chio",
      "team": "LSU",
      "event": "bars",
@@ -16512,6 +17519,26 @@
      "meet": "SEC Conference",
      "meet_id": 32710,
      "virtius": "ehuT37YgcP"
+    },
+    {
+     "athlete": "Sage Kellerman",
+     "team": "Michigan State",
+     "event": "bars",
+     "score": 9.95,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
+    },
+    {
+     "athlete": "Sydney Barros",
+     "team": "UCLA",
+     "event": "bars",
+     "score": 9.95,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
     },
     {
      "athlete": "Tonya Paulsson",
@@ -16532,6 +17559,16 @@
      "meet": "SEC Conference",
      "meet_id": 32706,
      "virtius": "I6uRyuMJx3"
+    },
+    {
+     "athlete": "Carly Bauman",
+     "team": "Michigan",
+     "event": "bars",
+     "score": 9.925,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
     },
     {
      "athlete": "Addison Fatta",
@@ -16564,6 +17601,16 @@
      "virtius": "ehuT37YgcP"
     },
     {
+     "athlete": "Kendall Abney",
+     "team": "Michigan State",
+     "event": "bars",
+     "score": 9.9,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
+    },
+    {
      "athlete": "Mary Rose Bellan",
      "team": "Ball State",
      "event": "bars",
@@ -16572,6 +17619,16 @@
      "meet": "MAC Conference",
      "meet_id": 32492,
      "virtius": "OJtF2Kpw94"
+    },
+    {
+     "athlete": "Mika Webster-Longin",
+     "team": "UCLA",
+     "event": "bars",
+     "score": 9.9,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
     },
     {
      "athlete": "Niya Randolph",
@@ -16592,6 +17649,16 @@
      "meet": "Mountain West Conference",
      "meet_id": 32546,
      "virtius": "NkrJ3Mrpeq"
+    },
+    {
+     "athlete": "Sophia Diaz",
+     "team": "Michigan",
+     "event": "bars",
+     "score": 9.9,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
     },
     {
      "athlete": "Anna Roberts",
@@ -16654,6 +17721,26 @@
      "virtius": "0L_12Cw45Q"
     },
     {
+     "athlete": "Nikki Smith",
+     "team": "Michigan State",
+     "event": "bars",
+     "score": 9.875,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
+    },
+    {
+     "athlete": "Nola Matthews",
+     "team": "UCLA",
+     "event": "bars",
+     "score": 9.875,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
+    },
+    {
      "athlete": "Reese Grolla",
      "team": "Arizona State",
      "event": "bars",
@@ -16662,6 +17749,16 @@
      "meet": "Big 12 Conference",
      "meet_id": 32690,
      "virtius": "WL5gII4VIz"
+    },
+    {
+     "athlete": "Tiana Sumanasekera",
+     "team": "UCLA",
+     "event": "bars",
+     "score": 9.875,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
     },
     {
      "athlete": "Zoe Middleton",
@@ -16704,6 +17801,16 @@
      "virtius": "BVN2I6PA8r"
     },
     {
+     "athlete": "Ashlee Sullivan",
+     "team": "UCLA",
+     "event": "bars",
+     "score": 9.85,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
+    },
+    {
      "athlete": "Delaynee Rodriguez",
      "team": "Kentucky",
      "event": "bars",
@@ -16744,6 +17851,16 @@
      "virtius": "ehuT37YgcP"
     },
     {
+     "athlete": "Gianna Gerdes",
+     "team": "Minnesota",
+     "event": "bars",
+     "score": 9.85,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
+    },
+    {
      "athlete": "Hallie Copperwheat",
      "team": "Pitt",
      "event": "bars",
@@ -16762,6 +17879,16 @@
      "meet": "Mountain West Conference",
      "meet_id": 32546,
      "virtius": "NkrJ3Mrpeq"
+    },
+    {
+     "athlete": "MaKayla Tucker",
+     "team": "Michigan State",
+     "event": "bars",
+     "score": 9.85,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
     },
     {
      "athlete": "Kylee Bromley",
@@ -16784,6 +17911,26 @@
      "virtius": "OJtF2Kpw94"
     },
     {
+     "athlete": "Lacie Saltzmann",
+     "team": "Minnesota",
+     "event": "bars",
+     "score": 9.825,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
+    },
+    {
+     "athlete": "Lilia Cosman",
+     "team": "Michigan State",
+     "event": "bars",
+     "score": 9.825,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
+    },
+    {
      "athlete": "Liza Marcus",
      "team": "Brown",
      "event": "bars",
@@ -16804,6 +17951,16 @@
      "virtius": "jxabfw60Ud"
     },
     {
+     "athlete": "Arianna Ostrum",
+     "team": "Minnesota",
+     "event": "bars",
+     "score": 9.8,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
+    },
+    {
      "athlete": "Kate Peebles",
      "team": "William & Mary",
      "event": "bars",
@@ -16812,6 +17969,16 @@
      "meet": "GEC Conference",
      "meet_id": 32684,
      "virtius": "oejfZzEIJx"
+    },
+    {
+     "athlete": "Lily Clapper",
+     "team": "Michigan",
+     "event": "bars",
+     "score": 9.8,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
     },
     {
      "athlete": "Sophie Derr",
@@ -16854,6 +18021,26 @@
      "virtius": "WL5gII4VIz"
     },
     {
+     "athlete": "Naya Howard",
+     "team": "Michigan State",
+     "event": "bars",
+     "score": 9.775,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
+    },
+    {
+     "athlete": "Audrey Sanger",
+     "team": "Michigan",
+     "event": "bars",
+     "score": 9.75,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
+    },
+    {
      "athlete": "Cecily Rizo",
      "team": "Kentucky",
      "event": "bars",
@@ -16884,6 +18071,16 @@
      "virtius": "OJtF2Kpw94"
     },
     {
+     "athlete": "Myli Lew",
+     "team": "Michigan",
+     "event": "bars",
+     "score": 9.75,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
+    },
+    {
      "athlete": "Sophie Patterson",
      "team": "San Jose State",
      "event": "bars",
@@ -16892,6 +18089,16 @@
      "meet": "Mountain West Conference",
      "meet_id": 32546,
      "virtius": "NkrJ3Mrpeq"
+    },
+    {
+     "athlete": "Teryn Crump",
+     "team": "Minnesota",
+     "event": "bars",
+     "score": 9.725,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
     },
     {
      "athlete": "Alyssa Bigler",
@@ -16952,6 +18159,16 @@
      "meet": "SEC Conference",
      "meet_id": 32706,
      "virtius": "I6uRyuMJx3"
+    },
+    {
+     "athlete": "Ava Jordan",
+     "team": "Michigan",
+     "event": "bars",
+     "score": 9.65,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
     },
     {
      "athlete": "Jocelyn Harbeck",
@@ -17174,6 +18391,26 @@
      "virtius": "sd_3PUC_AG"
     },
     {
+     "athlete": "Skye Blakely",
+     "team": "Florida",
+     "event": "bars",
+     "score": 10,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
+    },
+    {
+     "athlete": "Selena Harris-Miranda",
+     "team": "Florida",
+     "event": "bars",
+     "score": 9.975,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
+    },
+    {
      "athlete": "Ashley Cowan",
      "team": "LSU",
      "event": "bars",
@@ -17224,6 +18461,16 @@
      "virtius": "uRGgiTHKkw"
     },
     {
+     "athlete": "Riley McCusker",
+     "team": "Florida",
+     "event": "bars",
+     "score": 9.925,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
+    },
+    {
      "athlete": "Anna Roberts",
      "team": "Stanford",
      "event": "bars",
@@ -17264,6 +18511,16 @@
      "virtius": "uRGgiTHKkw"
     },
     {
+     "athlete": "Tonya Paulsson",
+     "team": "California",
+     "event": "bars",
+     "score": 9.9,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
+    },
+    {
      "athlete": "Ana Barbosu",
      "team": "Stanford",
      "event": "bars",
@@ -17274,6 +18531,26 @@
      "virtius": "nXzWc7FAB_"
     },
     {
+     "athlete": "Annalise Newman-Achee",
+     "team": "California",
+     "event": "bars",
+     "score": 9.875,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
+    },
+    {
+     "athlete": "Kayla DiCello",
+     "team": "Florida",
+     "event": "bars",
+     "score": 9.875,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
+    },
+    {
      "athlete": "Lia Kmieciak",
      "team": "CMU",
      "event": "bars",
@@ -17282,6 +18559,16 @@
      "meet": "Lexington Regional - Round 1",
      "meet_id": 32727,
      "virtius": "rICvUUwgET"
+    },
+    {
+     "athlete": "eMjae Frazier",
+     "team": "Florida",
+     "event": "bars",
+     "score": 9.85,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
     },
     {
      "athlete": "Gwen Fink",
@@ -17314,6 +18601,46 @@
      "virtius": "nXzWc7FAB_"
     },
     {
+     "athlete": "Sage Melkonian",
+     "team": "California",
+     "event": "bars",
+     "score": 9.85,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
+    },
+    {
+     "athlete": "Ava Cash",
+     "team": "Penn State",
+     "event": "bars",
+     "score": 9.825,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
+    },
+    {
+     "athlete": "Casey Brown",
+     "team": "California",
+     "event": "bars",
+     "score": 9.825,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
+    },
+    {
+     "athlete": "Elizabeth Leary",
+     "team": "Penn State",
+     "event": "bars",
+     "score": 9.825,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
+    },
+    {
      "athlete": "Ella Cesario",
      "team": "Clemson",
      "event": "bars",
@@ -17332,6 +18659,16 @@
      "meet": "Baton Rouge Regional - Round 2, Session I",
      "meet_id": 32809,
      "virtius": "nXzWc7FAB_"
+    },
+    {
+     "athlete": "Kylee Bromley",
+     "team": "Arizona State",
+     "event": "bars",
+     "score": 9.825,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
     },
     {
      "athlete": "Kylie Eaquinto",
@@ -17364,6 +18701,36 @@
      "virtius": "uRGgiTHKkw"
     },
     {
+     "athlete": "Reese Grolla",
+     "team": "Arizona State",
+     "event": "bars",
+     "score": 9.825,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
+    },
+    {
+     "athlete": "Abigayle Martin",
+     "team": "Arizona",
+     "event": "bars",
+     "score": 9.8,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
+    },
+    {
+     "athlete": "Anya Pilgrim",
+     "team": "Florida",
+     "event": "bars",
+     "score": 9.8,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
+    },
+    {
      "athlete": "Gabrielle Dildy",
      "team": "Rutgers",
      "event": "bars",
@@ -17372,6 +18739,16 @@
      "meet": "Lexington Regional - Round 1",
      "meet_id": 32727,
      "virtius": "rICvUUwgET"
+    },
+    {
+     "athlete": "Halle Gregoire",
+     "team": "Arizona State",
+     "event": "bars",
+     "score": 9.8,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
     },
     {
      "athlete": "Isabel Sikon",
@@ -17384,6 +18761,16 @@
      "virtius": "zb45zMSdyR"
     },
     {
+     "athlete": "Adele Ossi",
+     "team": "Arizona State",
+     "event": "bars",
+     "score": 9.775,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
+    },
+    {
      "athlete": "Alyssa Bigler",
      "team": "Air Force",
      "event": "bars",
@@ -17392,6 +18779,26 @@
      "meet": "Tempe Regional - Round 2, Session II",
      "meet_id": 32810,
      "virtius": "zb45zMSdyR"
+    },
+    {
+     "athlete": "Dani Latronica",
+     "team": "Penn State",
+     "event": "bars",
+     "score": 9.775,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
+    },
+    {
+     "athlete": "Isabella Kowan",
+     "team": "Arizona State",
+     "event": "bars",
+     "score": 9.775,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
     },
     {
      "athlete": "Serena Mullin",
@@ -17404,6 +18811,26 @@
      "virtius": "nXzWc7FAB_"
     },
     {
+     "athlete": "Ava Piedrahita",
+     "team": "Penn State",
+     "event": "bars",
+     "score": 9.75,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
+    },
+    {
+     "athlete": "Mya Wiley",
+     "team": "California",
+     "event": "bars",
+     "score": 9.75,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
+    },
+    {
      "athlete": "Kristin Lin",
      "team": "Washington",
      "event": "bars",
@@ -17414,6 +18841,16 @@
      "virtius": "q6ZQMmZ1-v"
     },
     {
+     "athlete": "Miki Aderinto",
+     "team": "California",
+     "event": "bars",
+     "score": 9.725,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
+    },
+    {
      "athlete": "Sophie Patterson",
      "team": "San Jose State",
      "event": "bars",
@@ -17422,6 +18859,36 @@
      "meet": "Corvallis Regional - Round 1",
      "meet_id": 32729,
      "virtius": "q6ZQMmZ1-v"
+    },
+    {
+     "athlete": "Jessica Johanson",
+     "team": "Penn State",
+     "event": "bars",
+     "score": 9.625,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
+    },
+    {
+     "athlete": "Delanie Kelly",
+     "team": "Arizona State",
+     "event": "bars",
+     "score": 9.575,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
+    },
+    {
+     "athlete": "Ellie Monahan",
+     "team": "Penn State",
+     "event": "bars",
+     "score": 9.525,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
     },
     {
      "athlete": "Kylee Greene",
@@ -22934,6 +24401,16 @@
      "virtius": "HJ9-Fy2pTZ"
     },
     {
+     "athlete": "Joscelyn Roberson",
+     "team": "Arkansas",
+     "event": "beam",
+     "score": 9.95,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
+    },
+    {
      "athlete": "Dani Latronica",
      "team": "Penn State",
      "event": "beam",
@@ -22942,6 +24419,56 @@
      "meet": "Penn State vs Michigan State",
      "meet_id": 31955,
      "virtius": "sLrDaLzAks"
+    },
+    {
+     "athlete": "Faith Torrez",
+     "team": "Oklahoma",
+     "event": "beam",
+     "score": 9.925,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
+    },
+    {
+     "athlete": "Addison Fatta",
+     "team": "Oklahoma",
+     "event": "beam",
+     "score": 9.9,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
+    },
+    {
+     "athlete": "Ella Murphy",
+     "team": "Oklahoma",
+     "event": "beam",
+     "score": 9.9,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
+    },
+    {
+     "athlete": "Morgan Price",
+     "team": "Arkansas",
+     "event": "beam",
+     "score": 9.9,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
+    },
+    {
+     "athlete": "Keira Wells",
+     "team": "Oklahoma",
+     "event": "beam",
+     "score": 9.875,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
     },
     {
      "athlete": "Nikki Smith",
@@ -22982,6 +24509,16 @@
      "meet": "Springfield / Brown / RIC",
      "meet_id": 31943,
      "virtius": "MS4le1VZ5I"
+    },
+    {
+     "athlete": "Elle Mueller",
+     "team": "Oklahoma",
+     "event": "beam",
+     "score": 9.85,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
     },
     {
      "athlete": "Katin Childress",
@@ -23034,6 +24571,26 @@
      "virtius": "A3r-YlelnP"
     },
     {
+     "athlete": "Priscilla Park",
+     "team": "Arkansas",
+     "event": "beam",
+     "score": 9.825,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
+    },
+    {
+     "athlete": "Allison Cucci",
+     "team": "Arkansas",
+     "event": "beam",
+     "score": 9.8,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
+    },
+    {
      "athlete": "Ashley Szymanski",
      "team": "Ball State",
      "event": "beam",
@@ -23054,6 +24611,16 @@
      "virtius": "A3r-YlelnP"
     },
     {
+     "athlete": "Abigayle Martin",
+     "team": "Arizona",
+     "event": "beam",
+     "score": 9.775,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
+    },
+    {
      "athlete": "Emily Gianfrancesco",
      "team": "Bowling Green",
      "event": "beam",
@@ -23064,6 +24631,56 @@
      "virtius": "MEIVM4lZPT"
     },
     {
+     "athlete": "Hailey Klein",
+     "team": "Arkansas",
+     "event": "beam",
+     "score": 9.775,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
+    },
+    {
+     "athlete": "Tirzah Wise",
+     "team": "Arizona",
+     "event": "beam",
+     "score": 9.775,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
+    },
+    {
+     "athlete": "Sophie Hernandez",
+     "team": "Texas Woman's",
+     "event": "beam",
+     "score": 9.75,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
+    },
+    {
+     "athlete": "Caroline Bowns",
+     "team": "Texas Woman's",
+     "event": "beam",
+     "score": 9.725,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
+    },
+    {
+     "athlete": "Sophia Isbell",
+     "team": "Texas Woman's",
+     "event": "beam",
+     "score": 9.725,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
+    },
+    {
      "athlete": "Zoe Middleton",
      "team": "Ball State",
      "event": "beam",
@@ -23072,6 +24689,26 @@
      "meet": "Ball State / Kent State / Illinois State",
      "meet_id": 31938,
      "virtius": "pdDgQYzwKp"
+    },
+    {
+     "athlete": "Kyleigh Ghanbari",
+     "team": "Texas Woman's",
+     "event": "beam",
+     "score": 9.7,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
+    },
+    {
+     "athlete": "Lily Pederson",
+     "team": "Oklahoma",
+     "event": "beam",
+     "score": 9.7,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
     },
     {
      "athlete": "Gwen Fink",
@@ -23094,6 +24731,16 @@
      "virtius": "MS4le1VZ5I"
     },
     {
+     "athlete": "Teagan White",
+     "team": "Arizona",
+     "event": "beam",
+     "score": 9.575,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
+    },
+    {
      "athlete": "Samantha Shannon",
      "team": "CMU",
      "event": "beam",
@@ -23102,6 +24749,26 @@
      "meet": "Eastern Michigan vs CMU",
      "meet_id": 31940,
      "virtius": "Y57w-ypYT9"
+    },
+    {
+     "athlete": "Jessa Janicke",
+     "team": "Arizona",
+     "event": "beam",
+     "score": 9.5,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
+    },
+    {
+     "athlete": "Emma Strom",
+     "team": "Arizona",
+     "event": "beam",
+     "score": 9.475,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
     },
     {
      "athlete": "Ciniah Rosby",
@@ -23114,6 +24781,26 @@
      "virtius": "MEIVM4lZPT"
     },
     {
+     "athlete": "Gianna Lenczner",
+     "team": "Arizona",
+     "event": "beam",
+     "score": 9.4,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
+    },
+    {
+     "athlete": "Ruby Goad",
+     "team": "Texas Woman's",
+     "event": "beam",
+     "score": 9.275,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
+    },
+    {
      "athlete": "Luciana Alvarado-Reid",
      "team": "CMU",
      "event": "beam",
@@ -23124,6 +24811,16 @@
      "virtius": "Y57w-ypYT9"
     },
     {
+     "athlete": "Madison Gustitus",
+     "team": "Arkansas",
+     "event": "beam",
+     "score": 9.15,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
+    },
+    {
      "athlete": "Keira Thornton",
      "team": "Bowling Green",
      "event": "beam",
@@ -23132,6 +24829,16 @@
      "meet": "Bowling Green / Wilberforce / Fisk",
      "meet_id": 31948,
      "virtius": "MEIVM4lZPT"
+    },
+    {
+     "athlete": "Sofia Steffan",
+     "team": "Texas Woman's",
+     "event": "beam",
+     "score": 8.25,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
     },
     {
      "athlete": "Ella Murphy",
@@ -25234,6 +26941,16 @@
      "virtius": "waBQt55a3S"
     },
     {
+     "athlete": "Kailin Chio",
+     "team": "LSU",
+     "event": "beam",
+     "score": 10,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
+    },
+    {
      "athlete": "Avery Neff",
      "team": "Utah",
      "event": "beam",
@@ -25264,6 +26981,16 @@
      "virtius": "UgaSXGCcMl"
     },
     {
+     "athlete": "Konnor McClain",
+     "team": "LSU",
+     "event": "beam",
+     "score": 9.95,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
+    },
+    {
      "athlete": "Railey Jackson",
      "team": "Missouri",
      "event": "beam",
@@ -25284,6 +27011,16 @@
      "virtius": "EWgMgesmq2"
     },
     {
+     "athlete": "Amari Drayton",
+     "team": "LSU",
+     "event": "beam",
+     "score": 9.925,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
+    },
+    {
      "athlete": "Arianna Ostrum",
      "team": "Minnesota",
      "event": "beam",
@@ -25292,6 +27029,16 @@
      "meet": "Big 4 Meet @ Minnesota",
      "meet_id": 32240,
      "virtius": "UgaSXGCcMl"
+    },
+    {
+     "athlete": "Kylee Kvamme",
+     "team": "Alabama",
+     "event": "beam",
+     "score": 9.925,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
     },
     {
      "athlete": "Heidi Schultz",
@@ -25304,6 +27051,16 @@
      "virtius": "WyMrcXUvyo"
     },
     {
+     "athlete": "JoJo Valahovic",
+     "team": "North Carolina",
+     "event": "beam",
+     "score": 9.9,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
+    },
+    {
      "athlete": "MaKayla Tucker",
      "team": "Michigan State",
      "event": "beam",
@@ -25312,6 +27069,46 @@
      "meet": "Big 4 Meet @ Minnesota",
      "meet_id": 32240,
      "virtius": "UgaSXGCcMl"
+    },
+    {
+     "athlete": "Abigayle Martin",
+     "team": "Arizona",
+     "event": "beam",
+     "score": 9.875,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
+    },
+    {
+     "athlete": "Gabby Gladieux",
+     "team": "Alabama",
+     "event": "beam",
+     "score": 9.875,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
+    },
+    {
+     "athlete": "Kaliya Lincoln",
+     "team": "LSU",
+     "event": "beam",
+     "score": 9.875,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
+    },
+    {
+     "athlete": "Kylie Coen",
+     "team": "LSU",
+     "event": "beam",
+     "score": 9.875,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
     },
     {
      "athlete": "Gabby Mautner",
@@ -25332,6 +27129,16 @@
      "meet": "Missouri vs Arkansas",
      "meet_id": 32228,
      "virtius": "EWgMgesmq2"
+    },
+    {
+     "athlete": "Jessica Naranjo",
+     "team": "North Carolina",
+     "event": "beam",
+     "score": 9.85,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
     },
     {
      "athlete": "Liza Marcus",
@@ -25364,6 +27171,26 @@
      "virtius": "2gmfmzzXnD"
     },
     {
+     "athlete": "Sydney Seabrooks",
+     "team": "North Carolina",
+     "event": "beam",
+     "score": 9.85,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
+    },
+    {
+     "athlete": "Chloe LaCoursiere",
+     "team": "Alabama",
+     "event": "beam",
+     "score": 9.825,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
+    },
+    {
      "athlete": "Ella Zirbes",
      "team": "Utah",
      "event": "beam",
@@ -25384,6 +27211,36 @@
      "virtius": "UgaSXGCcMl"
     },
     {
+     "athlete": "Jessa Janicke",
+     "team": "Arizona",
+     "event": "beam",
+     "score": 9.8,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
+    },
+    {
+     "athlete": "Gabby Ladanyi",
+     "team": "Alabama",
+     "event": "beam",
+     "score": 9.775,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
+    },
+    {
+     "athlete": "Gianna Lenczner",
+     "team": "Arizona",
+     "event": "beam",
+     "score": 9.775,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
+    },
+    {
      "athlete": "Grace McLean",
      "team": "Cornell",
      "event": "beam",
@@ -25392,6 +27249,56 @@
      "meet": "Cornell vs SCSU",
      "meet_id": 32217,
      "virtius": "9oBHfJ3P6U"
+    },
+    {
+     "athlete": "Jasmine Cawley",
+     "team": "Alabama",
+     "event": "beam",
+     "score": 9.775,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
+    },
+    {
+     "athlete": "Ryan Fuller",
+     "team": "Alabama",
+     "event": "beam",
+     "score": 9.775,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
+    },
+    {
+     "athlete": "Tirzah Wise",
+     "team": "Arizona",
+     "event": "beam",
+     "score": 9.775,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
+    },
+    {
+     "athlete": "Aubrey Krohnfeldt",
+     "team": "Arizona",
+     "event": "beam",
+     "score": 9.75,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
+    },
+    {
+     "athlete": "Emily Innes",
+     "team": "LSU",
+     "event": "beam",
+     "score": 9.725,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
     },
     {
      "athlete": "Kimberly Smith",
@@ -25412,6 +27319,46 @@
      "meet": "SJSU / Boise State / ASU / Sac State",
      "meet_id": 32232,
      "virtius": "2gmfmzzXnD"
+    },
+    {
+     "athlete": "Camryn Rueda",
+     "team": "North Carolina",
+     "event": "beam",
+     "score": 9.7,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
+    },
+    {
+     "athlete": "Sophie Derr",
+     "team": "Arizona",
+     "event": "beam",
+     "score": 9.625,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
+    },
+    {
+     "athlete": "Gwen Fink",
+     "team": "North Carolina",
+     "event": "beam",
+     "score": 9.075,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
+    },
+    {
+     "athlete": "Claire Stippich",
+     "team": "North Carolina",
+     "event": "beam",
+     "score": 8.825,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
     },
     {
      "athlete": "Emma Nipper",
@@ -26144,6 +28091,16 @@
      "virtius": "uk1Y2G_Tkw"
     },
     {
+     "athlete": "Courtney McCann",
+     "team": "Ohio State",
+     "event": "beam",
+     "score": 9.975,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
+    },
+    {
      "athlete": "Kailin Chio",
      "team": "LSU",
      "event": "beam",
@@ -26184,6 +28141,16 @@
      "virtius": "uk1Y2G_Tkw"
     },
     {
+     "athlete": "Dani Latronica",
+     "team": "Penn State",
+     "event": "beam",
+     "score": 9.9,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
+    },
+    {
      "athlete": "Keira Wells",
      "team": "Oklahoma",
      "event": "beam",
@@ -26202,6 +28169,16 @@
      "meet": "Illinois vs Alabama",
      "meet_id": 32327,
      "virtius": "rtn-32327"
+    },
+    {
+     "athlete": "Tory Vetter",
+     "team": "Ohio State",
+     "event": "beam",
+     "score": 9.9,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
     },
     {
      "athlete": "Addison Fatta",
@@ -26264,6 +28241,16 @@
      "virtius": "G8OxcKk92U"
     },
     {
+     "athlete": "Adasyn Tackett",
+     "team": "North Carolina State",
+     "event": "beam",
+     "score": 9.85,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
+    },
+    {
      "athlete": "Alea Byrne",
      "team": "Illinois",
      "event": "beam",
@@ -26272,6 +28259,16 @@
      "meet": "Illinois vs Alabama",
      "meet_id": 32327,
      "virtius": "rtn-32327"
+    },
+    {
+     "athlete": "Cameron Smith",
+     "team": "Ohio State",
+     "event": "beam",
+     "score": 9.85,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
     },
     {
      "athlete": "Chloe Cho",
@@ -26304,6 +28301,26 @@
      "virtius": "BUIo3lqLMV"
     },
     {
+     "athlete": "Autumn Rardin",
+     "team": "North Carolina State",
+     "event": "beam",
+     "score": 9.825,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
+    },
+    {
+     "athlete": "Ava Jackson",
+     "team": "Ohio State",
+     "event": "beam",
+     "score": 9.825,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
+    },
+    {
      "athlete": "Gabby Gladieux",
      "team": "Alabama",
      "event": "beam",
@@ -26314,6 +28331,36 @@
      "virtius": "rtn-32327"
     },
     {
+     "athlete": "Natalie Martin",
+     "team": "Ohio State",
+     "event": "beam",
+     "score": 9.825,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
+    },
+    {
+     "athlete": "Ashley Maul",
+     "team": "Penn State",
+     "event": "beam",
+     "score": 9.8,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
+    },
+    {
+     "athlete": "Elizabeth Leary",
+     "team": "Penn State",
+     "event": "beam",
+     "score": 9.8,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
+    },
+    {
      "athlete": "Ryan Fuller",
      "team": "Alabama",
      "event": "beam",
@@ -26322,6 +28369,16 @@
      "meet": "Illinois vs Alabama",
      "meet_id": 32327,
      "virtius": "rtn-32327"
+    },
+    {
+     "athlete": "Rylee Guevara",
+     "team": "Ohio State",
+     "event": "beam",
+     "score": 9.8,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
     },
     {
      "athlete": "Summer Clancy",
@@ -26344,6 +28401,56 @@
      "virtius": "IAfP_V-PJY"
     },
     {
+     "athlete": "Alyssa Kramer",
+     "team": "Penn State",
+     "event": "beam",
+     "score": 9.775,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
+    },
+    {
+     "athlete": "Caroline Volk",
+     "team": "North Carolina State",
+     "event": "beam",
+     "score": 9.775,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
+    },
+    {
+     "athlete": "Kyrie Lowe",
+     "team": "Eastern Michigan",
+     "event": "beam",
+     "score": 9.775,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
+    },
+    {
+     "athlete": "Ellie Monahan",
+     "team": "Penn State",
+     "event": "beam",
+     "score": 9.75,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
+    },
+    {
+     "athlete": "Katie Harper",
+     "team": "North Carolina State",
+     "event": "beam",
+     "score": 9.75,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
+    },
+    {
      "athlete": "Olivia Coppola",
      "team": "Illinois",
      "event": "beam",
@@ -26364,6 +28471,26 @@
      "virtius": "rtn-32327"
     },
     {
+     "athlete": "Kalea McElligott",
+     "team": "Penn State",
+     "event": "beam",
+     "score": 9.725,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
+    },
+    {
+     "athlete": "Keeley Kohler",
+     "team": "Eastern Michigan",
+     "event": "beam",
+     "score": 9.725,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
+    },
+    {
      "athlete": "Lola Montevago",
      "team": "GW",
      "event": "beam",
@@ -26374,6 +28501,16 @@
      "virtius": "16Rc-7yEMe"
     },
     {
+     "athlete": "Maddie Hall",
+     "team": "North Carolina State",
+     "event": "beam",
+     "score": 9.725,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
+    },
+    {
      "athlete": "Serena Mullin",
      "team": "UNH",
      "event": "beam",
@@ -26382,6 +28519,26 @@
      "meet": "UNH / Bowling Green / GW",
      "meet_id": 32320,
      "virtius": "16Rc-7yEMe"
+    },
+    {
+     "athlete": "Jacquelyn Patterson",
+     "team": "Eastern Michigan",
+     "event": "beam",
+     "score": 9.7,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
+    },
+    {
+     "athlete": "Katin Childress",
+     "team": "Eastern Michigan",
+     "event": "beam",
+     "score": 9.7,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
     },
     {
      "athlete": "Kylee Kvamme",
@@ -26442,6 +28599,36 @@
      "meet": "Illinois vs Alabama",
      "meet_id": 32327,
      "virtius": "rtn-32327"
+    },
+    {
+     "athlete": "Macy Nihart",
+     "team": "Eastern Michigan",
+     "event": "beam",
+     "score": 9.5,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
+    },
+    {
+     "athlete": "Syniya Thomas",
+     "team": "North Carolina State",
+     "event": "beam",
+     "score": 9.125,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
+    },
+    {
+     "athlete": "Kendall Landry",
+     "team": "Eastern Michigan",
+     "event": "beam",
+     "score": 9.1,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
     },
     {
      "athlete": "Deana Sheremeta",
@@ -27574,6 +29761,16 @@
      "virtius": "0L_12Cw45Q"
     },
     {
+     "athlete": "Jordan Chiles",
+     "team": "UCLA",
+     "event": "beam",
+     "score": 9.95,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
+    },
+    {
      "athlete": "Joscelyn Roberson",
      "team": "Arkansas",
      "event": "beam",
@@ -27684,6 +29881,16 @@
      "virtius": "BVN2I6PA8r"
     },
     {
+     "athlete": "Tiana Sumanasekera",
+     "team": "UCLA",
+     "event": "beam",
+     "score": 9.925,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
+    },
+    {
      "athlete": "Abigayle Martin",
      "team": "Arizona",
      "event": "beam",
@@ -27712,6 +29919,26 @@
      "meet": "MPSF Conference",
      "meet_id": 32542,
      "virtius": "pXigqPjAcN"
+    },
+    {
+     "athlete": "Ava Stewart",
+     "team": "Minnesota",
+     "event": "beam",
+     "score": 9.9,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
+    },
+    {
+     "athlete": "Cady Duplissis",
+     "team": "Michigan State",
+     "event": "beam",
+     "score": 9.9,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
     },
     {
      "athlete": "Delaynee Rodriguez",
@@ -27754,6 +29981,26 @@
      "virtius": "BVN2I6PA8r"
     },
     {
+     "athlete": "Lilia Cosman",
+     "team": "Michigan State",
+     "event": "beam",
+     "score": 9.9,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
+    },
+    {
+     "athlete": "Nikki Smith",
+     "team": "Michigan State",
+     "event": "beam",
+     "score": 9.9,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
+    },
+    {
      "athlete": "Skye Blakely",
      "team": "Florida",
      "event": "beam",
@@ -27782,6 +30029,16 @@
      "meet": "Big 12 Conference",
      "meet_id": 32690,
      "virtius": "WL5gII4VIz"
+    },
+    {
+     "athlete": "Arianna Ostrum",
+     "team": "Minnesota",
+     "event": "beam",
+     "score": 9.875,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
     },
     {
      "athlete": "Ella Zirbes",
@@ -27854,6 +30111,46 @@
      "virtius": "I6uRyuMJx3"
     },
     {
+     "athlete": "Katelyn Rosen",
+     "team": "UCLA",
+     "event": "beam",
+     "score": 9.85,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
+    },
+    {
+     "athlete": "Kendall Abney",
+     "team": "Michigan State",
+     "event": "beam",
+     "score": 9.85,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
+    },
+    {
+     "athlete": "Mika Webster-Longin",
+     "team": "UCLA",
+     "event": "beam",
+     "score": 9.85,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
+    },
+    {
+     "athlete": "Peyton Davis",
+     "team": "Michigan",
+     "event": "beam",
+     "score": 9.85,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
+    },
+    {
      "athlete": "Sophie Derr",
      "team": "Arizona",
      "event": "beam",
@@ -27862,6 +30159,26 @@
      "meet": "Big 12 Conference",
      "meet_id": 32695,
      "virtius": "0L_12Cw45Q"
+    },
+    {
+     "athlete": "Sophie Parenti",
+     "team": "Michigan",
+     "event": "beam",
+     "score": 9.85,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
+    },
+    {
+     "athlete": "Sydney Barros",
+     "team": "UCLA",
+     "event": "beam",
+     "score": 9.85,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
     },
     {
      "athlete": "Tonya Paulsson",
@@ -27874,6 +30191,36 @@
      "virtius": "BVN2I6PA8r"
     },
     {
+     "athlete": "Isabella Trostel",
+     "team": "Michigan State",
+     "event": "beam",
+     "score": 9.825,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
+    },
+    {
+     "athlete": "Jahzara Ranger",
+     "team": "Michigan",
+     "event": "beam",
+     "score": 9.825,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
+    },
+    {
+     "athlete": "MaKayla Tucker",
+     "team": "Michigan State",
+     "event": "beam",
+     "score": 9.825,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
+    },
+    {
      "athlete": "Makenna Smith",
      "team": "Utah",
      "event": "beam",
@@ -27882,6 +30229,16 @@
      "meet": "Big 12 Conference",
      "meet_id": 32695,
      "virtius": "0L_12Cw45Q"
+    },
+    {
+     "athlete": "Carly Bauman",
+     "team": "Michigan",
+     "event": "beam",
+     "score": 9.8,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
     },
     {
      "athlete": "Cecily Rizo",
@@ -27924,6 +30281,16 @@
      "virtius": "OJtF2Kpw94"
     },
     {
+     "athlete": "Quincy Walters",
+     "team": "Michigan",
+     "event": "beam",
+     "score": 9.8,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
+    },
+    {
      "athlete": "Sarah Lutrel",
      "team": "Sac State",
      "event": "beam",
@@ -27934,6 +30301,16 @@
      "virtius": "pXigqPjAcN"
     },
     {
+     "athlete": "Kayli Boozer",
+     "team": "Michigan",
+     "event": "beam",
+     "score": 9.775,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
+    },
+    {
      "athlete": "Maddison Reidenbach",
      "team": "Denver",
      "event": "beam",
@@ -27942,6 +30319,16 @@
      "meet": "Big 12 Conference",
      "meet_id": 32695,
      "virtius": "0L_12Cw45Q"
+    },
+    {
+     "athlete": "Brooklyn Rowray",
+     "team": "Minnesota",
+     "event": "beam",
+     "score": 9.75,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
     },
     {
      "athlete": "Kylee Greene",
@@ -27972,6 +30359,16 @@
      "meet": "MPSF Conference",
      "meet_id": 32542,
      "virtius": "pXigqPjAcN"
+    },
+    {
+     "athlete": "Sarah Moraw",
+     "team": "Minnesota",
+     "event": "beam",
+     "score": 9.725,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
     },
     {
      "athlete": "Zoe Middleton",
@@ -28044,6 +30441,26 @@
      "virtius": "0L_12Cw45Q"
     },
     {
+     "athlete": "Lauren Pearl",
+     "team": "Minnesota",
+     "event": "beam",
+     "score": 9.325,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
+    },
+    {
+     "athlete": "Jordyn Lyden",
+     "team": "Minnesota",
+     "event": "beam",
+     "score": 9.3,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
+    },
+    {
      "athlete": "Kylee Bromley",
      "team": "Arizona State",
      "event": "beam",
@@ -28082,6 +30499,16 @@
      "meet": "GEC Conference",
      "meet_id": 32684,
      "virtius": "oejfZzEIJx"
+    },
+    {
+     "athlete": "Ciena Alipio",
+     "team": "UCLA",
+     "event": "beam",
+     "score": 9.05,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
     },
     {
      "athlete": "Sophie Patterson",
@@ -28264,6 +30691,26 @@
      "virtius": "zb45zMSdyR"
     },
     {
+     "athlete": "Selena Harris-Miranda",
+     "team": "Florida",
+     "event": "beam",
+     "score": 9.95,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
+    },
+    {
+     "athlete": "Abigayle Martin",
+     "team": "Arizona",
+     "event": "beam",
+     "score": 9.925,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
+    },
+    {
      "athlete": "Ana Barbosu",
      "team": "Stanford",
      "event": "beam",
@@ -28272,6 +30719,46 @@
      "meet": "Baton Rouge Regional - Round 2, Session I",
      "meet_id": 32809,
      "virtius": "nXzWc7FAB_"
+    },
+    {
+     "athlete": "Alyssa Arana",
+     "team": "Florida",
+     "event": "beam",
+     "score": 9.9,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
+    },
+    {
+     "athlete": "Dani Latronica",
+     "team": "Penn State",
+     "event": "beam",
+     "score": 9.9,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
+    },
+    {
+     "athlete": "Elizabeth Leary",
+     "team": "Penn State",
+     "event": "beam",
+     "score": 9.9,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
+    },
+    {
+     "athlete": "Kayla DiCello",
+     "team": "Florida",
+     "event": "beam",
+     "score": 9.9,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
     },
     {
      "athlete": "Kelise Woolford",
@@ -28304,6 +30791,16 @@
      "virtius": "zb45zMSdyR"
     },
     {
+     "athlete": "Tonya Paulsson",
+     "team": "California",
+     "event": "beam",
+     "score": 9.9,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
+    },
+    {
      "athlete": "Kailin Chio",
      "team": "LSU",
      "event": "beam",
@@ -28312,6 +30809,36 @@
      "meet": "Tempe Regional - Round 2, Session II",
      "meet_id": 32810,
      "virtius": "zb45zMSdyR"
+    },
+    {
+     "athlete": "Kayla Lee",
+     "team": "Arizona State",
+     "event": "beam",
+     "score": 9.875,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
+    },
+    {
+     "athlete": "Skye Blakely",
+     "team": "Florida",
+     "event": "beam",
+     "score": 9.875,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
+    },
+    {
+     "athlete": "Ellie Monahan",
+     "team": "Penn State",
+     "event": "beam",
+     "score": 9.85,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
     },
     {
      "athlete": "Keeley Smith",
@@ -28344,6 +30871,16 @@
      "virtius": "uRGgiTHKkw"
     },
     {
+     "athlete": "Safia El Mammann",
+     "team": "Arizona State",
+     "event": "beam",
+     "score": 9.85,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
+    },
+    {
      "athlete": "Ella Cesario",
      "team": "Clemson",
      "event": "beam",
@@ -28362,6 +30899,46 @@
      "meet": "Tempe Regional - Round 2, Session I",
      "meet_id": 32720,
      "virtius": "uRGgiTHKkw"
+    },
+    {
+     "athlete": "Reese Grolla",
+     "team": "Arizona State",
+     "event": "beam",
+     "score": 9.825,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
+    },
+    {
+     "athlete": "Skylar Draser",
+     "team": "Florida",
+     "event": "beam",
+     "score": 9.825,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
+    },
+    {
+     "athlete": "Abbey Scanlon",
+     "team": "California",
+     "event": "beam",
+     "score": 9.8,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
+    },
+    {
+     "athlete": "eMjae Frazier",
+     "team": "Florida",
+     "event": "beam",
+     "score": 9.8,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
     },
     {
      "athlete": "Gabrielle Dildy",
@@ -28394,6 +30971,86 @@
      "virtius": "nXzWc7FAB_"
     },
     {
+     "athlete": "Kalea McElligott",
+     "team": "Penn State",
+     "event": "beam",
+     "score": 9.8,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
+    },
+    {
+     "athlete": "Miki Aderinto",
+     "team": "California",
+     "event": "beam",
+     "score": 9.8,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
+    },
+    {
+     "athlete": "Sarah Lee",
+     "team": "California",
+     "event": "beam",
+     "score": 9.8,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
+    },
+    {
+     "athlete": "Tirzah Wise",
+     "team": "Arizona",
+     "event": "beam",
+     "score": 9.8,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
+    },
+    {
+     "athlete": "Alyssa Kramer",
+     "team": "Penn State",
+     "event": "beam",
+     "score": 9.775,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
+    },
+    {
+     "athlete": "Ashley Maul",
+     "team": "Penn State",
+     "event": "beam",
+     "score": 9.775,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
+    },
+    {
+     "athlete": "Isabella Kowan",
+     "team": "Arizona State",
+     "event": "beam",
+     "score": 9.775,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
+    },
+    {
+     "athlete": "Kylee Bromley",
+     "team": "Arizona State",
+     "event": "beam",
+     "score": 9.775,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
+    },
+    {
      "athlete": "Serena Mullin",
      "team": "UNH",
      "event": "beam",
@@ -28404,6 +31061,16 @@
      "virtius": "nXzWc7FAB_"
     },
     {
+     "athlete": "Caroline  Lichtman",
+     "team": "Arizona State",
+     "event": "beam",
+     "score": 9.75,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
+    },
+    {
      "athlete": "Nikki Smith",
      "team": "Michigan State",
      "event": "beam",
@@ -28412,6 +31079,16 @@
      "meet": "Tempe Regional - Round 2, Session I",
      "meet_id": 32720,
      "virtius": "uRGgiTHKkw"
+    },
+    {
+     "athlete": "Sage Melkonian",
+     "team": "California",
+     "event": "beam",
+     "score": 9.75,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
     },
     {
      "athlete": "Anna Roberts",
@@ -28462,6 +31139,16 @@
      "meet": "Lexington Regional - Round 1",
      "meet_id": 32727,
      "virtius": "rICvUUwgET"
+    },
+    {
+     "athlete": "Annalise Newman-Achee",
+     "team": "California",
+     "event": "beam",
+     "score": 9.3,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
     },
     {
      "athlete": "Gwen Fink",
@@ -33794,6 +36481,16 @@
      "virtius": "Pw3hhPDw8B"
     },
     {
+     "athlete": "Addison Fatta",
+     "team": "Oklahoma",
+     "event": "floor",
+     "score": 9.975,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
+    },
+    {
      "athlete": "Syniya Thomas",
      "team": "NC State",
      "event": "floor",
@@ -33802,6 +36499,46 @@
      "meet": "NC State vs UNC",
      "meet_id": 31961,
      "virtius": "m7Xxpp0zAs"
+    },
+    {
+     "athlete": "Elle Mueller",
+     "team": "Oklahoma",
+     "event": "floor",
+     "score": 9.95,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
+    },
+    {
+     "athlete": "Emma Strom",
+     "team": "Arizona",
+     "event": "floor",
+     "score": 9.95,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
+    },
+    {
+     "athlete": "Kamila Pawlak",
+     "team": "Oklahoma",
+     "event": "floor",
+     "score": 9.95,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
+    },
+    {
+     "athlete": "Mackenzie Estep",
+     "team": "Oklahoma",
+     "event": "floor",
+     "score": 9.95,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
     },
     {
      "athlete": "Nikki Smith",
@@ -33822,6 +36559,56 @@
      "meet": "NC State vs UNC",
      "meet_id": 31961,
      "virtius": "m7Xxpp0zAs"
+    },
+    {
+     "athlete": "Ella Murphy",
+     "team": "Oklahoma",
+     "event": "floor",
+     "score": 9.925,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
+    },
+    {
+     "athlete": "Joscelyn Roberson",
+     "team": "Arkansas",
+     "event": "floor",
+     "score": 9.9,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
+    },
+    {
+     "athlete": "Lauren Williams",
+     "team": "Arkansas",
+     "event": "floor",
+     "score": 9.9,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
+    },
+    {
+     "athlete": "Leah Smith",
+     "team": "Arkansas",
+     "event": "floor",
+     "score": 9.9,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
+    },
+    {
+     "athlete": "Lily Pederson",
+     "team": "Oklahoma",
+     "event": "floor",
+     "score": 9.9,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
     },
     {
      "athlete": "Serena Mullin",
@@ -33854,6 +36641,16 @@
      "virtius": "pdDgQYzwKp"
     },
     {
+     "athlete": "Hailey Klein",
+     "team": "Arkansas",
+     "event": "floor",
+     "score": 9.875,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
+    },
+    {
      "athlete": "Heidi Schultz",
      "team": "Kent State",
      "event": "floor",
@@ -33862,6 +36659,16 @@
      "meet": "Ball State / Kent State / Illinois State",
      "meet_id": 31938,
      "virtius": "pdDgQYzwKp"
+    },
+    {
+     "athlete": "Kyleigh Ghanbari",
+     "team": "Texas Woman's",
+     "event": "floor",
+     "score": 9.875,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
     },
     {
      "athlete": "MaKayla Tucker",
@@ -33884,6 +36691,26 @@
      "virtius": "MS4le1VZ5I"
     },
     {
+     "athlete": "Sophie Hernandez",
+     "team": "Texas Woman's",
+     "event": "floor",
+     "score": 9.875,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
+    },
+    {
+     "athlete": "Hillary Puleo",
+     "team": "Arizona",
+     "event": "floor",
+     "score": 9.85,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
+    },
+    {
      "athlete": "Keira Thornton",
      "team": "Bowling Green",
      "event": "floor",
@@ -33904,6 +36731,66 @@
      "virtius": "Y57w-ypYT9"
     },
     {
+     "athlete": "Sophia Isbell",
+     "team": "Texas Woman's",
+     "event": "floor",
+     "score": 9.85,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
+    },
+    {
+     "athlete": "Sophie Derr",
+     "team": "Arizona",
+     "event": "floor",
+     "score": 9.85,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
+    },
+    {
+     "athlete": "Abigayle Martin",
+     "team": "Arizona",
+     "event": "floor",
+     "score": 9.825,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
+    },
+    {
+     "athlete": "Bailey Bourgeois",
+     "team": "Texas Woman's",
+     "event": "floor",
+     "score": 9.825,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
+    },
+    {
+     "athlete": "Frankie Price",
+     "team": "Arkansas",
+     "event": "floor",
+     "score": 9.825,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
+    },
+    {
+     "athlete": "Aubrey Krohnfeldt",
+     "team": "Arizona",
+     "event": "floor",
+     "score": 9.8,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
+    },
+    {
      "athlete": "Gwen Fink",
      "team": "UNC",
      "event": "floor",
@@ -33914,6 +36801,16 @@
      "virtius": "m7Xxpp0zAs"
     },
     {
+     "athlete": "Tirzah Wise",
+     "team": "Arizona",
+     "event": "floor",
+     "score": 9.775,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
+    },
+    {
      "athlete": "Ciniah Rosby",
      "team": "Fisk",
      "event": "floor",
@@ -33922,6 +36819,26 @@
      "meet": "Bowling Green / Wilberforce / Fisk",
      "meet_id": 31948,
      "virtius": "MEIVM4lZPT"
+    },
+    {
+     "athlete": "Kami Zarlengo",
+     "team": "Texas Woman's",
+     "event": "floor",
+     "score": 9.75,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
+    },
+    {
+     "athlete": "Sofia Steffan",
+     "team": "Texas Woman's",
+     "event": "floor",
+     "score": 9.7,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
     },
     {
      "athlete": "Zoe Middleton",
@@ -33942,6 +36859,16 @@
      "meet": "Springfield / Brown / RIC",
      "meet_id": 31943,
      "virtius": "MS4le1VZ5I"
+    },
+    {
+     "athlete": "Allison Cucci",
+     "team": "Arkansas",
+     "event": "floor",
+     "score": 9.35,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
     },
     {
      "athlete": "Samantha Shannon",
@@ -36054,6 +38981,16 @@
      "virtius": "waBQt55a3S"
     },
     {
+     "athlete": "Kylie Coen",
+     "team": "LSU",
+     "event": "floor",
+     "score": 9.975,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
+    },
+    {
      "athlete": "Ella Zirbes",
      "team": "Utah",
      "event": "floor",
@@ -36062,6 +38999,26 @@
      "meet": "Denver vs Utah",
      "meet_id": 32226,
      "virtius": "A3-0L0BRC6"
+    },
+    {
+     "athlete": "Gabby Gladieux",
+     "team": "Alabama",
+     "event": "floor",
+     "score": 9.95,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
+    },
+    {
+     "athlete": "Sydney Seabrooks",
+     "team": "North Carolina",
+     "event": "floor",
+     "score": 9.95,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
     },
     {
      "athlete": "Arianna Ostrum",
@@ -36074,6 +39031,16 @@
      "virtius": "UgaSXGCcMl"
     },
     {
+     "athlete": "Azaraya Ra-Akbar",
+     "team": "Alabama",
+     "event": "floor",
+     "score": 9.925,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
+    },
+    {
      "athlete": "Hannah Horton",
      "team": "Missouri",
      "event": "floor",
@@ -36082,6 +39049,26 @@
      "meet": "Missouri vs Arkansas",
      "meet_id": 32228,
      "virtius": "EWgMgesmq2"
+    },
+    {
+     "athlete": "Jamison Sears",
+     "team": "Alabama",
+     "event": "floor",
+     "score": 9.925,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
+    },
+    {
+     "athlete": "Jessica Naranjo",
+     "team": "North Carolina",
+     "event": "floor",
+     "score": 9.925,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
     },
     {
      "athlete": "Jordyn Lyden",
@@ -36144,6 +39131,16 @@
      "virtius": "EWgMgesmq2"
     },
     {
+     "athlete": "Amari Drayton",
+     "team": "LSU",
+     "event": "floor",
+     "score": 9.9,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
+    },
+    {
      "athlete": "Blake Pascal",
      "team": "Boise State",
      "event": "floor",
@@ -36162,6 +39159,36 @@
      "meet": "Big 4 Meet @ Minnesota",
      "meet_id": 32240,
      "virtius": "UgaSXGCcMl"
+    },
+    {
+     "athlete": "Chloe LaCoursiere",
+     "team": "Alabama",
+     "event": "floor",
+     "score": 9.9,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
+    },
+    {
+     "athlete": "Emily Innes",
+     "team": "LSU",
+     "event": "floor",
+     "score": 9.9,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
+    },
+    {
+     "athlete": "Emma Strom",
+     "team": "Arizona",
+     "event": "floor",
+     "score": 9.9,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
     },
     {
      "athlete": "Gabrielle Dildy",
@@ -36214,6 +39241,26 @@
      "virtius": "WyMrcXUvyo"
     },
     {
+     "athlete": "Madison Ulrich",
+     "team": "LSU",
+     "event": "floor",
+     "score": 9.9,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
+    },
+    {
+     "athlete": "McKenzie Matters",
+     "team": "Alabama",
+     "event": "floor",
+     "score": 9.9,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
+    },
+    {
      "athlete": "Avery Neff",
      "team": "Utah",
      "event": "floor",
@@ -36222,6 +39269,26 @@
      "meet": "Denver vs Utah",
      "meet_id": 32226,
      "virtius": "A3-0L0BRC6"
+    },
+    {
+     "athlete": "Camryn Rueda",
+     "team": "North Carolina",
+     "event": "floor",
+     "score": 9.875,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
+    },
+    {
+     "athlete": "Nina Ballou",
+     "team": "LSU",
+     "event": "floor",
+     "score": 9.875,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
     },
     {
      "athlete": "Sophia Dewar",
@@ -36234,6 +39301,16 @@
      "virtius": "qSy0PUhjdU"
     },
     {
+     "athlete": "Lexi Zeiss",
+     "team": "LSU",
+     "event": "floor",
+     "score": 9.85,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
+    },
+    {
      "athlete": "Nikki Smith",
      "team": "Michigan State",
      "event": "floor",
@@ -36242,6 +39319,16 @@
      "meet": "Big 4 Meet @ Minnesota",
      "meet_id": 32240,
      "virtius": "UgaSXGCcMl"
+    },
+    {
+     "athlete": "Elizabeth LaRusso",
+     "team": "Arizona",
+     "event": "floor",
+     "score": 9.825,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
     },
     {
      "athlete": "Hailey Klein",
@@ -36274,6 +39361,56 @@
      "virtius": "2gmfmzzXnD"
     },
     {
+     "athlete": "Jasmine Cawley",
+     "team": "Alabama",
+     "event": "floor",
+     "score": 9.8,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
+    },
+    {
+     "athlete": "Sophie Derr",
+     "team": "Arizona",
+     "event": "floor",
+     "score": 9.8,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
+    },
+    {
+     "athlete": "Tirzah Wise",
+     "team": "Arizona",
+     "event": "floor",
+     "score": 9.8,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
+    },
+    {
+     "athlete": "Kaya Forbes",
+     "team": "North Carolina",
+     "event": "floor",
+     "score": 9.775,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
+    },
+    {
+     "athlete": "Hannah Aoki",
+     "team": "North Carolina",
+     "event": "floor",
+     "score": 9.725,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
+    },
+    {
      "athlete": "Sophie Patterson",
      "team": "San Jose State",
      "event": "floor",
@@ -36284,6 +39421,16 @@
      "virtius": "2gmfmzzXnD"
     },
     {
+     "athlete": "Gwen Fink",
+     "team": "North Carolina",
+     "event": "floor",
+     "score": 9.575,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
+    },
+    {
      "athlete": "Kimberly Smith",
      "team": "Arizona State",
      "event": "floor",
@@ -36292,6 +39439,26 @@
      "meet": "SJSU / Boise State / ASU / Sac State",
      "meet_id": 32232,
      "virtius": "2gmfmzzXnD"
+    },
+    {
+     "athlete": "Riley Carman",
+     "team": "Arizona",
+     "event": "floor",
+     "score": 8.975,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
+    },
+    {
+     "athlete": "Abigayle Martin",
+     "team": "Arizona",
+     "event": "floor",
+     "score": 8.75,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
     },
     {
      "athlete": "Berlin Hall",
@@ -36914,6 +40081,16 @@
      "virtius": "PaLR8-h_6w"
     },
     {
+     "athlete": "JJ Coleman",
+     "team": "Ohio State",
+     "event": "floor",
+     "score": 10,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
+    },
+    {
      "athlete": "eMjae Frazier",
      "team": "Florida",
      "event": "floor",
@@ -37064,6 +40241,16 @@
      "virtius": "IAfP_V-PJY"
     },
     {
+     "athlete": "Kaitlyn Grimes",
+     "team": "Ohio State",
+     "event": "floor",
+     "score": 9.9,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
+    },
+    {
      "athlete": "McKenzie Matters",
      "team": "Alabama",
      "event": "floor",
@@ -37072,6 +40259,36 @@
      "meet": "Illinois vs Alabama",
      "meet_id": 32327,
      "virtius": "rtn-32327"
+    },
+    {
+     "athlete": "Tory Vetter",
+     "team": "Ohio State",
+     "event": "floor",
+     "score": 9.9,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
+    },
+    {
+     "athlete": "Alyssa Kramer",
+     "team": "Penn State",
+     "event": "floor",
+     "score": 9.875,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
+    },
+    {
+     "athlete": "Autumn Rardin",
+     "team": "North Carolina State",
+     "event": "floor",
+     "score": 9.875,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
     },
     {
      "athlete": "Azaraya Ra-Akbar",
@@ -37084,6 +40301,16 @@
      "virtius": "rtn-32327"
     },
     {
+     "athlete": "Elle Hadrick",
+     "team": "North Carolina State",
+     "event": "floor",
+     "score": 9.875,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
+    },
+    {
      "athlete": "Serena Mullin",
      "team": "UNH",
      "event": "floor",
@@ -37092,6 +40319,16 @@
      "meet": "UNH / Bowling Green / GW",
      "meet_id": 32320,
      "virtius": "16Rc-7yEMe"
+    },
+    {
+     "athlete": "Syniya Thomas",
+     "team": "North Carolina State",
+     "event": "floor",
+     "score": 9.875,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
     },
     {
      "athlete": "Ava Banks",
@@ -37124,6 +40361,66 @@
      "virtius": "rtn-32327"
     },
     {
+     "athlete": "Elizabeth Leary",
+     "team": "Penn State",
+     "event": "floor",
+     "score": 9.85,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
+    },
+    {
+     "athlete": "Jessica Johanson",
+     "team": "Penn State",
+     "event": "floor",
+     "score": 9.85,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
+    },
+    {
+     "athlete": "Meg Adler",
+     "team": "North Carolina State",
+     "event": "floor",
+     "score": 9.85,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
+    },
+    {
+     "athlete": "Abby Brushwood",
+     "team": "Eastern Michigan",
+     "event": "floor",
+     "score": 9.825,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
+    },
+    {
+     "athlete": "Baylie Belman",
+     "team": "Ohio State",
+     "event": "floor",
+     "score": 9.825,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
+    },
+    {
+     "athlete": "Cameron Smith",
+     "team": "Ohio State",
+     "event": "floor",
+     "score": 9.825,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
+    },
+    {
      "athlete": "Deana Sheremeta",
      "team": "GW",
      "event": "floor",
@@ -37132,6 +40429,36 @@
      "meet": "UNH / Bowling Green / GW",
      "meet_id": 32320,
      "virtius": "16Rc-7yEMe"
+    },
+    {
+     "athlete": "Ellie Monahan",
+     "team": "Penn State",
+     "event": "floor",
+     "score": 9.825,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
+    },
+    {
+     "athlete": "Kalea McElligott",
+     "team": "Penn State",
+     "event": "floor",
+     "score": 9.825,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
+    },
+    {
+     "athlete": "Macy Nihart",
+     "team": "Eastern Michigan",
+     "event": "floor",
+     "score": 9.825,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
     },
     {
      "athlete": "Rachel Rybicki",
@@ -37164,6 +40491,16 @@
      "virtius": "G8OxcKk92U"
     },
     {
+     "athlete": "Kendall Landry",
+     "team": "Eastern Michigan",
+     "event": "floor",
+     "score": 9.8,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
+    },
+    {
      "athlete": "Piper Gow",
      "team": "Illinois",
      "event": "floor",
@@ -37172,6 +40509,16 @@
      "meet": "Illinois vs Alabama",
      "meet_id": 32327,
      "virtius": "rtn-32327"
+    },
+    {
+     "athlete": "Priya Karle",
+     "team": "Eastern Michigan",
+     "event": "floor",
+     "score": 9.8,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
     },
     {
      "athlete": "Sarah Lutrel",
@@ -37184,6 +40531,16 @@
      "virtius": "BUIo3lqLMV"
     },
     {
+     "athlete": "Ava Myers",
+     "team": "North Carolina State",
+     "event": "floor",
+     "score": 9.775,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
+    },
+    {
      "athlete": "Kennedy Brown",
      "team": "Illinois",
      "event": "floor",
@@ -37192,6 +40549,16 @@
      "meet": "Illinois vs Alabama",
      "meet_id": 32327,
      "virtius": "rtn-32327"
+    },
+    {
+     "athlete": "Sanai Evans",
+     "team": "Eastern Michigan",
+     "event": "floor",
+     "score": 9.75,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
     },
     {
      "athlete": "Lola Montevago",
@@ -37224,6 +40591,16 @@
      "virtius": "rtn-32327"
     },
     {
+     "athlete": "Emerson Fisk",
+     "team": "North Carolina State",
+     "event": "floor",
+     "score": 9.7,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
+    },
+    {
      "athlete": "Ciniah Rosby",
      "team": "Fisk",
      "event": "floor",
@@ -37232,6 +40609,36 @@
      "meet": "HBCU Classic",
      "meet_id": 32340,
      "virtius": "IAfP_V-PJY"
+    },
+    {
+     "athlete": "Amani Herring",
+     "team": "Penn State",
+     "event": "floor",
+     "score": 9.575,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
+    },
+    {
+     "athlete": "Rylee Guevara",
+     "team": "Ohio State",
+     "event": "floor",
+     "score": 9.075,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
+    },
+    {
+     "athlete": "Kyrie Lowe",
+     "team": "Eastern Michigan",
+     "event": "floor",
+     "score": 8.85,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
     },
     {
      "athlete": "Amanda Hargraves",
@@ -38294,6 +41701,16 @@
      "virtius": "bkWSTM_o1r"
     },
     {
+     "athlete": "Jordan Chiles",
+     "team": "UCLA",
+     "event": "floor",
+     "score": 10,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
+    },
+    {
      "athlete": "Avery Neff",
      "team": "Utah",
      "event": "floor",
@@ -38314,6 +41731,36 @@
      "virtius": "BVN2I6PA8r"
     },
     {
+     "athlete": "Arianna Ostrum",
+     "team": "Minnesota",
+     "event": "floor",
+     "score": 9.95,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
+    },
+    {
+     "athlete": "Ashlee Sullivan",
+     "team": "UCLA",
+     "event": "floor",
+     "score": 9.95,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
+    },
+    {
+     "athlete": "Carly Bauman",
+     "team": "Michigan",
+     "event": "floor",
+     "score": 9.95,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
+    },
+    {
      "athlete": "Ella Zirbes",
      "team": "Utah",
      "event": "floor",
@@ -38332,6 +41779,16 @@
      "meet": "SEC Conference",
      "meet_id": 32710,
      "virtius": "ehuT37YgcP"
+    },
+    {
+     "athlete": "Jordyn Lyden",
+     "team": "Minnesota",
+     "event": "floor",
+     "score": 9.95,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
     },
     {
      "athlete": "Kaliya Lincoln",
@@ -38374,6 +41831,26 @@
      "virtius": "0L_12Cw45Q"
     },
     {
+     "athlete": "Nikki Smith",
+     "team": "Michigan State",
+     "event": "floor",
+     "score": 9.95,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
+    },
+    {
+     "athlete": "Sophie Swartzmiller",
+     "team": "Minnesota",
+     "event": "floor",
+     "score": 9.95,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
+    },
+    {
      "athlete": "Abby Royer",
      "team": "SCSU",
      "event": "floor",
@@ -38404,6 +41881,16 @@
      "virtius": "OJtF2Kpw94"
     },
     {
+     "athlete": "Leah Gonsiorowski",
+     "team": "Minnesota",
+     "event": "floor",
+     "score": 9.925,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
+    },
+    {
      "athlete": "Levi Jung-Ruivivar",
      "team": "Stanford",
      "event": "floor",
@@ -38412,6 +41899,16 @@
      "meet": "ACC Conference",
      "meet_id": 32701,
      "virtius": "BVN2I6PA8r"
+    },
+    {
+     "athlete": "Mika Webster-Longin",
+     "team": "UCLA",
+     "event": "floor",
+     "score": 9.925,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
     },
     {
      "athlete": "Nyla Aquino",
@@ -38424,6 +41921,16 @@
      "virtius": "I6uRyuMJx3"
     },
     {
+     "athlete": "Quincy Walters",
+     "team": "Michigan",
+     "event": "floor",
+     "score": 9.925,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
+    },
+    {
      "athlete": "Sophie Derr",
      "team": "Arizona",
      "event": "floor",
@@ -38432,6 +41939,16 @@
      "meet": "Big 12 Conference",
      "meet_id": 32695,
      "virtius": "0L_12Cw45Q"
+    },
+    {
+     "athlete": "Tiana Sumanasekera",
+     "team": "UCLA",
+     "event": "floor",
+     "score": 9.925,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
     },
     {
      "athlete": "Tonya Paulsson",
@@ -38462,6 +41979,16 @@
      "meet": "GEC Conference",
      "meet_id": 32688,
      "virtius": "jxabfw60Ud"
+    },
+    {
+     "athlete": "Cady Duplissis",
+     "team": "Michigan State",
+     "event": "floor",
+     "score": 9.9,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
     },
     {
      "athlete": "Delanie Kelly",
@@ -38554,6 +42081,16 @@
      "virtius": "0L_12Cw45Q"
     },
     {
+     "athlete": "MaKayla Tucker",
+     "team": "Michigan State",
+     "event": "floor",
+     "score": 9.9,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
+    },
+    {
      "athlete": "Manama Fofana",
      "team": "Penn",
      "event": "floor",
@@ -38584,6 +42121,16 @@
      "virtius": "jxabfw60Ud"
     },
     {
+     "athlete": "Peyton Davis",
+     "team": "Michigan",
+     "event": "floor",
+     "score": 9.9,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
+    },
+    {
      "athlete": "Selena Harris-Miranda",
      "team": "Florida",
      "event": "floor",
@@ -38594,6 +42141,16 @@
      "virtius": "ehuT37YgcP"
     },
     {
+     "athlete": "Sophia Diaz",
+     "team": "Michigan",
+     "event": "floor",
+     "score": 9.9,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
+    },
+    {
      "athlete": "Berlin Hall",
      "team": "Southern Utah",
      "event": "floor",
@@ -38602,6 +42159,16 @@
      "meet": "MPSF Conference",
      "meet_id": 32542,
      "virtius": "pXigqPjAcN"
+    },
+    {
+     "athlete": "Jahzara Ranger",
+     "team": "Michigan",
+     "event": "floor",
+     "score": 9.875,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
     },
     {
      "athlete": "Julianne Huff",
@@ -38622,6 +42189,16 @@
      "meet": "ACC Conference",
      "meet_id": 32697,
      "virtius": "m44-xiwSX7"
+    },
+    {
+     "athlete": "Lacie Saltzmann",
+     "team": "Minnesota",
+     "event": "floor",
+     "score": 9.875,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
     },
     {
      "athlete": "Megan Dzialo",
@@ -38664,6 +42241,16 @@
      "virtius": "pXigqPjAcN"
     },
     {
+     "athlete": "Sydney Barros",
+     "team": "UCLA",
+     "event": "floor",
+     "score": 9.875,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
+    },
+    {
      "athlete": "Sydney Seabrooks",
      "team": "UNC",
      "event": "floor",
@@ -38704,6 +42291,16 @@
      "virtius": "BVN2I6PA8r"
     },
     {
+     "athlete": "Korynne Marquart",
+     "team": "Michigan State",
+     "event": "floor",
+     "score": 9.85,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
+    },
+    {
      "athlete": "Kylee Bromley",
      "team": "Arizona State",
      "event": "floor",
@@ -38742,6 +42339,16 @@
      "meet": "SEC Conference",
      "meet_id": 32710,
      "virtius": "ehuT37YgcP"
+    },
+    {
+     "athlete": "Stephanie Lebster",
+     "team": "Michigan State",
+     "event": "floor",
+     "score": 9.85,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
     },
     {
      "athlete": "Zoe Middleton",
@@ -38874,6 +42481,26 @@
      "virtius": "pXigqPjAcN"
     },
     {
+     "athlete": "Sophie Parenti",
+     "team": "Michigan",
+     "event": "floor",
+     "score": 9.8,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
+    },
+    {
+     "athlete": "Gabi Ortiz",
+     "team": "Michigan State",
+     "event": "floor",
+     "score": 9.75,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
+    },
+    {
      "athlete": "Jocelyn Harbeck",
      "team": "NIU",
      "event": "floor",
@@ -38882,6 +42509,26 @@
      "meet": "MAC Conference",
      "meet_id": 32492,
      "virtius": "OJtF2Kpw94"
+    },
+    {
+     "athlete": "Ciena Alipio",
+     "team": "UCLA",
+     "event": "floor",
+     "score": 9.725,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
+    },
+    {
+     "athlete": "Gianna Gerdes",
+     "team": "Minnesota",
+     "event": "floor",
+     "score": 9.675,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
     },
     {
      "athlete": "Gianna Smith",
@@ -39154,6 +42801,26 @@
      "virtius": "uRGgiTHKkw"
     },
     {
+     "athlete": "Selena Harris-Miranda",
+     "team": "Florida",
+     "event": "floor",
+     "score": 9.925,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
+    },
+    {
+     "athlete": "Amelia Disidore",
+     "team": "Florida",
+     "event": "floor",
+     "score": 9.9,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
+    },
+    {
      "athlete": "Anna Roberts",
      "team": "Stanford",
      "event": "floor",
@@ -39162,6 +42829,16 @@
      "meet": "Baton Rouge Regional - Round 2, Session I",
      "meet_id": 32809,
      "virtius": "nXzWc7FAB_"
+    },
+    {
+     "athlete": "CJ Keuneke",
+     "team": "California",
+     "event": "floor",
+     "score": 9.9,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
     },
     {
      "athlete": "Gabrielle Dildy",
@@ -39194,6 +42871,36 @@
      "virtius": "uRGgiTHKkw"
     },
     {
+     "athlete": "Skye Blakely",
+     "team": "Florida",
+     "event": "floor",
+     "score": 9.9,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
+    },
+    {
+     "athlete": "Tonya Paulsson",
+     "team": "California",
+     "event": "floor",
+     "score": 9.9,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
+    },
+    {
+     "athlete": "Alyssa Kramer",
+     "team": "Penn State",
+     "event": "floor",
+     "score": 9.875,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
+    },
+    {
      "athlete": "Ava Johnson",
      "team": "San Jose State",
      "event": "floor",
@@ -39202,6 +42909,36 @@
      "meet": "Corvallis Regional - Round 1",
      "meet_id": 32729,
      "virtius": "q6ZQMmZ1-v"
+    },
+    {
+     "athlete": "Emma Strom",
+     "team": "Arizona",
+     "event": "floor",
+     "score": 9.875,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
+    },
+    {
+     "athlete": "Gabby Disidore",
+     "team": "Florida",
+     "event": "floor",
+     "score": 9.875,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
+    },
+    {
+     "athlete": "Kyen Snow",
+     "team": "California",
+     "event": "floor",
+     "score": 9.875,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
     },
     {
      "athlete": "Serena Mullin",
@@ -39214,6 +42951,16 @@
      "virtius": "nXzWc7FAB_"
     },
     {
+     "athlete": "Abigayle Martin",
+     "team": "Arizona",
+     "event": "floor",
+     "score": 9.85,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
+    },
+    {
      "athlete": "Alyssa Bigler",
      "team": "Air Force",
      "event": "floor",
@@ -39222,6 +42969,56 @@
      "meet": "Tempe Regional - Round 2, Session II",
      "meet_id": 32810,
      "virtius": "zb45zMSdyR"
+    },
+    {
+     "athlete": "Annalise Newman-Achee",
+     "team": "California",
+     "event": "floor",
+     "score": 9.85,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
+    },
+    {
+     "athlete": "Casey Brown",
+     "team": "California",
+     "event": "floor",
+     "score": 9.85,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
+    },
+    {
+     "athlete": "Danie Ferris",
+     "team": "Florida",
+     "event": "floor",
+     "score": 9.85,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
+    },
+    {
+     "athlete": "Halle Gregoire",
+     "team": "Arizona State",
+     "event": "floor",
+     "score": 9.85,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
+    },
+    {
+     "athlete": "Jayden Silvers",
+     "team": "California",
+     "event": "floor",
+     "score": 9.85,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
     },
     {
      "athlete": "Julianne Huff",
@@ -39274,6 +43071,46 @@
      "virtius": "q6ZQMmZ1-v"
     },
     {
+     "athlete": "Delanie Kelly",
+     "team": "Arizona State",
+     "event": "floor",
+     "score": 9.825,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
+    },
+    {
+     "athlete": "Elizabeth Leary",
+     "team": "Penn State",
+     "event": "floor",
+     "score": 9.825,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
+    },
+    {
+     "athlete": "Jessica Johanson",
+     "team": "Penn State",
+     "event": "floor",
+     "score": 9.825,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
+    },
+    {
+     "athlete": "Kalea McElligott",
+     "team": "Penn State",
+     "event": "floor",
+     "score": 9.825,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
+    },
+    {
      "athlete": "Maggie Slife",
      "team": "Air Force",
      "event": "floor",
@@ -39282,6 +43119,16 @@
      "meet": "Tempe Regional - Round 2, Session II",
      "meet_id": 32810,
      "virtius": "zb45zMSdyR"
+    },
+    {
+     "athlete": "Bella Misiura",
+     "team": "Penn State",
+     "event": "floor",
+     "score": 9.8,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
     },
     {
      "athlete": "Gwen Fink",
@@ -39314,6 +43161,36 @@
      "virtius": "nXzWc7FAB_"
     },
     {
+     "athlete": "Jayla Booker",
+     "team": "Florida",
+     "event": "floor",
+     "score": 9.8,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
+    },
+    {
+     "athlete": "Kayla Lee",
+     "team": "Arizona State",
+     "event": "floor",
+     "score": 9.775,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
+    },
+    {
+     "athlete": "Kylee Bromley",
+     "team": "Arizona State",
+     "event": "floor",
+     "score": 9.775,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
+    },
+    {
      "athlete": "MaKayla Tucker",
      "team": "Michigan State",
      "event": "floor",
@@ -39324,6 +43201,16 @@
      "virtius": "uRGgiTHKkw"
     },
     {
+     "athlete": "Ellie Monahan",
+     "team": "Penn State",
+     "event": "floor",
+     "score": 9.75,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
+    },
+    {
      "athlete": "Levi Jung-Ruivivar",
      "team": "Stanford",
      "event": "floor",
@@ -39332,6 +43219,46 @@
      "meet": "Baton Rouge Regional - Round 2, Session I",
      "meet_id": 32809,
      "virtius": "nXzWc7FAB_"
+    },
+    {
+     "athlete": "Lilia Purler",
+     "team": "Arizona State",
+     "event": "floor",
+     "score": 9.75,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
+    },
+    {
+     "athlete": "Halle Braaflat",
+     "team": "Arizona State",
+     "event": "floor",
+     "score": 9.7,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
+    },
+    {
+     "athlete": "Kyleigh Ghanbari",
+     "team": "Texas Woman's",
+     "event": "floor",
+     "score": 9.575,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
+    },
+    {
+     "athlete": "Sophie Hernandez",
+     "team": "Texas Woman's",
+     "event": "floor",
+     "score": 9.25,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
     },
     {
      "athlete": "Ella Cesario",
@@ -44614,6 +48541,66 @@
      "virtius": "HJ9-Fy2pTZ"
     },
     {
+     "athlete": "Mackenzie Estep",
+     "team": "Oklahoma",
+     "event": "vault",
+     "score": 10,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
+    },
+    {
+     "athlete": "Addison Fatta",
+     "team": "Oklahoma",
+     "event": "vault",
+     "score": 9.975,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
+    },
+    {
+     "athlete": "Hailey Klein",
+     "team": "Arkansas",
+     "event": "vault",
+     "score": 9.975,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
+    },
+    {
+     "athlete": "Lauren Williams",
+     "team": "Arkansas",
+     "event": "vault",
+     "score": 9.975,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
+    },
+    {
+     "athlete": "Elle Mueller",
+     "team": "Oklahoma",
+     "event": "vault",
+     "score": 9.95,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
+    },
+    {
+     "athlete": "Keira Wells",
+     "team": "Oklahoma",
+     "event": "vault",
+     "score": 9.95,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
+    },
+    {
      "athlete": "JoJo Valahovic",
      "team": "UNC",
      "event": "vault",
@@ -44622,6 +48609,36 @@
      "meet": "NC State vs UNC",
      "meet_id": 31961,
      "virtius": "m7Xxpp0zAs"
+    },
+    {
+     "athlete": "Morgan Price",
+     "team": "Arkansas",
+     "event": "vault",
+     "score": 9.925,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
+    },
+    {
+     "athlete": "Allison Cucci",
+     "team": "Arkansas",
+     "event": "vault",
+     "score": 9.9,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
+    },
+    {
+     "athlete": "Leah Smith",
+     "team": "Arkansas",
+     "event": "vault",
+     "score": 9.9,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
     },
     {
      "athlete": "Jessica Johanson",
@@ -44654,6 +48671,16 @@
      "virtius": "sLrDaLzAks"
     },
     {
+     "athlete": "Abigayle Martin",
+     "team": "Arizona",
+     "event": "vault",
+     "score": 9.85,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
+    },
+    {
      "athlete": "Charlie Behner",
      "team": "Kent State",
      "event": "vault",
@@ -44662,6 +48689,16 @@
      "meet": "Ball State / Kent State / Illinois State",
      "meet_id": 31938,
      "virtius": "pdDgQYzwKp"
+    },
+    {
+     "athlete": "Elizabeth Blessey",
+     "team": "Oklahoma",
+     "event": "vault",
+     "score": 9.85,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
     },
     {
      "athlete": "Gwen Ockerbloom",
@@ -44684,6 +48721,66 @@
      "virtius": "pdDgQYzwKp"
     },
     {
+     "athlete": "Sophia Isbell",
+     "team": "Texas Woman's",
+     "event": "vault",
+     "score": 9.85,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
+    },
+    {
+     "athlete": "Tirzah Wise",
+     "team": "Arizona",
+     "event": "vault",
+     "score": 9.85,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
+    },
+    {
+     "athlete": "Emma Strom",
+     "team": "Arizona",
+     "event": "vault",
+     "score": 9.825,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
+    },
+    {
+     "athlete": "Faith Torrez",
+     "team": "Oklahoma",
+     "event": "vault",
+     "score": 9.825,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
+    },
+    {
+     "athlete": "Ja'Leigh Lang",
+     "team": "Arkansas",
+     "event": "vault",
+     "score": 9.825,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
+    },
+    {
+     "athlete": "Jessa Janicke",
+     "team": "Arizona",
+     "event": "vault",
+     "score": 9.825,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
+    },
+    {
      "athlete": "Lia Kmieciak",
      "team": "CMU",
      "event": "vault",
@@ -44702,6 +48799,16 @@
      "meet": "Springfield / Brown / RIC",
      "meet_id": 31943,
      "virtius": "MS4le1VZ5I"
+    },
+    {
+     "athlete": "Sophie Derr",
+     "team": "Arizona",
+     "event": "vault",
+     "score": 9.825,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
     },
     {
      "athlete": "Sydney Seabrooks",
@@ -44724,6 +48831,36 @@
      "virtius": "m7Xxpp0zAs"
     },
     {
+     "athlete": "Maddy Murphy",
+     "team": "Texas Woman's",
+     "event": "vault",
+     "score": 9.8,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
+    },
+    {
+     "athlete": "Alaina Reid",
+     "team": "Texas Woman's",
+     "event": "vault",
+     "score": 9.775,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
+    },
+    {
+     "athlete": "Kyleigh Ghanbari",
+     "team": "Texas Woman's",
+     "event": "vault",
+     "score": 9.775,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
+    },
+    {
      "athlete": "Luciana Alvarado-Reid",
      "team": "CMU",
      "event": "vault",
@@ -44732,6 +48869,16 @@
      "meet": "Eastern Michigan vs CMU",
      "meet_id": 31940,
      "virtius": "Y57w-ypYT9"
+    },
+    {
+     "athlete": "Jordan Loock",
+     "team": "Texas Woman's",
+     "event": "vault",
+     "score": 9.725,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
     },
     {
      "athlete": "Megan Dzialo",
@@ -44792,6 +48939,26 @@
      "meet": "UNH vs Temple",
      "meet_id": 31953,
      "virtius": "A3r-YlelnP"
+    },
+    {
+     "athlete": "Ainsley Greever",
+     "team": "Arizona",
+     "event": "vault",
+     "score": 9.525,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
+    },
+    {
+     "athlete": "Sophie Hernandez",
+     "team": "Texas Woman's",
+     "event": "vault",
+     "score": 9.25,
+     "date": "2026-02-08",
+     "meet": "Metroplex Challenge",
+     "meet_id": 32612,
+     "virtius": "rtn-32612"
     },
     {
      "athlete": "Zoe Middleton",
@@ -46944,6 +51111,36 @@
      "virtius": "waBQt55a3S"
     },
     {
+     "athlete": "Amari Drayton",
+     "team": "LSU",
+     "event": "vault",
+     "score": 9.95,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
+    },
+    {
+     "athlete": "Jordyn Paradise",
+     "team": "Alabama",
+     "event": "vault",
+     "score": 9.925,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
+    },
+    {
+     "athlete": "Konnor McClain",
+     "team": "LSU",
+     "event": "vault",
+     "score": 9.925,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
+    },
+    {
      "athlete": "Makenna Smith",
      "team": "Utah",
      "event": "vault",
@@ -46972,6 +51169,26 @@
      "meet": "SJSU / Boise State / ASU / Sac State",
      "meet_id": 32232,
      "virtius": "2gmfmzzXnD"
+    },
+    {
+     "athlete": "Kaya Forbes",
+     "team": "North Carolina",
+     "event": "vault",
+     "score": 9.9,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
+    },
+    {
+     "athlete": "Lexi Zeiss",
+     "team": "LSU",
+     "event": "vault",
+     "score": 9.9,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
     },
     {
      "athlete": "Teryn Crump",
@@ -47004,6 +51221,26 @@
      "virtius": "A3-0L0BRC6"
     },
     {
+     "athlete": "Azaraya Ra-Akbar",
+     "team": "Alabama",
+     "event": "vault",
+     "score": 9.875,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
+    },
+    {
+     "athlete": "Gabby Gladieux",
+     "team": "Alabama",
+     "event": "vault",
+     "score": 9.875,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
+    },
+    {
      "athlete": "Hannah Horton",
      "team": "Missouri",
      "event": "vault",
@@ -47034,6 +51271,16 @@
      "virtius": "EWgMgesmq2"
     },
     {
+     "athlete": "Noella Marshall",
+     "team": "Alabama",
+     "event": "vault",
+     "score": 9.875,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
+    },
+    {
      "athlete": "Arianna Ostrum",
      "team": "Minnesota",
      "event": "vault",
@@ -47054,6 +51301,26 @@
      "virtius": "WyMrcXUvyo"
     },
     {
+     "athlete": "Kailin Chio",
+     "team": "LSU",
+     "event": "vault",
+     "score": 9.85,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
+    },
+    {
+     "athlete": "Kaliya Lincoln",
+     "team": "LSU",
+     "event": "vault",
+     "score": 9.85,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
+    },
+    {
      "athlete": "Nikki Smith",
      "team": "Michigan State",
      "event": "vault",
@@ -47062,6 +51329,16 @@
      "meet": "Big 4 Meet @ Minnesota",
      "meet_id": 32240,
      "virtius": "UgaSXGCcMl"
+    },
+    {
+     "athlete": "Paige Prejean",
+     "team": "North Carolina",
+     "event": "vault",
+     "score": 9.85,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
     },
     {
      "athlete": "Sophia Balko",
@@ -47074,6 +51351,16 @@
      "virtius": "WyMrcXUvyo"
     },
     {
+     "athlete": "Victoria Roberts",
+     "team": "LSU",
+     "event": "vault",
+     "score": 9.85,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
+    },
+    {
      "athlete": "Gabrielle Dildy",
      "team": "Rutgers",
      "event": "vault",
@@ -47084,6 +51371,16 @@
      "virtius": "UgaSXGCcMl"
     },
     {
+     "athlete": "Gwen Fink",
+     "team": "North Carolina",
+     "event": "vault",
+     "score": 9.825,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
+    },
+    {
      "athlete": "Kimberly Smith",
      "team": "Arizona State",
      "event": "vault",
@@ -47092,6 +51389,36 @@
      "meet": "SJSU / Boise State / ASU / Sac State",
      "meet_id": 32232,
      "virtius": "2gmfmzzXnD"
+    },
+    {
+     "athlete": "Kylee Kvamme",
+     "team": "Alabama",
+     "event": "vault",
+     "score": 9.825,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
+    },
+    {
+     "athlete": "McKenzie Matters",
+     "team": "Alabama",
+     "event": "vault",
+     "score": 9.825,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
+    },
+    {
+     "athlete": "Sydney Seabrooks",
+     "team": "North Carolina",
+     "event": "vault",
+     "score": 9.825,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
     },
     {
      "athlete": "Chloe Cho",
@@ -47124,6 +51451,36 @@
      "virtius": "UgaSXGCcMl"
     },
     {
+     "athlete": "Neve King",
+     "team": "North Carolina",
+     "event": "vault",
+     "score": 9.8,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
+    },
+    {
+     "athlete": "Ainsley Greever",
+     "team": "Arizona",
+     "event": "vault",
+     "score": 9.775,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
+    },
+    {
+     "athlete": "Emma Strom",
+     "team": "Arizona",
+     "event": "vault",
+     "score": 9.775,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
+    },
+    {
      "athlete": "Miraya Nero",
      "team": "Boise State",
      "event": "vault",
@@ -47142,6 +51499,16 @@
      "meet": "SJSU / Boise State / ASU / Sac State",
      "meet_id": 32232,
      "virtius": "2gmfmzzXnD"
+    },
+    {
+     "athlete": "Abigayle Martin",
+     "team": "Arizona",
+     "event": "vault",
+     "score": 9.75,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
     },
     {
      "athlete": "Cami Whitaker",
@@ -47164,6 +51531,26 @@
      "virtius": "qSy0PUhjdU"
     },
     {
+     "athlete": "Sophie Derr",
+     "team": "Arizona",
+     "event": "vault",
+     "score": 9.75,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
+    },
+    {
+     "athlete": "Elizabeth LaRusso",
+     "team": "Arizona",
+     "event": "vault",
+     "score": 9.725,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
+    },
+    {
      "athlete": "Ella Zirbes",
      "team": "Utah",
      "event": "vault",
@@ -47172,6 +51559,26 @@
      "meet": "Denver vs Utah",
      "meet_id": 32226,
      "virtius": "A3-0L0BRC6"
+    },
+    {
+     "athlete": "Jessa Janicke",
+     "team": "Arizona",
+     "event": "vault",
+     "score": 9.725,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
+    },
+    {
+     "athlete": "JoJo Valahovic",
+     "team": "North Carolina",
+     "event": "vault",
+     "score": 9.15,
+     "date": "2026-03-01",
+     "meet": "Purple & Gold",
+     "meet_id": 32661,
+     "virtius": "rtn-32661"
     },
     {
      "athlete": "Isabella Vater",
@@ -47924,6 +52331,26 @@
      "virtius": "rtn-32327"
     },
     {
+     "athlete": "Ava Piedrahita",
+     "team": "Penn State",
+     "event": "vault",
+     "score": 9.9,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
+    },
+    {
+     "athlete": "Syniya Thomas",
+     "team": "North Carolina State",
+     "event": "vault",
+     "score": 9.9,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
+    },
+    {
      "athlete": "Azaraya Ra-Akbar",
      "team": "Alabama",
      "event": "vault",
@@ -47932,6 +52359,56 @@
      "meet": "Illinois vs Alabama",
      "meet_id": 32327,
      "virtius": "rtn-32327"
+    },
+    {
+     "athlete": "JJ Coleman",
+     "team": "Ohio State",
+     "event": "vault",
+     "score": 9.875,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
+    },
+    {
+     "athlete": "Lauren Wright",
+     "team": "North Carolina State",
+     "event": "vault",
+     "score": 9.875,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
+    },
+    {
+     "athlete": "Ava Cash",
+     "team": "Penn State",
+     "event": "vault",
+     "score": 9.85,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
+    },
+    {
+     "athlete": "Emerson Fisk",
+     "team": "North Carolina State",
+     "event": "vault",
+     "score": 9.85,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
+    },
+    {
+     "athlete": "Kaitlyn Grimes",
+     "team": "Ohio State",
+     "event": "vault",
+     "score": 9.85,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
     },
     {
      "athlete": "Alea Byrne",
@@ -47984,6 +52461,16 @@
      "virtius": "uk1Y2G_Tkw"
     },
     {
+     "athlete": "Genae Daniel",
+     "team": "Eastern Michigan",
+     "event": "vault",
+     "score": 9.8,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
+    },
+    {
      "athlete": "Jasmine Cawley",
      "team": "Alabama",
      "event": "vault",
@@ -47994,6 +52481,16 @@
      "virtius": "rtn-32327"
     },
     {
+     "athlete": "Jaylyn Pomager",
+     "team": "Ohio State",
+     "event": "vault",
+     "score": 9.8,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
+    },
+    {
      "athlete": "Jordyn Paradise",
      "team": "Alabama",
      "event": "vault",
@@ -48002,6 +52499,16 @@
      "meet": "Illinois vs Alabama",
      "meet_id": 32327,
      "virtius": "rtn-32327"
+    },
+    {
+     "athlete": "Maddie Hall",
+     "team": "North Carolina State",
+     "event": "vault",
+     "score": 9.8,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
     },
     {
      "athlete": "McKenzie Matters",
@@ -48034,6 +52541,16 @@
      "virtius": "16Rc-7yEMe"
     },
     {
+     "athlete": "Tory Vetter",
+     "team": "Ohio State",
+     "event": "vault",
+     "score": 9.8,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
+    },
+    {
      "athlete": "Chloe Cho",
      "team": "Illinois",
      "event": "vault",
@@ -48042,6 +52559,16 @@
      "meet": "Illinois vs Alabama",
      "meet_id": 32327,
      "virtius": "rtn-32327"
+    },
+    {
+     "athlete": "Dani Latronica",
+     "team": "Penn State",
+     "event": "vault",
+     "score": 9.775,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
     },
     {
      "athlete": "Hannah Burke",
@@ -48054,6 +52581,26 @@
      "virtius": "IAfP_V-PJY"
     },
     {
+     "athlete": "Jessica Johanson",
+     "team": "Penn State",
+     "event": "vault",
+     "score": 9.775,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
+    },
+    {
+     "athlete": "Kyrie Lowe",
+     "team": "Eastern Michigan",
+     "event": "vault",
+     "score": 9.775,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
+    },
+    {
      "athlete": "Lola Montevago",
      "team": "GW",
      "event": "vault",
@@ -48062,6 +52609,26 @@
      "meet": "UNH / Bowling Green / GW",
      "meet_id": 32320,
      "virtius": "16Rc-7yEMe"
+    },
+    {
+     "athlete": "Ava Myers",
+     "team": "North Carolina State",
+     "event": "vault",
+     "score": 9.75,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
+    },
+    {
+     "athlete": "Georgia Slack",
+     "team": "Eastern Michigan",
+     "event": "vault",
+     "score": 9.75,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
     },
     {
      "athlete": "Kylee Kvamme",
@@ -48094,6 +52661,16 @@
      "virtius": "rtn-32327"
     },
     {
+     "athlete": "Autumn Rardin",
+     "team": "North Carolina State",
+     "event": "vault",
+     "score": 9.725,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
+    },
+    {
      "athlete": "Callie Kauffman",
      "team": "Illinois",
      "event": "vault",
@@ -48114,6 +52691,26 @@
      "virtius": "16Rc-7yEMe"
     },
     {
+     "athlete": "Gwendelyn Cantu",
+     "team": "Eastern Michigan",
+     "event": "vault",
+     "score": 9.725,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
+    },
+    {
+     "athlete": "Kendall Landry",
+     "team": "Eastern Michigan",
+     "event": "vault",
+     "score": 9.725,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
+    },
+    {
      "athlete": "Megan Dzialo",
      "team": "Bowling Green",
      "event": "vault",
@@ -48132,6 +52729,36 @@
      "meet": "Illinois vs Alabama",
      "meet_id": 32327,
      "virtius": "rtn-32327"
+    },
+    {
+     "athlete": "Abby Brushwood",
+     "team": "Eastern Michigan",
+     "event": "vault",
+     "score": 9.7,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
+    },
+    {
+     "athlete": "Cameron Smith",
+     "team": "Ohio State",
+     "event": "vault",
+     "score": 9.7,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
+    },
+    {
+     "athlete": "Elizabeth Leary",
+     "team": "Penn State",
+     "event": "vault",
+     "score": 9.7,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
     },
     {
      "athlete": "Rachel Goldstein",
@@ -48162,6 +52789,26 @@
      "meet": "Brown / LIU / Bridgeport / SCSU",
      "meet_id": 32666,
      "virtius": "G8OxcKk92U"
+    },
+    {
+     "athlete": "Natalie Martin",
+     "team": "Ohio State",
+     "event": "vault",
+     "score": 9.125,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
+    },
+    {
+     "athlete": "Allison Kaempfer",
+     "team": "Penn State",
+     "event": "vault",
+     "score": 9,
+     "date": "2026-03-08",
+     "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+     "meet_id": 32331,
+     "virtius": "rtn-32331"
     },
     {
      "athlete": "Shyla Bhatia",
@@ -49304,6 +53951,16 @@
      "virtius": "ehuT37YgcP"
     },
     {
+     "athlete": "Arianna Ostrum",
+     "team": "Minnesota",
+     "event": "vault",
+     "score": 9.95,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
+    },
+    {
      "athlete": "Hannah Horton",
      "team": "Missouri",
      "event": "vault",
@@ -49322,6 +53979,36 @@
      "meet": "Big 12 Conference",
      "meet_id": 32695,
      "virtius": "0L_12Cw45Q"
+    },
+    {
+     "athlete": "Riley Jenkins",
+     "team": "UCLA",
+     "event": "vault",
+     "score": 9.95,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
+    },
+    {
+     "athlete": "Jordan Chiles",
+     "team": "UCLA",
+     "event": "vault",
+     "score": 9.925,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
+    },
+    {
+     "athlete": "Sage Kellerman",
+     "team": "Michigan State",
+     "event": "vault",
+     "score": 9.925,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
     },
     {
      "athlete": "Addison Fatta",
@@ -49354,6 +54041,26 @@
      "virtius": "I6uRyuMJx3"
     },
     {
+     "athlete": "Gianna Gerdes",
+     "team": "Minnesota",
+     "event": "vault",
+     "score": 9.9,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
+    },
+    {
+     "athlete": "Jahzara Ranger",
+     "team": "Michigan",
+     "event": "vault",
+     "score": 9.9,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
+    },
+    {
      "athlete": "Kayla DiCello",
      "team": "Florida",
      "event": "vault",
@@ -49384,6 +54091,26 @@
      "virtius": "ehuT37YgcP"
     },
     {
+     "athlete": "MaKayla Tucker",
+     "team": "Michigan State",
+     "event": "vault",
+     "score": 9.875,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
+    },
+    {
+     "athlete": "Mika Webster-Longin",
+     "team": "UCLA",
+     "event": "vault",
+     "score": 9.875,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
+    },
+    {
      "athlete": "Niya Randolph",
      "team": "Southern Utah",
      "event": "vault",
@@ -49392,6 +54119,16 @@
      "meet": "MPSF Conference",
      "meet_id": 32542,
      "virtius": "pXigqPjAcN"
+    },
+    {
+     "athlete": "Ashlee Sullivan",
+     "team": "UCLA",
+     "event": "vault",
+     "score": 9.85,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
     },
     {
      "athlete": "Charlie Behner",
@@ -49534,6 +54271,16 @@
      "virtius": "jxabfw60Ud"
     },
     {
+     "athlete": "Nikki Smith",
+     "team": "Michigan State",
+     "event": "vault",
+     "score": 9.85,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
+    },
+    {
      "athlete": "Nova Staruk",
      "team": "Bridgeport",
      "event": "vault",
@@ -49552,6 +54299,26 @@
      "meet": "Mountain West Conference",
      "meet_id": 32546,
      "virtius": "NkrJ3Mrpeq"
+    },
+    {
+     "athlete": "Teryn Crump",
+     "team": "Minnesota",
+     "event": "vault",
+     "score": 9.85,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
+    },
+    {
+     "athlete": "Tiana Sumanasekera",
+     "team": "UCLA",
+     "event": "vault",
+     "score": 9.85,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
     },
     {
      "athlete": "Alyssa Bigler",
@@ -49574,6 +54341,16 @@
      "virtius": "BVN2I6PA8r"
     },
     {
+     "athlete": "Ava Jordan",
+     "team": "Michigan",
+     "event": "vault",
+     "score": 9.825,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
+    },
+    {
      "athlete": "Chloe LaCoursiere",
      "team": "Alabama",
      "event": "vault",
@@ -49592,6 +54369,16 @@
      "meet": "SEC Conference",
      "meet_id": 32706,
      "virtius": "I6uRyuMJx3"
+    },
+    {
+     "athlete": "Katelyn Rosen",
+     "team": "UCLA",
+     "event": "vault",
+     "score": 9.825,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
     },
     {
      "athlete": "Lilia Purler",
@@ -49654,6 +54441,26 @@
      "virtius": "BVN2I6PA8r"
     },
     {
+     "athlete": "Audrey Sanger",
+     "team": "Michigan",
+     "event": "vault",
+     "score": 9.8,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
+    },
+    {
+     "athlete": "Emma Slevin",
+     "team": "Minnesota",
+     "event": "vault",
+     "score": 9.8,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
+    },
+    {
      "athlete": "Gabby Gladieux",
      "team": "Alabama",
      "event": "vault",
@@ -49662,6 +54469,16 @@
      "meet": "SEC Conference",
      "meet_id": 32710,
      "virtius": "ehuT37YgcP"
+    },
+    {
+     "athlete": "Isabella Trostel",
+     "team": "Michigan State",
+     "event": "vault",
+     "score": 9.8,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
     },
     {
      "athlete": "Jocelyn Harbeck",
@@ -49674,6 +54491,36 @@
      "virtius": "OJtF2Kpw94"
     },
     {
+     "athlete": "Korynne Marquart",
+     "team": "Michigan State",
+     "event": "vault",
+     "score": 9.8,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
+    },
+    {
+     "athlete": "Peyton Davis",
+     "team": "Michigan",
+     "event": "vault",
+     "score": 9.8,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
+    },
+    {
+     "athlete": "Sarah Moraw",
+     "team": "Minnesota",
+     "event": "vault",
+     "score": 9.8,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
+    },
+    {
      "athlete": "Selena Harris-Miranda",
      "team": "Florida",
      "event": "vault",
@@ -49684,6 +54531,26 @@
      "virtius": "ehuT37YgcP"
     },
     {
+     "athlete": "Cady Duplissis",
+     "team": "Michigan State",
+     "event": "vault",
+     "score": 9.775,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
+    },
+    {
+     "athlete": "Reyna Guggino",
+     "team": "Michigan",
+     "event": "vault",
+     "score": 9.775,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
+    },
+    {
      "athlete": "Sophie Derr",
      "team": "Arizona",
      "event": "vault",
@@ -49692,6 +54559,16 @@
      "meet": "Big 12 Conference",
      "meet_id": 32695,
      "virtius": "0L_12Cw45Q"
+    },
+    {
+     "athlete": "Ava Stewart",
+     "team": "Minnesota",
+     "event": "vault",
+     "score": 9.75,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
     },
     {
      "athlete": "Hailey Klein",
@@ -49832,6 +54709,16 @@
      "meet": "MPSF Conference",
      "meet_id": 32542,
      "virtius": "pXigqPjAcN"
+    },
+    {
+     "athlete": "Sophia Diaz",
+     "team": "Michigan",
+     "event": "vault",
+     "score": 9.575,
+     "date": "2026-03-21",
+     "meet": "Big Ten Conference",
+     "meet_id": 32676,
+     "virtius": "rtn-32676"
     },
     {
      "athlete": "Gianna Smith",
@@ -50054,6 +54941,26 @@
      "virtius": "uRGgiTHKkw"
     },
     {
+     "athlete": "Selena Harris-Miranda",
+     "team": "Florida",
+     "event": "vault",
+     "score": 9.975,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
+    },
+    {
+     "athlete": "Kayla DiCello",
+     "team": "Florida",
+     "event": "vault",
+     "score": 9.95,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
+    },
+    {
      "athlete": "MaKayla Tucker",
      "team": "Michigan State",
      "event": "vault",
@@ -50072,6 +54979,26 @@
      "meet": "Baton Rouge Regional - Round 2, Session I",
      "meet_id": 32809,
      "virtius": "nXzWc7FAB_"
+    },
+    {
+     "athlete": "Anya Pilgrim",
+     "team": "Florida",
+     "event": "vault",
+     "score": 9.9,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
+    },
+    {
+     "athlete": "Casey Brown",
+     "team": "California",
+     "event": "vault",
+     "score": 9.9,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
     },
     {
      "athlete": "Gwen Fink",
@@ -50094,6 +55021,46 @@
      "virtius": "zb45zMSdyR"
     },
     {
+     "athlete": "Skylar Draser",
+     "team": "Florida",
+     "event": "vault",
+     "score": 9.9,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
+    },
+    {
+     "athlete": "Danie Ferris",
+     "team": "Florida",
+     "event": "vault",
+     "score": 9.875,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
+    },
+    {
+     "athlete": "eMjae Frazier",
+     "team": "Florida",
+     "event": "vault",
+     "score": 9.875,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
+    },
+    {
+     "athlete": "Halle Gregoire",
+     "team": "Arizona State",
+     "event": "vault",
+     "score": 9.875,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
+    },
+    {
      "athlete": "Niya Randolph",
      "team": "Southern Utah",
      "event": "vault",
@@ -50102,6 +55069,16 @@
      "meet": "Tempe Regional - Round 2, Session I",
      "meet_id": 32720,
      "virtius": "uRGgiTHKkw"
+    },
+    {
+     "athlete": "Ava Piedrahita",
+     "team": "Penn State",
+     "event": "vault",
+     "score": 9.85,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
     },
     {
      "athlete": "Ella Cesario",
@@ -50124,6 +55101,16 @@
      "virtius": "nXzWc7FAB_"
     },
     {
+     "athlete": "Kyen Snow",
+     "team": "California",
+     "event": "vault",
+     "score": 9.85,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
+    },
+    {
      "athlete": "Lia Kmieciak",
      "team": "CMU",
      "event": "vault",
@@ -50142,6 +55129,16 @@
      "meet": "Lexington Regional - Round 1",
      "meet_id": 32727,
      "virtius": "rICvUUwgET"
+    },
+    {
+     "athlete": "Safia El Mammann",
+     "team": "Arizona State",
+     "event": "vault",
+     "score": 9.85,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
     },
     {
      "athlete": "Vivienne Larsen",
@@ -50164,6 +55161,26 @@
      "virtius": "nXzWc7FAB_"
     },
     {
+     "athlete": "Jayden Silvers",
+     "team": "California",
+     "event": "vault",
+     "score": 9.825,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
+    },
+    {
+     "athlete": "Jessica Johanson",
+     "team": "Penn State",
+     "event": "vault",
+     "score": 9.825,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
+    },
+    {
      "athlete": "Kylie Eaquinto",
      "team": "BYU",
      "event": "vault",
@@ -50174,6 +55191,26 @@
      "virtius": "uRGgiTHKkw"
     },
     {
+     "athlete": "Abigayle Martin",
+     "team": "Arizona",
+     "event": "vault",
+     "score": 9.8,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
+    },
+    {
+     "athlete": "Elizabeth Leary",
+     "team": "Penn State",
+     "event": "vault",
+     "score": 9.8,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
+    },
+    {
      "athlete": "Gabrielle Dildy",
      "team": "Rutgers",
      "event": "vault",
@@ -50182,6 +55219,16 @@
      "meet": "Lexington Regional - Round 1",
      "meet_id": 32727,
      "virtius": "rICvUUwgET"
+    },
+    {
+     "athlete": "Jessa Janicke",
+     "team": "Arizona",
+     "event": "vault",
+     "score": 9.8,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
     },
     {
      "athlete": "Kaviana Jurries",
@@ -50204,6 +55251,16 @@
      "virtius": "q6ZQMmZ1-v"
     },
     {
+     "athlete": "Allison Kaempfer",
+     "team": "Penn State",
+     "event": "vault",
+     "score": 9.775,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
+    },
+    {
      "athlete": "Anna Roberts",
      "team": "Stanford",
      "event": "vault",
@@ -50212,6 +55269,46 @@
      "meet": "Baton Rouge Regional - Round 2, Session I",
      "meet_id": 32809,
      "virtius": "nXzWc7FAB_"
+    },
+    {
+     "athlete": "Annalise Newman-Achee",
+     "team": "California",
+     "event": "vault",
+     "score": 9.775,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
+    },
+    {
+     "athlete": "Ava Cash",
+     "team": "Penn State",
+     "event": "vault",
+     "score": 9.775,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
+    },
+    {
+     "athlete": "Caroline  Lichtman",
+     "team": "Arizona State",
+     "event": "vault",
+     "score": 9.775,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
+    },
+    {
+     "athlete": "Dani Latronica",
+     "team": "Penn State",
+     "event": "vault",
+     "score": 9.775,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
     },
     {
      "athlete": "Kylee Greene",
@@ -50224,6 +55321,16 @@
      "virtius": "zb45zMSdyR"
     },
     {
+     "athlete": "Sophia Isbell",
+     "team": "Texas Woman's",
+     "event": "vault",
+     "score": 9.775,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
+    },
+    {
      "athlete": "Levi Jung-Ruivivar",
      "team": "Stanford",
      "event": "vault",
@@ -50234,6 +55341,16 @@
      "virtius": "nXzWc7FAB_"
     },
     {
+     "athlete": "Lilia Purler",
+     "team": "Arizona State",
+     "event": "vault",
+     "score": 9.75,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
+    },
+    {
      "athlete": "Sophie Patterson",
      "team": "San Jose State",
      "event": "vault",
@@ -50242,6 +55359,16 @@
      "meet": "Corvallis Regional - Round 1",
      "meet_id": 32729,
      "virtius": "q6ZQMmZ1-v"
+    },
+    {
+     "athlete": "Halle Braaflat",
+     "team": "Arizona State",
+     "event": "vault",
+     "score": 9.725,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
     },
     {
      "athlete": "Isabel Sikon",
@@ -50264,6 +55391,16 @@
      "virtius": "rICvUUwgET"
     },
     {
+     "athlete": "Robyn Wilson",
+     "team": "Arizona State",
+     "event": "vault",
+     "score": 9.725,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
+    },
+    {
      "athlete": "Alyssa Bigler",
      "team": "Air Force",
      "event": "vault",
@@ -50284,6 +55421,16 @@
      "virtius": "nXzWc7FAB_"
     },
     {
+     "athlete": "Tonya Paulsson",
+     "team": "California",
+     "event": "vault",
+     "score": 9.7,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
+    },
+    {
      "athlete": "Kristin Lin",
      "team": "Washington",
      "event": "vault",
@@ -50292,6 +55439,16 @@
      "meet": "Corvallis Regional - Round 1",
      "meet_id": 32729,
      "virtius": "q6ZQMmZ1-v"
+    },
+    {
+     "athlete": "Mya Wiley",
+     "team": "California",
+     "event": "vault",
+     "score": 9.675,
+     "date": "2026-04-02",
+     "meet": "Tempe Regional - Round 2, Session II",
+     "meet_id": 32741,
+     "virtius": "rtn-32741"
     },
     {
      "athlete": "Julianne Huff",
@@ -52042,7 +57199,7 @@
      "start": "2026-02-06",
      "end": "2026-02-08",
      "label": "Feb 6–8",
-     "meets": 25,
+     "meets": 26,
      "team197": [
       {
        "team": "Oklahoma",
@@ -52051,6 +57208,22 @@
        "meet": "Oklahoma vs Alabama",
        "meet_id": 32611,
        "virtius": "md84HmnPMK"
+      },
+      {
+       "team": "Oklahoma",
+       "score": 198.175,
+       "date": "2026-02-08",
+       "meet": "Metroplex Challenge",
+       "meet_id": 32612,
+       "virtius": "rtn-32612"
+      },
+      {
+       "team": "Arkansas",
+       "score": 197.7,
+       "date": "2026-02-08",
+       "meet": "Metroplex Challenge",
+       "meet_id": 32612,
+       "virtius": "rtn-32612"
       },
       {
        "team": "UCLA",
@@ -52152,24 +57325,14 @@
      "eventHighs": {
       "vault": [
        {
-        "athlete": "Addison Fatta",
+        "athlete": "Mackenzie Estep",
         "team": "Oklahoma",
         "event": "vault",
-        "score": 9.975,
-        "date": "2026-02-06",
-        "meet": "Oklahoma vs Alabama",
-        "meet_id": 32611,
-        "virtius": "md84HmnPMK"
-       },
-       {
-        "athlete": "Kailin Chio",
-        "team": "LSU",
-        "event": "vault",
-        "score": 9.975,
-        "date": "2026-02-06",
-        "meet": "LSU vs Penn State",
-        "meet_id": 31908,
-        "virtius": "JSvdEUjQq7"
+        "score": 10,
+        "date": "2026-02-08",
+        "meet": "Metroplex Challenge",
+        "meet_id": 32612,
+        "virtius": "rtn-32612"
        }
       ],
       "bars": [
@@ -52182,6 +57345,16 @@
         "meet": "Air Force / Utah State / Alaska",
         "meet_id": 31925,
         "virtius": "78FDHQKJ8B"
+       },
+       {
+        "athlete": "Morgan Price",
+        "team": "Arkansas",
+        "event": "bars",
+        "score": 9.975,
+        "date": "2026-02-08",
+        "meet": "Metroplex Challenge",
+        "meet_id": 32612,
+        "virtius": "rtn-32612"
        }
       ],
       "beam": [
@@ -52631,8 +57804,16 @@
      "start": "2026-02-23",
      "end": "2026-03-01",
      "label": "Feb 23–Mar 1",
-     "meets": 21,
+     "meets": 22,
      "team197": [
+      {
+       "team": "LSU",
+       "score": 198.2,
+       "date": "2026-03-01",
+       "meet": "Purple & Gold",
+       "meet_id": 32661,
+       "virtius": "rtn-32661"
+      },
       {
        "team": "Stanford",
        "score": 198.15,
@@ -52672,6 +57853,14 @@
        "meet": "Big 4 Meet @ Minnesota",
        "meet_id": 32240,
        "virtius": "UgaSXGCcMl"
+      },
+      {
+       "team": "Alabama",
+       "score": 197.65,
+       "date": "2026-03-01",
+       "meet": "Purple & Gold",
+       "meet_id": 32661,
+       "virtius": "rtn-32661"
       },
       {
        "team": "Alabama",
@@ -52779,6 +57968,16 @@
         "meet": "TWU / Florida / Arizona State / Fisk",
         "meet_id": 32195,
         "virtius": "81i9ZkWi9w"
+       },
+       {
+        "athlete": "Azaraya Ra-Akbar",
+        "team": "Alabama",
+        "event": "bars",
+        "score": 9.975,
+        "date": "2026-03-01",
+        "meet": "Purple & Gold",
+        "meet_id": 32661,
+        "virtius": "rtn-32661"
        }
       ],
       "beam": [
@@ -52801,6 +58000,16 @@
         "meet": "TWU / Florida / Arizona State / Fisk",
         "meet_id": 32195,
         "virtius": "81i9ZkWi9w"
+       },
+       {
+        "athlete": "Kailin Chio",
+        "team": "LSU",
+        "event": "beam",
+        "score": 10,
+        "date": "2026-03-01",
+        "meet": "Purple & Gold",
+        "meet_id": 32661,
+        "virtius": "rtn-32661"
        }
       ],
       "floor": [
@@ -52813,6 +58022,16 @@
         "meet": "LSU vs Alabama",
         "meet_id": 32203,
         "virtius": "AVnfA4eZ9s"
+       },
+       {
+        "athlete": "Kylie Coen",
+        "team": "LSU",
+        "event": "floor",
+        "score": 9.975,
+        "date": "2026-03-01",
+        "meet": "Purple & Gold",
+        "meet_id": 32661,
+        "virtius": "rtn-32661"
        }
       ]
      }
@@ -52822,7 +58041,7 @@
      "start": "2026-03-02",
      "end": "2026-03-08",
      "label": "Mar 2–8",
-     "meets": 25,
+     "meets": 26,
      "team197": [
       {
        "team": "Florida",
@@ -52945,6 +58164,14 @@
        "virtius": "a3qMFqrJXc"
       },
       {
+       "team": "Ohio State",
+       "score": 197.15,
+       "date": "2026-03-08",
+       "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+       "meet_id": 32331,
+       "virtius": "rtn-32331"
+      },
+      {
        "team": "Alabama",
        "score": 197.125,
        "date": "2026-03-08",
@@ -53052,74 +58279,14 @@
       ],
       "floor": [
        {
-        "athlete": "CaMarah Williams",
-        "team": "Georgia",
+        "athlete": "JJ Coleman",
+        "team": "Ohio State",
         "event": "floor",
-        "score": 9.975,
-        "date": "2026-03-06",
-        "meet": "Georgia vs Missouri",
-        "meet_id": 32277,
-        "virtius": "kqfoXXSKUB"
-       },
-       {
-        "athlete": "Joscelyn Roberson",
-        "team": "Arkansas",
-        "event": "floor",
-        "score": 9.975,
-        "date": "2026-03-06",
-        "meet": "Arkansas vs Oklahoma",
-        "meet_id": 32285,
-        "virtius": "Ebwpf5zOez"
-       },
-       {
-        "athlete": "Niya Randolph",
-        "team": "Southern Utah",
-        "event": "floor",
-        "score": 9.975,
-        "date": "2026-03-06",
-        "meet": "Southern Utah vs Washington",
-        "meet_id": 32264,
-        "virtius": "mcT0dptxdx"
-       },
-       {
-        "athlete": "Makenna Smith",
-        "team": "Utah",
-        "event": "floor",
-        "score": 9.975,
-        "date": "2026-03-07",
-        "meet": "Utah / WVU / BYU",
-        "meet_id": 32658,
-        "virtius": "witaXQooTN"
-       },
-       {
-        "athlete": "eMjae Frazier",
-        "team": "Florida",
-        "event": "floor",
-        "score": 9.975,
+        "score": 10,
         "date": "2026-03-08",
-        "meet": "Florida vs LSU",
-        "meet_id": 32342,
-        "virtius": "uk1Y2G_Tkw"
-       },
-       {
-        "athlete": "Kaliya Lincoln",
-        "team": "LSU",
-        "event": "floor",
-        "score": 9.975,
-        "date": "2026-03-08",
-        "meet": "Florida vs LSU",
-        "meet_id": 32342,
-        "virtius": "uk1Y2G_Tkw"
-       },
-       {
-        "athlete": "Skye Blakely",
-        "team": "Florida",
-        "event": "floor",
-        "score": 9.975,
-        "date": "2026-03-08",
-        "meet": "Florida vs LSU",
-        "meet_id": 32342,
-        "virtius": "uk1Y2G_Tkw"
+        "meet": "Ohio State vs Eastern Michigan vs North Carolina State vs Penn State",
+        "meet_id": 32331,
+        "virtius": "rtn-32331"
        }
       ]
      }
@@ -53426,7 +58593,7 @@
      "start": "2026-03-20",
      "end": "2026-03-21",
      "label": "Mar 20–21",
-     "meets": 12,
+     "meets": 13,
      "team197": [
       {
        "team": "Florida",
@@ -53443,6 +58610,14 @@
        "meet": "SEC Conference",
        "meet_id": 32710,
        "virtius": "ehuT37YgcP"
+      },
+      {
+       "team": "UCLA",
+       "score": 198.1,
+       "date": "2026-03-21",
+       "meet": "Big Ten Conference",
+       "meet_id": 32676,
+       "virtius": "rtn-32676"
       },
       {
        "team": "LSU",
@@ -53467,6 +58642,14 @@
        "meet": "SEC Conference",
        "meet_id": 32710,
        "virtius": "ehuT37YgcP"
+      },
+      {
+       "team": "Michigan State",
+       "score": 197.475,
+       "date": "2026-03-21",
+       "meet": "Big Ten Conference",
+       "meet_id": 32676,
+       "virtius": "rtn-32676"
       },
       {
        "team": "Georgia",
@@ -53540,14 +58723,14 @@
       ],
       "floor": [
        {
-        "athlete": "Avery Neff",
-        "team": "Utah",
+        "athlete": "Jordan Chiles",
+        "team": "UCLA",
         "event": "floor",
-        "score": 9.975,
+        "score": 10,
         "date": "2026-03-21",
-        "meet": "Big 12 Conference",
-        "meet_id": 32695,
-        "virtius": "0L_12Cw45Q"
+        "meet": "Big Ten Conference",
+        "meet_id": 32676,
+        "virtius": "rtn-32676"
        }
       ]
      }
@@ -53615,7 +58798,7 @@
      "start": "2026-04-01",
      "end": "2026-04-05",
      "label": "Apr 1–5",
-     "meets": 15,
+     "meets": 16,
      "team197": [
       {
        "team": "LSU",
@@ -53632,6 +58815,14 @@
        "meet": "Lexington Regional - Final",
        "meet_id": 32793,
        "virtius": "tBd8CrXBoV"
+      },
+      {
+       "team": "Florida",
+       "score": 198.125,
+       "date": "2026-04-02",
+       "meet": "Tempe Regional - Round 2, Session II",
+       "meet_id": 32741,
+       "virtius": "rtn-32741"
       },
       {
        "team": "Florida",
@@ -53828,6 +59019,16 @@
        }
       ],
       "bars": [
+       {
+        "athlete": "Skye Blakely",
+        "team": "Florida",
+        "event": "bars",
+        "score": 10,
+        "date": "2026-04-02",
+        "meet": "Tempe Regional - Round 2, Session II",
+        "meet_id": 32741,
+        "virtius": "rtn-32741"
+       },
        {
         "athlete": "Aurélie Tran",
         "team": "Iowa",

@@ -1,0 +1,1150 @@
+{
+ "generated_at": "2026-12-03T17:17:41.493Z",
+ "source": "https://www.roadtonationals.com/api/women/meetresults/32331",
+ "meet_id": 32331,
+ "live": false,
+ "host": "Ohio State",
+ "teams": [
+  {
+   "name": "Ohio State",
+   "tid": 46,
+   "home": true,
+   "final_score": 197.15,
+   "events": [
+    {
+     "event": "vault",
+     "score": 49.025,
+     "gymnasts": [
+      {
+       "name": "JJ Coleman",
+       "score": 9.875
+      },
+      {
+       "name": "Kaitlyn Grimes",
+       "score": 9.85
+      },
+      {
+       "name": "Natalie Martin",
+       "score": 9.125
+      },
+      {
+       "name": "Jaylyn Pomager",
+       "score": 9.8
+      },
+      {
+       "name": "Cameron Smith",
+       "score": 9.7
+      },
+      {
+       "name": "Tory Vetter",
+       "score": 9.8
+      }
+     ]
+    },
+    {
+     "event": "bars",
+     "score": 49.3,
+     "gymnasts": [
+      {
+       "name": "Sadie Jane Berry",
+       "score": 9.9
+      },
+      {
+       "name": "JJ Coleman",
+       "score": 9.9
+      },
+      {
+       "name": "Ava Jackson",
+       "score": 9.85
+      },
+      {
+       "name": "Jaylyn Pomager",
+       "score": 9.8
+      },
+      {
+       "name": "Maisyn Rader",
+       "score": 9.8
+      },
+      {
+       "name": "Tory Vetter",
+       "score": 9.85
+      }
+     ]
+    },
+    {
+     "event": "beam",
+     "score": 49.375,
+     "gymnasts": [
+      {
+       "name": "Rylee Guevara",
+       "score": 9.8
+      },
+      {
+       "name": "Ava Jackson",
+       "score": 9.825
+      },
+      {
+       "name": "Natalie Martin",
+       "score": 9.825
+      },
+      {
+       "name": "Courtney McCann",
+       "score": 9.975
+      },
+      {
+       "name": "Cameron Smith",
+       "score": 9.85
+      },
+      {
+       "name": "Tory Vetter",
+       "score": 9.9
+      }
+     ]
+    },
+    {
+     "event": "floor",
+     "score": 49.45,
+     "gymnasts": [
+      {
+       "name": "Baylie Belman",
+       "score": 9.825
+      },
+      {
+       "name": "JJ Coleman",
+       "score": 10
+      },
+      {
+       "name": "Kaitlyn Grimes",
+       "score": 9.9
+      },
+      {
+       "name": "Rylee Guevara",
+       "score": 9.075
+      },
+      {
+       "name": "Cameron Smith",
+       "score": 9.825
+      },
+      {
+       "name": "Tory Vetter",
+       "score": 9.9
+      }
+     ]
+    }
+   ],
+   "all_around": [
+    {
+     "name": "Tory Vetter",
+     "score": 39.45
+    }
+   ],
+   "place": 1
+  },
+  {
+   "name": "North Carolina State",
+   "tid": 44,
+   "home": false,
+   "final_score": 196.625,
+   "events": [
+    {
+     "event": "vault",
+     "score": 49.175,
+     "gymnasts": [
+      {
+       "name": "Emerson Fisk",
+       "score": 9.85
+      },
+      {
+       "name": "Maddie Hall",
+       "score": 9.8
+      },
+      {
+       "name": "Ava Myers",
+       "score": 9.75
+      },
+      {
+       "name": "Autumn Rardin",
+       "score": 9.725
+      },
+      {
+       "name": "Syniya Thomas",
+       "score": 9.9
+      },
+      {
+       "name": "Lauren Wright",
+       "score": 9.875
+      }
+     ]
+    },
+    {
+     "event": "bars",
+     "score": 49.275,
+     "gymnasts": [
+      {
+       "name": "Emerson Fisk",
+       "score": 9.825
+      },
+      {
+       "name": "Elle Hadrick",
+       "score": 9.85
+      },
+      {
+       "name": "Katie Harper",
+       "score": 9.9
+      },
+      {
+       "name": "Ava Myers",
+       "score": 9.85
+      },
+      {
+       "name": "Madeline Reid",
+       "score": 9.75
+      },
+      {
+       "name": "Caroline Volk",
+       "score": 9.85
+      }
+     ]
+    },
+    {
+     "event": "beam",
+     "score": 48.925,
+     "gymnasts": [
+      {
+       "name": "Maddie Hall",
+       "score": 9.725
+      },
+      {
+       "name": "Katie Harper",
+       "score": 9.75
+      },
+      {
+       "name": "Autumn Rardin",
+       "score": 9.825
+      },
+      {
+       "name": "Adasyn Tackett",
+       "score": 9.85
+      },
+      {
+       "name": "Syniya Thomas",
+       "score": 9.125
+      },
+      {
+       "name": "Caroline Volk",
+       "score": 9.775
+      }
+     ]
+    },
+    {
+     "event": "floor",
+     "score": 49.25,
+     "gymnasts": [
+      {
+       "name": "Meg Adler",
+       "score": 9.85
+      },
+      {
+       "name": "Emerson Fisk",
+       "score": 9.7
+      },
+      {
+       "name": "Elle Hadrick",
+       "score": 9.875
+      },
+      {
+       "name": "Ava Myers",
+       "score": 9.775
+      },
+      {
+       "name": "Autumn Rardin",
+       "score": 9.875
+      },
+      {
+       "name": "Syniya Thomas",
+       "score": 9.875
+      }
+     ]
+    }
+   ],
+   "all_around": [],
+   "place": 2
+  },
+  {
+   "name": "Penn State",
+   "tid": 49,
+   "home": false,
+   "final_score": 196.55,
+   "events": [
+    {
+     "event": "vault",
+     "score": 49,
+     "gymnasts": [
+      {
+       "name": "Ava Cash",
+       "score": 9.85
+      },
+      {
+       "name": "Jessica Johanson",
+       "score": 9.775
+      },
+      {
+       "name": "Allison Kaempfer",
+       "score": 9
+      },
+      {
+       "name": "Dani Latronica",
+       "score": 9.775
+      },
+      {
+       "name": "Elizabeth Leary",
+       "score": 9.7
+      },
+      {
+       "name": "Ava Piedrahita",
+       "score": 9.9
+      }
+     ]
+    },
+    {
+     "event": "bars",
+     "score": 49.3,
+     "gymnasts": [
+      {
+       "name": "Ava Cash",
+       "score": 9.9
+      },
+      {
+       "name": "Jessica Johanson",
+       "score": 9.825
+      },
+      {
+       "name": "Dani Latronica",
+       "score": 9.9
+      },
+      {
+       "name": "Elizabeth Leary",
+       "score": 9.825
+      },
+      {
+       "name": "Ellie Monahan",
+       "score": 9.825
+      },
+      {
+       "name": "Ava Piedrahita",
+       "score": 9.85
+      }
+     ]
+    },
+    {
+     "event": "beam",
+     "score": 49.025,
+     "gymnasts": [
+      {
+       "name": "Alyssa Kramer",
+       "score": 9.775
+      },
+      {
+       "name": "Dani Latronica",
+       "score": 9.9
+      },
+      {
+       "name": "Elizabeth Leary",
+       "score": 9.8
+      },
+      {
+       "name": "Ashley Maul",
+       "score": 9.8
+      },
+      {
+       "name": "Kalea McElligott",
+       "score": 9.725
+      },
+      {
+       "name": "Ellie Monahan",
+       "score": 9.75
+      }
+     ]
+    },
+    {
+     "event": "floor",
+     "score": 49.225,
+     "gymnasts": [
+      {
+       "name": "Amani Herring",
+       "score": 9.575
+      },
+      {
+       "name": "Jessica Johanson",
+       "score": 9.85
+      },
+      {
+       "name": "Alyssa Kramer",
+       "score": 9.875
+      },
+      {
+       "name": "Elizabeth Leary",
+       "score": 9.85
+      },
+      {
+       "name": "Kalea McElligott",
+       "score": 9.825
+      },
+      {
+       "name": "Ellie Monahan",
+       "score": 9.825
+      }
+     ]
+    }
+   ],
+   "all_around": [
+    {
+     "name": "Elizabeth Leary",
+     "score": 39.175
+    }
+   ],
+   "place": 3
+  },
+  {
+   "name": "Eastern Michigan",
+   "tid": 21,
+   "home": false,
+   "final_score": 194.725,
+   "events": [
+    {
+     "event": "vault",
+     "score": 48.775,
+     "gymnasts": [
+      {
+       "name": "Abby Brushwood",
+       "score": 9.7
+      },
+      {
+       "name": "Gwendelyn Cantu",
+       "score": 9.725
+      },
+      {
+       "name": "Genae Daniel",
+       "score": 9.8
+      },
+      {
+       "name": "Kendall Landry",
+       "score": 9.725
+      },
+      {
+       "name": "Kyrie Lowe",
+       "score": 9.775
+      },
+      {
+       "name": "Georgia Slack",
+       "score": 9.75
+      }
+     ]
+    },
+    {
+     "event": "bars",
+     "score": 48.55,
+     "gymnasts": [
+      {
+       "name": "Gwendelyn Cantu",
+       "score": 9.65
+      },
+      {
+       "name": "Genae Daniel",
+       "score": 9.625
+      },
+      {
+       "name": "Keeley Kohler",
+       "score": 9.675
+      },
+      {
+       "name": "Kyrie Lowe",
+       "score": 9.775
+      },
+      {
+       "name": "Jacquelyn Patterson",
+       "score": 9.775
+      },
+      {
+       "name": "Georgia Slack",
+       "score": 9.675
+      }
+     ]
+    },
+    {
+     "event": "beam",
+     "score": 48.4,
+     "gymnasts": [
+      {
+       "name": "Katin Childress",
+       "score": 9.7
+      },
+      {
+       "name": "Keeley Kohler",
+       "score": 9.725
+      },
+      {
+       "name": "Kendall Landry",
+       "score": 9.1
+      },
+      {
+       "name": "Kyrie Lowe",
+       "score": 9.775
+      },
+      {
+       "name": "Macy Nihart",
+       "score": 9.5
+      },
+      {
+       "name": "Jacquelyn Patterson",
+       "score": 9.7
+      }
+     ]
+    },
+    {
+     "event": "floor",
+     "score": 49,
+     "gymnasts": [
+      {
+       "name": "Abby Brushwood",
+       "score": 9.825
+      },
+      {
+       "name": "Sanai Evans",
+       "score": 9.75
+      },
+      {
+       "name": "Priya Karle",
+       "score": 9.8
+      },
+      {
+       "name": "Kendall Landry",
+       "score": 9.8
+      },
+      {
+       "name": "Kyrie Lowe",
+       "score": 8.85
+      },
+      {
+       "name": "Macy Nihart",
+       "score": 9.825
+      }
+     ]
+    }
+   ],
+   "all_around": [
+    {
+     "name": "Kyrie Lowe",
+     "score": 38.175
+    }
+   ],
+   "place": 4
+  }
+ ],
+ "leaderboards": {
+  "vault": [
+   {
+    "name": "Syniya Thomas",
+    "team": "North Carolina State",
+    "score": 9.9,
+    "place": 1
+   },
+   {
+    "name": "Ava Piedrahita",
+    "team": "Penn State",
+    "score": 9.9,
+    "place": 1
+   },
+   {
+    "name": "Lauren Wright",
+    "team": "North Carolina State",
+    "score": 9.875,
+    "place": 3
+   },
+   {
+    "name": "JJ Coleman",
+    "team": "Ohio State",
+    "score": 9.875,
+    "place": 3
+   },
+   {
+    "name": "Emerson Fisk",
+    "team": "North Carolina State",
+    "score": 9.85,
+    "place": 5
+   },
+   {
+    "name": "Kaitlyn Grimes",
+    "team": "Ohio State",
+    "score": 9.85,
+    "place": 5
+   },
+   {
+    "name": "Ava Cash",
+    "team": "Penn State",
+    "score": 9.85,
+    "place": 5
+   },
+   {
+    "name": "Genae Daniel",
+    "team": "Eastern Michigan",
+    "score": 9.8,
+    "place": 8
+   },
+   {
+    "name": "Maddie Hall",
+    "team": "North Carolina State",
+    "score": 9.8,
+    "place": 8
+   },
+   {
+    "name": "Jaylyn Pomager",
+    "team": "Ohio State",
+    "score": 9.8,
+    "place": 8
+   },
+   {
+    "name": "Tory Vetter",
+    "team": "Ohio State",
+    "score": 9.8,
+    "place": 8
+   },
+   {
+    "name": "Kyrie Lowe",
+    "team": "Eastern Michigan",
+    "score": 9.775,
+    "place": 12
+   },
+   {
+    "name": "Dani Latronica",
+    "team": "Penn State",
+    "score": 9.775,
+    "place": 12
+   },
+   {
+    "name": "Jessica Johanson",
+    "team": "Penn State",
+    "score": 9.775,
+    "place": 12
+   },
+   {
+    "name": "Georgia Slack",
+    "team": "Eastern Michigan",
+    "score": 9.75,
+    "place": 15
+   },
+   {
+    "name": "Ava Myers",
+    "team": "North Carolina State",
+    "score": 9.75,
+    "place": 15
+   },
+   {
+    "name": "Gwendelyn Cantu",
+    "team": "Eastern Michigan",
+    "score": 9.725,
+    "place": 17
+   },
+   {
+    "name": "Kendall Landry",
+    "team": "Eastern Michigan",
+    "score": 9.725,
+    "place": 17
+   },
+   {
+    "name": "Autumn Rardin",
+    "team": "North Carolina State",
+    "score": 9.725,
+    "place": 17
+   },
+   {
+    "name": "Abby Brushwood",
+    "team": "Eastern Michigan",
+    "score": 9.7,
+    "place": 20
+   },
+   {
+    "name": "Cameron Smith",
+    "team": "Ohio State",
+    "score": 9.7,
+    "place": 20
+   },
+   {
+    "name": "Elizabeth Leary",
+    "team": "Penn State",
+    "score": 9.7,
+    "place": 20
+   },
+   {
+    "name": "Natalie Martin",
+    "team": "Ohio State",
+    "score": 9.125,
+    "place": 23
+   },
+   {
+    "name": "Allison Kaempfer",
+    "team": "Penn State",
+    "score": 9,
+    "place": 24
+   }
+  ],
+  "bars": [
+   {
+    "name": "Katie Harper",
+    "team": "North Carolina State",
+    "score": 9.9,
+    "place": 1
+   },
+   {
+    "name": "JJ Coleman",
+    "team": "Ohio State",
+    "score": 9.9,
+    "place": 1
+   },
+   {
+    "name": "Sadie Jane Berry",
+    "team": "Ohio State",
+    "score": 9.9,
+    "place": 1
+   },
+   {
+    "name": "Ava Cash",
+    "team": "Penn State",
+    "score": 9.9,
+    "place": 1
+   },
+   {
+    "name": "Dani Latronica",
+    "team": "Penn State",
+    "score": 9.9,
+    "place": 1
+   },
+   {
+    "name": "Ava Myers",
+    "team": "North Carolina State",
+    "score": 9.85,
+    "place": 6
+   },
+   {
+    "name": "Caroline Volk",
+    "team": "North Carolina State",
+    "score": 9.85,
+    "place": 6
+   },
+   {
+    "name": "Elle Hadrick",
+    "team": "North Carolina State",
+    "score": 9.85,
+    "place": 6
+   },
+   {
+    "name": "Ava Jackson",
+    "team": "Ohio State",
+    "score": 9.85,
+    "place": 6
+   },
+   {
+    "name": "Tory Vetter",
+    "team": "Ohio State",
+    "score": 9.85,
+    "place": 6
+   },
+   {
+    "name": "Ava Piedrahita",
+    "team": "Penn State",
+    "score": 9.85,
+    "place": 6
+   },
+   {
+    "name": "Emerson Fisk",
+    "team": "North Carolina State",
+    "score": 9.825,
+    "place": 12
+   },
+   {
+    "name": "Elizabeth Leary",
+    "team": "Penn State",
+    "score": 9.825,
+    "place": 12
+   },
+   {
+    "name": "Ellie Monahan",
+    "team": "Penn State",
+    "score": 9.825,
+    "place": 12
+   },
+   {
+    "name": "Jessica Johanson",
+    "team": "Penn State",
+    "score": 9.825,
+    "place": 12
+   },
+   {
+    "name": "Jaylyn Pomager",
+    "team": "Ohio State",
+    "score": 9.8,
+    "place": 16
+   },
+   {
+    "name": "Maisyn Rader",
+    "team": "Ohio State",
+    "score": 9.8,
+    "place": 16
+   },
+   {
+    "name": "Jacquelyn Patterson",
+    "team": "Eastern Michigan",
+    "score": 9.775,
+    "place": 18
+   },
+   {
+    "name": "Kyrie Lowe",
+    "team": "Eastern Michigan",
+    "score": 9.775,
+    "place": 18
+   },
+   {
+    "name": "Madeline Reid",
+    "team": "North Carolina State",
+    "score": 9.75,
+    "place": 20
+   },
+   {
+    "name": "Georgia Slack",
+    "team": "Eastern Michigan",
+    "score": 9.675,
+    "place": 21
+   },
+   {
+    "name": "Keeley Kohler",
+    "team": "Eastern Michigan",
+    "score": 9.675,
+    "place": 21
+   },
+   {
+    "name": "Gwendelyn Cantu",
+    "team": "Eastern Michigan",
+    "score": 9.65,
+    "place": 23
+   },
+   {
+    "name": "Genae Daniel",
+    "team": "Eastern Michigan",
+    "score": 9.625,
+    "place": 24
+   }
+  ],
+  "beam": [
+   {
+    "name": "Courtney McCann",
+    "team": "Ohio State",
+    "score": 9.975,
+    "place": 1
+   },
+   {
+    "name": "Tory Vetter",
+    "team": "Ohio State",
+    "score": 9.9,
+    "place": 2
+   },
+   {
+    "name": "Dani Latronica",
+    "team": "Penn State",
+    "score": 9.9,
+    "place": 2
+   },
+   {
+    "name": "Adasyn Tackett",
+    "team": "North Carolina State",
+    "score": 9.85,
+    "place": 4
+   },
+   {
+    "name": "Cameron Smith",
+    "team": "Ohio State",
+    "score": 9.85,
+    "place": 4
+   },
+   {
+    "name": "Autumn Rardin",
+    "team": "North Carolina State",
+    "score": 9.825,
+    "place": 6
+   },
+   {
+    "name": "Ava Jackson",
+    "team": "Ohio State",
+    "score": 9.825,
+    "place": 6
+   },
+   {
+    "name": "Natalie Martin",
+    "team": "Ohio State",
+    "score": 9.825,
+    "place": 6
+   },
+   {
+    "name": "Rylee Guevara",
+    "team": "Ohio State",
+    "score": 9.8,
+    "place": 9
+   },
+   {
+    "name": "Ashley Maul",
+    "team": "Penn State",
+    "score": 9.8,
+    "place": 9
+   },
+   {
+    "name": "Elizabeth Leary",
+    "team": "Penn State",
+    "score": 9.8,
+    "place": 9
+   },
+   {
+    "name": "Kyrie Lowe",
+    "team": "Eastern Michigan",
+    "score": 9.775,
+    "place": 12
+   },
+   {
+    "name": "Caroline Volk",
+    "team": "North Carolina State",
+    "score": 9.775,
+    "place": 12
+   },
+   {
+    "name": "Alyssa Kramer",
+    "team": "Penn State",
+    "score": 9.775,
+    "place": 12
+   },
+   {
+    "name": "Katie Harper",
+    "team": "North Carolina State",
+    "score": 9.75,
+    "place": 15
+   },
+   {
+    "name": "Ellie Monahan",
+    "team": "Penn State",
+    "score": 9.75,
+    "place": 15
+   },
+   {
+    "name": "Keeley Kohler",
+    "team": "Eastern Michigan",
+    "score": 9.725,
+    "place": 17
+   },
+   {
+    "name": "Maddie Hall",
+    "team": "North Carolina State",
+    "score": 9.725,
+    "place": 17
+   },
+   {
+    "name": "Kalea McElligott",
+    "team": "Penn State",
+    "score": 9.725,
+    "place": 17
+   },
+   {
+    "name": "Jacquelyn Patterson",
+    "team": "Eastern Michigan",
+    "score": 9.7,
+    "place": 20
+   },
+   {
+    "name": "Katin Childress",
+    "team": "Eastern Michigan",
+    "score": 9.7,
+    "place": 20
+   },
+   {
+    "name": "Macy Nihart",
+    "team": "Eastern Michigan",
+    "score": 9.5,
+    "place": 22
+   },
+   {
+    "name": "Syniya Thomas",
+    "team": "North Carolina State",
+    "score": 9.125,
+    "place": 23
+   },
+   {
+    "name": "Kendall Landry",
+    "team": "Eastern Michigan",
+    "score": 9.1,
+    "place": 24
+   }
+  ],
+  "floor": [
+   {
+    "name": "JJ Coleman",
+    "team": "Ohio State",
+    "score": 10,
+    "place": 1
+   },
+   {
+    "name": "Kaitlyn Grimes",
+    "team": "Ohio State",
+    "score": 9.9,
+    "place": 2
+   },
+   {
+    "name": "Tory Vetter",
+    "team": "Ohio State",
+    "score": 9.9,
+    "place": 2
+   },
+   {
+    "name": "Autumn Rardin",
+    "team": "North Carolina State",
+    "score": 9.875,
+    "place": 4
+   },
+   {
+    "name": "Elle Hadrick",
+    "team": "North Carolina State",
+    "score": 9.875,
+    "place": 4
+   },
+   {
+    "name": "Syniya Thomas",
+    "team": "North Carolina State",
+    "score": 9.875,
+    "place": 4
+   },
+   {
+    "name": "Alyssa Kramer",
+    "team": "Penn State",
+    "score": 9.875,
+    "place": 4
+   },
+   {
+    "name": "Meg Adler",
+    "team": "North Carolina State",
+    "score": 9.85,
+    "place": 8
+   },
+   {
+    "name": "Elizabeth Leary",
+    "team": "Penn State",
+    "score": 9.85,
+    "place": 8
+   },
+   {
+    "name": "Jessica Johanson",
+    "team": "Penn State",
+    "score": 9.85,
+    "place": 8
+   },
+   {
+    "name": "Abby Brushwood",
+    "team": "Eastern Michigan",
+    "score": 9.825,
+    "place": 11
+   },
+   {
+    "name": "Macy Nihart",
+    "team": "Eastern Michigan",
+    "score": 9.825,
+    "place": 11
+   },
+   {
+    "name": "Baylie Belman",
+    "team": "Ohio State",
+    "score": 9.825,
+    "place": 11
+   },
+   {
+    "name": "Cameron Smith",
+    "team": "Ohio State",
+    "score": 9.825,
+    "place": 11
+   },
+   {
+    "name": "Ellie Monahan",
+    "team": "Penn State",
+    "score": 9.825,
+    "place": 11
+   },
+   {
+    "name": "Kalea McElligott",
+    "team": "Penn State",
+    "score": 9.825,
+    "place": 11
+   },
+   {
+    "name": "Kendall Landry",
+    "team": "Eastern Michigan",
+    "score": 9.8,
+    "place": 17
+   },
+   {
+    "name": "Priya Karle",
+    "team": "Eastern Michigan",
+    "score": 9.8,
+    "place": 17
+   },
+   {
+    "name": "Ava Myers",
+    "team": "North Carolina State",
+    "score": 9.775,
+    "place": 19
+   },
+   {
+    "name": "Sanai Evans",
+    "team": "Eastern Michigan",
+    "score": 9.75,
+    "place": 20
+   },
+   {
+    "name": "Emerson Fisk",
+    "team": "North Carolina State",
+    "score": 9.7,
+    "place": 21
+   },
+   {
+    "name": "Amani Herring",
+    "team": "Penn State",
+    "score": 9.575,
+    "place": 22
+   },
+   {
+    "name": "Rylee Guevara",
+    "team": "Ohio State",
+    "score": 9.075,
+    "place": 23
+   },
+   {
+    "name": "Kyrie Lowe",
+    "team": "Eastern Michigan",
+    "score": 8.85,
+    "place": 24
+   }
+  ],
+  "aa": [
+   {
+    "name": "Tory Vetter",
+    "team": "Ohio State",
+    "score": 39.449999999999996,
+    "place": 1
+   },
+   {
+    "name": "Elizabeth Leary",
+    "team": "Penn State",
+    "score": 39.175,
+    "place": 2
+   },
+   {
+    "name": "Kyrie Lowe",
+    "team": "Eastern Michigan",
+    "score": 38.175000000000004,
+    "place": 3
+   }
+  ]
+ }
+}
