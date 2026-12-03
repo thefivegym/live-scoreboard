@@ -8,6 +8,10 @@
 //   node scripts/build-rosters.mjs --schools    # also scrape official 2027 rosters
 //   node scripts/build-rosters.mjs --schools-only
 //
+// --schools and --schools-only also write data/rosters/2027-official.json,
+// the raw school-page parse used by the athlete directory. That file records
+// failures. An empty or failed school is not a reason to delete gymnasts.
+//
 // Politeness: RTN robots.txt crawl-delay 30. School sites use concurrency 6.
 
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
@@ -37,6 +41,14 @@ async function readJson(p, fallback = null) {
 async function writeJson(p, obj) {
   await mkdir(dirname(p), { recursive: true });
   await writeFile(p, JSON.stringify(obj, null, 1) + '\n');
+}
+async function writeJsonIfChanged(p, obj, ignoreKeys = ['generated_at']) {
+  await mkdir(dirname(p), { recursive: true });
+  const old = await readJson(p);
+  const strip = o => JSON.stringify(o, (k, v) => ignoreKeys.includes(k) ? undefined : v);
+  if (old && strip(old) === strip(obj)) return false;
+  await writeJson(p, obj);
+  return true;
 }
 
 // RTN school_year integers observed on official dashboard rosters.
@@ -492,9 +504,25 @@ async function writeRosterFile(season, teamsMap, extra) {
       ...extra,
     },
   };
-  await writeJson(p, payload);
-  log(`wrote ${rel(p)} (${payload.coverage.teams} teams, ${athletes} athletes)`);
+  const changed = await writeJsonIfChanged(p, payload);
+  log(`${changed ? 'wrote' : 'unchanged'} ${rel(p)} (${payload.coverage.teams} teams, ${athletes} athletes)`);
   return payload;
+}
+
+// Raw official-school parse, separate from the RTN merge in 2027.json.
+// The athlete directory uses this file. ok:false or an empty list must not
+// delete that school's gymnasts. Iowa State is marked discontinued.
+async function writeOfficialSnapshot(teams) {
+  const p = join(DATA, 'rosters', '2027-official.json');
+  const payload = {
+    generated_at: new Date().toISOString(),
+    season: 2027,
+    source: 'Official school athletics roster pages for the 2026-27 season. Membership source for the athlete directory. Road to Nationals is not used here. A team with ok:false must not add or remove gymnasts. Iowa State discontinued its program in March 2026 and is not a directory team.',
+    teams,
+  };
+  const changed = await writeJsonIfChanged(p, payload);
+  const ok = Object.values(teams).filter(t => t.ok).length;
+  log(`${changed ? 'wrote' : 'unchanged'} ${rel(p)} (${ok} schools with a roster, ${Object.keys(teams).length} teams)`);
 }
 
 // Used by build-stats.mjs to fill event highs from Virtius sessions without
@@ -638,7 +666,24 @@ async function main() {
     });
     const schoolCov = { ok: 0, failed: [], added: 0, parsed: 0 };
     const teamsMap = { ...(r2027.teams || {}) };
+    const officialTeams = {};
     for (const { team, r } of results) {
+      const discontinued = team.slug === 'iowa-state';
+      officialTeams[team.slug] = {
+        name: team.name,
+        ok: discontinued ? false : !!r.ok,
+        discontinued,
+        url: r.url || null,
+        parser: r.parser || null,
+        error: discontinued
+          ? "Iowa State discontinued women's gymnastics in March 2026"
+          : (r.ok ? null : (r.error || 'no roster parsed')),
+        athletes: discontinued || !r.ok ? [] : (r.athletes || []).map(a => ({
+          name: cleanAthleteName(a.name),
+          year: a.year || null,
+          hometown: a.hometown || null,
+        })).filter(a => a.name),
+      };
       if (!r.ok) { schoolCov.failed.push({ name: team.name, slug: team.slug, tried: r.tried, error: r.error }); continue; }
       schoolCov.ok++;
       schoolCov.parsed += r.athletes.length;
@@ -647,6 +692,7 @@ async function main() {
       schoolCov.added += (merged.added || []).length;
     }
     r2027 = { teams: teamsMap };
+    await writeOfficialSnapshot(officialTeams);
     await writeRosterFile(2027, teamsMap, { school_ok: schoolCov.ok, school_failed: schoolCov.failed, school_added: schoolCov.added, school_parsed: schoolCov.parsed });
   }
 }
