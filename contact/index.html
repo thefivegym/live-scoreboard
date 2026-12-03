@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Contact Us — The Five That Score</title>
+<meta name="description" content="Contact The Five That Score, the NCAA D1 women’s gymnastics live scoreboard. Send a question, correction or idea.">
+<link rel="canonical" href="https://thefivethatscore.com/contact/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:site_name" content="The Five That Score">
+<meta property="og:title" content="Contact Us — The Five That Score">
+<meta property="og:description" content="Questions, corrections or ideas for the live scoreboard? Send us a note.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://thefivethatscore.com/contact/">
+<meta property="og:image" content="https://thefivethatscore.com/og-image.png?v=4">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@FiveThatScore">
+<meta name="twitter:title" content="Contact Us — The Five That Score">
+<meta name="twitter:description" content="Questions, corrections or ideas for the live scoreboard? Send us a note.">
+<meta name="twitter:image" content="https://thefivethatscore.com/og-image.png?v=4">
+<meta name="theme-color" content="#14112b">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<link rel="stylesheet" href="/styles.css?v=20261203b">
+<link rel="stylesheet" href="/contact-page.css?v=20261203a">
+</head>
+<body class="contact-page">
+<header class="site-header">
+  <div class="wrap">
+    <div class="header-brand">
+      <a class="home-btn" href="/" title="Back to the live scoreboard">
+        <svg class="home-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false">
+          <path fill="currentColor" d="M8.2 1.65a.75.75 0 0 0-.9.01L1.2 6.4A.75.75 0 0 0 1.7 7.7L2.5 7.1V13a1.25 1.25 0 0 0 1.25 1.25h2.5A.75.75 0 0 0 7 13.5V10.7c0-.2.16-.35.35-.35h1.3c.2 0 .35.15.35.35v2.8a.75.75 0 0 0 .75.75h2.5A1.25 1.25 0 0 0 13.5 13V7.1l.8.6a.75.75 0 1 0 .9-1.2L8.2 1.65Z"/>
+        </svg>
+        <span class="home-label">Scoreboard</span>
+      </a>
+      <h1>
+        <a class="title-home" href="/contact/">
+          <span class="brand">The Five That Score</span>
+          <span class="dash">—</span>
+          <span class="sub">Contact</span>
+        </a>
+      </h1>
+    </div>
+  </div>
+</header>
+
+<main class="ct-main">
+  <section class="ct-hero" aria-labelledby="ct-title">
+    <p class="ct-kicker">Get in touch</p>
+    <h2 id="ct-title" class="ct-title">Contact Us</h2>
+    <p class="ct-pitch">Questions, score corrections, ideas for the board, or press and partnership notes. Send us a message below.</p>
+
+    <form class="ct-form" id="ct-form" action="https://api.thefivethatscore.com/contact" method="post" novalidate>
+      <div class="ct-field">
+        <label for="ct-name">Name</label>
+        <input id="ct-name" type="text" name="name" autocomplete="name" maxlength="100" required>
+      </div>
+      <div class="ct-field">
+        <label for="ct-email">Email</label>
+        <input id="ct-email" type="email" name="email" autocomplete="email" inputmode="email" maxlength="254" required>
+      </div>
+      <div class="ct-field">
+        <label for="ct-subject">Subject <span class="ct-opt">(optional)</span></label>
+        <input id="ct-subject" type="text" name="subject" maxlength="150">
+      </div>
+      <div class="ct-field">
+        <label for="ct-message">Message</label>
+        <textarea id="ct-message" name="message" rows="6" maxlength="5000" required></textarea>
+      </div>
+      <div class="ct-hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <button type="submit" class="ct-btn">Send message</button>
+    </form>
+    <p class="ct-msg" id="ct-msg" role="status" aria-live="polite"></p>
+    <p class="ct-fine">We only use your email to reply to you. Prefer social? <a href="https://www.instagram.com/TheFiveThatScore/" target="_blank" rel="noopener">Instagram</a> · <a href="https://x.com/FiveThatScore" target="_blank" rel="noopener">X</a></p>
+  </section>
+
+  <p class="ct-back"><a href="/">Back to the live scoreboard</a></p>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Built by The Five That Score · <a href="https://www.instagram.com/TheFiveThatScore/" target="_blank" rel="noopener">Instagram</a> · <a href="https://x.com/FiveThatScore" target="_blank" rel="noopener">X</a> · <a href="/">Live scoreboard</a></p>
+    <p>Unofficial fan project, not affiliated with the NCAA or any school.</p>
+  </div>
+</footer>
+<script src="/contact.js?v=20261203a" defer></script>
+</body>
+</html>
