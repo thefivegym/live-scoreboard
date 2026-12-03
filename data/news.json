@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-03T11:09:05-06:00",
+  "updated_at": "2026-12-03T15:08:05-06:00",
   "note": "Breaking News feed for the scoreboard. Every item must link a real source (school athletics site, reputable outlet, or the athlete's or program's own post). Never add an item without a source URL. Newest first.",
   "categories": {
     "transfer": "Transfers",
@@ -10,6 +10,21 @@
     "program": "Program news"
   },
   "items": [
+    {
+      "date": "2026-12-03",
+      "category": "program",
+      "headline": "SEC and LSU reach agreement; LSU stays in the conference in good standing",
+      "summary": "After meeting in Knoxville, LSU president Wade Rousse, SEC commissioner Greg Sankey and Tennessee chancellor Donde Plowman agreed that LSU will remain an SEC member in good standing. The SEC says the deal includes measures addressing the eligibility dispute, with terms kept confidential.",
+      "teams": [
+        "lsu"
+      ],
+      "people": [],
+      "source": {
+        "name": "Southeastern Conference",
+        "url": "https://www.secsports.com/news/2026/12/joint-statement-from-the-southeastern-conference-and-louisiana-state-university"
+      },
+      "id": "2026-12-03-lsu-program-2"
+    },
     {
       "date": "2026-12-03",
       "category": "program",
