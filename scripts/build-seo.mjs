@@ -12,7 +12,7 @@ import { loadResvg, makeCardRenderer } from './lib-recap-card.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://thefivethatscore.com';
-const V = '20261203e';                       // asset ?v= (keep in step with index.html)
+const V = '20261203f';                       // asset ?v= (keep in step with index.html)
 const GENERATED = ['meets', 'day', 'teams', 'schedule', 'rankings', 'recap'];
 const rd = f => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
 const exists = f => fs.existsSync(path.join(ROOT, f));
