@@ -16,6 +16,7 @@ A static, no-build live scoreboard for NCAA Division I women's gymnastics, by
 - **Fan Polls** were removed from the home page. The Cloudflare Worker + D1 API at `https://live-scoreboard-polls.thefivegym.workers.dev` (`worker/`) still holds the stored vote data; new votes are rejected.
 - **The Pick'em Challenge** (`pickem.html`, linked from the scoreboard as “Play the Pick'em Challenge”): pick the winner of one meet from every D1 conference each weekend, plus every quad meet. 1 point per correct pick, plus 10 for a perfect week; tied or voided meets score 0 and do not count. Season leaderboard. Email magic-link sign-in. Organizer-approved slates; weekly shoutout for the top scorer (no prizes). The API is a sibling Cloudflare Worker + D1 in `worker-pickem/` (see its README for local dev and deploy steps).
 - **2027 tickets & camps** (`tickets-camps.html`, linked from the home page card “Camps & season tickets”): season-ticket and college-camp sign-up links for all 61 NCAA D1 women’s programs, with conference filters. The header stays fixed while the school list scrolls.
+- **Athlete Directory** (`/athlete-directory/`): every gymnast on a current D1 2026-27 roster, by team, with college accomplishments, a high score on each event, and a short highlight. The page is `athlete-directory/index.html`, rendered from `data/athletes.json`. Official school roster pages decide who is listed. A daily job adds a new name, moves a transfer (keeping her scores, accomplishments, and highlight), or removes someone who left. A failed or empty roster fetch does not wipe that school. Iowa State is not listed. Changes are appended to `data/athlete-directory-log.json`. If nobody was added, transferred, or removed, the page is left as it is.
 - **Every D1 meet for a day** (defaults to today in America/Chicago) as a card on the home page: teams, running team
   scores, LIVE / FINAL / UPCOMING badge, local start time, TV/stream badges when known, and an **Open meet** link.
   **View whole day** (and legacy `?date=YYYY-MM-DD` links) open a dedicated day page at `?day=YYYY-MM-DD`.
@@ -41,6 +42,7 @@ A static, no-build live scoreboard for NCAA Division I women's gymnastics, by
 | Perfect 10s, top 3 all-around, top 3 by event, weekend 197+ / event highs (stats file) | GitHub Actions → `data/season-stats.json` | Virtius session JSON for official season meets; the browser also detects 10s/AA/event scores in today’s live meets |
 | Coaching staff bios | Weekly / manual Actions → `data/coaches.json` | Official school athletics staff/roster pages (`scripts/build-coaches.mjs`) |
 | Rosters & event season highs | `data/rosters/{year}.json` | 2026 names, class years, and season highs from Road to Nationals (`dashboard` + `rostermain/.../2`); 2027 rosters from RTN and official school pages (scores start as `n/a`, then fill from Virtius when `build-stats.mjs` runs) |
+| Athlete Directory membership | `data/athletes.json`, `athlete-directory/index.html`, `data/athlete-directory-log.json` | Official 2026-27 school roster pages (`data/rosters/2027-official.json` from `build-rosters.mjs --schools-only`). Road to Nationals is not the membership source. |
 | Live scores | Visitor's browser, every 30 s | Virtius `GET https://api.virti.us/session/{key}/json` (public, CORS `*`) |
 | Fallback results for meets not on Virtius | GitHub Actions every 10 min → `data/results/{meet_id}.json` | Road to Nationals `GET /api/women/meetresults/{meet_id}` |
 
@@ -67,7 +69,9 @@ For RTN fallback meets, RTN's `info.live` flag is used.
 index.html, app.js, styles.css     the site (vanilla JS, no build step)
 scripts/build-schedule.mjs         Node 18+ schedule builder, no npm deps
 scripts/build-stats.mjs            rankings, perfect 10s, all-around and event performances / top 3, season AA high; also merges Virtius event highs into rosters
-scripts/build-rosters.mjs          D1 rosters + event season highs (RTN; optional school roster scrape)
+scripts/build-rosters.mjs          D1 rosters + event season highs (RTN; optional school roster scrape); also writes data/rosters/2027-official.json
+scripts/update-athlete-directory.mjs  apply that official snapshot to the athlete directory
+scripts/build-athlete-directory.mjs   render athlete-directory/index.html from data/athletes.json
 scripts/build-coaches.mjs          coaching staff names, titles, and 1–2 sentence official bios
 scripts/lib-schools.mjs            official athletics site map shared by the school scrapers
 .github/workflows/update.yml       scheduled data refresh + Pages deploy
@@ -83,6 +87,7 @@ data/season-stats.json             perfect 10s, all-around and event performance
 data/virtius-score-cache.json      extracted Virtius scores so stats can update incrementally
 data/giveaway.json                hand-edited Guess the 10s giveaway tallies (not overwritten by the data refresh workflow)
 pickem.html, pickem.js, pickem.css  The Pick'em Challenge page (API: worker-pickem/)
+athlete-directory/index.html, athlete-directory.css, data/athletes.json  D1 athlete directory
 tickets-camps.html, tickets-camps.js, tickets-camps.css  2027 season tickets and camp sign-up links
 manifest.webmanifest, sw.js, icons/  PWA install + network-first service worker
 screenshots/                       preview screenshots (not needed for the site)
@@ -94,6 +99,8 @@ screenshots/                       preview screenshots (not needed for the site)
 node scripts/build-schedule.mjs                          # takes a few minutes because of the 30 s crawl delay
 node scripts/build-schedule.mjs --results-date=2026-03-21  # also build fallbacks for a given date
 node scripts/build-stats.mjs                             # rankings + perfect 10s / AA (use --history once to archive weekly ranks)
+node scripts/build-athlete-directory.mjs                 # render /athlete-directory/ from data/athletes.json
+node --test scripts/athlete-directory.test.mjs
 python3 -m http.server 8000                              # then open http://localhost:8000/?demo
 ```
 
@@ -111,7 +118,7 @@ also deploys it, which sidesteps the rule that pushes made with `GITHUB_TOKEN` d
 
 Workflow triggers:
 - `push` to `main` → deploy only.
-- Daily at 11:15 UTC → refresh schedule/team list, national rankings, and season stats; deploy if data changed.
+- Daily at 11:15 UTC → refresh schedule/team list, national rankings, and season stats; refresh official school rosters and update the athlete directory; deploy if data changed.
 - Every 10 min, 16:00–05:59 UTC, January–April → refresh schedule (stats links are often added on meet day)
   and RTN fallback results for today/yesterday; deploy if data changed.
 - Manual `workflow_dispatch` → refresh + deploy.

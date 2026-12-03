@@ -145,7 +145,7 @@ ${published ? `<meta property="article:published_time" content="${published}">\n
 <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
 <link rel="stylesheet" href="/styles.css?v=${V}">
 <link rel="stylesheet" href="/seo.css?v=${V}">
-<link rel="stylesheet" href="/site-nav.css?v=20261203c">
+<link rel="stylesheet" href="/site-nav.css?v=20261203d">
 ${css.map(c => `<link rel="stylesheet" href="${c}">`).join('\n')}
 ${jsonLd({ '@context': 'https://schema.org', '@graph': [ORG, crumbs(crumbList), ...ld] })}
 </head>
@@ -171,6 +171,7 @@ ${jsonLd({ '@context': 'https://schema.org', '@graph': [ORG, crumbs(crumbList), 
         <a href="/pickem.html">Pick'em</a>
         <a href="/newsletter/">Newsletter</a>
         <a href="/recap/">Weekend Recap</a>
+        <a href="/athlete-directory/">Athlete Directory</a>
         <a href="/tickets-camps.html">Tickets &amp; Camps</a>
         <a href="/contact/">Contact</a>
       </div>
@@ -184,7 +185,7 @@ ${jsonLd({ '@context': 'https://schema.org', '@graph': [ORG, crumbs(crumbList), 
 ${body}
 ${cta ? `<p class="seo-cta-row"><a class="seo-cta" href="${esc(cta.href)}">${esc(cta.label)} <span aria-hidden="true">→</span></a></p>` : ''}
 </article>
-<nav class="seo-hubs" aria-label="Explore"><a href="/">Live scoreboard</a><a href="/rankings/">Rankings</a><a href="/schedule/">2027 schedule</a><a href="/teams/">All teams</a><a href="/news.html">Breaking news</a><a href="/recap/">Weekend recap</a><a href="/tickets-camps.html">Tickets &amp; camps</a><a href="/pickem.html">Pick'em</a></nav>
+<nav class="seo-hubs" aria-label="Explore"><a href="/">Live scoreboard</a><a href="/rankings/">Rankings</a><a href="/schedule/">2027 schedule</a><a href="/teams/">All teams</a><a href="/athlete-directory/">Athlete Directory</a><a href="/news.html">Breaking news</a><a href="/recap/">Weekend recap</a><a href="/tickets-camps.html">Tickets &amp; camps</a><a href="/pickem.html">Pick'em</a></nav>
 </main>
 <footer class="site-footer">
   <div class="wrap">
@@ -192,7 +193,7 @@ ${cta ? `<p class="seo-cta-row"><a class="seo-cta" href="${esc(cta.href)}">${esc
     <p>Schedules and scores courtesy of <a href="https://www.roadtonationals.com" target="_blank" rel="noopener">Road to Nationals</a> and <a href="https://virti.us" target="_blank" rel="noopener">Virtius</a>. Unofficial fan project; always confirm with official results.</p>
   </div>
 </footer>
-<script src="/site-nav.js?v=20261203c" defer></script>
+<script src="/site-nav.js?v=20261203d" defer></script>
 </body>
 </html>
 `;
@@ -496,9 +497,11 @@ for (const w of recapWeekends) {
 
 // ---------- static pages + sitemap ----------
 const newsUpd = exists('data/news.json') ? (rd('data/news.json').updated_at || '').slice(0, 10) : '';
+const directoryUpd = exists('data/athletes.json') ? (rd('data/athletes.json').generated || '').slice(0, 10) : '';
 const staticPages = [
   ['/', TODAY, '1.0'],
   ['/news.html', newsUpd || TODAY, '0.8'],
+  ['/athlete-directory/', directoryUpd || TODAY, '0.7'],
   ['/newsletter/', TODAY, '0.7'],
   ['/contact/', TODAY, '0.4'],
   ['/tickets-camps.html', scheduleGen, '0.6'],
@@ -510,6 +513,6 @@ const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.s
   urls.filter(u => !seen.has(u.loc) && seen.add(u.loc)).map(u => `<url><loc>${SITE}${u.loc}</loc><lastmod>${u.lastmod}</lastmod><priority>${u.priority}</priority></url>`).join('\n') + '\n</urlset>\n';
 write('sitemap.xml', xml);
 write('data/seo-meets.json', JSON.stringify(idMap));
-fresh.push('/', '/news.html', '/rankings/');
+fresh.push('/', '/news.html', '/athlete-directory/', '/rankings/');
 if (process.env.SEO_FRESH_OUT) fs.writeFileSync(process.env.SEO_FRESH_OUT, JSON.stringify([...new Set(fresh)].map(u => SITE + u)));
 console.log(`SEO build: ${count.meets} meet pages, ${count.days} day pages, ${count.teams} team pages, hubs (teams, schedule${rk ? ', rankings' : ''}), ${recapWeekends.length} recap weekends / ${rcStories} recap stories; sitemap ${seen.size} URLs.`);
