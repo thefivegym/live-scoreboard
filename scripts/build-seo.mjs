@@ -190,7 +190,7 @@ ${cta ? `<p class="seo-cta-row"><a class="seo-cta" href="${esc(cta.href)}">${esc
 </main>
 <footer class="site-footer">
   <div class="wrap">
-    <p>Built by The Five That Score · <a href="https://www.instagram.com/TheFiveThatScore/" target="_blank" rel="noopener">Instagram</a> · <a href="https://x.com/FiveThatScore" target="_blank" rel="noopener">X</a> · <a href="/contact/">Contact us</a></p>
+    <p>Built by The Five That Score · <a href="https://www.instagram.com/TheFiveThatScore/" target="_blank" rel="noopener">Instagram</a> · <a href="https://x.com/FiveThatScore" target="_blank" rel="noopener">X</a></p>
     <p>Schedules and scores courtesy of <a href="https://www.roadtonationals.com" target="_blank" rel="noopener">Road to Nationals</a> and <a href="https://virti.us" target="_blank" rel="noopener">Virtius</a>. Unofficial fan project; always confirm with official results.</p>
   </div>
 </footer>

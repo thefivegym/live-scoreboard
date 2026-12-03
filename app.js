@@ -1437,7 +1437,6 @@
     } else if (!sched) {
       html += `<p>No schedule data for the ${season} season.</p>`;
     }
-    html += `<p>Preview the scoreboard with real data: <a class="jump" href="?demo">2026 NCAA Championship final</a> · <a class="jump" href="?demo&date=${DEMO.regular}">a 2026 regular-season Friday</a></p>`;
     if (prev) html += `<p class="muted">Previous meet day: ${dateLink(prev, longDate(prev))}</p>`;
     return html + '</div>';
   }
