@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-02T16:06:14-06:00",
+  "updated_at": "2026-12-03T07:09:04-06:00",
   "note": "Breaking News feed for the scoreboard. Every item must link a real source (school athletics site, reputable outlet, or the athlete's or program's own post). Never add an item without a source URL. Newest first.",
   "categories": {
     "transfer": "Transfers",
@@ -10,6 +10,40 @@
     "program": "Program news"
   },
   "items": [
+    {
+      "date": "2026-12-03",
+      "category": "commitment",
+      "headline": "Level 10 Grace Wede commits to Air Force for 2027-28",
+      "summary": "Grace Wede, a Level 10 vault specialist from Centre Elite, has committed to the Air Force Academy for 2027-28. She reached the 2026 WDP Level 10 Nationals All-Stars division on vault, per CollegeGymFans.",
+      "teams": [
+        "air-force"
+      ],
+      "people": [
+        "Grace Wede"
+      ],
+      "source": {
+        "name": "CollegeGymFans",
+        "url": "https://collegegymfans.com/recruiting-news/item/16907"
+      },
+      "id": "2026-12-03-grace-wede-air-force-commitment"
+    },
+    {
+      "date": "2026-12-03",
+      "category": "commitment",
+      "headline": "Level 10 Ireland Barrus commits to Southern Utah for 2028-29",
+      "summary": "Ireland Barrus, a first-year Level 10 from Bold, accepted a full athletic scholarship to Southern Utah starting in 2028-29. She missed much of this season but was 10th all-around at 2025 Level 9 Western Nationals, per CollegeGymFans.",
+      "teams": [
+        "southern-utah"
+      ],
+      "people": [
+        "Ireland Barrus"
+      ],
+      "source": {
+        "name": "CollegeGymFans",
+        "url": "https://collegegymfans.com/recruiting-news/item/16906"
+      },
+      "id": "2026-12-03-ireland-barrus-southern-utah-commitment"
+    },
     {
       "date": "2026-12-02",
       "category": "commitment",
