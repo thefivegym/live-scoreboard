@@ -125,6 +125,19 @@ body.newsletter-page .nl-msg.err {
   font-size: .8rem;
   color: #a29fb8;
 }
+
+.nl-archive-link {
+  margin-top: 16px;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #f1effa;
+}
+.nl-archive-link a {
+  color: var(--accent, #ffcf4a);
+  font-weight: 800;
+  font-size: 1.2rem;
+}
+
 .nl-back {
   margin: 18px 0 0;
   text-align: center;
