@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-03T09:06:01-06:00",
+  "updated_at": "2026-12-03T11:09:05-06:00",
   "note": "Breaking News feed for the scoreboard. Every item must link a real source (school athletics site, reputable outlet, or the athlete's or program's own post). Never add an item without a source URL. Newest first.",
   "categories": {
     "transfer": "Transfers",
@@ -10,6 +10,21 @@
     "program": "Program news"
   },
   "items": [
+    {
+      "date": "2026-12-03",
+      "category": "program",
+      "headline": "LSU president Wade Rousse meets SEC's Sankey and Tennessee's Plowman in Knoxville",
+      "summary": "Rousse is meeting in person Thursday with commissioner Greg Sankey and Tennessee chancellor Donde Plowman, with lawyers present, as talks toward a resolution continue ahead of Monday's membership vote, per Yahoo Sports' Ross Dellenger.",
+      "teams": [
+        "lsu"
+      ],
+      "people": [],
+      "source": {
+        "name": "Ross Dellenger, Yahoo Sports (X)",
+        "url": "https://x.com/RossDellenger/status/2128521214318809241"
+      },
+      "id": "2026-12-03-lsu-program"
+    },
     {
       "date": "2026-12-03",
       "category": "commitment",
