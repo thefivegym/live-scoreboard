@@ -1,0 +1,11 @@
+{
+ "note": "Meets with no Virtius key whose official final scores are stored in data/results/{id}.json (Road to Nationals). scripts/build-stats.mjs rolls these into season stats under the key rtn-{id} so the daily rebuild keeps them. Opt-in only; add an id here after its results file is final.",
+ "meets": [
+  {
+   "id": 32327,
+   "date": "2026-03-08",
+   "meet": "Alabama at Illinois",
+   "reason": "Official meet with no Virtius key; Azaraya Ra-Akbar 10.000 on bars (Alabama Athletics recap, RTN meetresults 32327)"
+  }
+ ]
+}

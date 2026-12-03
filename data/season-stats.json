@@ -1,12 +1,13 @@
 {
- "generated_at": "2026-12-02T03:13:36.595Z",
+ "generated_at": "2026-12-03T17:05:43.461Z",
  "seasons": {
   "2026": {
    "meets": 342,
    "meets_with_virtius": 288,
-   "meets_scored": 287,
+   "meets_scored": 288,
+   "meets_rtn_supplement": 1,
    "meets_missing": [],
-   "source": "Virtius session JSON for official D1 season meets (final scores only; exhibitions excluded)",
+   "source": "Virtius session JSON for official D1 season meets (final scores only; exhibitions excluded); plus stored Road to Nationals results for meets listed in data/stats-rtn-supplement.json",
    "perfect10s": [
     {
      "athlete": "Avery Neff",
@@ -197,6 +198,16 @@
      "meet": "Stanford vs UCLA",
      "meet_id": 32303,
      "virtius": "N9DghGCiZu"
+    },
+    {
+     "athlete": "Azaraya Ra-Akbar",
+     "team": "Alabama",
+     "event": "bars",
+     "score": 10,
+     "date": "2026-03-08",
+     "meet": "Illinois vs Alabama",
+     "meet_id": 32327,
+     "virtius": "rtn-32327"
     },
     {
      "athlete": "Selena Harris-Miranda",
@@ -5306,6 +5317,15 @@
      "virtius": "uk1Y2G_Tkw"
     },
     {
+     "athlete": "Gabby Gladieux",
+     "team": "Alabama",
+     "score": 39.55,
+     "date": "2026-03-08",
+     "meet": "Illinois vs Alabama",
+     "meet_id": 32327,
+     "virtius": "rtn-32327"
+    },
+    {
      "athlete": "Amelia Moneymaker",
      "team": "UC Davis",
      "score": 39.425,
@@ -5313,6 +5333,15 @@
      "meet": "UC Davis vs Sac State",
      "meet_id": 32333,
      "virtius": "BUIo3lqLMV"
+    },
+    {
+     "athlete": "Chloe Cho",
+     "team": "Illinois",
+     "score": 39.325,
+     "date": "2026-03-08",
+     "meet": "Illinois vs Alabama",
+     "meet_id": 32327,
+     "virtius": "rtn-32327"
     },
     {
      "athlete": "Serena Mullin",
@@ -14945,6 +14974,26 @@
      "virtius": "11M-Sufasy"
     },
     {
+     "athlete": "Azaraya Ra-Akbar",
+     "team": "Alabama",
+     "event": "bars",
+     "score": 10,
+     "date": "2026-03-08",
+     "meet": "Illinois vs Alabama",
+     "meet_id": 32327,
+     "virtius": "rtn-32327"
+    },
+    {
+     "athlete": "Chloe LaCoursiere",
+     "team": "Alabama",
+     "event": "bars",
+     "score": 9.975,
+     "date": "2026-03-08",
+     "meet": "Illinois vs Alabama",
+     "meet_id": 32327,
+     "virtius": "rtn-32327"
+    },
+    {
      "athlete": "Konnor McClain",
      "team": "LSU",
      "event": "bars",
@@ -14975,6 +15024,16 @@
      "virtius": "YjNMXsjWT7"
     },
     {
+     "athlete": "Natalia Pawlak",
+     "team": "Alabama",
+     "event": "bars",
+     "score": 9.95,
+     "date": "2026-03-08",
+     "meet": "Illinois vs Alabama",
+     "meet_id": 32327,
+     "virtius": "rtn-32327"
+    },
+    {
      "athlete": "Selena Harris-Miranda",
      "team": "Florida",
      "event": "bars",
@@ -15003,6 +15062,26 @@
      "meet": "Florida vs LSU",
      "meet_id": 32342,
      "virtius": "uk1Y2G_Tkw"
+    },
+    {
+     "athlete": "Lyden Saltness",
+     "team": "Illinois",
+     "event": "bars",
+     "score": 9.925,
+     "date": "2026-03-08",
+     "meet": "Illinois vs Alabama",
+     "meet_id": 32327,
+     "virtius": "rtn-32327"
+    },
+    {
+     "athlete": "Gabby Gladieux",
+     "team": "Alabama",
+     "event": "bars",
+     "score": 9.9,
+     "date": "2026-03-08",
+     "meet": "Illinois vs Alabama",
+     "meet_id": 32327,
+     "virtius": "rtn-32327"
     },
     {
      "athlete": "Kailin Chio",
@@ -15045,6 +15124,16 @@
      "virtius": "16Rc-7yEMe"
     },
     {
+     "athlete": "Ryan Fuller",
+     "team": "Alabama",
+     "event": "bars",
+     "score": 9.875,
+     "date": "2026-03-08",
+     "meet": "Illinois vs Alabama",
+     "meet_id": 32327,
+     "virtius": "rtn-32327"
+    },
+    {
      "athlete": "Abigail Kenney",
      "team": "Bridgeport",
      "event": "bars",
@@ -15065,6 +15154,16 @@
      "virtius": "BUIo3lqLMV"
     },
     {
+     "athlete": "Chloe Cho",
+     "team": "Illinois",
+     "event": "bars",
+     "score": 9.85,
+     "date": "2026-03-08",
+     "meet": "Illinois vs Alabama",
+     "meet_id": 32327,
+     "virtius": "rtn-32327"
+    },
+    {
      "athlete": "Lola Montevago",
      "team": "GW",
      "event": "bars",
@@ -15075,6 +15174,16 @@
      "virtius": "16Rc-7yEMe"
     },
     {
+     "athlete": "Piper Gow",
+     "team": "Illinois",
+     "event": "bars",
+     "score": 9.825,
+     "date": "2026-03-08",
+     "meet": "Illinois vs Alabama",
+     "meet_id": 32327,
+     "virtius": "rtn-32327"
+    },
+    {
      "athlete": "Serena Mullin",
      "team": "UNH",
      "event": "bars",
@@ -15083,6 +15192,26 @@
      "meet": "UNH / Bowling Green / GW",
      "meet_id": 32320,
      "virtius": "16Rc-7yEMe"
+    },
+    {
+     "athlete": "Destiny Denning",
+     "team": "Illinois",
+     "event": "bars",
+     "score": 9.8,
+     "date": "2026-03-08",
+     "meet": "Illinois vs Alabama",
+     "meet_id": 32327,
+     "virtius": "rtn-32327"
+    },
+    {
+     "athlete": "Jordyn Paradise",
+     "team": "Alabama",
+     "event": "bars",
+     "score": 9.775,
+     "date": "2026-03-08",
+     "meet": "Illinois vs Alabama",
+     "meet_id": 32327,
+     "virtius": "rtn-32327"
     },
     {
      "athlete": "Sarah Lutrel",
@@ -15105,6 +15234,16 @@
      "virtius": "16Rc-7yEMe"
     },
     {
+     "athlete": "Skylar Ray Dixon",
+     "team": "Illinois",
+     "event": "bars",
+     "score": 9.675,
+     "date": "2026-03-08",
+     "meet": "Illinois vs Alabama",
+     "meet_id": 32327,
+     "virtius": "rtn-32327"
+    },
+    {
      "athlete": "Catherine Bare",
      "team": "William & Mary",
      "event": "bars",
@@ -15123,6 +15262,16 @@
      "meet": "HBCU Classic",
      "meet_id": 32340,
      "virtius": "IAfP_V-PJY"
+    },
+    {
+     "athlete": "Kennedy Brown",
+     "team": "Illinois",
+     "event": "bars",
+     "score": 9.65,
+     "date": "2026-03-08",
+     "meet": "Illinois vs Alabama",
+     "meet_id": 32327,
+     "virtius": "rtn-32327"
     },
     {
      "athlete": "Sydney Smith",
@@ -26045,6 +26194,16 @@
      "virtius": "YjNMXsjWT7"
     },
     {
+     "athlete": "Lyden Saltness",
+     "team": "Illinois",
+     "event": "beam",
+     "score": 9.9,
+     "date": "2026-03-08",
+     "meet": "Illinois vs Alabama",
+     "meet_id": 32327,
+     "virtius": "rtn-32327"
+    },
+    {
      "athlete": "Addison Fatta",
      "team": "Oklahoma",
      "event": "beam",
@@ -26063,6 +26222,16 @@
      "meet": "UC Davis vs Sac State",
      "meet_id": 32333,
      "virtius": "BUIo3lqLMV"
+    },
+    {
+     "athlete": "Chloe LaCoursiere",
+     "team": "Alabama",
+     "event": "beam",
+     "score": 9.875,
+     "date": "2026-03-08",
+     "meet": "Illinois vs Alabama",
+     "meet_id": 32327,
+     "virtius": "rtn-32327"
     },
     {
      "athlete": "Emily Ford",
@@ -26095,6 +26264,26 @@
      "virtius": "G8OxcKk92U"
     },
     {
+     "athlete": "Alea Byrne",
+     "team": "Illinois",
+     "event": "beam",
+     "score": 9.85,
+     "date": "2026-03-08",
+     "meet": "Illinois vs Alabama",
+     "meet_id": 32327,
+     "virtius": "rtn-32327"
+    },
+    {
+     "athlete": "Chloe Cho",
+     "team": "Illinois",
+     "event": "beam",
+     "score": 9.85,
+     "date": "2026-03-08",
+     "meet": "Illinois vs Alabama",
+     "meet_id": 32327,
+     "virtius": "rtn-32327"
+    },
+    {
      "athlete": "Mackenzie Estep",
      "team": "Oklahoma",
      "event": "beam",
@@ -26115,6 +26304,36 @@
      "virtius": "BUIo3lqLMV"
     },
     {
+     "athlete": "Gabby Gladieux",
+     "team": "Alabama",
+     "event": "beam",
+     "score": 9.825,
+     "date": "2026-03-08",
+     "meet": "Illinois vs Alabama",
+     "meet_id": 32327,
+     "virtius": "rtn-32327"
+    },
+    {
+     "athlete": "Ryan Fuller",
+     "team": "Alabama",
+     "event": "beam",
+     "score": 9.8,
+     "date": "2026-03-08",
+     "meet": "Illinois vs Alabama",
+     "meet_id": 32327,
+     "virtius": "rtn-32327"
+    },
+    {
+     "athlete": "Summer Clancy",
+     "team": "Illinois",
+     "event": "beam",
+     "score": 9.8,
+     "date": "2026-03-08",
+     "meet": "Illinois vs Alabama",
+     "meet_id": 32327,
+     "virtius": "rtn-32327"
+    },
+    {
      "athlete": "Aliyah Reed-Hammon",
      "team": "Fisk",
      "event": "beam",
@@ -26123,6 +26342,26 @@
      "meet": "HBCU Classic",
      "meet_id": 32340,
      "virtius": "IAfP_V-PJY"
+    },
+    {
+     "athlete": "Olivia Coppola",
+     "team": "Illinois",
+     "event": "beam",
+     "score": 9.75,
+     "date": "2026-03-08",
+     "meet": "Illinois vs Alabama",
+     "meet_id": 32327,
+     "virtius": "rtn-32327"
+    },
+    {
+     "athlete": "Callie Kauffman",
+     "team": "Illinois",
+     "event": "beam",
+     "score": 9.725,
+     "date": "2026-03-08",
+     "meet": "Illinois vs Alabama",
+     "meet_id": 32327,
+     "virtius": "rtn-32327"
     },
     {
      "athlete": "Lola Montevago",
@@ -26145,6 +26384,16 @@
      "virtius": "16Rc-7yEMe"
     },
     {
+     "athlete": "Kylee Kvamme",
+     "team": "Alabama",
+     "event": "beam",
+     "score": 9.675,
+     "date": "2026-03-08",
+     "meet": "Illinois vs Alabama",
+     "meet_id": 32327,
+     "virtius": "rtn-32327"
+    },
+    {
      "athlete": "Ciniah Rosby",
      "team": "Fisk",
      "event": "beam",
@@ -26153,6 +26402,16 @@
      "meet": "HBCU Classic",
      "meet_id": 32340,
      "virtius": "IAfP_V-PJY"
+    },
+    {
+     "athlete": "Jasmine Cawley",
+     "team": "Alabama",
+     "event": "beam",
+     "score": 9.6,
+     "date": "2026-03-08",
+     "meet": "Illinois vs Alabama",
+     "meet_id": 32327,
+     "virtius": "rtn-32327"
     },
     {
      "athlete": "Megan Dzialo",
@@ -26173,6 +26432,16 @@
      "meet": "Brown / LIU / Bridgeport / SCSU",
      "meet_id": 32666,
      "virtius": "G8OxcKk92U"
+    },
+    {
+     "athlete": "Love Birt",
+     "team": "Alabama",
+     "event": "beam",
+     "score": 9.5,
+     "date": "2026-03-08",
+     "meet": "Illinois vs Alabama",
+     "meet_id": 32327,
+     "virtius": "rtn-32327"
     },
     {
      "athlete": "Deana Sheremeta",
@@ -36705,6 +36974,16 @@
      "virtius": "uk1Y2G_Tkw"
     },
     {
+     "athlete": "Jamison Sears",
+     "team": "Alabama",
+     "event": "floor",
+     "score": 9.925,
+     "date": "2026-03-08",
+     "meet": "Illinois vs Alabama",
+     "meet_id": 32327,
+     "virtius": "rtn-32327"
+    },
+    {
      "athlete": "Kailin Chio",
      "team": "LSU",
      "event": "floor",
@@ -36755,6 +37034,26 @@
      "virtius": "BUIo3lqLMV"
     },
     {
+     "athlete": "Eden King",
+     "team": "Illinois",
+     "event": "floor",
+     "score": 9.9,
+     "date": "2026-03-08",
+     "meet": "Illinois vs Alabama",
+     "meet_id": 32327,
+     "virtius": "rtn-32327"
+    },
+    {
+     "athlete": "Gabby Gladieux",
+     "team": "Alabama",
+     "event": "floor",
+     "score": 9.9,
+     "date": "2026-03-08",
+     "meet": "Illinois vs Alabama",
+     "meet_id": 32327,
+     "virtius": "rtn-32327"
+    },
+    {
      "athlete": "Hannah Burke",
      "team": "William & Mary",
      "event": "floor",
@@ -36763,6 +37062,26 @@
      "meet": "HBCU Classic",
      "meet_id": 32340,
      "virtius": "IAfP_V-PJY"
+    },
+    {
+     "athlete": "McKenzie Matters",
+     "team": "Alabama",
+     "event": "floor",
+     "score": 9.9,
+     "date": "2026-03-08",
+     "meet": "Illinois vs Alabama",
+     "meet_id": 32327,
+     "virtius": "rtn-32327"
+    },
+    {
+     "athlete": "Azaraya Ra-Akbar",
+     "team": "Alabama",
+     "event": "floor",
+     "score": 9.875,
+     "date": "2026-03-08",
+     "meet": "Illinois vs Alabama",
+     "meet_id": 32327,
+     "virtius": "rtn-32327"
     },
     {
      "athlete": "Serena Mullin",
@@ -36775,6 +37094,36 @@
      "virtius": "16Rc-7yEMe"
     },
     {
+     "athlete": "Ava Banks",
+     "team": "Illinois",
+     "event": "floor",
+     "score": 9.85,
+     "date": "2026-03-08",
+     "meet": "Illinois vs Alabama",
+     "meet_id": 32327,
+     "virtius": "rtn-32327"
+    },
+    {
+     "athlete": "Chloe Cho",
+     "team": "Illinois",
+     "event": "floor",
+     "score": 9.85,
+     "date": "2026-03-08",
+     "meet": "Illinois vs Alabama",
+     "meet_id": 32327,
+     "virtius": "rtn-32327"
+    },
+    {
+     "athlete": "Chloe LaCoursiere",
+     "team": "Alabama",
+     "event": "floor",
+     "score": 9.85,
+     "date": "2026-03-08",
+     "meet": "Illinois vs Alabama",
+     "meet_id": 32327,
+     "virtius": "rtn-32327"
+    },
+    {
      "athlete": "Deana Sheremeta",
      "team": "GW",
      "event": "floor",
@@ -36783,6 +37132,16 @@
      "meet": "UNH / Bowling Green / GW",
      "meet_id": 32320,
      "virtius": "16Rc-7yEMe"
+    },
+    {
+     "athlete": "Rachel Rybicki",
+     "team": "Alabama",
+     "event": "floor",
+     "score": 9.825,
+     "date": "2026-03-08",
+     "meet": "Illinois vs Alabama",
+     "meet_id": 32327,
+     "virtius": "rtn-32327"
     },
     {
      "athlete": "Raphaëlle Perreault",
@@ -36805,6 +37164,16 @@
      "virtius": "G8OxcKk92U"
     },
     {
+     "athlete": "Piper Gow",
+     "team": "Illinois",
+     "event": "floor",
+     "score": 9.8,
+     "date": "2026-03-08",
+     "meet": "Illinois vs Alabama",
+     "meet_id": 32327,
+     "virtius": "rtn-32327"
+    },
+    {
      "athlete": "Sarah Lutrel",
      "team": "Sac State",
      "event": "floor",
@@ -36813,6 +37182,16 @@
      "meet": "UC Davis vs Sac State",
      "meet_id": 32333,
      "virtius": "BUIo3lqLMV"
+    },
+    {
+     "athlete": "Kennedy Brown",
+     "team": "Illinois",
+     "event": "floor",
+     "score": 9.75,
+     "date": "2026-03-08",
+     "meet": "Illinois vs Alabama",
+     "meet_id": 32327,
+     "virtius": "rtn-32327"
     },
     {
      "athlete": "Lola Montevago",
@@ -36833,6 +37212,16 @@
      "meet": "UNH / Bowling Green / GW",
      "meet_id": 32320,
      "virtius": "16Rc-7yEMe"
+    },
+    {
+     "athlete": "Tali Joelson",
+     "team": "Illinois",
+     "event": "floor",
+     "score": 9.725,
+     "date": "2026-03-08",
+     "meet": "Illinois vs Alabama",
+     "meet_id": 32327,
+     "virtius": "rtn-32327"
     },
     {
      "athlete": "Ciniah Rosby",
@@ -47525,6 +47914,36 @@
      "virtius": "uk1Y2G_Tkw"
     },
     {
+     "athlete": "Gabby Gladieux",
+     "team": "Alabama",
+     "event": "vault",
+     "score": 9.925,
+     "date": "2026-03-08",
+     "meet": "Illinois vs Alabama",
+     "meet_id": 32327,
+     "virtius": "rtn-32327"
+    },
+    {
+     "athlete": "Azaraya Ra-Akbar",
+     "team": "Alabama",
+     "event": "vault",
+     "score": 9.875,
+     "date": "2026-03-08",
+     "meet": "Illinois vs Alabama",
+     "meet_id": 32327,
+     "virtius": "rtn-32327"
+    },
+    {
+     "athlete": "Alea Byrne",
+     "team": "Illinois",
+     "event": "vault",
+     "score": 9.825,
+     "date": "2026-03-08",
+     "meet": "Illinois vs Alabama",
+     "meet_id": 32327,
+     "virtius": "rtn-32327"
+    },
+    {
      "athlete": "Sarah Lutrel",
      "team": "Sac State",
      "event": "vault",
@@ -47565,6 +47984,36 @@
      "virtius": "uk1Y2G_Tkw"
     },
     {
+     "athlete": "Jasmine Cawley",
+     "team": "Alabama",
+     "event": "vault",
+     "score": 9.8,
+     "date": "2026-03-08",
+     "meet": "Illinois vs Alabama",
+     "meet_id": 32327,
+     "virtius": "rtn-32327"
+    },
+    {
+     "athlete": "Jordyn Paradise",
+     "team": "Alabama",
+     "event": "vault",
+     "score": 9.8,
+     "date": "2026-03-08",
+     "meet": "Illinois vs Alabama",
+     "meet_id": 32327,
+     "virtius": "rtn-32327"
+    },
+    {
+     "athlete": "McKenzie Matters",
+     "team": "Alabama",
+     "event": "vault",
+     "score": 9.8,
+     "date": "2026-03-08",
+     "meet": "Illinois vs Alabama",
+     "meet_id": 32327,
+     "virtius": "rtn-32327"
+    },
+    {
      "athlete": "Nova Staruk",
      "team": "Bridgeport",
      "event": "vault",
@@ -47583,6 +48032,16 @@
      "meet": "UNH / Bowling Green / GW",
      "meet_id": 32320,
      "virtius": "16Rc-7yEMe"
+    },
+    {
+     "athlete": "Chloe Cho",
+     "team": "Illinois",
+     "event": "vault",
+     "score": 9.775,
+     "date": "2026-03-08",
+     "meet": "Illinois vs Alabama",
+     "meet_id": 32327,
+     "virtius": "rtn-32327"
     },
     {
      "athlete": "Hannah Burke",
@@ -47605,6 +48064,16 @@
      "virtius": "16Rc-7yEMe"
     },
     {
+     "athlete": "Kylee Kvamme",
+     "team": "Alabama",
+     "event": "vault",
+     "score": 9.75,
+     "date": "2026-03-08",
+     "meet": "Illinois vs Alabama",
+     "meet_id": 32327,
+     "virtius": "rtn-32327"
+    },
+    {
      "athlete": "Raphaëlle Perreault",
      "team": "LIU",
      "event": "vault",
@@ -47613,6 +48082,26 @@
      "meet": "Brown / LIU / Bridgeport / SCSU",
      "meet_id": 32666,
      "virtius": "G8OxcKk92U"
+    },
+    {
+     "athlete": "Summer Clancy",
+     "team": "Illinois",
+     "event": "vault",
+     "score": 9.75,
+     "date": "2026-03-08",
+     "meet": "Illinois vs Alabama",
+     "meet_id": 32327,
+     "virtius": "rtn-32327"
+    },
+    {
+     "athlete": "Callie Kauffman",
+     "team": "Illinois",
+     "event": "vault",
+     "score": 9.725,
+     "date": "2026-03-08",
+     "meet": "Illinois vs Alabama",
+     "meet_id": 32327,
+     "virtius": "rtn-32327"
     },
     {
      "athlete": "Deana Sheremeta",
@@ -47633,6 +48122,26 @@
      "meet": "UNH / Bowling Green / GW",
      "meet_id": 32320,
      "virtius": "16Rc-7yEMe"
+    },
+    {
+     "athlete": "Olivia Coppola",
+     "team": "Illinois",
+     "event": "vault",
+     "score": 9.725,
+     "date": "2026-03-08",
+     "meet": "Illinois vs Alabama",
+     "meet_id": 32327,
+     "virtius": "rtn-32327"
+    },
+    {
+     "athlete": "Rachel Goldstein",
+     "team": "Illinois",
+     "event": "vault",
+     "score": 9.7,
+     "date": "2026-03-08",
+     "meet": "Illinois vs Alabama",
+     "meet_id": 32327,
+     "virtius": "rtn-32327"
     },
     {
      "athlete": "Ciniah Rosby",
@@ -52313,7 +52822,7 @@
      "start": "2026-03-02",
      "end": "2026-03-08",
      "label": "Mar 2–8",
-     "meets": 24,
+     "meets": 25,
      "team197": [
       {
        "team": "Florida",
@@ -52434,6 +52943,14 @@
        "meet": "UNC vs Minnesota",
        "meet_id": 32268,
        "virtius": "a3qMFqrJXc"
+      },
+      {
+       "team": "Alabama",
+       "score": 197.125,
+       "date": "2026-03-08",
+       "meet": "Illinois vs Alabama",
+       "meet_id": 32327,
+       "virtius": "rtn-32327"
       }
      ],
      "eventHighs": {
@@ -52509,6 +53026,16 @@
         "meet": "Stanford vs UCLA",
         "meet_id": 32303,
         "virtius": "N9DghGCiZu"
+       },
+       {
+        "athlete": "Azaraya Ra-Akbar",
+        "team": "Alabama",
+        "event": "bars",
+        "score": 10,
+        "date": "2026-03-08",
+        "meet": "Illinois vs Alabama",
+        "meet_id": 32327,
+        "virtius": "rtn-32327"
        }
       ],
       "beam": [
@@ -53503,6 +54030,7 @@
    "meets": 314,
    "meets_with_virtius": 0,
    "meets_scored": 0,
+   "meets_rtn_supplement": 0,
    "meets_missing": [],
    "source": "Virtius session JSON for official D1 season meets (final scores only; exhibitions excluded)",
    "perfect10s": [],

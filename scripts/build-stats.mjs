@@ -788,6 +788,47 @@ function extractSession(json, meet) {
   return { perfect10s, allArounds, teamScores, eventHighs, eventScores, gymnastScores };
 }
 
+// ---------- RTN-sourced supplement (meets with no Virtius key) ----------
+// data/stats-rtn-supplement.json lists specific meet ids (no Virtius session) whose
+// official final scores are already stored in data/results/{id}.json (Road to Nationals
+// meetresults). Those meets are rolled into season stats under the meet-page key
+// `rtn-{id}` so a rebuild keeps them. Meets are opt-in: nothing else without a key is added.
+// If the meet later gets a Virtius key, the Virtius session is used and the entry is ignored.
+function rtnResultToSession(r) {
+  const evName = { vault: 'VAULT', bars: 'BARS', beam: 'BEAM', floor: 'FLOOR' };
+  const teams = (r.teams || []).map(t => ({
+    name: t.name,
+    final_score: t.final_score,
+    events: (t.events || []).map(ev => ({
+      event_name: evName[ev.event],
+      event_score: ev.score,
+      // RTN meet results list only counting performances, so every row is an official score (order 1).
+      gymnasts: (ev.gymnasts || []).map(g => ({ order: 1, final_score: g.score, full_name: g.name, gymnast_id: g.name })),
+    })),
+  }));
+  return { meet: { teams } };
+}
+async function loadRtnSupplement(season, meets) {
+  const sup = await readJson(join(DATA, 'stats-rtn-supplement.json'), null);
+  const wanted = new Set(((sup && sup.meets) || []).map(x => Number(x.id)));
+  const out = [];
+  for (const m of meets) {
+    if (m.virtius || m.id == null || !wanted.has(Number(m.id))) continue;
+    const r = await readJson(join(DATA, 'results', `${m.id}.json`), null);
+    const final = r && r.live === false && Array.isArray(r.teams) && r.teams.length >= 2 && r.teams.every(t => t.final_score);
+    if (!final) { log(`  ! RTN supplement ${m.id}: no final stored results file; skipped`); continue; }
+    const session = extractSession(rtnResultToSession(r), { ...m, virtius: `rtn-${m.id}` });
+    out.push({ key: `rtn-${m.id}`, session: {
+      date: m.date, meet_id: m.id, name: m.desc || null, source: 'rtn-results',
+      perfect10s: session.perfect10s, allArounds: session.allArounds,
+      teamScores: session.teamScores, eventHighs: session.eventHighs,
+      eventScores: session.eventScores, gymnastScores: session.gymnastScores,
+      fetched_at: r.generated_at || null,
+    } });
+  }
+  return out;
+}
+
 async function fetchVirtius(key, attempt = 1) {
   const url = `https://api.virti.us/session/${encodeURIComponent(key)}/json`;
   const ctrl = new AbortController();
@@ -1021,6 +1062,10 @@ async function buildSeasonStats() {
       if (cache.sessions[m.virtius]) seasonSessions[m.virtius] = cache.sessions[m.virtius];
       else missing.push({ date: m.date, virtius: m.virtius, meet: m.desc || m.id });
     }
+    // Opt-in RTN-sourced meets (no Virtius key); see data/stats-rtn-supplement.json.
+    const rtnSup = await loadRtnSupplement(season, meets);
+    for (const { key, session } of rtnSup) { cache.sessions[key] = session; seasonSessions[key] = session; }
+    if (rtnSup.length) log(`  RTN supplement: ${rtnSup.length} meet(s) from stored results (${rtnSup.map(x => x.key).join(', ')})`);
     const summary = summarizeSeason(seasonSessions);
     const n197 = summary.weekends.reduce((n, w) => n + w.team197.length, 0);
     log(`  perfect 10s: ${summary.perfect10s.length}; AA performances: ${summary.allArounds.length}; event scores: ${(summary.eventScores || []).length}; AA high: ${summary.allAroundHigh.score ?? 'none'}${summary.allAroundHigh.tied.length ? ' (' + summary.allAroundHigh.tied.map(t => t.athlete).join(', ') + ')' : ''}; weekends: ${summary.weekends.length} (${n197} scores of 197+)`);
@@ -1028,8 +1073,9 @@ async function buildSeasonStats() {
       meets: meets.length,
       meets_with_virtius: withKey.length,
       meets_scored: Object.keys(seasonSessions).length,
+      meets_rtn_supplement: rtnSup.length,
       meets_missing: missing,
-      source: 'Virtius session JSON for official D1 season meets (final scores only; exhibitions excluded)',
+      source: 'Virtius session JSON for official D1 season meets (final scores only; exhibitions excluded)' + (rtnSup.length ? '; plus stored Road to Nationals results for meets listed in data/stats-rtn-supplement.json' : ''),
       ...summary,
     };
   }

@@ -1,0 +1,591 @@
+{
+ "generated_at": "2026-12-03T17:05:22.506Z",
+ "source": "https://www.roadtonationals.com/api/women/meetresults/32327",
+ "meet_id": 32327,
+ "live": false,
+ "host": "Illinois",
+ "teams": [
+  {
+   "name": "Alabama",
+   "tid": 2,
+   "home": false,
+   "final_score": 197.125,
+   "events": [
+    {
+     "event": "vault",
+     "score": 49.2,
+     "gymnasts": [
+      {
+       "name": "Jasmine Cawley",
+       "score": 9.8
+      },
+      {
+       "name": "Gabby Gladieux",
+       "score": 9.925
+      },
+      {
+       "name": "Kylee Kvamme",
+       "score": 9.75
+      },
+      {
+       "name": "McKenzie Matters",
+       "score": 9.8
+      },
+      {
+       "name": "Jordyn Paradise",
+       "score": 9.8
+      },
+      {
+       "name": "Azaraya Ra-Akbar",
+       "score": 9.875
+      }
+     ]
+    },
+    {
+     "event": "bars",
+     "score": 49.7,
+     "gymnasts": [
+      {
+       "name": "Ryan Fuller",
+       "score": 9.875
+      },
+      {
+       "name": "Gabby Gladieux",
+       "score": 9.9
+      },
+      {
+       "name": "Chloe LaCoursiere",
+       "score": 9.975
+      },
+      {
+       "name": "Jordyn Paradise",
+       "score": 9.775
+      },
+      {
+       "name": "Natalia Pawlak",
+       "score": 9.95
+      },
+      {
+       "name": "Azaraya Ra-Akbar",
+       "score": 10
+      }
+     ]
+    },
+    {
+     "event": "beam",
+     "score": 48.775,
+     "gymnasts": [
+      {
+       "name": "Love Birt",
+       "score": 9.5
+      },
+      {
+       "name": "Jasmine Cawley",
+       "score": 9.6
+      },
+      {
+       "name": "Ryan Fuller",
+       "score": 9.8
+      },
+      {
+       "name": "Gabby Gladieux",
+       "score": 9.825
+      },
+      {
+       "name": "Kylee Kvamme",
+       "score": 9.675
+      },
+      {
+       "name": "Chloe LaCoursiere",
+       "score": 9.875
+      }
+     ]
+    },
+    {
+     "event": "floor",
+     "score": 49.45,
+     "gymnasts": [
+      {
+       "name": "Gabby Gladieux",
+       "score": 9.9
+      },
+      {
+       "name": "Chloe LaCoursiere",
+       "score": 9.85
+      },
+      {
+       "name": "McKenzie Matters",
+       "score": 9.9
+      },
+      {
+       "name": "Azaraya Ra-Akbar",
+       "score": 9.875
+      },
+      {
+       "name": "Rachel Rybicki",
+       "score": 9.825
+      },
+      {
+       "name": "Jamison Sears",
+       "score": 9.925
+      }
+     ]
+    }
+   ],
+   "all_around": [
+    {
+     "name": "Gabby Gladieux",
+     "score": 39.55
+    }
+   ],
+   "place": 1
+  },
+  {
+   "name": "Illinois",
+   "tid": 28,
+   "home": true,
+   "final_score": 196.175,
+   "events": [
+    {
+     "event": "vault",
+     "score": 48.8,
+     "gymnasts": [
+      {
+       "name": "Alea Byrne",
+       "score": 9.825
+      },
+      {
+       "name": "Chloe Cho",
+       "score": 9.775
+      },
+      {
+       "name": "Summer Clancy",
+       "score": 9.75
+      },
+      {
+       "name": "Olivia Coppola",
+       "score": 9.725
+      },
+      {
+       "name": "Rachel Goldstein",
+       "score": 9.7
+      },
+      {
+       "name": "Callie Kauffman",
+       "score": 9.725
+      }
+     ]
+    },
+    {
+     "event": "bars",
+     "score": 49.075,
+     "gymnasts": [
+      {
+       "name": "Kennedy Brown",
+       "score": 9.65
+      },
+      {
+       "name": "Chloe Cho",
+       "score": 9.85
+      },
+      {
+       "name": "Destiny Denning",
+       "score": 9.8
+      },
+      {
+       "name": "Skylar Ray Dixon",
+       "score": 9.675
+      },
+      {
+       "name": "Piper Gow",
+       "score": 9.825
+      },
+      {
+       "name": "Lyden Saltness",
+       "score": 9.925
+      }
+     ]
+    },
+    {
+     "event": "beam",
+     "score": 49.15,
+     "gymnasts": [
+      {
+       "name": "Alea Byrne",
+       "score": 9.85
+      },
+      {
+       "name": "Chloe Cho",
+       "score": 9.85
+      },
+      {
+       "name": "Summer Clancy",
+       "score": 9.8
+      },
+      {
+       "name": "Olivia Coppola",
+       "score": 9.75
+      },
+      {
+       "name": "Callie Kauffman",
+       "score": 9.725
+      },
+      {
+       "name": "Lyden Saltness",
+       "score": 9.9
+      }
+     ]
+    },
+    {
+     "event": "floor",
+     "score": 49.15,
+     "gymnasts": [
+      {
+       "name": "Ava Banks",
+       "score": 9.85
+      },
+      {
+       "name": "Kennedy Brown",
+       "score": 9.75
+      },
+      {
+       "name": "Chloe Cho",
+       "score": 9.85
+      },
+      {
+       "name": "Piper Gow",
+       "score": 9.8
+      },
+      {
+       "name": "Tali Joelson",
+       "score": 9.725
+      },
+      {
+       "name": "Eden King",
+       "score": 9.9
+      }
+     ]
+    }
+   ],
+   "all_around": [
+    {
+     "name": "Chloe Cho",
+     "score": 39.325
+    }
+   ],
+   "place": 2
+  }
+ ],
+ "leaderboards": {
+  "vault": [
+   {
+    "name": "Gabby Gladieux",
+    "team": "Alabama",
+    "score": 9.925,
+    "place": 1
+   },
+   {
+    "name": "Azaraya Ra-Akbar",
+    "team": "Alabama",
+    "score": 9.875,
+    "place": 2
+   },
+   {
+    "name": "Alea Byrne",
+    "team": "Illinois",
+    "score": 9.825,
+    "place": 3
+   },
+   {
+    "name": "Jasmine Cawley",
+    "team": "Alabama",
+    "score": 9.8,
+    "place": 4
+   },
+   {
+    "name": "Jordyn Paradise",
+    "team": "Alabama",
+    "score": 9.8,
+    "place": 4
+   },
+   {
+    "name": "McKenzie Matters",
+    "team": "Alabama",
+    "score": 9.8,
+    "place": 4
+   },
+   {
+    "name": "Chloe Cho",
+    "team": "Illinois",
+    "score": 9.775,
+    "place": 7
+   },
+   {
+    "name": "Kylee Kvamme",
+    "team": "Alabama",
+    "score": 9.75,
+    "place": 8
+   },
+   {
+    "name": "Summer Clancy",
+    "team": "Illinois",
+    "score": 9.75,
+    "place": 8
+   },
+   {
+    "name": "Callie Kauffman",
+    "team": "Illinois",
+    "score": 9.725,
+    "place": 10
+   },
+   {
+    "name": "Olivia Coppola",
+    "team": "Illinois",
+    "score": 9.725,
+    "place": 10
+   },
+   {
+    "name": "Rachel Goldstein",
+    "team": "Illinois",
+    "score": 9.7,
+    "place": 12
+   }
+  ],
+  "bars": [
+   {
+    "name": "Azaraya Ra-Akbar",
+    "team": "Alabama",
+    "score": 10,
+    "place": 1
+   },
+   {
+    "name": "Chloe LaCoursiere",
+    "team": "Alabama",
+    "score": 9.975,
+    "place": 2
+   },
+   {
+    "name": "Natalia Pawlak",
+    "team": "Alabama",
+    "score": 9.95,
+    "place": 3
+   },
+   {
+    "name": "Lyden Saltness",
+    "team": "Illinois",
+    "score": 9.925,
+    "place": 4
+   },
+   {
+    "name": "Gabby Gladieux",
+    "team": "Alabama",
+    "score": 9.9,
+    "place": 5
+   },
+   {
+    "name": "Ryan Fuller",
+    "team": "Alabama",
+    "score": 9.875,
+    "place": 6
+   },
+   {
+    "name": "Chloe Cho",
+    "team": "Illinois",
+    "score": 9.85,
+    "place": 7
+   },
+   {
+    "name": "Piper Gow",
+    "team": "Illinois",
+    "score": 9.825,
+    "place": 8
+   },
+   {
+    "name": "Destiny Denning",
+    "team": "Illinois",
+    "score": 9.8,
+    "place": 9
+   },
+   {
+    "name": "Jordyn Paradise",
+    "team": "Alabama",
+    "score": 9.775,
+    "place": 10
+   },
+   {
+    "name": "Skylar Ray Dixon",
+    "team": "Illinois",
+    "score": 9.675,
+    "place": 11
+   },
+   {
+    "name": "Kennedy Brown",
+    "team": "Illinois",
+    "score": 9.65,
+    "place": 12
+   }
+  ],
+  "beam": [
+   {
+    "name": "Lyden Saltness",
+    "team": "Illinois",
+    "score": 9.9,
+    "place": 1
+   },
+   {
+    "name": "Chloe LaCoursiere",
+    "team": "Alabama",
+    "score": 9.875,
+    "place": 2
+   },
+   {
+    "name": "Alea Byrne",
+    "team": "Illinois",
+    "score": 9.85,
+    "place": 3
+   },
+   {
+    "name": "Chloe Cho",
+    "team": "Illinois",
+    "score": 9.85,
+    "place": 3
+   },
+   {
+    "name": "Gabby Gladieux",
+    "team": "Alabama",
+    "score": 9.825,
+    "place": 5
+   },
+   {
+    "name": "Ryan Fuller",
+    "team": "Alabama",
+    "score": 9.8,
+    "place": 6
+   },
+   {
+    "name": "Summer Clancy",
+    "team": "Illinois",
+    "score": 9.8,
+    "place": 6
+   },
+   {
+    "name": "Olivia Coppola",
+    "team": "Illinois",
+    "score": 9.75,
+    "place": 8
+   },
+   {
+    "name": "Callie Kauffman",
+    "team": "Illinois",
+    "score": 9.725,
+    "place": 9
+   },
+   {
+    "name": "Kylee Kvamme",
+    "team": "Alabama",
+    "score": 9.675,
+    "place": 10
+   },
+   {
+    "name": "Jasmine Cawley",
+    "team": "Alabama",
+    "score": 9.6,
+    "place": 11
+   },
+   {
+    "name": "Love Birt",
+    "team": "Alabama",
+    "score": 9.5,
+    "place": 12
+   }
+  ],
+  "floor": [
+   {
+    "name": "Jamison Sears",
+    "team": "Alabama",
+    "score": 9.925,
+    "place": 1
+   },
+   {
+    "name": "Gabby Gladieux",
+    "team": "Alabama",
+    "score": 9.9,
+    "place": 2
+   },
+   {
+    "name": "McKenzie Matters",
+    "team": "Alabama",
+    "score": 9.9,
+    "place": 2
+   },
+   {
+    "name": "Eden King",
+    "team": "Illinois",
+    "score": 9.9,
+    "place": 2
+   },
+   {
+    "name": "Azaraya Ra-Akbar",
+    "team": "Alabama",
+    "score": 9.875,
+    "place": 5
+   },
+   {
+    "name": "Chloe LaCoursiere",
+    "team": "Alabama",
+    "score": 9.85,
+    "place": 6
+   },
+   {
+    "name": "Ava Banks",
+    "team": "Illinois",
+    "score": 9.85,
+    "place": 6
+   },
+   {
+    "name": "Chloe Cho",
+    "team": "Illinois",
+    "score": 9.85,
+    "place": 6
+   },
+   {
+    "name": "Rachel Rybicki",
+    "team": "Alabama",
+    "score": 9.825,
+    "place": 9
+   },
+   {
+    "name": "Piper Gow",
+    "team": "Illinois",
+    "score": 9.8,
+    "place": 10
+   },
+   {
+    "name": "Kennedy Brown",
+    "team": "Illinois",
+    "score": 9.75,
+    "place": 11
+   },
+   {
+    "name": "Tali Joelson",
+    "team": "Illinois",
+    "score": 9.725,
+    "place": 12
+   }
+  ],
+  "aa": [
+   {
+    "name": "Gabby Gladieux",
+    "team": "Alabama",
+    "score": 39.550000000000004,
+    "place": 1
+   },
+   {
+    "name": "Chloe Cho",
+    "team": "Illinois",
+    "score": 39.325,
+    "place": 2
+   }
+  ]
+ }
+}
