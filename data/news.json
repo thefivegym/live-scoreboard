@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-03T15:08:05-06:00",
+  "updated_at": "2026-12-03T22:04:01-06:00",
   "note": "Breaking News feed for the scoreboard. Every item must link a real source (school athletics site, reputable outlet, or the athlete's or program's own post). Never add an item without a source URL. Newest first.",
   "categories": {
     "transfer": "Transfers",
@@ -10,6 +10,23 @@
     "program": "Program news"
   },
   "items": [
+    {
+      "date": "2026-12-03",
+      "category": "roster",
+      "headline": "Arkansas freshman Raquel Simmons no longer on the Razorbacks' roster",
+      "summary": "Freshman Raquel Simmons has left the Arkansas team in an unexpected roster removal, per the College Gym News injury and roster tracker, which logged the change Dec. 3. No reason was given.",
+      "teams": [
+        "arkansas"
+      ],
+      "people": [
+        "Raquel Simmons"
+      ],
+      "source": {
+        "name": "College Gym News",
+        "url": "https://collegegymnews.com/injury-updates/"
+      },
+      "id": "2026-12-03-raquel-simmons-arkansas-roster"
+    },
     {
       "date": "2026-12-03",
       "category": "program",
