@@ -47,4 +47,38 @@
       a.setAttribute('aria-current', 'page');
     }
   });
+  // Per-page visit counter (discreet line in the site footer).
+  // Each normalized path has its own Count API key so traffic can be compared page by page.
+  // The Scoreboard keeps its original key. Its counter (#visit-count) is owned by app.js,
+  // so this script never adds a second line or a second hit there.
+  (function pageVisits() {
+    var footerWrap = document.querySelector('.site-footer .wrap') || document.querySelector('.site-footer');
+    if (!footerWrap || document.getElementById('visit-count')) return;
+    var host = location.hostname;
+    if (host === 'localhost' || host === '127.0.0.1' || host === '') return;
+    var p = (location.pathname || '/').replace(/\/{2,}/g, '/').replace(/index\.html$/, '');
+    if (p.length > 1) p = p.replace(/\/+$/, '');
+    if (p.charAt(0) !== '/') p = '/' + p;
+    // Count API routes treat "/" as a path separator even when encoded, so "/" becomes "~".
+    var key = p === '/scoreboard' ? 'thefivegym-live-scoreboard-visits' : 'tfts-page-visits:' + p.replace(/\//g, '~');
+    if (key.length > 180) return;
+    var base = 'https://countapi.mileshilliard.com/api/v1';
+    var flag = 'tfts-visit-counted:' + key;
+    var already = false;
+    try { already = sessionStorage.getItem(flag) === '1'; } catch (e) { /* private mode */ }
+    var url = base + '/' + (already ? 'get' : 'hit') + '/' + encodeURIComponent(key);
+    if (typeof fetch !== 'function') return;
+    fetch(url).then(function (r) {
+      if (!r.ok) throw new Error(String(r.status));
+      return r.json();
+    }).then(function (data) {
+      var n = Number(data && data.value);
+      if (!isFinite(n) || n < 1) return;
+      if (!already) { try { sessionStorage.setItem(flag, '1'); } catch (e) { /* ignore */ } }
+      var line = document.createElement('p');
+      line.className = 'page-visits';
+      line.textContent = n.toLocaleString('en-US') + (n === 1 ? ' visit' : ' visits');
+      footerWrap.appendChild(line);
+    }).catch(function () { /* stay silent: a counter must never break a page */ });
+  })();
 })();

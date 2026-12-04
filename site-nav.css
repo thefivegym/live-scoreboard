@@ -156,3 +156,6 @@
   .social-link { width: 26px; height: 26px; }
   .site-nav-toggle { height: 26px; padding: 0 9px 0 7px; font-size: .72rem; }
 }
+
+/* Discreet per-page visit counter in the footer (added by site-nav.js) */
+.site-footer .page-visits { margin-top: 10px; font-size: .72rem; color: var(--muted); opacity: .8; font-variant-numeric: tabular-nums; }
