@@ -26,7 +26,7 @@
     "PICKEM_URL": "https://thefivethatscore.com/pickem.html",
     // "resend" = Resend HTTPS API (secret RESEND_API_KEY); "console" = log only.
     "MAIL_PROVIDER": "resend",
-    "MAIL_FROM_EMAIL": "picks@thefivethatscore.com",
+    "MAIL_FROM_EMAIL": "support@thefivethatscore.com",
     "MAIL_FROM_NAME": "Pick'em Challenge",
     // Comma-separated organizer emails that can use /api/admin/* once signed in.
     "ADMIN_EMAILS": "",

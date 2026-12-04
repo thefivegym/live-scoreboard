@@ -22,7 +22,7 @@ test('resend is the default provider and posts the documented request', async ()
     assert.equal(init.method, 'POST');
     assert.equal(init.headers.Authorization, `Bearer ${KEY}`);
     const body = JSON.parse(init.body);
-    assert.equal(body.from, "Pick'em Challenge <picks@thefivethatscore.com>");
+    assert.equal(body.from, "Pick'em Challenge <support@thefivethatscore.com>");
     assert.deepEqual(body.to, ['fan@example.com']);
     assert.equal(body.subject, "Your sign-in link for The Pick'em Challenge");
     assert.ok(body.text.includes("The Pick'em Challenge"), 'body names the game');
@@ -31,7 +31,7 @@ test('resend is the default provider and posts the documented request', async ()
 });
 
 test('sender comes from config vars', () => {
-  assert.equal(fromHeader({}), "Pick'em Challenge <picks@thefivethatscore.com>");
+  assert.equal(fromHeader({}), "Pick'em Challenge <support@thefivethatscore.com>");
   assert.equal(fromHeader({ MAIL_FROM_EMAIL: 'hi@thefivethatscore.com', MAIL_FROM_NAME: 'TFTS' }), 'TFTS <hi@thefivethatscore.com>');
 });
 

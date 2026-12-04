@@ -124,8 +124,8 @@ export const DEFAULTS = {
   // or 'console' (log only, local dev).
   MAIL_PROVIDER: 'resend',
   RESEND_API_URL: 'https://api.resend.com',
-  // Sender: Pick'em Challenge <picks@thefivethatscore.com> (domain verified in Resend).
-  MAIL_FROM_EMAIL: 'picks@thefivethatscore.com',
+  // Sender: Pick'em Challenge <support@thefivethatscore.com> (domain verified in Resend).
+  MAIL_FROM_EMAIL: 'support@thefivethatscore.com',
   MAIL_FROM_NAME: "Pick'em Challenge",
 };
 

@@ -92,7 +92,7 @@ test('deliverSignupAlert posts to Resend with the same from-address', async () =
     assert.deepEqual(r, { delivered: true, provider: 'resend', messageId: 'em_alert_1' });
     assert.equal(f.calls.length, 1);
     const body = JSON.parse(f.calls[0].init.body);
-    assert.equal(body.from, "Pick'em Challenge <picks@thefivethatscore.com>");
+    assert.equal(body.from, "Pick'em Challenge <support@thefivethatscore.com>");
     assert.deepEqual(body.to, ['zflick12@gmail.com']);
     assert.equal(body.subject, "New Pick'em sign-up: GoDawgs");
   } finally { f.restore(); }

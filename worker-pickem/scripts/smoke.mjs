@@ -92,7 +92,7 @@ if (process.env.MOCK_RESEND_URL) {
   const reqs = await (await fetch(`${process.env.MOCK_RESEND_URL}/_requests`)).json();
   const last = reqs[reqs.length - 1];
   ok('Resend got POST /emails with bearer key', reqs.length >= 3 && last.auth === 'Bearer re_***');
-  ok('sender is Pick\'em Challenge <picks@thefivethatscore.com>', last.body.from === "Pick'em Challenge <picks@thefivethatscore.com>");
+  ok('sender is Pick\'em Challenge <support@thefivethatscore.com>', last.body.from === "Pick'em Challenge <support@thefivethatscore.com>");
   ok('text + html carry the sign-in link', /login=/.test(last.body.text) && /login=/.test(last.body.html));
   const err = async e => (await call('/api/auth/email/start', { method: 'POST', body: { email: e } }));
   const q = await err('quota@example.com');
