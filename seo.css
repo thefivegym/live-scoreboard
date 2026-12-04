@@ -115,3 +115,39 @@
   border-color: var(--accent);
   background: color-mix(in srgb, var(--accent) 22%, var(--card));
 }
+
+.sched-team-pick {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 12px 0 4px;
+  max-width: 28rem;
+}
+.sched-team-pick label { font-weight: 800; }
+.sched-team-pick select {
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 1.5px solid color-mix(in srgb, var(--accent) 55%, var(--line));
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+}
+.sched-team-pick select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sched-by-date h3 { scroll-margin-top: 12px; }
+.sched-cal {
+  margin: 14px 0 16px;
+  background: #14112b;
+  color: #f8f4ff;
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, #14112b);
+  border-radius: 16px;
+  padding: 12px 10px 10px;
+  box-shadow: 0 14px 36px rgba(20, 17, 43, .18);
+  max-width: 28rem;
+}
+.sched-cal .cal-lead { margin-bottom: 6px; }
+.sched-cal a.cal-day { text-decoration: none; color: #f8f4ff; }
+.sched-cal span.cal-day { cursor: default; }
+.sched-cal .cal-nav:disabled { opacity: .35; cursor: default; }
+.sched-cal .cal-nav:disabled:hover { background: transparent; }

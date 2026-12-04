@@ -12,7 +12,7 @@ import { loadResvg, makeCardRenderer } from './lib-recap-card.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://thefivethatscore.com';
-const V = '20261203f';                       // asset ?v= (keep in step with index.html)
+const V = '20261204b';                       // asset ?v= (keep in step with index.html)
 const GENERATED = ['meets', 'day', 'teams', 'schedule', 'rankings', 'recap'];
 const rd = f => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
 const exists = f => fs.existsSync(path.join(ROOT, f));
@@ -389,12 +389,13 @@ const fullByDate = season => {
   return [...by.entries()].map(([mo, arr]) => `<h2>${MONTHS[mo - 1]} ${season}</h2>` + arr.map(d => {
     const ms = [...meetsByDate.get(d)].sort(byWhen);
     const rows = ms.map(x => `<li><a href="${x.url}"><strong>${esc(meetName(x))}</strong></a>${meetBits(x)}</li>`).join('');
-    return `<h3><a href="/day/${d}/">${esc(fullDate(d))}</a> <span class="seo-n">${ms.length} meet${ms.length === 1 ? '' : 's'}</span></h3><ul class="seo-list seo-meets">${rows}</ul>`;
+    return `<h3 id="day-${d}"><a href="/day/${d}/">${esc(fullDate(d))}</a> <span class="seo-n">${ms.length} meet${ms.length === 1 ? '' : 's'}</span></h3><ul class="seo-list seo-meets">${rows}</ul>`;
   }).join('')).join('');
 };
 const teams27 = [...meetsByTeam.keys()].filter(n => (meetsByTeam.get(n) || []).some(x => x.season === 2027)).sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' }));
 const teamAnchor = n => 'team-' + slugify(n);
-const fullByTeam = `<details class="sched-team-index"><summary>Jump to a team</summary><nav aria-label="Jump to a team">${teams27.map(n => `<a href="#${teamAnchor(n)}">${esc(n)}</a>`).join('')}</nav></details>` + teams27.map(n => {
+const teamPicker = `<div class="sched-team-pick"><label for="sched-team-pick">Pick a team</label><select id="sched-team-pick"><option value="">Choose a team</option>${teams27.map(n => `<option value="${teamAnchor(n)}">${esc(n)}</option>`).join('')}</select></div>`;
+const fullByTeam = teams27.map(n => {
   const ms = [...(meetsByTeam.get(n) || [])].filter(x => x.season === 2027).sort(byWhen);
   const href = teamByName.get(n) ? `/teams/${teamByName.get(n).slug}/` : '';
   const title = href ? `<a href="${href}">${esc(n)}</a>` : esc(n);
@@ -430,8 +431,111 @@ const schedSortScript = `<script>
   }
   date.addEventListener('change', function () { if (date.checked) apply('date', true); });
   team.addEventListener('change', function () { if (team.checked) apply('team', true); });
+
+  function goTeam(id) {
+    if (!id) return;
+    apply('team', true);
+    var target = document.getElementById(id);
+    if (!target) return;
+    var url = new URL(location.href);
+    url.searchParams.set('sort', 'team');
+    url.hash = id;
+    history.replaceState(null, '', url.pathname + url.search + url.hash);
+    target.scrollIntoView({ block: 'start' });
+  }
+  var pick = document.getElementById('sched-team-pick');
+  if (pick) {
+    var startHash = (location.hash || '').replace(/^#/, '');
+    if (startHash.indexOf('team-') === 0) pick.value = startHash;
+    pick.addEventListener('change', function () { goTeam(pick.value); });
+  }
+
+  function goDay(ymd) {
+    apply('date', true);
+    var target = document.getElementById('day-' + ymd);
+    if (!target) return;
+    var url = new URL(location.href);
+    url.searchParams.delete('sort');
+    url.hash = 'day-' + ymd;
+    history.replaceState(null, '', url.pathname + url.search + url.hash);
+    target.scrollIntoView({ block: 'start' });
+  }
+  document.querySelectorAll('[data-sched-day]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      goDay(a.getAttribute('data-sched-day'));
+    });
+  });
+  var dayHash = (location.hash || '').replace(/^#/, '');
+  if (dayHash.indexOf('day-') === 0) {
+    var dayEl = document.getElementById(dayHash);
+    if (dayEl) { apply('date', false); dayEl.scrollIntoView({ block: 'start' }); }
+  }
+
+  var months = Array.prototype.slice.call(document.querySelectorAll('.sched-cal-month'));
+  function showMonth(i) {
+    months.forEach(function (m, idx) { m.hidden = idx !== i; });
+  }
+  document.querySelectorAll('[data-sched-cal]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var cur = months.findIndex(function (m) { return !m.hidden; });
+      var next = cur + Number(btn.getAttribute('data-sched-cal'));
+      if (next < 0 || next >= months.length) return;
+      showMonth(next);
+    });
+  });
 })();
 </script>`;
+const schedCalMonths = [[2027, 1], [2027, 2], [2027, 3], [2027, 4]];
+const schedCalCounts = new Map();
+for (const d of dates.filter(d => d.startsWith('2027'))) schedCalCounts.set(d, meetsByDate.get(d).length);
+const ymdOf = (y, m, d) => `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+const addDaysYmd = (ymd, n) => {
+  const dt = new Date(ymd + 'T12:00:00Z');
+  dt.setUTCDate(dt.getUTCDate() + n);
+  return dt.toISOString().slice(0, 10);
+};
+const schedCalDay = (ymd, outside) => {
+  const n = Number(ymd.slice(8, 10));
+  const count = schedCalCounts.get(ymd) || 0;
+  const label = `${fullDate(ymd)}${count ? `, ${count} meet${count === 1 ? '' : 's'}` : ', no scheduled meets'}`;
+  const mark = count
+    ? `<span class="cal-mark cal-mark-upcoming" aria-hidden="true">${count > 1 ? `<span class="cal-count">${count}</span>` : ''}</span>`
+    : `<span class="cal-mark cal-mark-none" aria-hidden="true"></span>`;
+  const cls = ['cal-day', outside ? 'is-outside' : '', count ? 'has-meets is-upcoming' : ''].filter(Boolean).join(' ');
+  if (count) return `<a class="${cls}" href="#day-${ymd}" data-sched-day="${ymd}" aria-label="${esc(label)}">${n}${mark}</a>`;
+  return `<span class="${cls}" aria-label="${esc(label)}">${n}${mark}</span>`;
+};
+const schedCalMonth = (y, m, shown) => {
+  const first = ymdOf(y, m, 1);
+  const daysInMonth = new Date(Date.UTC(y, m, 0)).getUTCDate();
+  const leading = new Date(first + 'T12:00:00Z').getUTCDay();
+  const last = ymdOf(y, m, daysInMonth);
+  const cells = [];
+  for (let i = 0; i < leading; i++) cells.push(schedCalDay(addDaysYmd(first, i - leading), true));
+  for (let d = 1; d <= daysInMonth; d++) cells.push(schedCalDay(ymdOf(y, m, d), false));
+  const trailing = (7 - (cells.length % 7)) % 7;
+  for (let i = 1; i <= trailing; i++) cells.push(schedCalDay(addDaysYmd(last, i), true));
+  const weeks = [];
+  for (let i = 0; i < cells.length; i += 7) weeks.push(`<div class="cal-row" role="row">${cells.slice(i, i + 7).join('')}</div>`);
+  const wdays = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'].map(w => `<div class="cal-wday" role="columnheader">${w}</div>`).join('');
+  return `<div class="sched-cal-month" data-sched-month="${y}-${String(m).padStart(2, '0')}"${shown ? '' : ' hidden'}>
+      <div class="cal-head">
+        <button type="button" class="cal-nav" data-sched-cal="-1" aria-label="Previous month"${m === 1 ? ' disabled' : ''}>‹</button>
+        <h2 class="cal-month">${MONTHS[m - 1]} ${y}</h2>
+        <button type="button" class="cal-nav" data-sched-cal="1" aria-label="Next month"${m === 4 ? ' disabled' : ''}>›</button>
+      </div>
+      <div class="cal-grid" role="grid" aria-label="${MONTHS[m - 1]} ${y}">
+        <div class="cal-row cal-wdays" role="row">${wdays}</div>
+        ${weeks.join('\n        ')}
+      </div>
+    </div>`;
+};
+const scheduleCalendar = `<section class="sched-cal" aria-label="Meet calendar">
+  <p class="cal-lead">Days with a meet are marked</p>
+  ${schedCalMonths.map(([y, m], i) => schedCalMonth(y, m, i === 0)).join('\n  ')}
+  <div class="cal-foot"><ul class="cal-legend"><li>Meet day</li></ul></div>
+</section>`;
 const nDates27 = dates.filter(d => d.startsWith('2027')).length;
 write('schedule/index.html', page({
   title: 'College Gymnastics Meets 2027: Full NCAA D1 Schedule by Date or Team | The Five That Score',
@@ -439,6 +543,8 @@ write('schedule/index.html', page({
   path: '/schedule/', h1: "College Gymnastics Meets: 2027 NCAA D1 Schedule",
   crumbList: [['Home', '/'], ['Schedule', '/schedule/']],
   body: `<p class="seo-lead">${n27} announced meets on ${nDates27} dates. Sort the full schedule by date or by team.</p>
+${teamPicker}
+${scheduleCalendar}
 <div class="sched-switch">
 <input class="sched-sort-input" type="radio" name="sched-sort" id="sched-sort-date" checked>
 <input class="sched-sort-input" type="radio" name="sched-sort" id="sched-sort-team">
