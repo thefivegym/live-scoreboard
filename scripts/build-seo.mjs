@@ -177,6 +177,7 @@ ${jsonLd({ '@context': 'https://schema.org', '@graph': [ORG, crumbs(crumbList), 
         <a href="/newsletter/">Newsletter</a>
         <a href="/pickem.html">Pick'em</a>
         <a href="/schedule/">Schedule</a>
+        <a href="/scoreboard/">Scoreboard</a>
         <a href="/tickets-camps.html">Tickets &amp; Camps</a>
         <a href="https://trivia.thefivethatscore.com">Trivia</a>
         <a href="/recap/">Week in Review</a>
@@ -199,7 +200,7 @@ ${cta ? `<p class="seo-cta-row"><a class="seo-cta" href="${esc(cta.href)}">${esc
     <p>Schedules and scores courtesy of <a href="https://www.roadtonationals.com" target="_blank" rel="noopener">Road to Nationals</a> and <a href="https://virti.us" target="_blank" rel="noopener">Virtius</a>. Unofficial fan project; always confirm with official results.</p>
   </div>
 </footer>
-<script src="/site-nav.js?v=20261204c" defer></script>
+<script src="/site-nav.js?v=20261204d" defer></script>
 </body>
 </html>
 `;
@@ -692,6 +693,7 @@ const newsUpd = exists('data/news.json') ? (rd('data/news.json').updated_at || '
 const directoryUpd = exists('data/athletes.json') ? (rd('data/athletes.json').generated || '').slice(0, 10) : '';
 const staticPages = [
   ['/', TODAY, '1.0'],
+  ['/scoreboard/', TODAY, '0.9'],
   ['/news.html', newsUpd || TODAY, '0.8'],
   ['/athlete-directory/', directoryUpd || TODAY, '0.7'],
   ['/newsletter/', TODAY, '0.7'],

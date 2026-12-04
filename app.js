@@ -17,6 +17,9 @@
   const EV_BY_NAME = { VAULT: 'vault', BARS: 'bars', BEAM: 'beam', FLOOR: 'floor', 'ALL AROUND': 'aa', 'ALL-AROUND': 'aa', AA: 'aa' };
   // Virtius session keys are URL-safe tokens (letters, digits, and occasionally - or _).
   const VIRTIUS_KEY = /^[A-Za-z0-9_-]{6,32}$/;
+  // The Scoreboard page (/scoreboard/) runs this same app with <base href="/">, so data/ and
+  // asset URLs stay root-relative. It keeps its own path for in-app links instead of falling back to Home.
+  const isScoreboardPage = document.body.classList.contains('scoreboard-page');
   const $ = sel => document.querySelector(sel);
   const el = {
     meets: $('#meets'), dateText: $('#date-text'), dateBtn: $('#date-btn'), calPop: $('#calendar-pop'), calBody: $('#calendar-body'),
@@ -1300,7 +1303,7 @@
       el.meets.innerHTML = `<div class="empty"><h2>No meets match this filter</h2><p><button type="button" class="jump" data-filter="all">Show all meets</button></p></div>`;
       return;
     }
-    el.meets.innerHTML = shown.map(cardHtml).join('');
+    el.meets.innerHTML = shown.map(cardHtml).join('') + scoreboardNextMeetsHtml();
     renderFilters();
     el.status.innerHTML = statusLineHtml();
     tickAgo();
@@ -1397,6 +1400,38 @@
     Object.values(state.adhoc || {}).flat().forEach(add);
     return out;
   }
+  // Compact "Upcoming meets" block for the next meet day after the selected date.
+  function nextMeetsBlock(known, next, noteHtml) {
+    const dayMeets = known.filter(m => m.date === next).slice().sort((a, b) => (a.start_utc || '').localeCompare(b.start_utc || '') || meetMatchup(a).localeCompare(meetMatchup(b)));
+    const rows = dayMeets.map(m => {
+      const time = meetTimeCt(m);
+      return `<li>
+        <a class="jump nm-meet" href="${esc(meetPagePath(m, next))}" data-date="${esc(next)}" data-meet="${esc(meetKey(m))}">
+          <span class="nm-names">${esc(meetMatchup(m))}</span>${time ? `<span class="nm-time">${esc(time)}</span>` : ''}
+        </a>
+      </li>`;
+    }).join('');
+    return `<div class="next-meets">
+      <div class="nm-head">
+        <h2>Upcoming meets</h2>
+        <a class="jump nm-date" href="${esc(dayPagePath(next))}" data-date="${esc(next)}">${esc(longDate(next))}</a>
+      </div>
+      ${noteHtml}
+      <ul class="nm-list">${rows}</ul>
+      <a class="jump nm-all" href="${esc(dayPagePath(next))}" data-date="${esc(next)}">View all ${dayMeets.length} meet${dayMeets.length === 1 ? '' : 's'} <span aria-hidden="true">→</span></a>
+    </div>`;
+  }
+  // Scoreboard page only: today's meets are all finished, so nothing is live or still to start.
+  // Show the next meet day under the results.
+  function scoreboardNextMeetsHtml() {
+    if (!isScoreboardPage || demo || state.date !== todayChicago()) return '';
+    if (!state.meets.length || state.meets.some(m => { const st = statusOf(m); return st === 'LIVE' || st === 'UPCOMING'; })) return '';
+    const known = allKnownMeets();
+    const dates = [...new Set(known.map(m => m.date))].sort();
+    const next = dates.find(d => d > state.date) || (state.main && state.main.next_date && state.main.next_date > state.date ? state.main.next_date : null);
+    if (!next) return '';
+    return nextMeetsBlock(known, next, `<p class="nm-note">All of today’s meets are final. Here’s what’s up next.</p>`);
+  }
   function emptyHtml() {
     if (el.status) { el.status.textContent = ''; el.status.hidden = true; }
     const known = allKnownMeets();
@@ -1405,28 +1440,10 @@
     const prev = [...dates].reverse().find(d => d < state.date);
     const dateLink = (ymd, label) => `<a class="jump" href="${dateHref(ymd)}" data-date="${ymd}">${esc(label || shortDate(ymd))}</a>`;
     if (next) {
-      const dayMeets = known.filter(m => m.date === next).slice().sort((a, b) => (a.start_utc || '').localeCompare(b.start_utc || '') || meetMatchup(a).localeCompare(meetMatchup(b)));
-      const rows = dayMeets.map(m => {
-        const time = meetTimeCt(m);
-        return `<li>
-          <a class="jump nm-meet" href="${esc(meetPagePath(m, next))}" data-date="${esc(next)}" data-meet="${esc(meetKey(m))}">
-            <span class="nm-names">${esc(meetMatchup(m))}</span>${time ? `<span class="nm-time">${esc(time)}</span>` : ''}
-          </a>
-        </li>`;
-      }).join('');
       const isToday = state.date === todayChicago();
-      const note = isToday
+      return nextMeetsBlock(known, next, isToday
         ? `<p class="nm-note">No D1 meets today. Here’s what’s up next.</p>`
-        : `<p class="nm-note">No D1 meets on ${esc(shortDate(state.date))}.</p>`;
-      return `<div class="next-meets">
-        <div class="nm-head">
-          <h2>Upcoming meets</h2>
-          <a class="jump nm-date" href="${esc(dayPagePath(next))}" data-date="${esc(next)}">${esc(longDate(next))}</a>
-        </div>
-        ${note}
-        <ul class="nm-list">${rows}</ul>
-        <a class="jump nm-all" href="${esc(dayPagePath(next))}" data-date="${esc(next)}">View all ${dayMeets.length} meet${dayMeets.length === 1 ? '' : 's'} <span aria-hidden="true">→</span></a>
-      </div>`;
+        : `<p class="nm-note">No D1 meets on ${esc(shortDate(state.date))}.</p>`);
     }
     let html = `<div class="empty"><h2>No D1 meets on ${esc(shortDate(state.date))}</h2>`;
     const sched = state.currentSchedule;
@@ -1481,7 +1498,7 @@
     if (season && season !== defaultSeason()) p.push(`season=${season}`);
     else if (SEASON_OVERRIDE && SEASON_OVERRIDE !== defaultSeason()) p.push(`season=${SEASON_OVERRIDE}`);
     if (athlete) p.push(`athlete=${encodeURIComponent(athlete)}`);
-    return `?${p.join('&')}`;
+    return `${isScoreboardPage ? '/scoreboard/' : ''}?${p.join('&')}`;
   }
   function teamLink(name, season) {
     const t = state.d1 && state.d1.byName.get(name);
@@ -3669,6 +3686,7 @@
     }
   }
   function homePath() {
+    if (isScoreboardPage) return '/scoreboard/';
     return new URL('./', document.baseURI).pathname;
   }
   function isCleanHomeUrl() {

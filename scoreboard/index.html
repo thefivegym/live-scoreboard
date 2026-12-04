@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<base href="/">
+<title>Live College Gymnastics Scoreboard | The Five That Score</title>
+<meta name="description" content="Live NCAA Division I women's gymnastics scores, rotation by rotation. When no meets are on, see the next meets coming up.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://thefivethatscore.com/scoreboard/" id="canonical-link">
+<meta property="og:title" content="Live College Gymnastics Scoreboard | The Five That Score">
+<meta property="og:description" content="Live NCAA Division I women's gymnastics scores, rotation by rotation. When no meets are on, see the next meets coming up.">
+<meta property="og:site_name" content="The Five That Score">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://thefivethatscore.com/scoreboard/">
+<meta property="og:image" content="https://thefivethatscore.com/og-image.png?v=4">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="D1 Women's Gymnastics Scoreboard by The Five That Score">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Live College Gymnastics Scoreboard | The Five That Score">
+<meta name="twitter:description" content="Live NCAA Division I women's gymnastics scores, rotation by rotation. When no meets are on, see the next meets coming up.">
+<meta name="twitter:image" content="https://thefivethatscore.com/og-image.png?v=4">
+<meta name="twitter:site" content="@FiveThatScore">
+<meta name="theme-color" content="#14112b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="FiveThatScore">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script>
+/* Keep the canonical on the clean, prerendered path for query-string app URLs
+   (?meet= / ?day= / ?team=), so Google consolidates them. Pages: /meets/<id>/, /day/<date>/, /teams/<slug>/ */
+(function(){try{
+  var q=new URLSearchParams(location.search),el=document.getElementById('canonical-link');if(!el)return;
+  var base='https://thefivethatscore.com',set=function(p){el.href=base+p;};
+  var t=q.get('team'),d=q.get('day'),m=(q.get('meet')||'').trim();
+  if(t&&/^[a-z0-9-]+$/.test(t))set('/teams/'+t+'/');
+  else if(d&&/^\d{4}-\d{2}-\d{2}$/.test(d))set('/day/'+d+'/');
+  else if(m){var r=/^rtn-(.+)$/.exec(m);
+    if(r)set('/meets/'+encodeURIComponent(r[1])+'/');
+    else fetch('data/seo-meets.json').then(function(x){return x.ok?x.json():{};}).then(function(j){if(j[m])set('/meets/'+j[m]+'/');}).catch(function(){});}
+}catch(e){}})();
+</script>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314112b'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='34' font-weight='700' text-anchor='middle' fill='%23ffcf4a'%3E5%3C/text%3E%3C/svg%3E">
+<style>
+/* Critical fallback for the Pick'em bar: keeps it a styled bar (not raw link
+   text) even if styles.css is late or stale. styles.css refines it. */
+.pickem-entry{display:flex;align-items:center;gap:10px;margin:0 0 10px;padding:10px 12px;background:#14112b;color:#fff;border:1px solid #ffcf4a;border-left:4px solid #ffcf4a;border-radius:12px;text-decoration:none;line-height:1.3}
+.pickem-entry-icon{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:#ffcf4a;color:#14112b}
+.pickem-entry-text{flex:1 1 200px;display:flex;flex-direction:column}
+.pickem-entry-title{color:#ffcf4a;font-weight:800}
+.pickem-entry-sub{color:#d9d5ee;font-size:.82rem}
+.pickem-cta{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 14px;border-radius:999px;background:#ffcf4a;color:#14112b;font-weight:800;white-space:nowrap}
+.camps-entry{display:flex;flex-direction:column;gap:10px;margin:0 0 10px;padding:14px 14px 12px;background:#14112b;color:#fff;border:2px solid #ffcf4a;border-radius:14px;text-decoration:none;line-height:1.3}
+.camps-entry[hidden]{display:none!important}
+.camps-entry-title{color:#ffcf4a;font-weight:800;font-size:1.05rem}
+.camps-cta{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:0 14px;border-radius:999px;background:#ffcf4a;color:#14112b;font-weight:800;text-decoration:none}
+</style>
+<!-- Asset URLs carry ?v=: bump it whenever styles.css / app.js / newsletter.js change,
+     so a new index.html never pairs with a cached older file. -->
+<link rel="stylesheet" href="styles.css?v=20261203f">
+<link rel="stylesheet" href="news.css?v=20261202f">
+<link rel="stylesheet" href="recap.css?v=20261203i">
+<link rel="stylesheet" href="/site-nav.css?v=20261204c">
+<link rel="stylesheet" href="/scoreboard-page.css?v=20261204b">
+</head>
+<body class="scoreboard-page">
+<header class="site-header">
+  <div class="wrap">
+    <div class="header-brand">
+      <span class="social-links">
+        <a class="social-link" href="https://www.instagram.com/thefivethatscore/" title="Instagram @thefivethatscore" aria-label="The Five That Score on Instagram"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="3.25" y="3.25" width="17.5" height="17.5" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></svg></a>
+        <a class="social-link" href="https://x.com/FiveThatScore" title="X @FiveThatScore" aria-label="The Five That Score on X"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      </span>
+      <h1>
+        <a class="title-home" href="/" title="Home">
+          <span class="brand">The Five That Score</span> <span class="dash">—</span> <span class="sub">Live D1 Scoreboard</span>
+        </a>
+      </h1>
+    </div>
+      <button type="button" class="site-nav-toggle" id="site-nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open site menu">
+      <svg class="site-nav-toggle-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false">
+        <path fill="currentColor" d="M2 3.75A.75.75 0 0 1 2.75 3h10.5a.75.75 0 0 1 0 1.5H2.75A.75.75 0 0 1 2 3.75Zm0 4.25c0-.41.34-.75.75-.75h10.5a.75.75 0 0 1 0 1.5H2.75A.75.75 0 0 1 2 8Zm.75 3.5a.75.75 0 0 0 0 1.5h10.5a.75.75 0 0 0 0-1.5H2.75Z"/>
+      </svg>
+      <span class="site-nav-toggle-label">Menu</span>
+    </button>
+  </div>
+  <nav class="site-nav" id="site-nav" aria-label="Site">
+    <div class="wrap">
+      <div class="site-nav-links">
+        <a href="/">Home</a>
+        <a href="/athlete-directory/">Athlete Directory</a>
+        <a href="/news.html">Breaking News</a>
+        <a href="/contact/">Contact</a>
+        <a href="/giveaway/">Guess the 10s</a>
+        <a href="/newsletter/">Newsletter</a>
+        <a href="/pickem.html">Pick'em</a>
+        <a href="/schedule/">Schedule</a>
+        <a href="/scoreboard/">Scoreboard</a>
+        <a href="/tickets-camps.html">Tickets &amp; Camps</a>
+        <a href="https://trivia.thefivethatscore.com">Trivia</a>
+        <a href="/recap/">Week in Review</a>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<nav class="datebar" aria-label="Find meets and scores">
+  <div class="wrap">
+    <button id="prev" class="nav-btn" aria-label="Previous day">‹</button>
+    <button type="button" id="date-btn" class="date-label" aria-haspopup="dialog" aria-expanded="false" aria-controls="calendar-pop" aria-label="Find meets and scores">
+      <svg class="date-cal-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+        <path fill="currentColor" d="M7 3a1 1 0 0 1 1 1v1h8V4a1 1 0 1 1 2 0v1h1.5A1.5 1.5 0 0 1 21 6.5v13A1.5 1.5 0 0 1 19.5 21h-15A1.5 1.5 0 0 1 3 19.5v-13A1.5 1.5 0 0 1 4.5 5H6V4a1 1 0 0 1 1-1Zm12 8H5v8.5a.5.5 0 0 0 .5.5h13a.5.5 0 0 0 .5-.5V11Zm-1.5-4h-13a.5.5 0 0 0-.5.5V9h14V7.5a.5.5 0 0 0-.5-.5Z"/>
+      </svg>
+      <span class="date-find">Find meets &amp; scores</span>
+      <span id="date-text" class="date-text"></span>
+    </button>
+    <button id="next" class="nav-btn" aria-label="Next day">›</button>
+    <button id="today" class="today-btn">Today</button>
+  </div>
+  <div id="calendar-pop" class="cal-pop" hidden role="dialog" aria-labelledby="cal-lead" aria-label="Pick a date to see meets and scores">
+    <div class="wrap" id="calendar-body"></div>
+  </div>
+</nav>
+
+<div class="team-bar">
+  <div class="wrap">
+    <div class="team-picker">
+      <label for="team-search" class="tp-label">Meet by team</label>
+      <div class="tp-row">
+        <input id="team-search" type="search" placeholder="Search D1 teams or athletes..." autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="team-list">
+        <button type="button" id="fav-picker-btn" class="fav-picker-btn" aria-expanded="false" aria-controls="fav-picker" title="Favorite teams and athletes">★ Favorites</button>
+      </div>
+      <ul id="team-list" class="team-list" role="listbox" hidden></ul>
+      <div id="fav-picker" class="fav-picker" hidden>
+        <p class="tp-label">Star teams and gymnasts to pin them here</p>
+        <input id="fav-picker-search" type="search" placeholder="Search teams or athletes…" autocomplete="off" spellcheck="false">
+        <ul id="fav-picker-list" class="fav-picker-list"></ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<noscript><section class="wrap" style="padding:14px"><h2>College gymnastics live scores, rankings &amp; meets</h2><p>The Five That Score is a free live scoreboard for NCAA Division I women's gymnastics: scores, rotations, schedules and rankings. Enable JavaScript for live scores, or browse: <a href="/rankings/">rankings</a>, <a href="/schedule/">2027 meet schedule</a>, <a href="/teams/">all teams</a>, <a href="news.html">breaking news</a>.</p></section></noscript>
+<main class="wrap">
+
+  <div id="banner" class="banner" hidden></div>
+  <section id="fav-strip" class="fav-strip" aria-label="Favorites"></section>
+  <div id="status-line" class="status-line" aria-live="polite"></div>
+  <div id="meet-filters" class="filters" hidden role="tablist" aria-label="Filter meets"></div>
+  <section id="meets" class="meets" aria-live="polite"></section>
+  <a id="pickem-entry" class="pickem-entry" href="pickem.html" aria-label="Play the Pick'em Challenge: weekly picks from every D1 conference and a season leaderboard">
+    <span class="pickem-entry-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="20" height="20" focusable="false"><path fill="currentColor" d="M7 3h10v2h3a1 1 0 0 1 1 1v2a5 5 0 0 1-4.6 5A5.01 5.01 0 0 1 13 15.9V19h3v2H8v-2h3v-3.1A5.01 5.01 0 0 1 7.6 13 5 5 0 0 1 3 8V6a1 1 0 0 1 1-1h3V3Zm10 4v3.9A3 3 0 0 0 19 8V7h-2ZM5 7v1a3 3 0 0 0 2 2.9V7H5Z"/></svg>
+    </span>
+    <span class="pickem-entry-text">
+      <span class="pickem-entry-title">The Pick'em Challenge</span>
+      <span class="pickem-entry-sub">Weekly picks from every D1 conference · season leaderboard · free</span>
+    </span>
+    <span class="pickem-cta">Play the Pick'em Challenge <span aria-hidden="true">→</span></span>
+  </a>
+  <section class="newsletter-band" id="newsletter" aria-labelledby="newsletter-title">
+    <div class="nl-inner">
+      <h2 id="newsletter-title" class="nl-title"><span class="nl-brand">The Five That Score Weekly Newsletter</span><span class="nl-tag"> — get it every Monday</span></h2>
+      <form class="nl-form" id="nl-form" action="https://api.thefivethatscore.com/subscribe" method="post" novalidate>
+        <label for="nl-email" class="nl-sr">Email address</label>
+        <input id="nl-email" class="nl-email" type="email" name="email" placeholder="Your email" autocomplete="email" inputmode="email" required>
+        <div class="nl-hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <input type="hidden" name="source" value="scoreboard">
+        <button type="submit" class="nl-btn">Subscribe</button>
+      </form>
+      <p class="nl-msg" id="nl-msg" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+  <section id="season-hero" class="hero" aria-label="Perfect 10s and top 3 all-around"></section>
+  <section id="season-pulse" class="pulse" aria-label="National rankings"></section>
+  <section id="breaking-news" class="breaking-news" aria-label="Breaking News"></section>
+  <section class="rc-entry" aria-label="Week in Review"><a class="bn-all" href="recap.html"><span class="bn-all-text">Week in Review</span><span class="bn-all-arrow" aria-hidden="true">→</span></a></section>
+  <section class="camps-entry" id="camps-entry" aria-labelledby="camps-entry-title">
+    <div class="camps-entry-main">
+      <span class="camps-entry-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" focusable="false"><path fill="currentColor" d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5V9a1.5 1.5 0 1 0 0 3v6.5A2.5 2.5 0 0 1 17.5 21h-11A2.5 2.5 0 0 1 4 18.5V12a1.5 1.5 0 1 0 0-3V5.5ZM6.5 5a.5.5 0 0 0-.5.5V8.2c.6.4 1 1 1 1.8s-.4 1.4-1 1.8v6.7a.5.5 0 0 0 .5.5h11a.5.5 0 0 0 .5-.5v-6.7c-.6-.4-1-1-1-1.8s.4-1.4 1-1.8V5.5a.5.5 0 0 0-.5-.5h-11Zm3 4h5a1 1 0 1 1 0 2h-5a1 1 0 1 1 0-2Zm0 4h5a1 1 0 1 1 0 2h-5a1 1 0 1 1 0-2Z"/></svg>
+      </span>
+      <div class="camps-entry-text">
+        <h2 class="camps-entry-title" id="camps-entry-title">Camps &amp; Season Tickets</h2>
+        <p class="camps-entry-sub">Official 2027 camp and season-ticket sign-up links for every NCAA D1 women’s gymnastics program, in one place.</p>
+      </div>
+      <a class="camps-cta" href="tickets-camps.html">Browse camps &amp; tickets <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="camps-entry-foot">
+      <p class="camps-entry-programs">Programs: partner with us, or share this board with your fans.</p>
+      <button type="button" class="camps-share" data-camps-share>Share the board</button>
+    </div>
+  </section>
+  <div id="scoring-entry" class="scoring-entry">
+    <a href="/scoreboard/?view=scoring" data-view="scoring" class="scoring-banner">
+      <span class="scoring-banner-icon" aria-hidden="true">ⓘ</span>
+      <span class="scoring-banner-text">New to college gymnastics? <strong>Learn how scoring works</strong> <span class="scoring-banner-arrow" aria-hidden="true">→</span></span>
+    </a>
+  </div>
+  <section id="scoring-guide" class="scoring-guide" hidden></section>
+  <section id="meet-page" class="meet-page" hidden></section>
+  <section id="day-page" class="day-page" hidden></section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-meta">
+      <a class="handle handle-ig" href="https://www.instagram.com/TheFiveThatScore/" target="_blank" rel="noopener" title="Instagram @TheFiveThatScore">@TheFiveThatScore</a>
+      <a class="handle handle-x" href="https://x.com/FiveThatScore" target="_blank" rel="noopener" title="X @FiveThatScore">@FiveThatScore</a>
+      <p id="visit-count" class="visit-count" aria-live="polite">Visits</p>
+    </div>
+    <p class="footer-explore"><a href="/rankings/">NCAA gymnastics rankings</a> · <a href="/schedule/">College gymnastics meets 2027</a> · <a href="/teams/">All D1 teams</a> · <a href="news.html">Breaking news</a> · <a href="recap.html">Week in review</a></p>
+    <p>Live scores courtesy of <a href="https://virti.us" target="_blank" rel="noopener">Virtius</a>. Schedule, national rankings (NQS), final championship standings and backup results courtesy of <a href="https://www.roadtonationals.com" target="_blank" rel="noopener">Road to Nationals</a>. Preseason rankings from the <a href="https://usagym.org/college/national-rankings/" target="_blank" rel="noopener">WCGA / CGA coaches poll</a>. Start times are shown in your local timezone.</p>
+    <p>Scores belong to their original sources. This is a free, ad-free fan project and is not affiliated with the NCAA, Virtius, Road to Nationals or any school. Data owners with questions or removal requests can reach us at <a href="https://x.com/FiveThatScore" target="_blank" rel="noopener">@FiveThatScore</a> on X or <a href="https://www.instagram.com/TheFiveThatScore/" target="_blank" rel="noopener">@TheFiveThatScore</a> on Instagram.</p>
+    <p>Built by The Five That Score · <a href="https://www.instagram.com/TheFiveThatScore/" target="_blank" rel="noopener">Instagram</a> · <a href="https://x.com/FiveThatScore" target="_blank" rel="noopener">X</a> · Unofficial; always confirm with official results. · <a href="/scoreboard/?view=scoring" data-view="scoring">How scoring works</a></p>
+  </div>
+</footer>
+<div id="share-modal" class="share-modal" hidden>
+  <div class="share-dialog" role="dialog" aria-modal="true" aria-labelledby="share-title">
+    <button type="button" class="share-close" data-share-close aria-label="Close share dialog">×</button>
+    <h2 id="share-title">Share</h2>
+    <div class="share-preview"><canvas id="share-canvas" width="1080" height="1080" aria-label="Score card preview"></canvas></div>
+    <div class="share-actions">
+      <button type="button" class="share-act" data-share-dl>Download PNG</button>
+      <button type="button" class="share-act" data-share-sys>Share</button>
+      <button type="button" class="share-act" data-share-copy>Copy link</button>
+    </div>
+  </div>
+</div>
+<script src="news.js?v=20261202l" defer></script>
+<script src="app.js?v=20261204a" defer></script>
+<script src="newsletter.js?v=20261202m" defer></script>
+<script src="/site-nav.js?v=20261204d" defer></script>
+</body>
+</html>
