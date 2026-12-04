@@ -86,18 +86,18 @@
   <section id="signin" class="side-card signin-card" hidden aria-labelledby="signin-title">
     <h2 id="signin-title">Sign in to save picks</h2>
     <form id="signin-form" novalidate>
+      <label for="signin-name">Username (shown on the leaderboard)</label>
+      <input id="signin-name" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="24" required placeholder="gymfan">
       <label for="signin-email">Email (never shown publicly)</label>
       <input id="signin-email" type="email" autocomplete="email" required placeholder="you@example.com">
-      <label for="signin-name">Public display name (new players)</label>
-      <input id="signin-name" type="text" autocomplete="nickname" maxlength="24" placeholder="@gymfan">
       <label class="nl-optin" for="signin-newsletter">
         <input id="signin-newsletter" type="checkbox" autocomplete="off">
         <span>Also send me The Five That Score Weekly newsletter</span>
       </label>
-      <button class="submit" type="submit">Email me a sign-in link</button>
+      <button class="submit" type="submit">Sign in</button>
     </form>
     <p class="msg" id="signin-msg" role="status"></p>
-    <p class="fine">We email a one-time link that works for 15 minutes. Your picks on this page are kept on this device until you sign in.</p>
+    <p class="fine">No password. New here? Pick a username and enter your email. Coming back? Use the same username and email. Your picks on this page are kept on this device until you sign in.</p>
   </section>
 
   <div id="tab-picks">
@@ -166,7 +166,7 @@
   <p>Your picks aren't saved until you sign in</p>
   <button type="button" id="signin-banner-btn">Sign in</button>
 </div>
-<script src="pickem.js?v=20261202i" defer></script>
+<script src="pickem.js?v=20261204n" defer></script>
 <script src="/site-nav.js?v=20261204e" defer></script>
 </body>
 </html>

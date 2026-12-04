@@ -60,7 +60,7 @@
 </style>
 <!-- Asset URLs carry ?v=: bump it whenever styles.css / app.js / newsletter.js change,
      so a new index.html never pairs with a cached older file. -->
-<link rel="stylesheet" href="styles.css?v=20261204e">
+<link rel="stylesheet" href="styles.css?v=20261204n">
 <link rel="stylesheet" href="news.css?v=20261202f">
 <link rel="stylesheet" href="recap.css?v=20261203i">
 <link rel="stylesheet" href="/site-nav.css?v=20261204e">
@@ -165,6 +165,8 @@
     <div class="nl-inner">
       <h2 id="newsletter-title" class="nl-title"><span class="nl-brand">The Five That Score Weekly Newsletter</span><span class="nl-tag"> — get it every Monday</span></h2>
       <form class="nl-form" id="nl-form" action="https://api.thefivethatscore.com/subscribe" method="post" novalidate>
+        <label for="nl-username" class="nl-sr">Username</label>
+        <input id="nl-username" class="nl-email nl-username" type="text" name="username" placeholder="Username" autocomplete="username" autocapitalize="none" spellcheck="false" minlength="3" maxlength="20" pattern="[A-Za-z0-9_]{3,20}" required>
         <label for="nl-email" class="nl-sr">Email address</label>
         <input id="nl-email" class="nl-email" type="email" name="email" placeholder="Your email" autocomplete="email" inputmode="email" required>
         <div class="nl-hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
@@ -228,7 +230,7 @@
 </div>
 <script src="news.js?v=20261202l" defer></script>
 <script src="app.js?v=20261204e" defer></script>
-<script src="newsletter.js?v=20261202m" defer></script>
+<script src="newsletter.js?v=20261204n" defer></script>
 <script src="/site-nav.js?v=20261204e" defer></script>
 </body>
 </html>

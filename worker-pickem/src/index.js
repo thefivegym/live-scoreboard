@@ -102,7 +102,10 @@ async function route(request, env, ctx) {
   }
 
   // --- auth (pluggable providers; email magic link is the MVP) ---
-  if ((path === '/api/auth/email/start' || path === '/api/auth/magic') && method === 'POST') return email.start(env, request, body);
+  if ((path === '/api/auth/email/start' || path === '/api/auth/magic') && method === 'POST') {
+    const { user, session } = await email.start(env, request, body, ctx);
+    return { token: session.token, expiresAt: session.expiresAt, me: auth.publicUser(user) };
+  }
   if (path === '/api/auth/email/verify' && method === 'POST') {
     const { user, session } = await email.verify(env, request, body, ctx);
     return { token: session.token, expiresAt: session.expiresAt, me: auth.publicUser(user) };

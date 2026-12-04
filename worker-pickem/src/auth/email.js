@@ -1,6 +1,4 @@
 // Email magic-link sign-in (MVP auth provider).
-import { AUTH, envValue } from '../config.js';
-import { magicLinkMessage, sendMail } from '../mail.js';
 import { queueSignupAlert } from '../signup-alert.js';
 import { applyNewsletterOptIn, wantNewsletterOptIn } from '../newsletter.js';
 import { HttpError, nowIso, randomToken, sha256Hex } from '../util.js';
@@ -9,45 +7,49 @@ import { cleanDisplayName, createSession, uniqueDisplayName } from './index.js';
 export const enabled = true;
 const EMAIL_RE = /^[^\s@]{1,64}@[^\s@]{1,190}\.[A-Za-z]{2,}$/;
 
-function isLocalRequest(request) {
-  const host = new URL(request.url).hostname;
-  return host === 'localhost' || host === '127.0.0.1';
-}
-
-// POST /api/auth/email/start { email, displayName?, newsletterOptIn? }
-export async function start(env, request, body) {
+// POST /api/auth/email/start { email, displayName, newsletterOptIn? }
+// Username (the public display name) + email, no password, no emails to the player.
+// New username + email creates the player and signs them in. An existing email
+// signs in only when the username matches that player's display name.
+export async function start(env, request, body, ctx) {
   const email = String(body.email || '').trim().toLowerCase();
   if (!EMAIL_RE.test(email)) throw new HttpError(400, 'bad_email', 'Enter a valid email address');
-  let displayName = null;
-  if (body.displayName) {
-    displayName = cleanDisplayName(body.displayName);
-    if (!displayName) throw new HttpError(400, 'bad_display_name', 'Display name: 2–24 letters, numbers, spaces, . _ - (no email addresses)');
-  }
+  const username = cleanDisplayName(body.displayName || body.username);
+  if (!username) throw new HttpError(400, 'bad_display_name', 'Username: 2–24 letters, numbers, spaces, . _ - (no email addresses)');
   // Only an explicit true counts; the sign-in checkbox is off by default.
   const newsletterOptIn = wantNewsletterOptIn(body) ? 1 : 0;
+  const now = nowIso();
 
-  const hourAgo = nowIso(Date.now() - 3600000);
-  const recent = await env.DB.prepare('SELECT COUNT(*) AS n FROM magic_tokens WHERE email = ? AND created_at > ?').bind(email, hourAgo).first();
-  if (recent && recent.n >= AUTH.magicPerHour) throw new HttpError(429, 'rate_limited', 'Too many sign-in links. Try again in an hour.');
-
-  const token = randomToken(32);
-  const now = Date.now();
-  await env.DB.batch([
-    env.DB.prepare('DELETE FROM magic_tokens WHERE expires_at < ?').bind(nowIso(now - 86400000)),
-    env.DB.prepare('INSERT INTO magic_tokens (token_hash, email, display_name, created_at, expires_at, newsletter_opt_in) VALUES (?, ?, ?, ?, ?, ?)')
-      .bind(await sha256Hex(token), email, displayName, nowIso(now), nowIso(now + AUTH.magicLinkMinutes * 60000), newsletterOptIn),
-  ]);
-
-  const page = new URL(String(envValue(env, 'PICKEM_URL')));
-  page.searchParams.set('login', token);
-  const link = page.toString();
-  const sent = await sendMail(env, magicLinkMessage(email, link, AUTH.magicLinkMinutes));
-
-  const out = { ok: true, sent: sent.delivered, provider: sent.provider };
-  // Local testing aid only: echo the link when DEV_RETURN_MAGIC_LINK=1 and the
-  // request is to localhost. Never honored on workers.dev.
-  if (env.DEV_RETURN_MAGIC_LINK === '1' && isLocalRequest(request)) out.devLink = link;
-  return out;
+  let user = await env.DB.prepare(
+    'SELECT id, email, display_name, newsletter_opt_in, newsletter_opt_in_at, newsletter_subscribe_status, newsletter_subscribed_at FROM users WHERE email = ?',
+  ).bind(email).first();
+  let created = false;
+  if (user) {
+    if (String(user.display_name).toLowerCase() !== username.toLowerCase()) {
+      throw new HttpError(401, 'no_match', "That username and email don't match.");
+    }
+    await env.DB.prepare('UPDATE users SET last_login_at = ? WHERE id = ?').bind(now, user.id).run();
+  } else {
+    const taken = await env.DB.prepare('SELECT id FROM users WHERE lower(display_name) = lower(?)').bind(username).first();
+    if (taken) throw new HttpError(409, 'username_taken', 'That username is already taken. Try another.');
+    user = { id: crypto.randomUUID(), email, display_name: username, newsletter_opt_in: 0 };
+    await env.DB.prepare('INSERT INTO users (id, email, display_name, created_at, last_login_at) VALUES (?, ?, ?, ?, ?)')
+      .bind(user.id, user.email, user.display_name, now, now).run();
+    created = true;
+  }
+  // Newsletter checkbox: subscribe quietly (no email to the player); never unsubscribe.
+  user = await applyNewsletterOptIn(env, user, newsletterOptIn === 1);
+  if (created) {
+    // Background only: a failed or slow alert must not break or delay sign-in.
+    queueSignupAlert(env, ctx, {
+      displayName: user.display_name,
+      email: user.email,
+      signedUpAt: now,
+      newsletterOptIn: newsletterOptIn === 1,
+    });
+  }
+  const session = await createSession(env, user.id, 'email');
+  return { user, session };
 }
 
 // POST /api/auth/email/verify { token }

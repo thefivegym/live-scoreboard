@@ -361,15 +361,21 @@
     const email = $('#signin-email').value.trim();
     const displayName = $('#signin-name').value.trim() || undefined;
     const newsletterOptIn = $('#signin-newsletter').checked === true;
-    msg('#signin-msg', 'Sending…');
+    msg('#signin-msg', 'Signing in…');
     try {
       const r = await api('/api/auth/email/start', { method: 'POST', body: { email, displayName, newsletterOptIn } });
-      if (r.devLink) {
-        msg('#signin-msg', '');
-        $('#signin-msg').append('Local dev: ', el('a', { href: r.devLink, id: 'dev-magic-link', text: 'open your sign-in link' }));
-      } else {
-        msg('#signin-msg', `Check ${email} for a sign-in link. It works once, for 15 minutes.`, 'ok');
-      }
+      session.set({ token: r.token, expiresAt: r.expiresAt });
+      state.me = r.me;
+      state.promptSignin = false;
+      msg('#signin-msg', '');
+      $('#signin').hidden = true;
+      renderSigninBanner();
+      await loadWeek(state.weekId);
+      renderHeader();
+      // Picks made before signing in are kept on this device; save them now.
+      const s = state.slate;
+      if (s && s.week && !weekFrozen(s.week) && !state.draft.saved
+          && s.meets.every(m => (state.draft.meets[m.meetId] || {}).winner)) await save();
     } catch (e) { msg('#signin-msg', e.message, 'err'); }
   }
 
