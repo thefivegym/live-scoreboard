@@ -23,6 +23,7 @@
     if (href === '/tickets-camps.html') return /tickets-camps/.test(path);
     if (href === '/giveaway/') return path.indexOf('/giveaway') === 0;
     if (href === '/contact/') return path.indexOf('/contact') === 0;
+    if (href === '/schedule/') return path.indexOf('/schedule') === 0;
     return false;
   }
   document.querySelectorAll('.site-nav-links a').forEach(function (a) {

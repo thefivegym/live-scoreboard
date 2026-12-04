@@ -173,6 +173,7 @@ ${jsonLd({ '@context': 'https://schema.org', '@graph': [ORG, crumbs(crumbList), 
         <a href="/giveaway/">Guess the 10s</a>
         <a href="/newsletter/">Newsletter</a>
         <a href="/pickem.html">Pick'em</a>
+        <a href="/schedule/">Schedule</a>
         <a href="/tickets-camps.html">Tickets &amp; Camps</a>
         <a href="/recap/">Week in Review</a>
       </div>
@@ -194,7 +195,7 @@ ${cta ? `<p class="seo-cta-row"><a class="seo-cta" href="${esc(cta.href)}">${esc
     <p>Schedules and scores courtesy of <a href="https://www.roadtonationals.com" target="_blank" rel="noopener">Road to Nationals</a> and <a href="https://virti.us" target="_blank" rel="noopener">Virtius</a>. Unofficial fan project; always confirm with official results.</p>
   </div>
 </footer>
-<script src="/site-nav.js?v=20261203e" defer></script>
+<script src="/site-nav.js?v=20261204a" defer></script>
 </body>
 </html>
 `;

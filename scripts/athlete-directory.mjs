@@ -496,6 +496,7 @@ export function renderAthleteDirectory(archive, conferences = {}) {
         <a href="/giveaway/">Guess the 10s</a>
         <a href="/newsletter/">Newsletter</a>
         <a href="/pickem.html">Pick'em</a>
+        <a href="/schedule/">Schedule</a>
         <a href="/tickets-camps.html">Tickets &amp; Camps</a>
         <a href="/recap/">Week in Review</a>
       </div>
@@ -545,7 +546,7 @@ export function renderAthleteDirectory(archive, conferences = {}) {
     <p>Scores belong to their original sources. This is a free, ad-free fan project and is not affiliated with the NCAA, Virtius, Road to Nationals or any school.</p>
   </div>
 </footer>
-<script src="/site-nav.js?v=20261203e" defer></script>
+<script src="/site-nav.js?v=20261204a" defer></script>
 <script>${SEARCH_JS}</script>
 </body>
 </html>
