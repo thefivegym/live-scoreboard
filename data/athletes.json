@@ -1,21 +1,22 @@
 {
- "generated": "2026-12-03T17:08",
+ "generated": "2026-12-04T19:42:49Z",
  "season": 2027,
  "sources": {
   "roster": "/workspace/live-gym-scoreboard-feed/data/rosters/2027.json (generated 2026-11-29)",
   "bios": "Official school athlete bio pages, fetched Dec 3, 2026",
-  "scores2026": "Virtius 2026 meet results (287 meets)"
+  "scores2026": "Virtius 2026 meet results (287 meets)",
+  "lastOfficialCheck": "2026-12-04T19:42:49.035Z"
  },
  "counts": {
   "teams": 61,
-  "athletes": 1193,
-  "bioHighs": 547,
+  "athletes": 1189,
+  "bioHighs": 545,
   "only2026": 173,
-  "noScores": 473,
-  "acc": 585,
-  "hlBio": 581,
-  "hlScore": 144,
-  "hlNone": 468
+  "noScores": 471,
+  "acc": 584,
+  "hlBio": 580,
+  "hlScore": 143,
+  "hlNone": 466
  },
  "merged": [
   [
@@ -2552,7 +2553,7 @@
     },
     {
      "event": "Bars",
-     "score": 10.0,
+     "score": 10,
      "label": "Career high",
      "detail": "Official school bio"
     },
@@ -6182,60 +6183,6 @@
   {
    "team": "Arkansas",
    "teamSlug": "arkansas",
-   "name": "Kaia Bochow",
-   "year": "Sr.",
-   "hometown": "Golden, CO",
-   "rtnIds": [
-    33261
-   ],
-   "altNames": [],
-   "bioUrl": "https://arkansasrazorbacks.com/roster/kaia-bochow/",
-   "highs": [
-    {
-     "event": "Vault",
-     "score": null,
-     "label": null,
-     "detail": null
-    },
-    {
-     "event": "Bars",
-     "score": 9.85,
-     "label": "Career high",
-     "detail": "Official school bio"
-    },
-    {
-     "event": "Beam",
-     "score": null,
-     "label": null,
-     "detail": null
-    },
-    {
-     "event": "Floor",
-     "score": null,
-     "label": null,
-     "detail": null
-    },
-    {
-     "event": "All-Around",
-     "score": null,
-     "label": null,
-     "detail": null
-    }
-   ],
-   "highsNote": null,
-   "accomplishments": [],
-   "highlight": "Top 2026 event score: bars 9.750 (UNH / Iowa State / Bridgeport / Air Force, Jan. 18, 2026).",
-   "highlightSource": "scores",
-   "highlightYear": "2026",
-   "scoreSources": [
-    "name+bio-otherteam:Iowa State"
-   ],
-   "bioHighsParse": "labeled",
-   "lastName": "Bochow"
-  },
-  {
-   "team": "Arkansas",
-   "teamSlug": "arkansas",
    "name": "Simone Brown",
    "year": "Fr.",
    "hometown": "Lake Wylie, SC",
@@ -6941,58 +6888,6 @@
   {
    "team": "Arkansas",
    "teamSlug": "arkansas",
-   "name": "Raquel Simmons",
-   "year": "Fr.",
-   "hometown": "Dallas, TX",
-   "rtnIds": [
-    33964
-   ],
-   "altNames": [],
-   "bioUrl": "https://arkansasrazorbacks.com/roster/raquel-simmons/",
-   "highs": [
-    {
-     "event": "Vault",
-     "score": null,
-     "label": null,
-     "detail": null
-    },
-    {
-     "event": "Bars",
-     "score": null,
-     "label": null,
-     "detail": null
-    },
-    {
-     "event": "Beam",
-     "score": null,
-     "label": null,
-     "detail": null
-    },
-    {
-     "event": "Floor",
-     "score": null,
-     "label": null,
-     "detail": null
-    },
-    {
-     "event": "All-Around",
-     "score": null,
-     "label": null,
-     "detail": null
-    }
-   ],
-   "highsNote": "No college scores yet (incoming freshman).",
-   "accomplishments": [],
-   "highlight": "Incoming freshman on Arkansas's 2026-27 roster; no college competition yet.",
-   "highlightSource": null,
-   "highlightYear": null,
-   "scoreSources": [],
-   "bioHighsParse": null,
-   "lastName": "Simmons"
-  },
-  {
-   "team": "Arkansas",
-   "teamSlug": "arkansas",
    "name": "Emma Slevin",
    "year": "Sr.",
    "hometown": "Galway, Ireland",
@@ -7095,71 +6990,6 @@
    "scoreSources": [],
    "bioHighsParse": null,
    "lastName": "Visconti"
-  },
-  {
-   "team": "Arkansas",
-   "teamSlug": "arkansas",
-   "name": "Lauren Williams",
-   "year": "Sr.",
-   "hometown": "Rogers, AR",
-   "rtnIds": [
-    31823
-   ],
-   "altNames": [],
-   "bioUrl": "https://arkansasrazorbacks.com/roster/lauren-williams/",
-   "highs": [
-    {
-     "event": "Vault",
-     "score": 9.975,
-     "label": "Career high",
-     "detail": "Official school bio; matched Jan. 18, 2026 (Arkansas vs Auburn)"
-    },
-    {
-     "event": "Bars",
-     "score": null,
-     "label": null,
-     "detail": null
-    },
-    {
-     "event": "Beam",
-     "score": 9.875,
-     "label": "Career high",
-     "detail": "Official school bio"
-    },
-    {
-     "event": "Floor",
-     "score": 9.95,
-     "label": "Career high",
-     "detail": "Official school bio; matched Feb. 20, 2026 (Arkansas vs Kentucky)"
-    },
-    {
-     "event": "All-Around",
-     "score": 38.4,
-     "label": "Career high",
-     "detail": "Official school bio"
-    }
-   ],
-   "highsNote": null,
-   "accomplishments": [
-    "2026 SEC Winter Academic Honor Roll recipient",
-    "2023 NCAA Championships individual qualifier on vault",
-    "2026 WCGA regular-season All-American (vault; 9.910).",
-    "2026 SEC Specialist of the Week.",
-    "2026 Vault title.",
-    "2026 Floor title (shared) — 9.950 vs. Kentucky.",
-    "2024 event titles: 6 (vault).",
-    "2024 All-SEC (vault 9.850).",
-    "2024 Floor title — 9.900.",
-    "2024 SEC Specialist of the Week."
-   ],
-   "highlight": "Top college marks: vault 9.975 (career high); all-around 38.400 (career high).",
-   "highlightSource": "scores-summary",
-   "highlightYear": null,
-   "scoreSources": [
-    "team"
-   ],
-   "bioHighsParse": "labeled",
-   "lastName": "Williams"
   },
   {
    "team": "Auburn",
@@ -8641,7 +8471,7 @@
     },
     {
      "event": "All-Around",
-     "score": 36.0,
+     "score": 36,
      "label": "Career high",
      "detail": "Official school bio"
     }
@@ -16198,58 +16028,6 @@
   {
    "team": "Clemson",
    "teamSlug": "clemson",
-   "name": "Helen Geiger",
-   "year": "Fr.",
-   "hometown": "Callahan, FL",
-   "rtnIds": [
-    34030
-   ],
-   "altNames": [],
-   "bioUrl": "https://clemsontigers.com/sports/gymnastics/roster/player/helen-geiger",
-   "highs": [
-    {
-     "event": "Vault",
-     "score": null,
-     "label": null,
-     "detail": null
-    },
-    {
-     "event": "Bars",
-     "score": null,
-     "label": null,
-     "detail": null
-    },
-    {
-     "event": "Beam",
-     "score": null,
-     "label": null,
-     "detail": null
-    },
-    {
-     "event": "Floor",
-     "score": null,
-     "label": null,
-     "detail": null
-    },
-    {
-     "event": "All-Around",
-     "score": null,
-     "label": null,
-     "detail": null
-    }
-   ],
-   "highsNote": "No college scores yet (incoming freshman).",
-   "accomplishments": [],
-   "highlight": "Incoming freshman on Clemson's 2026-27 roster; no college competition yet.",
-   "highlightSource": null,
-   "highlightYear": null,
-   "scoreSources": [],
-   "bioHighsParse": null,
-   "lastName": "Geiger"
-  },
-  {
-   "team": "Clemson",
-   "teamSlug": "clemson",
    "name": "Haylee Hardin",
    "year": "Jr.",
    "hometown": "Wichita Falls, TX",
@@ -20557,13 +20335,13 @@
     },
     {
      "event": "Bars",
-     "score": 10.0,
+     "score": 10,
      "label": "Career high",
      "detail": "Official school bio"
     },
     {
      "event": "Beam",
-     "score": 10.0,
+     "score": 10,
      "label": "Career high",
      "detail": "Official school bio; matched Feb. 27, 2026 (TWU / Florida / Arizona State / Fisk)"
     },
@@ -20789,7 +20567,7 @@
     },
     {
      "event": "Bars",
-     "score": 10.0,
+     "score": 10,
      "label": "Career high",
      "detail": "Official school bio"
     },
@@ -21020,7 +20798,7 @@
    "highs": [
     {
      "event": "Vault",
-     "score": 10.0,
+     "score": 10,
      "label": "Career high",
      "detail": "Official school bio"
     },
@@ -21205,7 +20983,7 @@
     },
     {
      "event": "Floor",
-     "score": 10.0,
+     "score": 10,
      "label": "Career high",
      "detail": "Official school bio"
     },
@@ -22892,7 +22670,7 @@
     },
     {
      "event": "Bars",
-     "score": 10.0,
+     "score": 10,
      "label": "Career high",
      "detail": "Official school bio"
     },
@@ -22904,7 +22682,7 @@
     },
     {
      "event": "Floor",
-     "score": 10.0,
+     "score": 10,
      "label": "Career high",
      "detail": "Official school bio; matched Jan. 30, 2026 (Georgia / CMU / Temple / Fisk)"
     },
@@ -26242,7 +26020,7 @@
     },
     {
      "event": "Bars",
-     "score": 10.0,
+     "score": 10,
      "label": "Career high",
      "detail": "April 3, 2026, NCAA Regional '26 @ Oregon State: Second Round #2 (2026 score; bio lists 9.95)"
     },
@@ -27896,7 +27674,7 @@
     },
     {
      "event": "Floor",
-     "score": 10.0,
+     "score": 10,
      "label": "Career high",
      "detail": "Official school bio"
     },
@@ -30017,7 +29795,7 @@
    "highs": [
     {
      "event": "Vault",
-     "score": 10.0,
+     "score": 10,
      "label": "Career high",
      "detail": "Official school bio; matched Feb. 20, 2026 (Oklahoma vs LSU)"
     },
@@ -30029,13 +29807,13 @@
     },
     {
      "event": "Beam",
-     "score": 10.0,
+     "score": 10,
      "label": "Career high",
      "detail": "Official school bio; matched Feb. 20, 2026 (Oklahoma vs LSU)"
     },
     {
      "event": "Floor",
-     "score": 10.0,
+     "score": 10,
      "label": "Career high",
      "detail": "Official school bio; matched March 13, 2026 (LSU vs Arkansas)"
     },
@@ -30272,7 +30050,7 @@
     },
     {
      "event": "Floor",
-     "score": 10.0,
+     "score": 10,
      "label": "Career high",
      "detail": "Official school bio; matched April 4, 2026 (NCAA Regional '26 @ LSU: Final)"
     },
@@ -30378,13 +30156,13 @@
     },
     {
      "event": "Bars",
-     "score": 10.0,
+     "score": 10,
      "label": "Career high",
      "detail": "Official school bio"
     },
     {
      "event": "Beam",
-     "score": 10.0,
+     "score": 10,
      "label": "Career high",
      "detail": "Official school bio"
     },
@@ -34779,7 +34557,7 @@
    "highs": [
     {
      "event": "Vault",
-     "score": 10.0,
+     "score": 10,
      "label": "Career high",
      "detail": "March 15, 2026, Minnesota / Illinois / Iowa / NIU (2026 score; bio lists 9.95)"
     },
@@ -35597,7 +35375,7 @@
     },
     {
      "event": "Floor",
-     "score": 10.0,
+     "score": 10,
      "label": "Career high",
      "detail": "Official school bio"
     },
@@ -36488,7 +36266,7 @@
     },
     {
      "event": "Floor",
-     "score": 8.0,
+     "score": 8,
      "label": "2026 season high",
      "detail": "Jan. 24, 2026, Nebraska vs Minnesota"
     },
@@ -42895,7 +42673,7 @@
    "highs": [
     {
      "event": "Vault",
-     "score": 10.0,
+     "score": 10,
      "label": "Career high",
      "detail": "Official school bio"
     },
@@ -43011,7 +42789,7 @@
    "highs": [
     {
      "event": "Vault",
-     "score": 10.0,
+     "score": 10,
      "label": "Career high",
      "detail": "Official school bio; matched Feb. 13, 2026 (Florida vs Oklahoma)"
     },
@@ -54499,7 +54277,7 @@
     },
     {
      "event": "Bars",
-     "score": 10.0,
+     "score": 10,
      "label": "Career high",
      "detail": "Official school bio"
     },
@@ -59744,13 +59522,13 @@
    "highs": [
     {
      "event": "Vault",
-     "score": 10.0,
+     "score": 10,
      "label": "Career high",
      "detail": "Official school bio; matched Feb. 20, 2026 (Utah vs Southern Utah)"
     },
     {
      "event": "Bars",
-     "score": 10.0,
+     "score": 10,
      "label": "Career high",
      "detail": "Official school bio; matched Feb. 13, 2026 (Utah vs BYU)"
     },
@@ -66606,5 +66384,6 @@
    "lastName": "Zhou"
   }
  ],
- "rewriteNote": "Highlights and accomplishment bullets rewritten Dec. 3, 2026 into short factual lines (year, honor, event, score). Before/after audit: work/rewrite_audit.json."
+ "rewriteNote": "Highlights and accomplishment bullets rewritten Dec. 3, 2026 into short factual lines (year, honor, event, score). Before/after audit: work/rewrite_audit.json.",
+ "rosterChecked": "Dec. 4, 2026"
 }

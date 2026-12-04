@@ -1,0 +1,6480 @@
+{
+ "generated_at": "2026-12-04T19:42:48.961Z",
+ "season": 2027,
+ "source": "Official school athletics roster pages for the 2026-27 season. Membership source for the athlete directory. Road to Nationals is not used here. A team with ok:false must not add or remove gymnasts. Iowa State discontinued its program in March 2026 and is not a directory team.",
+ "teams": {
+  "air-force": {
+   "name": "Air Force",
+   "ok": true,
+   "discontinued": false,
+   "url": "https://goairforcefalcons.com/sports/womens-gymnastics/roster",
+   "parser": "sidearm-nuxt",
+   "error": null,
+   "athletes": [
+    {
+     "name": "Anna Bacott",
+     "year": "Jr.",
+     "hometown": "Saint Louis, Mo."
+    },
+    {
+     "name": "Alyssa Bigler",
+     "year": "Jr.",
+     "hometown": "Phoenix, Ariz."
+    },
+    {
+     "name": "Chelsea Boyer",
+     "year": "Sr.",
+     "hometown": "Annapolis, Md."
+    },
+    {
+     "name": "Faith Brueck",
+     "year": "Fr.",
+     "hometown": "Boca Raton, Fla."
+    },
+    {
+     "name": "Youyou Ding",
+     "year": "Fr.",
+     "hometown": "San Jose, Calif."
+    },
+    {
+     "name": "Kinsley Duncan",
+     "year": "Fr.",
+     "hometown": "McKinney, Texas"
+    },
+    {
+     "name": "Isabella Hoskins",
+     "year": "Jr.",
+     "hometown": "Las Vegas, Nev."
+    },
+    {
+     "name": "Rosa Juarez Baez",
+     "year": "Sr.",
+     "hometown": "Las Vegas, Nev."
+    },
+    {
+     "name": "Elizabeth Lassila",
+     "year": "Jr.",
+     "hometown": "Plymouth, Minn."
+    },
+    {
+     "name": "Penelope Lee",
+     "year": "Fr.",
+     "hometown": "Los Angeles, Calif."
+    },
+    {
+     "name": "Emma Lehan",
+     "year": "So.",
+     "hometown": "Norton, Mass."
+    },
+    {
+     "name": "Shae Magley",
+     "year": "Fr.",
+     "hometown": "Cedar Falls, Iowa"
+    },
+    {
+     "name": "Erin McDermott",
+     "year": "So.",
+     "hometown": "Wesley Chapel, Fla."
+    },
+    {
+     "name": "Nalani Mendez",
+     "year": "Fr.",
+     "hometown": "Colorado Springs, Colo."
+    },
+    {
+     "name": "Reagan Mesina",
+     "year": "Fr.",
+     "hometown": "Frisco, Texas"
+    },
+    {
+     "name": "Allie Misenheimer",
+     "year": "Jr.",
+     "hometown": "Durham, N.C."
+    },
+    {
+     "name": "Patience Miyashiro",
+     "year": "Jr.",
+     "hometown": "Redlands, Calif."
+    },
+    {
+     "name": "Abigail Munifie",
+     "year": "Fr.",
+     "hometown": "York, PA"
+    },
+    {
+     "name": "Nhi Nguyen",
+     "year": "Jr.",
+     "hometown": "Tampa, Fla."
+    },
+    {
+     "name": "Olivia Raife",
+     "year": "Sr.",
+     "hometown": "Millbrook, Ala."
+    },
+    {
+     "name": "Dylan Shields",
+     "year": "So.",
+     "hometown": "Littleton, Colo."
+    },
+    {
+     "name": "Kendall Simon",
+     "year": "Fr.",
+     "hometown": "Charleston, S.C."
+    },
+    {
+     "name": "Maggie Slife",
+     "year": "Sr.",
+     "hometown": "Oconomowoc, Wisc."
+    },
+    {
+     "name": "Caroline Walker",
+     "year": "So.",
+     "hometown": "Nashville, Tenn."
+    },
+    {
+     "name": "Clara Wallace",
+     "year": "Sr.",
+     "hometown": "Lee's Summit, Mo."
+    }
+   ]
+  },
+  "alabama": {
+   "name": "Alabama",
+   "ok": true,
+   "discontinued": false,
+   "url": "https://rolltide.com/sports/womens-gymnastics/roster",
+   "parser": "sidearm-nuxt",
+   "error": null,
+   "athletes": [
+    {
+     "name": "Love Birt",
+     "year": "Jr.",
+     "hometown": "Camden, Del."
+    },
+    {
+     "name": "Mady Boyd",
+     "year": "Fr.",
+     "hometown": "Tallahassee, Fla."
+    },
+    {
+     "name": "Jasmine Cawley",
+     "year": "So.",
+     "hometown": "Clermont, Fla."
+    },
+    {
+     "name": "Kennedy Cochran",
+     "year": "Fr.",
+     "hometown": "Chandler, Ariz."
+    },
+    {
+     "name": "Leigh Anne Elliott",
+     "year": "Fr.",
+     "hometown": "Williamsburg, Va."
+    },
+    {
+     "name": "Ryan Fuller",
+     "year": "Jr.",
+     "hometown": "Knightsen, Calif."
+    },
+    {
+     "name": "Liza Grebenkova",
+     "year": "Fr.",
+     "hometown": "Spring, Texas"
+    },
+    {
+     "name": "Ella Sloane Griffin",
+     "year": "Fr.",
+     "hometown": "Leesburg, Va."
+    },
+    {
+     "name": "Kylee Kvamme",
+     "year": "Jr.",
+     "hometown": "Auburn, Wash."
+    },
+    {
+     "name": "Chloe LaCoursiere",
+     "year": "Sr.",
+     "hometown": "San Diego, Calif."
+    },
+    {
+     "name": "Kate LaCoursiere",
+     "year": "Fr.",
+     "hometown": "San Diego, Calif."
+    },
+    {
+     "name": "Gabby Ladanyi",
+     "year": "Sr.",
+     "hometown": "Spring, Texas"
+    },
+    {
+     "name": "Noella Marshall",
+     "year": "So.",
+     "hometown": "China Township, Mich."
+    },
+    {
+     "name": "McKenzie Matters",
+     "year": "So.",
+     "hometown": "New Holland, Pa."
+    },
+    {
+     "name": "Ella Kate Parker",
+     "year": "Fr.",
+     "hometown": "West Monroe, La."
+    },
+    {
+     "name": "Azaraya Ra-Akbar",
+     "year": "So.",
+     "hometown": "Baltimore, Md."
+    },
+    {
+     "name": "Addie Sarisky",
+     "year": "Fr.",
+     "hometown": "Girard, Ohio"
+    },
+    {
+     "name": "Avery Schlichting",
+     "year": "Fr.",
+     "hometown": "Belvidere, Ill."
+    },
+    {
+     "name": "Jamison Sears",
+     "year": "Sr.",
+     "hometown": "Yorktown, Va."
+    },
+    {
+     "name": "Paityn Walker",
+     "year": "Jr.",
+     "hometown": "Hercules, Calif."
+    }
+   ]
+  },
+  "alaska": {
+   "name": "Alaska",
+   "ok": true,
+   "discontinued": false,
+   "url": "https://goseawolves.com/sports/womens-gymnastics/roster",
+   "parser": "html",
+   "error": null,
+   "athletes": [
+    {
+     "name": "Maribelle Albert",
+     "year": "Jr.",
+     "hometown": null
+    },
+    {
+     "name": "Callee Botts",
+     "year": "Fr.",
+     "hometown": null
+    },
+    {
+     "name": "Hannah Boyd",
+     "year": "Jr.",
+     "hometown": null
+    },
+    {
+     "name": "Kyli Cole",
+     "year": "So.",
+     "hometown": null
+    },
+    {
+     "name": "Jamilia Duffus",
+     "year": "Sr.",
+     "hometown": null
+    },
+    {
+     "name": "Georgina Gibson",
+     "year": "Fr.",
+     "hometown": null
+    },
+    {
+     "name": "Jordan Grindol",
+     "year": "Jr.",
+     "hometown": null
+    },
+    {
+     "name": "Alexandra Karkowski",
+     "year": "So.",
+     "hometown": null
+    },
+    {
+     "name": "Claudia Lessig",
+     "year": "Sr.",
+     "hometown": null
+    },
+    {
+     "name": "Elena Markley",
+     "year": "Fr.",
+     "hometown": null
+    },
+    {
+     "name": "Becca Mitchell",
+     "year": "So.",
+     "hometown": null
+    },
+    {
+     "name": "Jada Niles",
+     "year": null,
+     "hometown": null
+    },
+    {
+     "name": "Kacey Pratley",
+     "year": "Jr.",
+     "hometown": null
+    },
+    {
+     "name": "Maria Jose Prieto",
+     "year": "Sr.",
+     "hometown": null
+    },
+    {
+     "name": "Tessa Richardson",
+     "year": "So.",
+     "hometown": null
+    },
+    {
+     "name": "Hannah Rojo",
+     "year": "So.",
+     "hometown": null
+    },
+    {
+     "name": "Aiyana Thomas",
+     "year": "Jr.",
+     "hometown": null
+    },
+    {
+     "name": "Avery Tillmanns",
+     "year": "Sr.",
+     "hometown": null
+    },
+    {
+     "name": "Giorgia Wilson",
+     "year": "Fr.",
+     "hometown": null
+    },
+    {
+     "name": "Verena Wong",
+     "year": "Jr.",
+     "hometown": null
+    }
+   ]
+  },
+  "arizona": {
+   "name": "Arizona",
+   "ok": true,
+   "discontinued": false,
+   "url": "https://arizonawildcats.com/sports/womens-gymnastics/roster",
+   "parser": "sidearm-nuxt",
+   "error": null,
+   "athletes": [
+    {
+     "name": "Elle Bragga",
+     "year": "So.",
+     "hometown": "Peachtree Corners, Ga."
+    },
+    {
+     "name": "Riley Carman",
+     "year": "So.",
+     "hometown": "Etna, Ohio"
+    },
+    {
+     "name": "Sophie Derr",
+     "year": "Sr.",
+     "hometown": "Frisco, Texas"
+    },
+    {
+     "name": "Lacey Gardner",
+     "year": "So.",
+     "hometown": "Mesa, Ariz."
+    },
+    {
+     "name": "Ainsley Greever",
+     "year": "Sr.",
+     "hometown": "Naperville, Ill."
+    },
+    {
+     "name": "Aubrey Krohnfeldt",
+     "year": "Jr.",
+     "hometown": "Mesa, Ariz."
+    },
+    {
+     "name": "Abba MacKinney",
+     "year": "Fr.",
+     "hometown": "Chandler, Ariz."
+    },
+    {
+     "name": "Abigayle Martin",
+     "year": "Sr.",
+     "hometown": "Bacliff, Texas"
+    },
+    {
+     "name": "Avery McKay",
+     "year": "Fr.",
+     "hometown": "Chapel Hill, N.C."
+    },
+    {
+     "name": "McCall McMullen",
+     "year": "Sr.",
+     "hometown": "Athens, Ga."
+    },
+    {
+     "name": "Delaney Mead",
+     "year": "So.",
+     "hometown": "Kingston, Wash."
+    },
+    {
+     "name": "Camryn Pennucci",
+     "year": "Fr.",
+     "hometown": "Wilton, Conn."
+    },
+    {
+     "name": "Hillary Puleo",
+     "year": "So.",
+     "hometown": "Phoenix, Ariz."
+    },
+    {
+     "name": "Karleigh Reutzel",
+     "year": "Jr.",
+     "hometown": "Hilliard, Ohio"
+    },
+    {
+     "name": "Olivia Sawyer",
+     "year": "Fr.",
+     "hometown": "Trophy Club, Texas"
+    },
+    {
+     "name": "JJ Schibel",
+     "year": "Fr.",
+     "hometown": "Scottsdale, Ariz."
+    },
+    {
+     "name": "Sadie Smith",
+     "year": "Jr.",
+     "hometown": "Gig Harbor, Wash."
+    },
+    {
+     "name": "Avery Tarico",
+     "year": "Fr.",
+     "hometown": "Chandler, Ariz."
+    },
+    {
+     "name": "Lily Tisdale",
+     "year": "So.",
+     "hometown": "Austin, Texas"
+    },
+    {
+     "name": "Tirzah Wise",
+     "year": "Sr.",
+     "hometown": "Henderson, Nev."
+    }
+   ]
+  },
+  "arizona-state": {
+   "name": "Arizona State",
+   "ok": true,
+   "discontinued": false,
+   "url": "https://thesundevils.com/sports/gymnastics/roster",
+   "parser": "sidearm-nuxt",
+   "error": null,
+   "athletes": [
+    {
+     "name": "Halle Braaflat",
+     "year": null,
+     "hometown": "Fargo, N.D."
+    },
+    {
+     "name": "Kylee Bromley",
+     "year": null,
+     "hometown": "Runnemede, N.J."
+    },
+    {
+     "name": "Safia El Mammann",
+     "year": null,
+     "hometown": "North Haven, Conn."
+    },
+    {
+     "name": "Halle Gregoire",
+     "year": null,
+     "hometown": "Moorhead, Minn."
+    },
+    {
+     "name": "Reese Grolla",
+     "year": null,
+     "hometown": "Calgary, Alberta, Canada"
+    },
+    {
+     "name": "Delanie Kelly",
+     "year": null,
+     "hometown": "Lake Forest, Ill."
+    },
+    {
+     "name": "Nina Laurito",
+     "year": null,
+     "hometown": "Pearland, Texas"
+    },
+    {
+     "name": "Kaydence Lockhart",
+     "year": null,
+     "hometown": "Chandler, Ariz."
+    },
+    {
+     "name": "Adele Ossi",
+     "year": null,
+     "hometown": "Annandale, N.J."
+    },
+    {
+     "name": "Lilia Purler",
+     "year": null,
+     "hometown": "Holt, Mo."
+    },
+    {
+     "name": "Jessica Rosenberg",
+     "year": null,
+     "hometown": "Sarasota, Fla."
+    },
+    {
+     "name": "Jenna Timmons",
+     "year": null,
+     "hometown": "Calgary, Canada"
+    },
+    {
+     "name": "Robyn Wilson",
+     "year": null,
+     "hometown": "Evans, Ga."
+    },
+    {
+     "name": "Liberty Andrews",
+     "year": null,
+     "hometown": "Blue Springs, Mo."
+    },
+    {
+     "name": "Brynley Hall",
+     "year": null,
+     "hometown": "Pleasant Grove, Utah"
+    },
+    {
+     "name": "Avery Schwarz",
+     "year": null,
+     "hometown": "Austin, Texas"
+    },
+    {
+     "name": "Adelle Speck",
+     "year": null,
+     "hometown": "San Diego, Calif."
+    },
+    {
+     "name": "Merideth Brandt",
+     "year": null,
+     "hometown": "Boxford, Mass."
+    },
+    {
+     "name": "Lauren Little",
+     "year": null,
+     "hometown": "Mooresville, N.C."
+    },
+    {
+     "name": "Julianna Weeks",
+     "year": null,
+     "hometown": "Charlotte, S.C."
+    }
+   ]
+  },
+  "arkansas": {
+   "name": "Arkansas",
+   "ok": true,
+   "discontinued": false,
+   "url": "https://arkansasrazorbacks.com/sport/w-gym/roster/",
+   "parser": "html",
+   "error": null,
+   "athletes": [
+    {
+     "name": "Emma Slevin",
+     "year": "Sr.",
+     "hometown": null
+    },
+    {
+     "name": "Giselle Guenther",
+     "year": "Fr.",
+     "hometown": null
+    },
+    {
+     "name": "Sabrina Visconti",
+     "year": "Fr.",
+     "hometown": null
+    },
+    {
+     "name": "Finley Scott",
+     "year": "Fr.",
+     "hometown": null
+    },
+    {
+     "name": "Tori Hess",
+     "year": "Fr.",
+     "hometown": null
+    },
+    {
+     "name": "Simone Brown",
+     "year": "Fr.",
+     "hometown": null
+    },
+    {
+     "name": "Nyla Morabito",
+     "year": "Sr.",
+     "hometown": null
+    },
+    {
+     "name": "Noelle Adams",
+     "year": "Sr.",
+     "hometown": null
+    },
+    {
+     "name": "Madison Gustitus",
+     "year": "Jr.",
+     "hometown": null
+    },
+    {
+     "name": "Riley Jandorf",
+     "year": "So.",
+     "hometown": null
+    },
+    {
+     "name": "Avery King",
+     "year": "So.",
+     "hometown": null
+    },
+    {
+     "name": "Bradley Burton",
+     "year": "So.",
+     "hometown": null
+    },
+    {
+     "name": "Avalon Campbell",
+     "year": "So.",
+     "hometown": null
+    },
+    {
+     "name": "Allison Cucci",
+     "year": "So.",
+     "hometown": null
+    },
+    {
+     "name": "Priscilla Park",
+     "year": "Sr.",
+     "hometown": null
+    },
+    {
+     "name": "Hailey Klein",
+     "year": "Sr.",
+     "hometown": null
+    }
+   ]
+  },
+  "auburn": {
+   "name": "Auburn",
+   "ok": true,
+   "discontinued": false,
+   "url": "https://auburntigers.com/sports/gymnastics/roster",
+   "parser": "sidearm-nuxt",
+   "error": null,
+   "athletes": [
+    {
+     "name": "Olivia Greaves",
+     "year": null,
+     "hometown": "Staten Island, N.Y."
+    },
+    {
+     "name": "Bryn Bartman",
+     "year": null,
+     "hometown": "Black Mountain, N.C."
+    },
+    {
+     "name": "Emma Grace Boyd",
+     "year": null,
+     "hometown": "Windermere, Fla."
+    },
+    {
+     "name": "Sophia Greaves",
+     "year": null,
+     "hometown": "Staten Island, N.Y."
+    },
+    {
+     "name": "Julianne Huff",
+     "year": null,
+     "hometown": "Hoover, Ala."
+    },
+    {
+     "name": "Jersie Woolsey",
+     "year": null,
+     "hometown": "Riverton, Utah"
+    },
+    {
+     "name": "Paige Zancan",
+     "year": null,
+     "hometown": "Mt. Airy, Md."
+    },
+    {
+     "name": "Olivia Ahern",
+     "year": null,
+     "hometown": "Memphis, Tenn."
+    },
+    {
+     "name": "Sophia Bell",
+     "year": null,
+     "hometown": "Blue Springs, Mo."
+    },
+    {
+     "name": "Alex Irvine",
+     "year": null,
+     "hometown": "Roseville, Calif."
+    },
+    {
+     "name": "Katelyn Jong",
+     "year": null,
+     "hometown": "Allen, Texas"
+    },
+    {
+     "name": "Marissa Neal",
+     "year": null,
+     "hometown": "Blue Springs, Mo"
+    },
+    {
+     "name": "Charlotte Booth",
+     "year": null,
+     "hometown": "Clermont, Fla."
+    },
+    {
+     "name": "Mia Leverton",
+     "year": null,
+     "hometown": "Murrells Inlet, S.C."
+    },
+    {
+     "name": "Rebekah Smith",
+     "year": null,
+     "hometown": "Houston, Texas"
+    },
+    {
+     "name": "Brynn Torry",
+     "year": null,
+     "hometown": "Yorktown, Va."
+    },
+    {
+     "name": "Kaylee Bluffstone",
+     "year": null,
+     "hometown": "Tampa, Florida"
+    },
+    {
+     "name": "Emma Wehry",
+     "year": null,
+     "hometown": "Klingerstown, Pa."
+    },
+    {
+     "name": "Lily Power",
+     "year": null,
+     "hometown": "Ramsey, N.J."
+    },
+    {
+     "name": "Adela Balcova",
+     "year": null,
+     "hometown": "Bratislava, Slovakia"
+    },
+    {
+     "name": "Molly Brinkman",
+     "year": null,
+     "hometown": "Chandler, Ariz."
+    },
+    {
+     "name": "Lauren Hollifield",
+     "year": null,
+     "hometown": "Dacula, Ga."
+    },
+    {
+     "name": "Olivia Kennedy",
+     "year": null,
+     "hometown": "Maryville, Tenn."
+    }
+   ]
+  },
+  "ball-state": {
+   "name": "Ball State",
+   "ok": true,
+   "discontinued": false,
+   "url": "https://ballstatesports.com/sports/womens-gymnastics/roster",
+   "parser": "sidearm-nuxt",
+   "error": null,
+   "athletes": [
+    {
+     "name": "Emily Bassett",
+     "year": "Fr.",
+     "hometown": "West Deptford, N.J."
+    },
+    {
+     "name": "Viviana Campuzano",
+     "year": "Jr.",
+     "hometown": "Shorewood, Ill."
+    },
+    {
+     "name": "Lindsay Fuller",
+     "year": "Sr.",
+     "hometown": "Easton, Pa."
+    },
+    {
+     "name": "Lindsay Girard",
+     "year": "Sr.",
+     "hometown": "Marine City, Mich."
+    },
+    {
+     "name": "Nicole James",
+     "year": "Fr.",
+     "hometown": "Hinsdale, Ill."
+    },
+    {
+     "name": "Avery Kantor",
+     "year": "Jr.",
+     "hometown": "Charlotte, N.C."
+    },
+    {
+     "name": "Alexandra Kent",
+     "year": "Fr.",
+     "hometown": "Lynnfield, Mass."
+    },
+    {
+     "name": "Delaney McMahon",
+     "year": "Sr.",
+     "hometown": "Leawood, Kan."
+    },
+    {
+     "name": "Karli Mercer",
+     "year": "Jr.",
+     "hometown": "Bloomsburg, Pa."
+    },
+    {
+     "name": "Ava Molina",
+     "year": "Sr.",
+     "hometown": "Loveland, Ohio"
+    },
+    {
+     "name": "Grace Murphy",
+     "year": "Fr.",
+     "hometown": "Melbourne, Fla."
+    },
+    {
+     "name": "Scarlet Pajer",
+     "year": "So.",
+     "hometown": "Ashland City, Tenn."
+    },
+    {
+     "name": "Jordanna Phillis",
+     "year": "Jr.",
+     "hometown": "Vancouver, British Columbia, Canada"
+    },
+    {
+     "name": "Mackenzie Showers",
+     "year": "Fr.",
+     "hometown": "Huntersville, N.C."
+    },
+    {
+     "name": "Carley Stalder",
+     "year": "So.",
+     "hometown": "North Canton, OH"
+    },
+    {
+     "name": "Grace Suchecki",
+     "year": "Jr.",
+     "hometown": "Indianapolis, Ind."
+    },
+    {
+     "name": "Ashley Szymanski",
+     "year": "Sr.",
+     "hometown": "Fort Wayne, Ind."
+    },
+    {
+     "name": "Ava Thurston",
+     "year": "So.",
+     "hometown": "Pembroke, MA"
+    },
+    {
+     "name": "Lilah Vega",
+     "year": "Fr.",
+     "hometown": "Portage, Ind."
+    }
+   ]
+  },
+  "boise-state": {
+   "name": "Boise State",
+   "ok": true,
+   "discontinued": false,
+   "url": "https://broncosports.com/sports/womens-gymnastics/roster",
+   "parser": "sidearm-nuxt",
+   "error": null,
+   "athletes": [
+    {
+     "name": "Nesia Bat Yehudah",
+     "year": "So.",
+     "hometown": "Plano, Texas"
+    },
+    {
+     "name": "Giovannina Beltra",
+     "year": "Fr.",
+     "hometown": "Monroe Township, N.J."
+    },
+    {
+     "name": "Carly Buell",
+     "year": "Sr.",
+     "hometown": "Tacoma, Wash."
+    },
+    {
+     "name": "Lexi Caffall",
+     "year": "So.",
+     "hometown": "Chandler, Ariz."
+    },
+    {
+     "name": "Morgan Clements",
+     "year": "Fr.",
+     "hometown": "Victor, N.Y."
+    },
+    {
+     "name": "Kaitlyn Cohen",
+     "year": "Fr.",
+     "hometown": "Glendale, Calif."
+    },
+    {
+     "name": "Bella Delarosa",
+     "year": "So.",
+     "hometown": "Meridian, Idaho"
+    },
+    {
+     "name": "Rilyn Harris",
+     "year": "So.",
+     "hometown": "Tucson, Ariz."
+    },
+    {
+     "name": "Kira Keller",
+     "year": "Fr.",
+     "hometown": "West Jordan, Utah"
+    },
+    {
+     "name": "Bridget Kemp",
+     "year": "Jr.",
+     "hometown": "Rancho Palos Verdes, Calif."
+    },
+    {
+     "name": "Julia Krzywanski",
+     "year": "Sr.",
+     "hometown": "Sarasota, Fla."
+    },
+    {
+     "name": "Lorelei Necessary",
+     "year": "Fr.",
+     "hometown": "Rancho Mission Viejo, Calif."
+    },
+    {
+     "name": "Miraya Nero",
+     "year": "So.",
+     "hometown": "Omaha, Neb."
+    },
+    {
+     "name": "Delaney Reeves",
+     "year": "Jr.",
+     "hometown": "Roseville, Calif."
+    },
+    {
+     "name": "Kristina Shchennikova",
+     "year": "Jr.",
+     "hometown": "Morrison, Colo."
+    },
+    {
+     "name": "Kate Waldock",
+     "year": "Fr.",
+     "hometown": "Park City, Utah"
+    },
+    {
+     "name": "Mahleea Werline",
+     "year": "Sr.",
+     "hometown": "Henderson, Nev."
+    },
+    {
+     "name": "Sydnie Whipple",
+     "year": "So.",
+     "hometown": "Meridian, Idaho"
+    }
+   ]
+  },
+  "bowling-green": {
+   "name": "Bowling Green",
+   "ok": true,
+   "discontinued": false,
+   "url": "https://bgsufalcons.com/sports/womens-gymnastics/roster",
+   "parser": "sidearm-nuxt",
+   "error": null,
+   "athletes": [
+    {
+     "name": "Abrielle Blyth",
+     "year": "Fr.",
+     "hometown": "Eureka, Mo."
+    },
+    {
+     "name": "Faye Dubin",
+     "year": "Sr.",
+     "hometown": "Bellafonte, Pa."
+    },
+    {
+     "name": "Megan Dzialo",
+     "year": "Sr.",
+     "hometown": "Milford, Conn."
+    },
+    {
+     "name": "Reagan Frazee",
+     "year": "Fr.",
+     "hometown": "Mount Vernon, Ohio"
+    },
+    {
+     "name": "Emily Gianfrancesco",
+     "year": "Jr.",
+     "hometown": "Mount Prospect, Ill."
+    },
+    {
+     "name": "Natasha Lopez",
+     "year": "So.",
+     "hometown": "Brampton, Ont."
+    },
+    {
+     "name": "Teegan Milligan",
+     "year": "Sr.",
+     "hometown": "Cambridgeshire, United Kingdom"
+    },
+    {
+     "name": "Nadia Parente",
+     "year": "Sr.",
+     "hometown": "Medina, Ohio"
+    },
+    {
+     "name": "Cece Park",
+     "year": "Fr.",
+     "hometown": "Baltimore, Md."
+    },
+    {
+     "name": "Elena Pipkin",
+     "year": "Fr.",
+     "hometown": "Houston, Texas"
+    },
+    {
+     "name": "Emma Roberts",
+     "year": "Fr.",
+     "hometown": "Carroll, Ohio"
+    },
+    {
+     "name": "Johanna Sasser",
+     "year": "So.",
+     "hometown": "Buford, Ga."
+    },
+    {
+     "name": "Peyton Stanos",
+     "year": "So.",
+     "hometown": "Richfield, Ohio"
+    },
+    {
+     "name": "Addie Tandeski",
+     "year": "So.",
+     "hometown": "Fargo, N.D."
+    },
+    {
+     "name": "Keira Thornton",
+     "year": "Sr.",
+     "hometown": "Leeds, United Kingdom"
+    },
+    {
+     "name": "Landyn Williams",
+     "year": "Sr.",
+     "hometown": "Buford, Ga."
+    },
+    {
+     "name": "Taylor Wurtz",
+     "year": "Jr.",
+     "hometown": "Lake Worth, Fla."
+    }
+   ]
+  },
+  "brown": {
+   "name": "Brown",
+   "ok": true,
+   "discontinued": false,
+   "url": "https://brownbears.com/sports/womens-gymnastics/roster",
+   "parser": "sidearm-nuxt",
+   "error": null,
+   "athletes": [
+    {
+     "name": "Talia Blythe",
+     "year": "Sr.",
+     "hometown": "New York, N.Y."
+    },
+    {
+     "name": "Daisy Fallon",
+     "year": "Jr.",
+     "hometown": "New York, N.Y."
+    },
+    {
+     "name": "Isla Finn",
+     "year": "Fr.",
+     "hometown": "South Hamilton, Mass."
+    },
+    {
+     "name": "Emily Ford",
+     "year": "Sr.",
+     "hometown": "Barrington, R.I."
+    },
+    {
+     "name": "Summer Hall",
+     "year": "Fr.",
+     "hometown": "Aldie, Va."
+    },
+    {
+     "name": "Gianna Martoccia",
+     "year": "Jr.",
+     "hometown": "Rolling Hills Estates, Calif."
+    },
+    {
+     "name": "Gabby Mautner",
+     "year": "Jr.",
+     "hometown": "Atlanta, Ga."
+    },
+    {
+     "name": "Maeve McIlroy",
+     "year": "Jr.",
+     "hometown": "Marblehead, Mass."
+    },
+    {
+     "name": "Madeline Migliaro",
+     "year": "Fr.",
+     "hometown": "Lynnfield, Mass."
+    },
+    {
+     "name": "Sarah Serrano",
+     "year": "Fr.",
+     "hometown": "Chelsea, Ala."
+    },
+    {
+     "name": "Alexa Shields",
+     "year": "Sr.",
+     "hometown": "Houston, Texas"
+    },
+    {
+     "name": "Lulu Ton-That",
+     "year": "So.",
+     "hometown": "Chicago, Ill."
+    },
+    {
+     "name": "Sophie Tressler",
+     "year": "So.",
+     "hometown": "Andover, Mass."
+    },
+    {
+     "name": "Lindsay Van Eyk",
+     "year": "Sr.",
+     "hometown": "Arlington, Mass."
+    },
+    {
+     "name": "Mary Vines",
+     "year": "Fr.",
+     "hometown": "Hoover, Ala."
+    },
+    {
+     "name": "Avery Walters",
+     "year": "Jr.",
+     "hometown": "Southlake, Texas"
+    },
+    {
+     "name": "Addy Whiteside",
+     "year": "Jr.",
+     "hometown": "Berlin, Conn."
+    },
+    {
+     "name": "Wailana Whitford",
+     "year": "So.",
+     "hometown": "Costa Mesa, Calif."
+    },
+    {
+     "name": "Lindsey Yang",
+     "year": "Sr.",
+     "hometown": "Hillsborough, Calif."
+    }
+   ]
+  },
+  "byu": {
+   "name": "BYU",
+   "ok": true,
+   "discontinued": false,
+   "url": "https://byucougars.com/sports/womens-gymnastics/roster",
+   "parser": "sidearm-nuxt",
+   "error": null,
+   "athletes": [
+    {
+     "name": "Addilyn Glazier",
+     "year": null,
+     "hometown": "Mapleton, Utah"
+    },
+    {
+     "name": "Ava Miller",
+     "year": null,
+     "hometown": "Gilbert, Arizona"
+    },
+    {
+     "name": "Brynlee Broekman",
+     "year": null,
+     "hometown": "Orem, Utah"
+    },
+    {
+     "name": "Chloee Hoke",
+     "year": null,
+     "hometown": "Pittsburgh, Pennsylvania"
+    },
+    {
+     "name": "Daisy Stephenson",
+     "year": null,
+     "hometown": "McKinney, Texas"
+    },
+    {
+     "name": "Deb Silva",
+     "year": null,
+     "hometown": "Lindon, Utah"
+    },
+    {
+     "name": "Kauri Hansen",
+     "year": "Fr.",
+     "hometown": "Gilbert, Arizona"
+    },
+    {
+     "name": "Mya Sanches",
+     "year": null,
+     "hometown": "Alpine, Utah"
+    },
+    {
+     "name": "Emilie Chandler",
+     "year": null,
+     "hometown": "Lee's Summit, Missouri"
+    },
+    {
+     "name": "Audrey Thomas",
+     "year": null,
+     "hometown": "Vancouver, Washington"
+    },
+    {
+     "name": "Scarlett Sonnenberg",
+     "year": null,
+     "hometown": "Springville, Utah"
+    },
+    {
+     "name": "Zoe Hale",
+     "year": null,
+     "hometown": "Draper, Utah"
+    },
+    {
+     "name": "Ellie Ermisch",
+     "year": null,
+     "hometown": "Prosper, Texas"
+    },
+    {
+     "name": "Hazel Smith",
+     "year": null,
+     "hometown": "Springville, Utah"
+    },
+    {
+     "name": "Jersie Arbon",
+     "year": null,
+     "hometown": "Bluffdale, Utah"
+    },
+    {
+     "name": "Carly Weinberg",
+     "year": null,
+     "hometown": "Westerville, Ohio"
+    },
+    {
+     "name": "Sophia Friedson",
+     "year": null,
+     "hometown": "Lakeway, Texas"
+    },
+    {
+     "name": "Reese Nichols",
+     "year": null,
+     "hometown": "University Place, Washington"
+    }
+   ]
+  },
+  "california": {
+   "name": "California",
+   "ok": true,
+   "discontinued": false,
+   "url": "https://calbears.com/sports/womens-gymnastics/roster",
+   "parser": "sidearm-nuxt",
+   "error": null,
+   "athletes": [
+    {
+     "name": "Ava Banks",
+     "year": "So.",
+     "hometown": "Menlo Park, Calif."
+    },
+    {
+     "name": "Lucy Eanes",
+     "year": "Fr.",
+     "hometown": "Indian Land, SC"
+    },
+    {
+     "name": "Jade Gola",
+     "year": "Fr.",
+     "hometown": "Miami, FL"
+    },
+    {
+     "name": "Denisa Golgota",
+     "year": "Fr.",
+     "hometown": "Alimpesti, Gorj"
+    },
+    {
+     "name": "Maddison Hajjar",
+     "year": "So.",
+     "hometown": "Montreal, Canada"
+    },
+    {
+     "name": "Adilenne Holt",
+     "year": "Fr.",
+     "hometown": "Allen, TX"
+    },
+    {
+     "name": "Ema Kandalova",
+     "year": "Fr.",
+     "hometown": "London, United Kingdom"
+    },
+    {
+     "name": "CJ Keuneke",
+     "year": "Jr.",
+     "hometown": "Denver, Colo."
+    },
+    {
+     "name": "Brandi Kikuno",
+     "year": "Sr.",
+     "hometown": "San Diego, CA"
+    },
+    {
+     "name": "Sarah Lee",
+     "year": "So.",
+     "hometown": "Arcadia, CA"
+    },
+    {
+     "name": "Sage Melkonian",
+     "year": "Jr.",
+     "hometown": "Mission Viejo, Calif."
+    },
+    {
+     "name": "Annalise Newman-Achee",
+     "year": "Jr.",
+     "hometown": "Brooklyn, NY"
+    },
+    {
+     "name": "Aberdeen O'Driscoll",
+     "year": "Jr.",
+     "hometown": "Léglise, Belgium"
+    },
+    {
+     "name": "Tonya Paulsson",
+     "year": "So.",
+     "hometown": "Malmö, Skåne, Sweden"
+    },
+    {
+     "name": "Ella Rausa",
+     "year": "Fr.",
+     "hometown": "Encinitas, CA"
+    },
+    {
+     "name": "Lucia Scott",
+     "year": "So.",
+     "hometown": "Victoria, B.C."
+    },
+    {
+     "name": "Jillian Silvers",
+     "year": "So.",
+     "hometown": "Culver City, CA"
+    },
+    {
+     "name": "Kyen Snow",
+     "year": "Sr.",
+     "hometown": "Mesa, Ariz."
+    },
+    {
+     "name": "Lisa Szeibert",
+     "year": "Jr.",
+     "hometown": "Wyoming, MI"
+    },
+    {
+     "name": "Brianna Taurek",
+     "year": "Jr.",
+     "hometown": "Santa Ana, Calif."
+    },
+    {
+     "name": "Nia Thomas",
+     "year": "Fr.",
+     "hometown": "Missouri City, TX"
+    }
+   ]
+  },
+  "central-michigan": {
+   "name": "Central Michigan",
+   "ok": true,
+   "discontinued": false,
+   "url": "https://cmuchippewas.com/sports/womens-gymnastics/roster",
+   "parser": "sidearm-nuxt",
+   "error": null,
+   "athletes": [
+    {
+     "name": "Erin Bacciocco",
+     "year": "Fr.",
+     "hometown": "Brookfield, Wis."
+    },
+    {
+     "name": "Chloe Callo",
+     "year": "Fr.",
+     "hometown": "Sharon, Ontario"
+    },
+    {
+     "name": "Olivia Dittmer",
+     "year": "Jr.",
+     "hometown": "Essexville, Mich."
+    },
+    {
+     "name": "Alexis Fundich",
+     "year": "Fr.",
+     "hometown": "Howell, Mich."
+    },
+    {
+     "name": "Jenna Germond",
+     "year": "Sr.",
+     "hometown": "Neshannock, Pa."
+    },
+    {
+     "name": "Paige Hasling",
+     "year": "So.",
+     "hometown": "Yorktown, Va."
+    },
+    {
+     "name": "Abby Izaks",
+     "year": "Jr.",
+     "hometown": "Deerfield, Ill."
+    },
+    {
+     "name": "Seren Jackson",
+     "year": "Fr.",
+     "hometown": "Oakville, Ontario"
+    },
+    {
+     "name": "Gabrielle Johnson",
+     "year": "Sr.",
+     "hometown": "West Chester, Ohio"
+    },
+    {
+     "name": "Alisia Murray",
+     "year": "Jr.",
+     "hometown": "Macomb, Mich."
+    },
+    {
+     "name": "Heather Parker",
+     "year": "Sr.",
+     "hometown": "Woodbury, Tenn."
+    },
+    {
+     "name": "Zoie Pelfrey",
+     "year": "Sr.",
+     "hometown": "West Chester, Ohio"
+    },
+    {
+     "name": "Alexandra Reddick",
+     "year": "So.",
+     "hometown": "Ottawa, Ontario"
+    },
+    {
+     "name": "Ashlyn Richards",
+     "year": "So.",
+     "hometown": "Lowell, Mich."
+    },
+    {
+     "name": "Maeve Ruble",
+     "year": "So.",
+     "hometown": "Lebanon, Ohio"
+    },
+    {
+     "name": "Kaitlyn Schwab",
+     "year": "Jr.",
+     "hometown": "Downers Grove, Ill."
+    },
+    {
+     "name": "Samantha Shannon",
+     "year": "Sr.",
+     "hometown": "Naperville, Ill."
+    },
+    {
+     "name": "Ava Wellmeier",
+     "year": "Jr.",
+     "hometown": "Zanesville, Ohio"
+    },
+    {
+     "name": "Maylee Wendle",
+     "year": "Jr.",
+     "hometown": "The Woodlands, Texas"
+    },
+    {
+     "name": "Zoë Zimmerman",
+     "year": "Jr.",
+     "hometown": "Fort Erie, Ontario"
+    }
+   ]
+  },
+  "clemson": {
+   "name": "Clemson",
+   "ok": true,
+   "discontinued": false,
+   "url": "https://clemsontigers.com/sports/gymnastics/roster",
+   "parser": "sidearm-nuxt",
+   "error": null,
+   "athletes": [
+    {
+     "name": "Emma Malewski",
+     "year": "Fr.",
+     "hometown": "Hamburg, Germany"
+    },
+    {
+     "name": "Paige Anastasi",
+     "year": "Jr.",
+     "hometown": "Andover, Mass."
+    },
+    {
+     "name": "Takoda Berry",
+     "year": "Fr.",
+     "hometown": "Newport Beach, Calif."
+    },
+    {
+     "name": "Kate Bryant",
+     "year": "Fr.",
+     "hometown": "Littleton, Colo."
+    },
+    {
+     "name": "Sierra Church",
+     "year": "Fr.",
+     "hometown": "Lincolnton, N.C."
+    },
+    {
+     "name": "Hannah Clark",
+     "year": "Fr.",
+     "hometown": "Huntington Beach, Calif."
+    },
+    {
+     "name": "Maggie Holman",
+     "year": "Fr.",
+     "hometown": "Raleigh, N.C."
+    },
+    {
+     "name": "Quinn Kuhl",
+     "year": "Fr.",
+     "hometown": "Holly Springs, N.C."
+    },
+    {
+     "name": "Grace LaCrosse",
+     "year": "Fr.",
+     "hometown": "Lake Zurich, Ill."
+    },
+    {
+     "name": "Lilly Lippeatt",
+     "year": "Fr.",
+     "hometown": "Mason, Ohio"
+    },
+    {
+     "name": "Sophie Stuart",
+     "year": "Fr.",
+     "hometown": "South Jordan, Utah"
+    },
+    {
+     "name": "Trinity Webb",
+     "year": "Fr.",
+     "hometown": "Smithville, Mo."
+    },
+    {
+     "name": "Haylee Hardin",
+     "year": null,
+     "hometown": "Wichita Falls, Texas"
+    },
+    {
+     "name": "Anna Flynn Cashion",
+     "year": null,
+     "hometown": "Cornelius, N.C."
+    },
+    {
+     "name": "Ava Piedrahita",
+     "year": null,
+     "hometown": "Gaithersburg, Md."
+    },
+    {
+     "name": "Morgan Reihl",
+     "year": null,
+     "hometown": "Linden, Calif."
+    },
+    {
+     "name": "Audrey Snyder",
+     "year": null,
+     "hometown": "Annapolis, Md."
+    },
+    {
+     "name": "Sydney Snyder",
+     "year": null,
+     "hometown": "Annapolis, Md."
+    },
+    {
+     "name": "Makayla Torres-Melton",
+     "year": null,
+     "hometown": "Tracy, Calif."
+    },
+    {
+     "name": "Ella Oprea",
+     "year": null,
+     "hometown": "Bucharest, Romania"
+    },
+    {
+     "name": "Yuri Dunlap",
+     "year": null,
+     "hometown": "Houston, Texas"
+    }
+   ]
+  },
+  "cornell": {
+   "name": "Cornell",
+   "ok": true,
+   "discontinued": false,
+   "url": "https://cornellbigred.com/sports/womens-gymnastics/roster",
+   "parser": "html",
+   "error": null,
+   "athletes": [
+    {
+     "name": "Macy Armstrong",
+     "year": "Sr.",
+     "hometown": null
+    },
+    {
+     "name": "Avery Byun",
+     "year": "Sr.",
+     "hometown": null
+    },
+    {
+     "name": "Ella Fox",
+     "year": "So.",
+     "hometown": null
+    },
+    {
+     "name": "Sarah Goetter",
+     "year": "Jr.",
+     "hometown": null
+    },
+    {
+     "name": "Lauren Golioto",
+     "year": "So.",
+     "hometown": null
+    },
+    {
+     "name": "Taylor Gomez",
+     "year": "Jr.",
+     "hometown": null
+    },
+    {
+     "name": "Hannah Grant",
+     "year": "Fr.",
+     "hometown": null
+    },
+    {
+     "name": "Dahlia Jhaveri",
+     "year": "Jr.",
+     "hometown": null
+    },
+    {
+     "name": "Clara Jones",
+     "year": "So.",
+     "hometown": null
+    },
+    {
+     "name": "Jernee Lin",
+     "year": "Fr.",
+     "hometown": null
+    },
+    {
+     "name": "Eva Linneman",
+     "year": "Fr.",
+     "hometown": null
+    },
+    {
+     "name": "Lucy Lyakhovitski",
+     "year": "Fr.",
+     "hometown": null
+    },
+    {
+     "name": "Anne MacKenzie",
+     "year": "Jr.",
+     "hometown": null
+    },
+    {
+     "name": "Grace McLean",
+     "year": "So.",
+     "hometown": null
+    },
+    {
+     "name": "Lia Michael",
+     "year": "Fr.",
+     "hometown": null
+    },
+    {
+     "name": "Josie Moylan",
+     "year": "Sr.",
+     "hometown": null
+    },
+    {
+     "name": "Maggie Rihn",
+     "year": "Fr.",
+     "hometown": null
+    },
+    {
+     "name": "Addy Rothstein",
+     "year": "Sr.",
+     "hometown": null
+    },
+    {
+     "name": "Ava Schenck-Davis",
+     "year": "Jr.",
+     "hometown": null
+    },
+    {
+     "name": "Nora Sherman",
+     "year": "Jr.",
+     "hometown": null
+    },
+    {
+     "name": "Natalia Tehrani",
+     "year": "Sr.",
+     "hometown": null
+    },
+    {
+     "name": "Noelle Wojcik",
+     "year": "So.",
+     "hometown": null
+    },
+    {
+     "name": "Kristen Young",
+     "year": "So.",
+     "hometown": null
+    }
+   ]
+  },
+  "denver": {
+   "name": "Denver",
+   "ok": true,
+   "discontinued": false,
+   "url": "https://denverpioneers.com/sports/womens-gymnastics/roster",
+   "parser": "sidearm-nuxt",
+   "error": null,
+   "athletes": [
+    {
+     "name": "Megan Aamold",
+     "year": "So.",
+     "hometown": "San Jose, California"
+    },
+    {
+     "name": "Shyla Bhatia",
+     "year": "So.",
+     "hometown": "Gilbertsville, Pennsylvania"
+    },
+    {
+     "name": "Lily Caranci",
+     "year": "Fr.",
+     "hometown": "Erie, Colorado"
+    },
+    {
+     "name": "Emerson Gaa",
+     "year": "Fr.",
+     "hometown": "Colleyville, Texas"
+    },
+    {
+     "name": "Ashley Gallen",
+     "year": "Sr.",
+     "hometown": "Austin, Texas"
+    },
+    {
+     "name": "Stefanie Gatin",
+     "year": "Fr.",
+     "hometown": "Winnipeg, Manitoba, Canada"
+    },
+    {
+     "name": "Sophia Hampp",
+     "year": "Jr.",
+     "hometown": "Leawood, Kansas"
+    },
+    {
+     "name": "Amanda Hargraves",
+     "year": "Sr.",
+     "hometown": "Woodinville, Washington"
+    },
+    {
+     "name": "Addie Hewitt",
+     "year": "Jr.",
+     "hometown": "Denver, Colorado"
+    },
+    {
+     "name": "Sevana Kasparian",
+     "year": "So.",
+     "hometown": "Los Angeles, California"
+    },
+    {
+     "name": "Kaitlynd Kastl",
+     "year": "So.",
+     "hometown": "Dallas, Texas"
+    },
+    {
+     "name": "Rory Liegl",
+     "year": "Fr.",
+     "hometown": "San Antonio, Texas"
+    },
+    {
+     "name": "Michelle Lin",
+     "year": "Fr.",
+     "hometown": "Cedar Park, Texas"
+    },
+    {
+     "name": "Maddison Reidenbach",
+     "year": "Sr.",
+     "hometown": "Hudson, Wisconsin"
+    },
+    {
+     "name": "Terra Rutter",
+     "year": "So.",
+     "hometown": "Los Gatos, California"
+    },
+    {
+     "name": "Abby Steeley",
+     "year": "So.",
+     "hometown": "Modesto, California"
+    },
+    {
+     "name": "Kennedy Welsh",
+     "year": "Fr.",
+     "hometown": "Orefield, Pennsylvania"
+    },
+    {
+     "name": "Delilah Zepeda-Orth",
+     "year": "Fr.",
+     "hometown": "Aurora, Colorado"
+    }
+   ]
+  },
+  "eastern-michigan": {
+   "name": "Eastern Michigan",
+   "ok": true,
+   "discontinued": false,
+   "url": "https://emueagles.com/sports/womens-gymnastics/roster",
+   "parser": "sidearm-nuxt",
+   "error": null,
+   "athletes": [
+    {
+     "name": "McCartney Bazar",
+     "year": "Fr.",
+     "hometown": "Omaha, Neb."
+    },
+    {
+     "name": "Abby Brushwood",
+     "year": "Sr.",
+     "hometown": "State College, Pa."
+    },
+    {
+     "name": "Lila Bulger",
+     "year": "Fr.",
+     "hometown": "Tampa, Fla."
+    },
+    {
+     "name": "Gwendelyn Cantu",
+     "year": "Sr.",
+     "hometown": "Joliet, Ill."
+    },
+    {
+     "name": "Katin Childress",
+     "year": "Sr.",
+     "hometown": "Prosper, Texas"
+    },
+    {
+     "name": "Genae Daniel",
+     "year": "Sr.",
+     "hometown": "Indianapolis, Ind."
+    },
+    {
+     "name": "Savanna Dunwoody",
+     "year": "So.",
+     "hometown": "Spearfish, S.D."
+    },
+    {
+     "name": "Sanai Evans",
+     "year": "Jr.",
+     "hometown": "Norcross, Ga."
+    },
+    {
+     "name": "Karalyn Key",
+     "year": "Fr.",
+     "hometown": "Cary, Illinois"
+    },
+    {
+     "name": "Keeley Kohler",
+     "year": "Jr.",
+     "hometown": "Davison, Mich."
+    },
+    {
+     "name": "Kendall Landry",
+     "year": "Sr.",
+     "hometown": "Frisco, Texas"
+    },
+    {
+     "name": "Brianna Lucas",
+     "year": "Jr.",
+     "hometown": "Marietta, Ga."
+    },
+    {
+     "name": "Brooke Maycroft",
+     "year": "Sr.",
+     "hometown": "Coopersville, Mich."
+    },
+    {
+     "name": "Adysen Mazzoni",
+     "year": "So.",
+     "hometown": "Sarasota, Fla."
+    },
+    {
+     "name": "Macy Nihart",
+     "year": "So.",
+     "hometown": "East Lansing, Mich."
+    },
+    {
+     "name": "Bailee Norris",
+     "year": "Fr.",
+     "hometown": "Cuyahoga, Ohio"
+    },
+    {
+     "name": "Jacquelyn Patterson",
+     "year": "Sr.",
+     "hometown": "Mason, Ohio"
+    },
+    {
+     "name": "Elise Ritzenthaler",
+     "year": "Jr.",
+     "hometown": "Quinlan, Texas"
+    },
+    {
+     "name": "Riley Sheppard",
+     "year": "Fr.",
+     "hometown": "Columbus, Ohio"
+    },
+    {
+     "name": "Georgie Slack",
+     "year": "So.",
+     "hometown": "Uttoxeter, Staffordshire"
+    },
+    {
+     "name": "Analiah Solorio",
+     "year": "Jr.",
+     "hometown": "Littleton, Colo."
+    },
+    {
+     "name": "Jaelyn Stetz",
+     "year": "Jr.",
+     "hometown": "Moorhead, Minn."
+    }
+   ]
+  },
+  "florida": {
+   "name": "Florida",
+   "ok": true,
+   "discontinued": false,
+   "url": "https://floridagators.com/sports/gymnastics/roster",
+   "parser": "sidearm-nuxt",
+   "error": null,
+   "athletes": [
+    {
+     "name": "Alyssa Arana",
+     "year": "Sr.",
+     "hometown": "Miami, Fla."
+    },
+    {
+     "name": "Skye Blakely",
+     "year": "Jr.",
+     "hometown": "Frisco, Texas"
+    },
+    {
+     "name": "Jayla Booker",
+     "year": "So.",
+     "hometown": "Coral Springs, Fla."
+    },
+    {
+     "name": "Taylor Clark",
+     "year": "Jr.",
+     "hometown": "Orange Park, Fla."
+    },
+    {
+     "name": "Carsyn Coleman",
+     "year": "Fr.",
+     "hometown": "Corona, Calif."
+    },
+    {
+     "name": "Kayla DiCello",
+     "year": "Sr.",
+     "hometown": "Boyds, Md."
+    },
+    {
+     "name": "Amelia Disidore",
+     "year": "So.",
+     "hometown": "Overland Park, Kansas"
+    },
+    {
+     "name": "Gabby Disidore",
+     "year": "Sr.",
+     "hometown": "Overland Park, Kansas"
+    },
+    {
+     "name": "Maddy Dorbin",
+     "year": "So.",
+     "hometown": "Lilburn, Ga."
+    },
+    {
+     "name": "Danie Ferris",
+     "year": "Sr.",
+     "hometown": "Palm Coast, Fla."
+    },
+    {
+     "name": "Ella Fine",
+     "year": "Fr.",
+     "hometown": "Thomasville, N.C."
+    },
+    {
+     "name": "Kieryn Finnell",
+     "year": "Fr.",
+     "hometown": "Pittsford, N.Y."
+    },
+    {
+     "name": "Anya Pilgrim",
+     "year": "Sr.",
+     "hometown": "Germantown, Md."
+    },
+    {
+     "name": "Simone Rose",
+     "year": "Fr.",
+     "hometown": "Sammamish, Wash."
+    },
+    {
+     "name": "Jocelyn Sasson",
+     "year": "So.",
+     "hometown": "Clermont, Fla."
+    }
+   ]
+  },
+  "george-washington": {
+   "name": "George Washington",
+   "ok": true,
+   "discontinued": false,
+   "url": "https://gwsports.com/sports/womens-gymnastics/roster",
+   "parser": "sidearm-nuxt",
+   "error": null,
+   "athletes": [
+    {
+     "name": "Sarah Aldrich",
+     "year": "Fr.",
+     "hometown": "Middleton, MA"
+    },
+    {
+     "name": "Kasey Burke",
+     "year": "Gr.",
+     "hometown": "North Andover, MA"
+    },
+    {
+     "name": "Delaney DeHaan",
+     "year": "Sr.",
+     "hometown": "Bradenton, FL"
+    },
+    {
+     "name": "Reese DeHaan",
+     "year": "Gr.",
+     "hometown": "Bradenton, FL"
+    },
+    {
+     "name": "Emma Garner",
+     "year": "So.",
+     "hometown": "Orlando, FL"
+    },
+    {
+     "name": "Brooke Izzo",
+     "year": "Sr.",
+     "hometown": "Northport, NY"
+    },
+    {
+     "name": "Sophia Marks",
+     "year": "Fr.",
+     "hometown": "Raleigh, NC"
+    },
+    {
+     "name": "Piper Mullin",
+     "year": "Fr.",
+     "hometown": "Holbrook, NY"
+    },
+    {
+     "name": "Alison Mun",
+     "year": "So.",
+     "hometown": "Chantilly, VA"
+    },
+    {
+     "name": "Maya Peters",
+     "year": "Sr.",
+     "hometown": "Toronto, Ontario"
+    },
+    {
+     "name": "Luiselena Rodriguez",
+     "year": "So.",
+     "hometown": "Valencia, Venezuela"
+    },
+    {
+     "name": "Zoe Safran",
+     "year": "Jr.",
+     "hometown": "Toronto, Ontario"
+    },
+    {
+     "name": "Bridget Sullivan",
+     "year": "Fr.",
+     "hometown": "Shrewsbury, MA"
+    },
+    {
+     "name": "Haley Suzuki",
+     "year": "Jr.",
+     "hometown": "Brea, CA"
+    },
+    {
+     "name": "Natalie Thomas",
+     "year": "Jr.",
+     "hometown": "Lakewood Ranch, FL"
+    },
+    {
+     "name": "Aspen Tucker",
+     "year": "So.",
+     "hometown": "Suwanee, GA"
+    }
+   ]
+  },
+  "georgia": {
+   "name": "Georgia",
+   "ok": true,
+   "discontinued": false,
+   "url": "https://georgiadogs.com/sports/womens-gymnastics/roster",
+   "parser": "sidearm-nuxt",
+   "error": null,
+   "athletes": [
+    {
+     "name": "Nyla Aquino",
+     "year": "Jr.",
+     "hometown": "Boston, Mass."
+    },
+    {
+     "name": "Jaydah Battle",
+     "year": "Sr.",
+     "hometown": "Hampton, Va."
+    },
+    {
+     "name": "Brooke Gleichowski",
+     "year": "Jr.",
+     "hometown": "Gainesville, Fla."
+    },
+    {
+     "name": "Natalia Jacoby",
+     "year": "Fr.",
+     "hometown": "Canton, Ohio"
+    },
+    {
+     "name": "Jazmyn Jimenez",
+     "year": "Fr.",
+     "hometown": "Santa Clarita, Calif."
+    },
+    {
+     "name": "Jada Kim",
+     "year": "Fr.",
+     "hometown": "Los Angeles, Calif."
+    },
+    {
+     "name": "Kendall Knox",
+     "year": "Fr.",
+     "hometown": "Mesa, Ariz."
+    },
+    {
+     "name": "Emma Mason",
+     "year": "Jr.",
+     "hometown": "Scott Depot, W.V."
+    },
+    {
+     "name": "Avery Moll",
+     "year": "So.",
+     "hometown": "Canal Fulton, Ohio"
+    },
+    {
+     "name": "Brooke Pierson",
+     "year": "So.",
+     "hometown": "Canby, Ore."
+    },
+    {
+     "name": "Autumn Reingold",
+     "year": "So.",
+     "hometown": "Cypress, Texas"
+    },
+    {
+     "name": "Joscelyn Roberson",
+     "year": "Jr.",
+     "hometown": "Texarkana, Texas"
+    },
+    {
+     "name": "Lily Smith",
+     "year": "Sr.",
+     "hometown": "Limerick, Pa."
+    },
+    {
+     "name": "Holly Snyder",
+     "year": "Sr.",
+     "hometown": "Annapolis, Md."
+    },
+    {
+     "name": "Sutton Strasser",
+     "year": "Fr.",
+     "hometown": "Northport, N.Y."
+    },
+    {
+     "name": "Harley Tomlin",
+     "year": "Jr.",
+     "hometown": "Pittsburgh, Pa."
+    },
+    {
+     "name": "Anya Turner",
+     "year": "Sr.",
+     "hometown": "Highlands Ranch, Colo."
+    },
+    {
+     "name": "Ady Wahl",
+     "year": "Sr.",
+     "hometown": "Zanesville, Ohio"
+    },
+    {
+     "name": "CaMarah Williams",
+     "year": "So.",
+     "hometown": "Kansas City, Mo."
+    },
+    {
+     "name": "Kelise Woolford",
+     "year": "So.",
+     "hometown": "Orange, N.J."
+    }
+   ]
+  },
+  "illinois": {
+   "name": "Illinois",
+   "ok": true,
+   "discontinued": false,
+   "url": "https://fightingillini.com/sports/womens-gymnastics/roster",
+   "parser": "sidearm-nuxt",
+   "error": null,
+   "athletes": [
+    {
+     "name": "Judy Abdalla",
+     "year": "Fr.",
+     "hometown": "Cairo, Egypt"
+    },
+    {
+     "name": "Sirine Abouelhoda",
+     "year": "Fr.",
+     "hometown": "Cairo, Egypt"
+    },
+    {
+     "name": "Alea Byrne",
+     "year": null,
+     "hometown": "Frisco, Texas"
+    },
+    {
+     "name": "Chloe Cho",
+     "year": "Jr.",
+     "hometown": "Santa Clarita, Calif."
+    },
+    {
+     "name": "Summer Clancy",
+     "year": "So.",
+     "hometown": "Columbia, Ill."
+    },
+    {
+     "name": "Olivia Coppola",
+     "year": "Sr.",
+     "hometown": "Union, Ky."
+    },
+    {
+     "name": "Destiny Denning",
+     "year": "Sr.",
+     "hometown": "Las Vegas, Nev."
+    },
+    {
+     "name": "Skylar Ray Dixon",
+     "year": "So.",
+     "hometown": "Fort Mill, S.C."
+    },
+    {
+     "name": "Sydney Enriquez",
+     "year": "So.",
+     "hometown": "Miami, Fla."
+    },
+    {
+     "name": "Julia Funaro",
+     "year": "Fr.",
+     "hometown": "Cheshire, Conn."
+    },
+    {
+     "name": "Rachel Goldstein",
+     "year": "Jr.",
+     "hometown": "Bluffton, S.C."
+    },
+    {
+     "name": "Piper Gow",
+     "year": "So.",
+     "hometown": "Argyle, Texas"
+    },
+    {
+     "name": "Callie Kauffman",
+     "year": "So.",
+     "hometown": "State College, Penn."
+    },
+    {
+     "name": "Eden King",
+     "year": "Jr.",
+     "hometown": "San Mateo, Calif."
+    },
+    {
+     "name": "Neela Nicholson",
+     "year": "Fr.",
+     "hometown": "Fort Lauderdale, Fla."
+    },
+    {
+     "name": "Peyton Nock",
+     "year": "So.",
+     "hometown": "Rosemount, Minn."
+    },
+    {
+     "name": "Logan Otteson",
+     "year": "Fr.",
+     "hometown": "Cumming, Ga."
+    },
+    {
+     "name": "Lyden Saltness",
+     "year": "Sr.",
+     "hometown": "Stillwater, Minn."
+    },
+    {
+     "name": "Hayden Seymour",
+     "year": "So.",
+     "hometown": "Highlands Ranch, Colo."
+    },
+    {
+     "name": "Paige Thaxton",
+     "year": null,
+     "hometown": "Westland, Mich."
+    }
+   ]
+  },
+  "illinois-state": {
+   "name": "Illinois State",
+   "ok": true,
+   "discontinued": false,
+   "url": "https://goredbirds.com/sports/womens-gymnastics/roster",
+   "parser": "html",
+   "error": null,
+   "athletes": [
+    {
+     "name": "Kamryn Banach",
+     "year": "So.",
+     "hometown": null
+    },
+    {
+     "name": "Madyson Baucom",
+     "year": "Sr.",
+     "hometown": null
+    },
+    {
+     "name": "Lyla Briggs",
+     "year": "Fr.",
+     "hometown": null
+    },
+    {
+     "name": "Carmen Derriso",
+     "year": "Fr.",
+     "hometown": null
+    },
+    {
+     "name": "Mia Foy",
+     "year": "So.",
+     "hometown": null
+    },
+    {
+     "name": "Emalee Frost",
+     "year": "Sr.",
+     "hometown": null
+    },
+    {
+     "name": "Abbey Harris",
+     "year": "Jr.",
+     "hometown": null
+    },
+    {
+     "name": "Audrey Hiatt",
+     "year": "Jr.",
+     "hometown": null
+    },
+    {
+     "name": "Jercy Koliego",
+     "year": "So.",
+     "hometown": null
+    },
+    {
+     "name": "Mia LeBlanc",
+     "year": "So.",
+     "hometown": null
+    },
+    {
+     "name": "Sophia Mapstone",
+     "year": "Fr.",
+     "hometown": null
+    },
+    {
+     "name": "Mia Oh",
+     "year": "Gr.",
+     "hometown": null
+    },
+    {
+     "name": "Lily Price",
+     "year": "Fr.",
+     "hometown": null
+    },
+    {
+     "name": "Savannah Ray",
+     "year": "Jr.",
+     "hometown": null
+    },
+    {
+     "name": "Paige Reitan",
+     "year": "Fr.",
+     "hometown": null
+    },
+    {
+     "name": "Skylar Sensi",
+     "year": "Fr.",
+     "hometown": null
+    },
+    {
+     "name": "Halle Sutton",
+     "year": "Fr.",
+     "hometown": null
+    },
+    {
+     "name": "Sammie Wolff",
+     "year": "Jr.",
+     "hometown": null
+    },
+    {
+     "name": "Courtney Woods",
+     "year": "Gr.",
+     "hometown": null
+    }
+   ]
+  },
+  "iowa": {
+   "name": "Iowa",
+   "ok": true,
+   "discontinued": false,
+   "url": "https://hawkeyesports.com/sports/wgym/roster",
+   "parser": "sidearm-nuxt",
+   "error": null,
+   "athletes": [
+    {
+     "name": "Reese Wilson",
+     "year": null,
+     "hometown": "Cedar Rapids, Iowa"
+    },
+    {
+     "name": "Sydney Turner",
+     "year": null,
+     "hometown": "British Columbia, Canada"
+    },
+    {
+     "name": "Aurélie Tran",
+     "year": null,
+     "hometown": "Repentigny, Quebec, Canada"
+    },
+    {
+     "name": "Cassie Lee",
+     "year": null,
+     "hometown": "Toronto, Ontario, Canada"
+    },
+    {
+     "name": "Alyse Karenbauer",
+     "year": null,
+     "hometown": "Mercer, Penn."
+    },
+    {
+     "name": "Eva Volpe",
+     "year": null,
+     "hometown": "Pearland, Texas"
+    },
+    {
+     "name": "Maggie Ball",
+     "year": null,
+     "hometown": "Norman, Oklahoma"
+    },
+    {
+     "name": "Daisy Bowles",
+     "year": null,
+     "hometown": "Las Vegas, Nevada"
+    },
+    {
+     "name": "Stella DePaola",
+     "year": null,
+     "hometown": "Anthem, Arizona"
+    },
+    {
+     "name": "Sophie Schriever",
+     "year": null,
+     "hometown": "Sandy, Utah"
+    },
+    {
+     "name": "Sophia Cassese",
+     "year": null,
+     "hometown": "Princeton, New Jersey"
+    },
+    {
+     "name": "Jersey Bingman",
+     "year": null,
+     "hometown": "Poquoson, Virginia"
+    },
+    {
+     "name": "Emma Friedman",
+     "year": null,
+     "hometown": "Woodbine, Maryland"
+    },
+    {
+     "name": "Caitlin McWilliams",
+     "year": null,
+     "hometown": "Littleton, Colorado"
+    },
+    {
+     "name": "Lindsey Merdes",
+     "year": null,
+     "hometown": "Mequon, Wisconsin"
+    },
+    {
+     "name": "Mackenzie Osborne",
+     "year": null,
+     "hometown": "Alpharetta, Georgia"
+    },
+    {
+     "name": "Ella Schell",
+     "year": null,
+     "hometown": "Grand Blanc, Michigan"
+    },
+    {
+     "name": "Leah Urnikis",
+     "year": null,
+     "hometown": "O’Fallon, Missouri"
+    },
+    {
+     "name": "Sydney Williams",
+     "year": null,
+     "hometown": "Vacaville, California"
+    }
+   ]
+  },
+  "iowa-state": {
+   "name": "Iowa State",
+   "ok": false,
+   "discontinued": true,
+   "url": "https://cyclones.com/sports/womens-gymnastics/roster",
+   "parser": "sidearm-nuxt",
+   "error": "Iowa State discontinued women's gymnastics in March 2026",
+   "athletes": []
+  },
+  "kent-state": {
+   "name": "Kent State",
+   "ok": true,
+   "discontinued": false,
+   "url": "https://kentstatesports.com/sports/womens-gymnastics/roster",
+   "parser": "sidearm-nuxt",
+   "error": null,
+   "athletes": [
+    {
+     "name": "Nene Alvine",
+     "year": "Sr.",
+     "hometown": "Seattle, Wash."
+    },
+    {
+     "name": "Taylor Archambeau",
+     "year": "So.",
+     "hometown": "Sarasota, Fla."
+    },
+    {
+     "name": "Sophia Balko",
+     "year": "Jr.",
+     "hometown": "Morgantown, W.Va."
+    },
+    {
+     "name": "Allie Call",
+     "year": "Jr.",
+     "hometown": "Gallipolis, Ohio"
+    },
+    {
+     "name": "Gabby Espinoza",
+     "year": "Jr.",
+     "hometown": "Lees Summit, Mo."
+    },
+    {
+     "name": "Dani Fuertez",
+     "year": "Sr.",
+     "hometown": "Chesterfield, Mich."
+    },
+    {
+     "name": "Emmy Graff",
+     "year": "Jr.",
+     "hometown": "Boulder, Colo."
+    },
+    {
+     "name": "Cailyn Havecker",
+     "year": "Fr.",
+     "hometown": "Cottleville, Mo."
+    },
+    {
+     "name": "Grace Knurek",
+     "year": "Sr.",
+     "hometown": "Cleveland, Ohio"
+    },
+    {
+     "name": "Isabella Marques",
+     "year": "Jr.",
+     "hometown": "Middleton, Mass."
+    },
+    {
+     "name": "Lana Mast",
+     "year": "So.",
+     "hometown": "Pelham, Ala."
+    },
+    {
+     "name": "Ashley Morgan",
+     "year": "Sr.",
+     "hometown": "Roswell, Ga."
+    },
+    {
+     "name": "Anika Most",
+     "year": "Jr.",
+     "hometown": "Grand Ledge, Mich."
+    },
+    {
+     "name": "Rani Nigam",
+     "year": "Fr.",
+     "hometown": "Cincinnati, Ohio"
+    },
+    {
+     "name": "Kaileigh Norton",
+     "year": "Sr.",
+     "hometown": "Stow, Ohio"
+    },
+    {
+     "name": "Ashlyn Pearson",
+     "year": "So.",
+     "hometown": "Corona, Calif."
+    },
+    {
+     "name": "Gabby Riley",
+     "year": "Sr.",
+     "hometown": "Cary, Ill."
+    },
+    {
+     "name": "Chloe Ross",
+     "year": "Fr.",
+     "hometown": "Mississauga, Ontario"
+    },
+    {
+     "name": "Heidi Schultz",
+     "year": "Gr.",
+     "hometown": "Fond du Lac, Wis."
+    },
+    {
+     "name": "Libby Tobias",
+     "year": "Fr.",
+     "hometown": "St. John, Ind."
+    },
+    {
+     "name": "Jaime Trevino",
+     "year": "Fr.",
+     "hometown": "Princeton, Texas"
+    },
+    {
+     "name": "Ashlynd Werner",
+     "year": "So.",
+     "hometown": "Virginia Beach, Va."
+    }
+   ]
+  },
+  "kentucky": {
+   "name": "Kentucky",
+   "ok": true,
+   "discontinued": false,
+   "url": "https://ukathletics.com/sports/wgym/roster/",
+   "parser": "html",
+   "error": null,
+   "athletes": [
+    {
+     "name": "Gabriella Andexser",
+     "year": "Fr.",
+     "hometown": null
+    },
+    {
+     "name": "Chesney Bennett",
+     "year": "Jr.",
+     "hometown": null
+    },
+    {
+     "name": "Creslyn Brose",
+     "year": "Sr.",
+     "hometown": null
+    },
+    {
+     "name": "Carly Busch",
+     "year": "Jr.",
+     "hometown": null
+    },
+    {
+     "name": "Julia Cotter",
+     "year": "Fr.",
+     "hometown": null
+    },
+    {
+     "name": "Talia Cotter",
+     "year": "So.",
+     "hometown": null
+    },
+    {
+     "name": "Ariana Frechette",
+     "year": "Fr.",
+     "hometown": null
+    },
+    {
+     "name": "Callie Gardner",
+     "year": "Jr.",
+     "hometown": null
+    },
+    {
+     "name": "Cadence Gormley",
+     "year": "Sr.",
+     "hometown": null
+    },
+    {
+     "name": "Mylee Grant",
+     "year": "Fr.",
+     "hometown": null
+    },
+    {
+     "name": "Jayla Hoeck",
+     "year": "Fr.",
+     "hometown": null
+    },
+    {
+     "name": "Addisyn Hofseth",
+     "year": "So.",
+     "hometown": null
+    },
+    {
+     "name": "Sharon Lee",
+     "year": "Sr.",
+     "hometown": null
+    },
+    {
+     "name": "Veronica Mandriota",
+     "year": "Jr.",
+     "hometown": null
+    },
+    {
+     "name": "Taylor Maye",
+     "year": "Fr.",
+     "hometown": null
+    },
+    {
+     "name": "Sabrina Nemcek",
+     "year": "So.",
+     "hometown": null
+    },
+    {
+     "name": "Ryan Noonan",
+     "year": "Jr.",
+     "hometown": null
+    },
+    {
+     "name": "Cecily Rizo",
+     "year": "Sr.",
+     "hometown": null
+    },
+    {
+     "name": "Delaynee Rodriguez",
+     "year": "Sr.",
+     "hometown": null
+    },
+    {
+     "name": "Lily Thaxton",
+     "year": "So.",
+     "hometown": null
+    },
+    {
+     "name": "Gabby Van Frayen",
+     "year": "So.",
+     "hometown": null
+    }
+   ]
+  },
+  "liu": {
+   "name": "LIU",
+   "ok": true,
+   "discontinued": false,
+   "url": "https://www.liuathletics.com/sports/womens-gymnastics/roster",
+   "parser": "html",
+   "error": null,
+   "athletes": [
+    {
+     "name": "Kady Bills-McCoy",
+     "year": "Sr.",
+     "hometown": null
+    },
+    {
+     "name": "Ellorie Cane",
+     "year": "Jr.",
+     "hometown": null
+    },
+    {
+     "name": "Brisa Carraro",
+     "year": "Sr.",
+     "hometown": null
+    },
+    {
+     "name": "Kaira Cartwright",
+     "year": "Jr.",
+     "hometown": null
+    },
+    {
+     "name": "Zoe Claiborne",
+     "year": "Jr.",
+     "hometown": null
+    },
+    {
+     "name": "Alina Danilchenko",
+     "year": "Sr.",
+     "hometown": null
+    },
+    {
+     "name": "Mackenzie Hoffman",
+     "year": "Fr.",
+     "hometown": null
+    },
+    {
+     "name": "Danyella Holmes",
+     "year": "Sr.",
+     "hometown": null
+    },
+    {
+     "name": "Carly Kliewer",
+     "year": "Jr.",
+     "hometown": null
+    },
+    {
+     "name": "Ashley Locker",
+     "year": "Jr.",
+     "hometown": null
+    },
+    {
+     "name": "Emily Looney",
+     "year": "Fr.",
+     "hometown": null
+    },
+    {
+     "name": "Camille Lund Rasmussen",
+     "year": "Jr.",
+     "hometown": null
+    },
+    {
+     "name": "Kallie McCarthy",
+     "year": "Fr.",
+     "hometown": null
+    },
+    {
+     "name": "Maya Oberman",
+     "year": "Sr.",
+     "hometown": null
+    },
+    {
+     "name": "Raphaëlle Perreault",
+     "year": "Jr.",
+     "hometown": null
+    },
+    {
+     "name": "Natalya Scholes",
+     "year": "Fr.",
+     "hometown": null
+    },
+    {
+     "name": "Eden Stippick",
+     "year": "So.",
+     "hometown": null
+    },
+    {
+     "name": "Jordan Villani",
+     "year": "Jr.",
+     "hometown": null
+    },
+    {
+     "name": "Haleigh Welch",
+     "year": "Jr.",
+     "hometown": null
+    }
+   ]
+  },
+  "lsu": {
+   "name": "LSU",
+   "ok": true,
+   "discontinued": false,
+   "url": "https://lsusports.net/sports/gm/roster",
+   "parser": "sidearm-nuxt",
+   "error": null,
+   "athletes": [
+    {
+     "name": "Nina Ballou",
+     "year": "Fr.",
+     "hometown": "Boca Raton, Fla."
+    },
+    {
+     "name": "Kailin Chio",
+     "year": "So.",
+     "hometown": "Henderson, Nev."
+    },
+    {
+     "name": "Kylie Coen",
+     "year": "Jr.",
+     "hometown": "Bedford, Texas"
+    },
+    {
+     "name": "Amari Drayton",
+     "year": "Jr.",
+     "hometown": "Spring, Texas"
+    },
+    {
+     "name": "Kaliya Lincoln",
+     "year": "So.",
+     "hometown": "Frisco, Texas"
+    },
+    {
+     "name": "Konnor McClain",
+     "year": "Jr.",
+     "hometown": "Las Vegas, Nev."
+    },
+    {
+     "name": "Zoe Miller",
+     "year": null,
+     "hometown": "Spring, Texas"
+    },
+    {
+     "name": "Haley Mustari",
+     "year": "Fr.",
+     "hometown": "Edmond, Okla"
+    },
+    {
+     "name": "Victoria Roberts",
+     "year": "So.",
+     "hometown": "Belle Chasse, La."
+    },
+    {
+     "name": "Madison Ulrich",
+     "year": "Jr.",
+     "hometown": "Fort Mill, S.C."
+    },
+    {
+     "name": "Elyse Wenner",
+     "year": "Fr.",
+     "hometown": "Breinisville, Pa."
+    },
+    {
+     "name": "Lexi Zeiss",
+     "year": "So.",
+     "hometown": "Omaha, Neb."
+    },
+    {
+     "name": "Annalisa Milton",
+     "year": null,
+     "hometown": "Lee's Summit, Mo."
+    },
+    {
+     "name": "Malea Milton",
+     "year": null,
+     "hometown": "Lee's Summit, Mo."
+    },
+    {
+     "name": "Audree Valdenarro",
+     "year": null,
+     "hometown": "Newhall, Calif."
+    },
+    {
+     "name": "Jordyn Lyden",
+     "year": null,
+     "hometown": "Stillwater, Minn."
+    },
+    {
+     "name": "Skyelar Kerico",
+     "year": null,
+     "hometown": "Toms River, N.J."
+    },
+    {
+     "name": "Ariel Posen",
+     "year": null,
+     "hometown": "Manalapan, N.J."
+    }
+   ]
+  },
+  "maryland": {
+   "name": "Maryland",
+   "ok": true,
+   "discontinued": false,
+   "url": "https://umterps.com/sports/womens-gymnastics/roster",
+   "parser": "sidearm-nuxt",
+   "error": null,
+   "athletes": [
+    {
+     "name": "Addison Bare",
+     "year": "So.",
+     "hometown": "Lancaster, PA"
+    },
+    {
+     "name": "Lauren Brendlinger",
+     "year": "Sr.",
+     "hometown": "Ashburn, VA"
+    },
+    {
+     "name": "Regina Brunson",
+     "year": "Fr.",
+     "hometown": "Clayton, CA"
+    },
+    {
+     "name": "Logan Buckmon",
+     "year": "Sr.",
+     "hometown": "White Plains, MD"
+    },
+    {
+     "name": "Nicollette Crochet",
+     "year": "Jr.",
+     "hometown": "Monmouth Beach, NJ"
+    },
+    {
+     "name": "Emily DeFrees",
+     "year": "So.",
+     "hometown": "New London, PA"
+    },
+    {
+     "name": "Chelsey Dennis",
+     "year": "Sr.",
+     "hometown": "Altamonte Springs, FL"
+    },
+    {
+     "name": "Rayna Engelmayer",
+     "year": "Jr.",
+     "hometown": "Hugo, MN"
+    },
+    {
+     "name": "Madeline Gershuny",
+     "year": "So.",
+     "hometown": "Milton, GA"
+    },
+    {
+     "name": "Mariah Green",
+     "year": "Fr.",
+     "hometown": "Los Angeles, CA"
+    },
+    {
+     "name": "Rylee Guevara",
+     "year": "Jr.",
+     "hometown": "Newport News, VA"
+    },
+    {
+     "name": "Layla Hammer",
+     "year": "Sr.",
+     "hometown": "Aurora, IL"
+    },
+    {
+     "name": "Nicole King",
+     "year": "Gr.",
+     "hometown": "Johns Creek, GA"
+    },
+    {
+     "name": "Olivia Lang",
+     "year": "So.",
+     "hometown": "Mason, OH"
+    },
+    {
+     "name": "Kylee McQueen",
+     "year": "Fr.",
+     "hometown": "Thornton, Ontario"
+    },
+    {
+     "name": "Addie Megill",
+     "year": "Fr.",
+     "hometown": "West Chester, PA"
+    },
+    {
+     "name": "Lola Montevago",
+     "year": "Jr.",
+     "hometown": "Seaford, NY"
+    },
+    {
+     "name": "Sydney Mullen",
+     "year": "So.",
+     "hometown": "Louisa, VA"
+    },
+    {
+     "name": "Aine Reade",
+     "year": "Jr.",
+     "hometown": "Merrimac, MA"
+    },
+    {
+     "name": "Gianna Ruffing",
+     "year": "Sr.",
+     "hometown": "Marlborough, MA"
+    },
+    {
+     "name": "Sarah Saville",
+     "year": "Jr.",
+     "hometown": "Phoenixville, PA"
+    },
+    {
+     "name": "Kayla Shaw",
+     "year": "Jr.",
+     "hometown": "Brampton, Ontario"
+    },
+    {
+     "name": "Chandler Sims",
+     "year": "Fr.",
+     "hometown": "Morris, AL"
+    }
+   ]
+  },
+  "michigan": {
+   "name": "Michigan",
+   "ok": true,
+   "discontinued": false,
+   "url": "https://mgoblue.com/sports/womens-gymnastics/roster",
+   "parser": "sidearm-nuxt",
+   "error": null,
+   "athletes": [
+    {
+     "name": "Ronnie Amey",
+     "year": "Fr.",
+     "hometown": "Oakland, Calif."
+    },
+    {
+     "name": "Kayli Boozer",
+     "year": "Sr.",
+     "hometown": "Texarkana, Texas"
+    },
+    {
+     "name": "Isabelle David",
+     "year": "Fr.",
+     "hometown": "Beverly Hills, Calif. "
+    },
+    {
+     "name": "Peyton Davis",
+     "year": "Jr.",
+     "hometown": "West Chester, Pa."
+    },
+    {
+     "name": "Sophia Diaz",
+     "year": "Jr.",
+     "hometown": "Clarksville, Md."
+    },
+    {
+     "name": "Gabrielle Gauger",
+     "year": "So.",
+     "hometown": "Chicago, Ill."
+    },
+    {
+     "name": "Anelise Johnson",
+     "year": "So.",
+     "hometown": "East Lansing, Mich."
+    },
+    {
+     "name": "Ava Jordan",
+     "year": "Sr.",
+     "hometown": "Indianapolis, Ind."
+    },
+    {
+     "name": "Katelyn Kelly",
+     "year": "So.",
+     "hometown": "Rochester, Mich."
+    },
+    {
+     "name": "Myli Lew",
+     "year": "So.",
+     "hometown": "Belmont, Calif."
+    },
+    {
+     "name": "Shea Orlando",
+     "year": "Fr.",
+     "hometown": "Dallas, Texas"
+    },
+    {
+     "name": "Sophie Parenti",
+     "year": "Jr.",
+     "hometown": "Los Altos, Calif."
+    },
+    {
+     "name": "Jahzara Ranger",
+     "year": "Jr.",
+     "hometown": "Coconut Creek, Fla."
+    },
+    {
+     "name": "Liki Raz",
+     "year": "Fr.",
+     "hometown": "Ramat Hasharon, Israel"
+    },
+    {
+     "name": "Audrey Sanger",
+     "year": "Jr.",
+     "hometown": "Oakland, Calif."
+    },
+    {
+     "name": "Virginie Therrien",
+     "year": "Fr.",
+     "hometown": "Montreal, Quebec, Canada"
+    },
+    {
+     "name": "Quincy Walters",
+     "year": "So.",
+     "hometown": "Southlake, Texas"
+    },
+    {
+     "name": "Haylen Zabrowski",
+     "year": "Sr.",
+     "hometown": "Parkland, Fla."
+    }
+   ]
+  },
+  "michigan-state": {
+   "name": "Michigan State",
+   "ok": true,
+   "discontinued": false,
+   "url": "https://msuspartans.com/sports/womens-gymnastics/roster",
+   "parser": "sidearm-nuxt",
+   "error": null,
+   "athletes": [
+    {
+     "name": "Kendall Abney",
+     "year": "Sr.",
+     "hometown": "Belleville, Mich."
+    },
+    {
+     "name": "Abby Bednar",
+     "year": "Jr.",
+     "hometown": "Weddington, N.C."
+    },
+    {
+     "name": "Brooke Boggess",
+     "year": "So.",
+     "hometown": "Cincinnati, Ohio"
+    },
+    {
+     "name": "Jazlynn Chism",
+     "year": "So.",
+     "hometown": "Elgin, Ill."
+    },
+    {
+     "name": "Cady Duplissis",
+     "year": "Jr.",
+     "hometown": "Spring Lake, Mich."
+    },
+    {
+     "name": "Riley Fain",
+     "year": "Fr.",
+     "hometown": "Houston, Texas"
+    },
+    {
+     "name": "Christina Fallon",
+     "year": "Fr.",
+     "hometown": "Monroe, N.J."
+    },
+    {
+     "name": "Retoshia Halsell",
+     "year": "Sr.",
+     "hometown": "Louisville, Ky."
+    },
+    {
+     "name": "Jordyn Johnson",
+     "year": "Fr.",
+     "hometown": "Allen, Texas"
+    },
+    {
+     "name": "Dana Khalil",
+     "year": "Fr.",
+     "hometown": "Cairo, Egypt"
+    },
+    {
+     "name": "Korynne Marquart",
+     "year": "So.",
+     "hometown": "Cypress, Texas"
+    },
+    {
+     "name": "Emma Misenheimer",
+     "year": "Sr.",
+     "hometown": "Durham, N.C."
+    },
+    {
+     "name": "Gabi Ortiz",
+     "year": "Sr.",
+     "hometown": "Tampa, Fla."
+    },
+    {
+     "name": "Freya Reid",
+     "year": "Fr.",
+     "hometown": "Auckland, New Zealand"
+    },
+    {
+     "name": "Jessica Schlegel",
+     "year": "Fr.",
+     "hometown": "Leipzig, Germany"
+    },
+    {
+     "name": "Isabella Trostel",
+     "year": "Sr.",
+     "hometown": "Westerville, Ohio"
+    },
+    {
+     "name": "Makayla Tucker",
+     "year": "Sr.",
+     "hometown": "Fishers, Ind."
+    },
+    {
+     "name": "Jilleah White",
+     "year": "Fr.",
+     "hometown": "Middletown, Conn."
+    },
+    {
+     "name": "Vanessa Wilson",
+     "year": "Fr.",
+     "hometown": "Port Coquitlam, British Columbia"
+    }
+   ]
+  },
+  "minnesota": {
+   "name": "Minnesota",
+   "ok": true,
+   "discontinued": false,
+   "url": "https://gophersports.com/sports/womens-gymnastics/roster",
+   "parser": "sidearm-nuxt",
+   "error": null,
+   "athletes": [
+    {
+     "name": "Regan Bacciocco",
+     "year": "Fr.",
+     "hometown": "Milwaukee, Wis."
+    },
+    {
+     "name": "Avalie Brinn",
+     "year": "Fr.",
+     "hometown": "Palm City, Fla."
+    },
+    {
+     "name": "Teryn Crump",
+     "year": "Jr.",
+     "hometown": "Pflugerville, Texas"
+    },
+    {
+     "name": "Daelin Diaz-Luong",
+     "year": "Fr.",
+     "hometown": "Cornelius, N.C."
+    },
+    {
+     "name": "Leah Gonsiorowski",
+     "year": "Sr.",
+     "hometown": "Milton, Wis."
+    },
+    {
+     "name": "McCauley Harrington",
+     "year": "Jr.",
+     "hometown": "Plano, Texas"
+    },
+    {
+     "name": "Isabella Nguyen",
+     "year": "So.",
+     "hometown": "Minnetonka, Minn."
+    },
+    {
+     "name": "Sophia Nguyen",
+     "year": "Sr.",
+     "hometown": "Minnetonka, Minn."
+    },
+    {
+     "name": "Jenna Olshefski",
+     "year": "Sr.",
+     "hometown": "Grove City, Ohio"
+    },
+    {
+     "name": "Arianna Ostrum",
+     "year": "So.",
+     "hometown": "Wisconsin Rapids, Wis."
+    },
+    {
+     "name": "Lindsay Pseja",
+     "year": "Fr.",
+     "hometown": "Westwood, N.J."
+    },
+    {
+     "name": "Julia Rausa",
+     "year": "Fr.",
+     "hometown": "Vernon Hills, Ill."
+    },
+    {
+     "name": "Brooklyn Rowray",
+     "year": null,
+     "hometown": "Des Moines, Iowa"
+    },
+    {
+     "name": "Lacie Saltzmann",
+     "year": "So.",
+     "hometown": "Charlotte, N.C."
+    },
+    {
+     "name": "Frédérique Sgarbossa",
+     "year": "So.",
+     "hometown": "Gatineau, Quebec"
+    },
+    {
+     "name": "Megan Steensland",
+     "year": null,
+     "hometown": "Chaska, Minn."
+    },
+    {
+     "name": "Ava Stewart",
+     "year": "Jr.",
+     "hometown": "Bowmanville, Ontario"
+    },
+    {
+     "name": "Sophie Swartzmiller",
+     "year": "Sr.",
+     "hometown": "Madison, Wis."
+    }
+   ]
+  },
+  "missouri": {
+   "name": "Missouri",
+   "ok": true,
+   "discontinued": false,
+   "url": "https://mutigers.com/sports/womens-gymnastics/roster",
+   "parser": "sidearm-nuxt",
+   "error": null,
+   "athletes": [
+    {
+     "name": "Jennifer McMillan",
+     "year": "Fr.",
+     "hometown": "Charlotte, N.C."
+    },
+    {
+     "name": "Dakota Essenpries",
+     "year": "Sr.",
+     "hometown": "Adrian, Mo."
+    },
+    {
+     "name": "Ayla Acevedo",
+     "year": "Jr.",
+     "hometown": "Virginia Beach, Va."
+    },
+    {
+     "name": "Kimarra Echols",
+     "year": "So.",
+     "hometown": "Henderson, Nev."
+    },
+    {
+     "name": "Hannah Horton",
+     "year": "Sr.",
+     "hometown": "Brooklyn Park, Minn."
+    },
+    {
+     "name": "Olivia Kelly",
+     "year": "Jr.",
+     "hometown": "Bronx, N.Y."
+    },
+    {
+     "name": "Bryce Kupbens",
+     "year": "So.",
+     "hometown": "Belmont, Calif."
+    },
+    {
+     "name": "Kennedy Griffin",
+     "year": "Sr.",
+     "hometown": "Strongsville, Ohio"
+    },
+    {
+     "name": "Kaia Tanskanen",
+     "year": "Jr.",
+     "hometown": "Howell, Mich."
+    },
+    {
+     "name": "Railey Jackson",
+     "year": "Jr.",
+     "hometown": "Park Forest, Ill."
+    },
+    {
+     "name": "Maiya Terry",
+     "year": "So.",
+     "hometown": "Coeur D'Alene, Idaho"
+    },
+    {
+     "name": "Hayli Westerlind",
+     "year": "So.",
+     "hometown": "Riverton, Utah"
+    },
+    {
+     "name": "Ashtyn Conley",
+     "year": null,
+     "hometown": "Fort Worth, Texas"
+    },
+    {
+     "name": "Dakota \"Coco\" Haynes",
+     "year": null,
+     "hometown": "Easton, Mass."
+    },
+    {
+     "name": "Raegan McCarty",
+     "year": null,
+     "hometown": "Manhattan, Ill."
+    },
+    {
+     "name": "Kendall Morgan",
+     "year": null,
+     "hometown": "West Palm Beach, Fla."
+    },
+    {
+     "name": "Imani White",
+     "year": null,
+     "hometown": "Orlando, Fla."
+    },
+    {
+     "name": "Addison Anderson",
+     "year": null,
+     "hometown": "San Jose, Calif."
+    }
+   ]
+  },
+  "nebraska": {
+   "name": "Nebraska",
+   "ok": true,
+   "discontinued": false,
+   "url": "https://huskers.com/sports/womens-gymnastics/roster",
+   "parser": "sidearm-nuxt",
+   "error": null,
+   "athletes": [
+    {
+     "name": "Hailee Bowen",
+     "year": null,
+     "hometown": "Harrisburg, S.D."
+    },
+    {
+     "name": "Olivia Burns",
+     "year": null,
+     "hometown": "Blue Springs, Mo."
+    },
+    {
+     "name": "Karys Griffin",
+     "year": null,
+     "hometown": "St. Louis, Mo."
+    },
+    {
+     "name": "Whitney Jencks",
+     "year": null,
+     "hometown": "Madison, S.D."
+    },
+    {
+     "name": "Peyton Pech",
+     "year": null,
+     "hometown": "Shorewood, Ill."
+    },
+    {
+     "name": "Molly Peterson",
+     "year": null,
+     "hometown": "Woodbury, Minn."
+    },
+    {
+     "name": "Tegan Shaver",
+     "year": null,
+     "hometown": "Ontario, Canada"
+    },
+    {
+     "name": "Isabel Sikon",
+     "year": null,
+     "hometown": "San Antonio, Texas"
+    },
+    {
+     "name": "Brooke Striga",
+     "year": null,
+     "hometown": "South Huntington, N.Y."
+    },
+    {
+     "name": "Aaliyah De Sousa",
+     "year": null,
+     "hometown": "Maple Ridge, British Columbia, Canada"
+    },
+    {
+     "name": "Natalie Burns",
+     "year": null,
+     "hometown": "Louisville, Colo."
+    },
+    {
+     "name": "Kambry Tucker",
+     "year": null,
+     "hometown": "Lubbock, Texas"
+    },
+    {
+     "name": "Adriana Consoli",
+     "year": null,
+     "hometown": "Sugar Land, Texas"
+    },
+    {
+     "name": "Lilia Cosman",
+     "year": null,
+     "hometown": "Holt, Mich."
+    },
+    {
+     "name": "Isabel Biro",
+     "year": null,
+     "hometown": "Cincinnati, Ohio"
+    },
+    {
+     "name": "Grace Drexler",
+     "year": null,
+     "hometown": "Stratford, Wis."
+    },
+    {
+     "name": "Amy Doyle",
+     "year": null,
+     "hometown": "Johnson, Ark."
+    },
+    {
+     "name": "Aubree Guinee",
+     "year": null,
+     "hometown": "Plainfield, Ill."
+    },
+    {
+     "name": "Isabella Kowan",
+     "year": null,
+     "hometown": "Pickering, Ontario, Canada"
+    },
+    {
+     "name": "Christiane Popovich",
+     "year": null,
+     "hometown": "West Des Moines, Iowa"
+    }
+   ]
+  },
+  "new-hampshire": {
+   "name": "New Hampshire",
+   "ok": true,
+   "discontinued": false,
+   "url": "https://unhwildcats.com/sports/womens-gymnastics/roster",
+   "parser": "sidearm-nuxt",
+   "error": null,
+   "athletes": [
+    {
+     "name": "Zoe Arthur",
+     "year": "Sr.",
+     "hometown": "El Segundo, Calif."
+    },
+    {
+     "name": "Stacy Boss",
+     "year": "Jr.",
+     "hometown": "Richboro, Pa."
+    },
+    {
+     "name": "Katherine Carollo",
+     "year": "Fr.",
+     "hometown": "Destin, Fla."
+    },
+    {
+     "name": "Annie Challman",
+     "year": "Sr.",
+     "hometown": "Lewisburg, Pa."
+    },
+    {
+     "name": "Maria Chronopoulos",
+     "year": "Jr.",
+     "hometown": "Milton, Ontario"
+    },
+    {
+     "name": "Alexa D'Andrea",
+     "year": "So.",
+     "hometown": "Wallingford, Conn."
+    },
+    {
+     "name": "Jade Harden",
+     "year": "So.",
+     "hometown": "Orlando, Fla."
+    },
+    {
+     "name": "Mady Harvey",
+     "year": "Jr.",
+     "hometown": "Freeland, Mich."
+    },
+    {
+     "name": "Hannah Kenniston",
+     "year": "Fr.",
+     "hometown": "Saco, Maine"
+    },
+    {
+     "name": "Amelia Lannon",
+     "year": "So.",
+     "hometown": "Sutton, Mass."
+    },
+    {
+     "name": "Poulina Minaev",
+     "year": "Sr.",
+     "hometown": "Smithtown, N.Y."
+    },
+    {
+     "name": "Elizabeth Nordman",
+     "year": "Fr.",
+     "hometown": "Vidalia, Ga."
+    },
+    {
+     "name": "Peyton Novinger",
+     "year": "Jr.",
+     "hometown": "Hershey, Pa."
+    },
+    {
+     "name": "Gwen Ockerbloom",
+     "year": "Sr.",
+     "hometown": "Granby, Conn."
+    },
+    {
+     "name": "Abby Scherban",
+     "year": "So.",
+     "hometown": "Wallingford, Conn."
+    },
+    {
+     "name": "Shannon Stivala",
+     "year": "So.",
+     "hometown": "Nazareth, Pa."
+    },
+    {
+     "name": "Cléante Théorêt",
+     "year": "Jr.",
+     "hometown": "Ottawa, Ontario"
+    },
+    {
+     "name": "Whitney Torchia",
+     "year": "Fr.",
+     "hometown": "Charleston, S.C."
+    },
+    {
+     "name": "Ellie Trygstad",
+     "year": "Fr.",
+     "hometown": "Chapel Hill, N.C."
+    },
+    {
+     "name": "Katelyn Wiederspahn",
+     "year": "Sr.",
+     "hometown": "Agoura Hills, Calif."
+    }
+   ]
+  },
+  "north-carolina": {
+   "name": "North Carolina",
+   "ok": true,
+   "discontinued": false,
+   "url": "https://goheels.com/sports/womens-gymnastics/roster",
+   "parser": "sidearm-nuxt",
+   "error": null,
+   "athletes": [
+    {
+     "name": "Hannah Aoki",
+     "year": "So.",
+     "hometown": "Columbus, Ga."
+    },
+    {
+     "name": "Sophia Banky",
+     "year": "Fr.",
+     "hometown": "Pickerington, Ohio"
+    },
+    {
+     "name": "TaeLyn Canty",
+     "year": "Jr.",
+     "hometown": "San Antonio, Texas"
+    },
+    {
+     "name": "Cecilia Cooley",
+     "year": "Gr.",
+     "hometown": "New York City, N.Y."
+    },
+    {
+     "name": "Katie Cross",
+     "year": "Fr.",
+     "hometown": "Newport Beach, Calif."
+    },
+    {
+     "name": "Jillian Fisher",
+     "year": "So.",
+     "hometown": "Winter Springs, Fla."
+    },
+    {
+     "name": "Elly King",
+     "year": "Sr.",
+     "hometown": "The Woodlands, Texas"
+    },
+    {
+     "name": "Neve King",
+     "year": "Sr.",
+     "hometown": "The Woodlands, Texas"
+    },
+    {
+     "name": "Regan McBride",
+     "year": "Jr.",
+     "hometown": "Columbia, Mo."
+    },
+    {
+     "name": "Jessica Naranjo",
+     "year": "Sr.",
+     "hometown": "Hialeah, Fla."
+    },
+    {
+     "name": "Molly Neinstein",
+     "year": "Sr.",
+     "hometown": "Calabasas, Calif."
+    },
+    {
+     "name": "Camryn Rueda",
+     "year": "Sr.",
+     "hometown": "Salem, N.H."
+    },
+    {
+     "name": "Sarah Savisky",
+     "year": "Fr.",
+     "hometown": "Cornelius, N.C."
+    },
+    {
+     "name": "Sydney Seabrooks",
+     "year": "So.",
+     "hometown": "Clearwater, Fla."
+    },
+    {
+     "name": "Anna Pearl Stanley",
+     "year": "So.",
+     "hometown": "Joplin, Mo."
+    },
+    {
+     "name": "JoJo Valahovic",
+     "year": "Jr.",
+     "hometown": "Sagamore Hills, Ohio"
+    }
+   ]
+  },
+  "north-carolina-state": {
+   "name": "North Carolina State",
+   "ok": true,
+   "discontinued": false,
+   "url": "https://gopack.com/sports/womens-gymnastics/roster",
+   "parser": "sidearm-nuxt",
+   "error": null,
+   "athletes": [
+    {
+     "name": "Caroline Volk",
+     "year": "Jr.",
+     "hometown": "Holly Springs, N.C."
+    },
+    {
+     "name": "Emily Brown",
+     "year": "Fr.",
+     "hometown": "Ocoee, Fla."
+    },
+    {
+     "name": "Emerson Fisk",
+     "year": "So.",
+     "hometown": "Valrico, Fla."
+    },
+    {
+     "name": "Raina Gandhi",
+     "year": "Sr.",
+     "hometown": "Albany, N.Y."
+    },
+    {
+     "name": "Elle Hadrick",
+     "year": "Sr.",
+     "hometown": "Durango, Colo."
+    },
+    {
+     "name": "Maddie Hall",
+     "year": "Sr.",
+     "hometown": "Hampton, Va."
+    },
+    {
+     "name": "Katie Harper",
+     "year": "Sr.",
+     "hometown": "Columbus, Ohio"
+    },
+    {
+     "name": "Ashley Knight",
+     "year": "Sr.",
+     "hometown": "Greensboro, N.C."
+    },
+    {
+     "name": "Mariah Knight",
+     "year": "Fr.",
+     "hometown": "Mooresville, N.C."
+    },
+    {
+     "name": "Ava Myers",
+     "year": "Jr.",
+     "hometown": "Cedar Grove, N.J."
+    },
+    {
+     "name": "Kyla Petrocci",
+     "year": "Jr.",
+     "hometown": "Holly Springs, N.C."
+    },
+    {
+     "name": "Autumn Rardin",
+     "year": "So.",
+     "hometown": "Columbus, Ohio"
+    },
+    {
+     "name": "Jenna Rusk",
+     "year": "Jr.",
+     "hometown": "New Braunfels, Texas"
+    },
+    {
+     "name": "Christina Shelton",
+     "year": "Fr.",
+     "hometown": "Marietta, Ga."
+    },
+    {
+     "name": "Elizabeth Strohecker",
+     "year": "So.",
+     "hometown": "China Grove, N.C."
+    },
+    {
+     "name": "Adasyn Tackett",
+     "year": "So.",
+     "hometown": "Myrtle Beach, S.C."
+    },
+    {
+     "name": "Syniya Thomas",
+     "year": "Jr.",
+     "hometown": "Raleigh, N.C."
+    },
+    {
+     "name": "Karina Vega",
+     "year": "So.",
+     "hometown": "Kissimmee, Fla."
+    },
+    {
+     "name": "Maggie Waterstreet",
+     "year": "Fr.",
+     "hometown": "Powell, Ohio"
+    },
+    {
+     "name": "Grace Weisser",
+     "year": "Fr.",
+     "hometown": "Stillwater, Minn."
+    },
+    {
+     "name": "Lauren Wright",
+     "year": "Sr.",
+     "hometown": "Wallingford, Pa."
+    }
+   ]
+  },
+  "northern-illinois": {
+   "name": "Northern Illinois",
+   "ok": true,
+   "discontinued": false,
+   "url": "https://niuhuskies.com/sports/womens-gymnastics/roster",
+   "parser": "html",
+   "error": null,
+   "athletes": [
+    {
+     "name": "Antonette Baker",
+     "year": "Fr.",
+     "hometown": null
+    },
+    {
+     "name": "Samantha Bartlett",
+     "year": "So.",
+     "hometown": null
+    },
+    {
+     "name": "Deziray Boykin",
+     "year": "So.",
+     "hometown": null
+    },
+    {
+     "name": "Audrey Brenner",
+     "year": "Jr.",
+     "hometown": null
+    },
+    {
+     "name": "Makenna Brooks",
+     "year": "So.",
+     "hometown": null
+    },
+    {
+     "name": "Taylor Chau",
+     "year": "Fr.",
+     "hometown": null
+    },
+    {
+     "name": "Jade Golembiewski",
+     "year": "Sr.",
+     "hometown": null
+    },
+    {
+     "name": "Maria King",
+     "year": "Jr.",
+     "hometown": null
+    },
+    {
+     "name": "Ashlie Leage",
+     "year": "Sr.",
+     "hometown": null
+    },
+    {
+     "name": "Josie Maryschak",
+     "year": "Fr.",
+     "hometown": null
+    },
+    {
+     "name": "Syvanna Navarro",
+     "year": "So.",
+     "hometown": null
+    },
+    {
+     "name": "Kiera O'Shea",
+     "year": "Gr.",
+     "hometown": null
+    },
+    {
+     "name": "Elizabeth Poncin",
+     "year": "So.",
+     "hometown": null
+    },
+    {
+     "name": "Avery Riiff",
+     "year": "So.",
+     "hometown": null
+    },
+    {
+     "name": "Isabella Ross",
+     "year": "Sr.",
+     "hometown": null
+    },
+    {
+     "name": "Dawsyn Sallee",
+     "year": "Sr.",
+     "hometown": null
+    },
+    {
+     "name": "Eva Smith",
+     "year": "Fr.",
+     "hometown": null
+    },
+    {
+     "name": "Alanah Wallace",
+     "year": "So.",
+     "hometown": null
+    },
+    {
+     "name": "Savannah West",
+     "year": "Sr.",
+     "hometown": null
+    },
+    {
+     "name": "Drake White",
+     "year": "Jr.",
+     "hometown": null
+    }
+   ]
+  },
+  "ohio-state": {
+   "name": "Ohio State",
+   "ok": true,
+   "discontinued": false,
+   "url": "https://ohiostatebuckeyes.com/sports/womens-gymnastics/roster",
+   "parser": "sidearm-nuxt",
+   "error": null,
+   "athletes": [
+    {
+     "name": "Paige Alexander",
+     "year": "Fr.",
+     "hometown": "Paramus, N.J."
+    },
+    {
+     "name": "Baylie Belman",
+     "year": "So.",
+     "hometown": "Allen, Texas"
+    },
+    {
+     "name": "Sadie Jane Berry",
+     "year": "Jr.",
+     "hometown": "Mooresville, N.C."
+    },
+    {
+     "name": "Samara Buchanan",
+     "year": "Sr.",
+     "hometown": "Parkland, Fla."
+    },
+    {
+     "name": "JJ Coleman",
+     "year": "Jr.",
+     "hometown": "Albuquerque, N.M."
+    },
+    {
+     "name": "Oaklie Deputy",
+     "year": "Fr.",
+     "hometown": "South Jordan, Utah"
+    },
+    {
+     "name": "Mary Green",
+     "year": "Sr.",
+     "hometown": "Tallmadge, Ohio"
+    },
+    {
+     "name": "Jazlyn Jackson",
+     "year": "Fr.",
+     "hometown": "Warner Robins, Ga."
+    },
+    {
+     "name": "Lillian Jennejohn",
+     "year": "So.",
+     "hometown": "Provo, Utah"
+    },
+    {
+     "name": "Ja'leigh Lang",
+     "year": "Jr.",
+     "hometown": "East Palo Alto, Calif. "
+    },
+    {
+     "name": "Natalie Martin",
+     "year": "Sr.",
+     "hometown": "Westerville, Ohio"
+    },
+    {
+     "name": "Courtney McCann",
+     "year": "Sr.",
+     "hometown": "Frisco, Texas"
+    },
+    {
+     "name": "Ashton Meuret",
+     "year": "Sr.",
+     "hometown": "Leawood, Kan."
+    },
+    {
+     "name": "Avery Moss",
+     "year": "Fr.",
+     "hometown": "Alpharetta, Ga."
+    },
+    {
+     "name": "Jaylyn Pomager",
+     "year": "So.",
+     "hometown": "San Antonio, Texas"
+    },
+    {
+     "name": "Maisyn Rader",
+     "year": "Sr.",
+     "hometown": "Wolcott, Conn."
+    },
+    {
+     "name": "Cameron Smith",
+     "year": "Jr.",
+     "hometown": "Ellicott City, Md."
+    },
+    {
+     "name": "Grace Walker",
+     "year": "Sr.",
+     "hometown": "Plain City, Ohio"
+    },
+    {
+     "name": "Addi Watson",
+     "year": "So.",
+     "hometown": "College Station, Texas"
+    }
+   ]
+  },
+  "oklahoma": {
+   "name": "Oklahoma",
+   "ok": true,
+   "discontinued": false,
+   "url": "https://soonersports.com/sports/womens-gymnastics/roster",
+   "parser": "sidearm-nuxt",
+   "error": null,
+   "athletes": [
+    {
+     "name": "Elizabeth Blessey",
+     "year": "Jr.",
+     "hometown": "Mandeville, La."
+    },
+    {
+     "name": "Nicole Desmond",
+     "year": "So.",
+     "hometown": "Kingston, Pa."
+    },
+    {
+     "name": "Presley Duke",
+     "year": "Fr.",
+     "hometown": "Yukon, Okla."
+    },
+    {
+     "name": "Mackenzie Estep",
+     "year": "So.",
+     "hometown": "Auburn, Wash."
+    },
+    {
+     "name": "Sofia Estrada",
+     "year": "Fr.",
+     "hometown": "Gainesville, Fla."
+    },
+    {
+     "name": "Addison Fatta",
+     "year": "Jr.",
+     "hometown": "Wrightsville, Pa."
+    },
+    {
+     "name": "Madray Johnson",
+     "year": "Fr.",
+     "hometown": "Dallas, Texas"
+    },
+    {
+     "name": "Aspen Lenczner",
+     "year": "Sr.",
+     "hometown": "Oak Creek, Wis."
+    },
+    {
+     "name": "Eveylynn Lowe",
+     "year": "Fr.",
+     "hometown": "Blue Springs, Mo."
+    },
+    {
+     "name": "Elle Mueller",
+     "year": "Jr.",
+     "hometown": "Ham Lake, Minn."
+    },
+    {
+     "name": "Ella Murphy",
+     "year": "So.",
+     "hometown": "Frisco, Texas"
+    },
+    {
+     "name": "Kamila Pawlak",
+     "year": "So.",
+     "hometown": "Melissa, Texas"
+    },
+    {
+     "name": "Lily Pederson",
+     "year": "Jr.",
+     "hometown": "White Bear Lake, Minn."
+    },
+    {
+     "name": "Blakely Roten",
+     "year": "So.",
+     "hometown": "San Antonio, Texas"
+    },
+    {
+     "name": "Hannah Scheible",
+     "year": "Sr.",
+     "hometown": "Kimball, Mich."
+    },
+    {
+     "name": "Madeline Simpson",
+     "year": "Fr.",
+     "hometown": "West Chester, Pa."
+    },
+    {
+     "name": "Kelsey Slade",
+     "year": "Jr.",
+     "hometown": "Vail, Arizona"
+    },
+    {
+     "name": "Hurley Snow",
+     "year": "Jr.",
+     "hometown": "Newcastle, Okla."
+    },
+    {
+     "name": "Isabel Stassi",
+     "year": "Fr.",
+     "hometown": "Columbus, Ohio"
+    },
+    {
+     "name": "Kendall Torrens",
+     "year": "Fr.",
+     "hometown": "Arlington, Texas"
+    },
+    {
+     "name": "Keira Wells",
+     "year": "Sr.",
+     "hometown": "Augusta, Kan."
+    }
+   ]
+  },
+  "oregon-state": {
+   "name": "Oregon State",
+   "ok": true,
+   "discontinued": false,
+   "url": "https://osubeavers.com/sports/womens-gymnastics/roster",
+   "parser": "sidearm-nuxt",
+   "error": null,
+   "athletes": [
+    {
+     "name": "Olivia Buckner",
+     "year": "Sr.",
+     "hometown": "Riverton, Utah"
+    },
+    {
+     "name": "Kaylee Cheek",
+     "year": "So.",
+     "hometown": "Spanish Fork, Utah"
+    },
+    {
+     "name": "Kyanna Crabb",
+     "year": "Jr.",
+     "hometown": "Vancouver, Wash."
+    },
+    {
+     "name": "Taylor DeVries",
+     "year": "Sr.",
+     "hometown": "Roscoe, Ill."
+    },
+    {
+     "name": "Sophia Esposito",
+     "year": "Sr.",
+     "hometown": "Melville, N.Y."
+    },
+    {
+     "name": "Guilianna Fiorillo",
+     "year": "Jr.",
+     "hometown": "San José, Calif."
+    },
+    {
+     "name": "Mia Heather",
+     "year": "Sr.",
+     "hometown": "San Francisco, Calif."
+    },
+    {
+     "name": "Sophia Henry",
+     "year": "Fr.",
+     "hometown": "Blue Springs, Mo."
+    },
+    {
+     "name": "McKinley James",
+     "year": "Fr.",
+     "hometown": "Missouri City, Texas"
+    },
+    {
+     "name": "Finley Jenkinson",
+     "year": "Fr.",
+     "hometown": "Lake Oswego, Ore."
+    },
+    {
+     "name": "Sophia Kaloudis",
+     "year": "Jr.",
+     "hometown": "Huntington, N.Y."
+    },
+    {
+     "name": "Reina Marchal",
+     "year": "Jr.",
+     "hometown": "Las Vegas, Nev."
+    },
+    {
+     "name": "Jazlene Pickens",
+     "year": "Fr.",
+     "hometown": "Pickerington, Ohio"
+    },
+    {
+     "name": "Gabby Pierson",
+     "year": "Fr.",
+     "hometown": "Canby, Ore."
+    },
+    {
+     "name": "Camryn Richardson",
+     "year": "So.",
+     "hometown": "Pearland, Texas"
+    },
+    {
+     "name": "Paloma Spiridonova",
+     "year": "So.",
+     "hometown": "Dallas, Texas"
+    },
+    {
+     "name": "Giavanna Tatone",
+     "year": "So.",
+     "hometown": "Roseburg, Ore."
+    },
+    {
+     "name": "Paulina Vargas",
+     "year": "Jr.",
+     "hometown": "Mexico City, Mexico"
+    }
+   ]
+  },
+  "penn-state": {
+   "name": "Penn State",
+   "ok": true,
+   "discontinued": false,
+   "url": "https://gopsusports.com/sports/womens-gymnastics/roster",
+   "parser": "sidearm-nuxt",
+   "error": null,
+   "athletes": [
+    {
+     "name": "Alyssa Kramer",
+     "year": null,
+     "hometown": "State College, Pa."
+    },
+    {
+     "name": "Ashley Maul",
+     "year": null,
+     "hometown": "Spring, Texas"
+    },
+    {
+     "name": "Kalea McElligott",
+     "year": null,
+     "hometown": "Massapequa, N.Y."
+    },
+    {
+     "name": "Allison Kaempfer",
+     "year": null,
+     "hometown": "Boca Raton, Fla."
+    },
+    {
+     "name": "Elizabeth Leary",
+     "year": null,
+     "hometown": "Raleigh, N.C."
+    },
+    {
+     "name": "Bella Misiura",
+     "year": null,
+     "hometown": "Middleton, Mass."
+    },
+    {
+     "name": "Dani Latronica",
+     "year": null,
+     "hometown": "Lake Worth, Fla."
+    },
+    {
+     "name": "Ellie Monahan",
+     "year": null,
+     "hometown": "Cincinnati, Ohio"
+    },
+    {
+     "name": "Ava Cash",
+     "year": null,
+     "hometown": "Raleigh, N.C."
+    },
+    {
+     "name": "Alexandria Zambrano",
+     "year": null,
+     "hometown": "Wantagh, N.Y."
+    },
+    {
+     "name": "Kayla Bender",
+     "year": null,
+     "hometown": "Mechanicsburg, Pa."
+    },
+    {
+     "name": "Lizzy Ryan",
+     "year": null,
+     "hometown": "Highland, N.Y."
+    },
+    {
+     "name": "Marisa Fisher",
+     "year": null,
+     "hometown": "Valparaiso, Ind."
+    },
+    {
+     "name": "Railey Bennett",
+     "year": null,
+     "hometown": "Wake Forest, N.C."
+    },
+    {
+     "name": "Keira Lebovitz",
+     "year": null,
+     "hometown": "Morgan Hill, Calif."
+    },
+    {
+     "name": "Bella Ferraccio",
+     "year": null,
+     "hometown": "Cherry Hill, N.J."
+    }
+   ]
+  },
+  "pennsylvania": {
+   "name": "Pennsylvania",
+   "ok": true,
+   "discontinued": false,
+   "url": "https://pennathletics.com/sports/womens-gymnastics/roster",
+   "parser": "html",
+   "error": null,
+   "athletes": [
+    {
+     "name": "Jordan Barrow",
+     "year": "Sr.",
+     "hometown": null
+    },
+    {
+     "name": "Katie Colbourne",
+     "year": "Fr.",
+     "hometown": null
+    },
+    {
+     "name": "Makenna Damhorst",
+     "year": "Sr.",
+     "hometown": null
+    },
+    {
+     "name": "Eilyn Doe",
+     "year": "So.",
+     "hometown": null
+    },
+    {
+     "name": "Jessica Drobick",
+     "year": "So.",
+     "hometown": null
+    },
+    {
+     "name": "Jordan Eichorn",
+     "year": "Fr.",
+     "hometown": null
+    },
+    {
+     "name": "Mimi Fletcher",
+     "year": "Jr.",
+     "hometown": null
+    },
+    {
+     "name": "Manama Fofana",
+     "year": "Jr.",
+     "hometown": null
+    },
+    {
+     "name": "Skylar Goodstadt",
+     "year": "Jr.",
+     "hometown": null
+    },
+    {
+     "name": "Ava Hooten",
+     "year": "So.",
+     "hometown": null
+    },
+    {
+     "name": "Anastasia Malikov",
+     "year": "Fr.",
+     "hometown": null
+    },
+    {
+     "name": "Paige McAlenney",
+     "year": "Fr.",
+     "hometown": null
+    },
+    {
+     "name": "Maggie Murphy",
+     "year": "Jr.",
+     "hometown": null
+    },
+    {
+     "name": "Sophia Paris",
+     "year": "Sr.",
+     "hometown": null
+    },
+    {
+     "name": "Ananya Patanakul",
+     "year": "So.",
+     "hometown": null
+    },
+    {
+     "name": "Madison Perkins",
+     "year": "Sr.",
+     "hometown": null
+    },
+    {
+     "name": "Tiara Platkin",
+     "year": "Jr.",
+     "hometown": null
+    },
+    {
+     "name": "Gabby Schubert",
+     "year": "Fr.",
+     "hometown": null
+    },
+    {
+     "name": "Luci Toczydlowski",
+     "year": "Jr.",
+     "hometown": null
+    },
+    {
+     "name": "Jackie Tunney",
+     "year": "Sr.",
+     "hometown": null
+    },
+    {
+     "name": "Janelle Turner",
+     "year": "Fr.",
+     "hometown": null
+    },
+    {
+     "name": "Ruth Whaley",
+     "year": "So.",
+     "hometown": null
+    },
+    {
+     "name": "Sienna Zuccaro",
+     "year": "Jr.",
+     "hometown": null
+    }
+   ]
+  },
+  "pittsburgh": {
+   "name": "Pittsburgh",
+   "ok": true,
+   "discontinued": false,
+   "url": "https://pittsburghpanthers.com/sports/womens-gymnastics/roster",
+   "parser": "sidearm-nuxt",
+   "error": null,
+   "athletes": [
+    {
+     "name": "Hailey Avellar",
+     "year": "Fr.",
+     "hometown": "Lake Tapps, WA"
+    },
+    {
+     "name": "Madi Bell",
+     "year": "So.",
+     "hometown": "Springfield, VA"
+    },
+    {
+     "name": "Layla Bobek",
+     "year": "So.",
+     "hometown": "Hilliard, Ohio"
+    },
+    {
+     "name": "Camryn Chiu",
+     "year": "Jr.",
+     "hometown": "Kailua, HI"
+    },
+    {
+     "name": "Kenzie Clark",
+     "year": "So.",
+     "hometown": "Bowie, MD"
+    },
+    {
+     "name": "Audrey Dupart",
+     "year": "Fr.",
+     "hometown": "Los Angeles, CA"
+    },
+    {
+     "name": "Olivia Giunta",
+     "year": "Jr.",
+     "hometown": "Hinsdale, IL"
+    },
+    {
+     "name": "Makenzie Grant",
+     "year": "So.",
+     "hometown": "Delta, British Columbia, Canada"
+    },
+    {
+     "name": "Lailah Green",
+     "year": "So.",
+     "hometown": "Boerne, Texas"
+    },
+    {
+     "name": "Ally Lau",
+     "year": "Sr.",
+     "hometown": "San Diego, CA"
+    },
+    {
+     "name": "Meika Lee",
+     "year": "Jr.",
+     "hometown": "Palmer, Alaska"
+    },
+    {
+     "name": "Mali Morgan",
+     "year": "So.",
+     "hometown": "Llantwit Major, Wales"
+    },
+    {
+     "name": "Lila Pileggi",
+     "year": "Jr.",
+     "hometown": "Upper Burrell, PA"
+    },
+    {
+     "name": "Darbi Simcox",
+     "year": "So.",
+     "hometown": "Lock Haven, PA"
+    },
+    {
+     "name": "Ty Taplin",
+     "year": "Fr.",
+     "hometown": "College Station, Texas"
+    },
+    {
+     "name": "Emily Todd",
+     "year": "Sr.",
+     "hometown": "Bristol, England"
+    },
+    {
+     "name": "Dara Williamson",
+     "year": "Fr.",
+     "hometown": "Mechanicsburg, PA"
+    },
+    {
+     "name": "Bella Woods",
+     "year": "Fr.",
+     "hometown": "Parkersburg, WV"
+    }
+   ]
+  },
+  "rutgers": {
+   "name": "Rutgers",
+   "ok": true,
+   "discontinued": false,
+   "url": "https://scarletknights.com/sports/womens-gymnastics/roster",
+   "parser": "sidearm-nuxt",
+   "error": null,
+   "athletes": [
+    {
+     "name": "Delaney Adrian",
+     "year": "Jr.",
+     "hometown": "Columbia, Mo."
+    },
+    {
+     "name": "Mariyah Aranbayev",
+     "year": "Fr.",
+     "hometown": "Jamaica, N.Y."
+    },
+    {
+     "name": "Rachel Beaulieu",
+     "year": "Jr.",
+     "hometown": "Holyoke, Mass."
+    },
+    {
+     "name": "Lisa Chevaire",
+     "year": "Jr.",
+     "hometown": "Salem, N.H."
+    },
+    {
+     "name": "Olivia DiNovi",
+     "year": "Sr.",
+     "hometown": "Mount Royal, N.J."
+    },
+    {
+     "name": "Campbell Earley",
+     "year": "Sr.",
+     "hometown": "Austin, Texas"
+    },
+    {
+     "name": "Elliot Goldsmith",
+     "year": "Sr.",
+     "hometown": "Ringgold, Ga."
+    },
+    {
+     "name": "Chloe Hammond",
+     "year": "Sr.",
+     "hometown": "Ankeny, Iowa"
+    },
+    {
+     "name": "Bianca Jackson",
+     "year": "Fr.",
+     "hometown": "Hoschton, Ga."
+    },
+    {
+     "name": "Vivienne Larsen",
+     "year": "So.",
+     "hometown": "Waxhaw, N.C."
+    },
+    {
+     "name": "Jayda Lewter",
+     "year": "Jr.",
+     "hometown": "Savage, Minn,"
+    },
+    {
+     "name": "Matis Rains",
+     "year": "Sr.",
+     "hometown": "Flower Mound, Texas"
+    },
+    {
+     "name": "Ginger Richards",
+     "year": "Sr.",
+     "hometown": "Falls Church, Va."
+    },
+    {
+     "name": "Reagan Schenkel",
+     "year": "Jr.",
+     "hometown": "Flemington, N.J."
+    },
+    {
+     "name": "Kimmi Shiau",
+     "year": "Jr.",
+     "hometown": "Rockville, Md."
+    },
+    {
+     "name": "Keeley Smith",
+     "year": "Jr.",
+     "hometown": "Lincoln, Neb."
+    },
+    {
+     "name": "Sophia Stellato",
+     "year": "Fr.",
+     "hometown": "Marblehead, Mass."
+    },
+    {
+     "name": "Abril Toscanini",
+     "year": "So.",
+     "hometown": "Orlando, Fla."
+    },
+    {
+     "name": "Donna Uhlenberg",
+     "year": "Jr.",
+     "hometown": "Chapel Hill, N.C."
+    },
+    {
+     "name": "Harmony Webster",
+     "year": null,
+     "hometown": "Braselton, Ga."
+    },
+    {
+     "name": "Reese Wilson",
+     "year": "Fr.",
+     "hometown": "Toronto, Ont."
+    }
+   ]
+  },
+  "se-missouri": {
+   "name": "S.E. Missouri",
+   "ok": true,
+   "discontinued": false,
+   "url": "https://semoredhawks.com/sports/womens-gymnastics/roster",
+   "parser": "sidearm-nuxt",
+   "error": null,
+   "athletes": [
+    {
+     "name": "Reese Baker",
+     "year": "Jr.",
+     "hometown": null
+    },
+    {
+     "name": "Audra Butler",
+     "year": "Fr.",
+     "hometown": "Novi, Mich."
+    },
+    {
+     "name": "Kennedy Fisher",
+     "year": "So.",
+     "hometown": "Pine Bush, N.Y. "
+    },
+    {
+     "name": "Joselene Hernandez",
+     "year": "Jr.",
+     "hometown": "Perris, Calif."
+    },
+    {
+     "name": "Olivia Heubach",
+     "year": "Jr.",
+     "hometown": "Chandler, Ariz."
+    },
+    {
+     "name": "Emily Johnson",
+     "year": "Fr.",
+     "hometown": "Louisville, Ky."
+    },
+    {
+     "name": "Ava Johnston",
+     "year": "Sr.",
+     "hometown": "Gainesville, Va."
+    },
+    {
+     "name": "Gracie Jones",
+     "year": "Jr.",
+     "hometown": "Newville, Pa."
+    },
+    {
+     "name": "Jaidan Kossuth",
+     "year": "Sr.",
+     "hometown": "Queen Creek, Ariz."
+    },
+    {
+     "name": "Kaitlyn Lemon",
+     "year": "Fr.",
+     "hometown": "Wichita, Kan."
+    },
+    {
+     "name": "Amelia May",
+     "year": "Sr.",
+     "hometown": "Collierville, Tenn."
+    },
+    {
+     "name": "Jordan Napolitano",
+     "year": "Sr.",
+     "hometown": "Miller Place, N. Y."
+    },
+    {
+     "name": "Leah Parton",
+     "year": "Sr.",
+     "hometown": "West Des Moines, Iowa"
+    },
+    {
+     "name": "Anna Lee Phillips",
+     "year": "Jr.",
+     "hometown": "Allen, Texas"
+    },
+    {
+     "name": "Emily Sabers",
+     "year": "So.",
+     "hometown": "Rapid City, S.D."
+    },
+    {
+     "name": "Reagan Sams",
+     "year": "Jr.",
+     "hometown": "Bentonville, Ark. "
+    },
+    {
+     "name": "Reese Sams",
+     "year": "Fr.",
+     "hometown": "Bentonville, Ark."
+    },
+    {
+     "name": "Ari Smith",
+     "year": "Fr.",
+     "hometown": "Annandale, Va."
+    }
+   ]
+  },
+  "sacramento-state": {
+   "name": "Sacramento State",
+   "ok": true,
+   "discontinued": false,
+   "url": "https://hornetsports.com/sports/womens-gymnastics/roster",
+   "parser": "html",
+   "error": null,
+   "athletes": [
+    {
+     "name": "Kinslie Bonner",
+     "year": null,
+     "hometown": null
+    },
+    {
+     "name": "McKenna Carnesi",
+     "year": null,
+     "hometown": null
+    },
+    {
+     "name": "Chloe Cohen",
+     "year": null,
+     "hometown": null
+    },
+    {
+     "name": "Kaela Copeland",
+     "year": null,
+     "hometown": null
+    },
+    {
+     "name": "Kaitlyn Driessen",
+     "year": null,
+     "hometown": null
+    },
+    {
+     "name": "Lexi Frank",
+     "year": null,
+     "hometown": null
+    },
+    {
+     "name": "Cady Gaumont",
+     "year": null,
+     "hometown": null
+    },
+    {
+     "name": "Kayla Herrera",
+     "year": null,
+     "hometown": null
+    },
+    {
+     "name": "Inga Jimenez",
+     "year": null,
+     "hometown": null
+    },
+    {
+     "name": "Athena Jones",
+     "year": null,
+     "hometown": null
+    },
+    {
+     "name": "Jillianne Lastra",
+     "year": null,
+     "hometown": null
+    },
+    {
+     "name": "Alexis Lee",
+     "year": null,
+     "hometown": null
+    },
+    {
+     "name": "Giselle Milliner",
+     "year": null,
+     "hometown": null
+    },
+    {
+     "name": "Kya Morin",
+     "year": null,
+     "hometown": null
+    },
+    {
+     "name": "Mana Nakao",
+     "year": null,
+     "hometown": null
+    },
+    {
+     "name": "Kristin Rolfe",
+     "year": null,
+     "hometown": null
+    },
+    {
+     "name": "Katie Rude",
+     "year": null,
+     "hometown": null
+    },
+    {
+     "name": "Makayla Townsend",
+     "year": null,
+     "hometown": null
+    },
+    {
+     "name": "Rose Wilson",
+     "year": null,
+     "hometown": null
+    },
+    {
+     "name": "Rylin Zimmerman",
+     "year": null,
+     "hometown": null
+    }
+   ]
+  },
+  "san-jose-state": {
+   "name": "San Jose State",
+   "ok": true,
+   "discontinued": false,
+   "url": "https://sjsuspartans.com/sports/womens-gymnastics/roster",
+   "parser": "sidearm-nuxt",
+   "error": null,
+   "athletes": [
+    {
+     "name": "Marissa Ashton",
+     "year": null,
+     "hometown": "Buford, Ga."
+    },
+    {
+     "name": "Mia Nelson",
+     "year": null,
+     "hometown": "Los Alamitos, Calif."
+    },
+    {
+     "name": "Ella Power",
+     "year": null,
+     "hometown": "Burlington, Ontario, Canada"
+    },
+    {
+     "name": "Olivia Reardon",
+     "year": null,
+     "hometown": "University Place, Wash."
+    },
+    {
+     "name": "Devyn Valuch",
+     "year": null,
+     "hometown": "Rohnert Park, Calif."
+    },
+    {
+     "name": "Ava East",
+     "year": null,
+     "hometown": "League City, Texas"
+    },
+    {
+     "name": "Ava Johnson",
+     "year": null,
+     "hometown": "Orem, Utah"
+    },
+    {
+     "name": "Kaviana Jurries",
+     "year": null,
+     "hometown": "Boise, Idaho"
+    },
+    {
+     "name": "Samantha Macasu",
+     "year": null,
+     "hometown": "Bartlett, Ill"
+    },
+    {
+     "name": "Annabella Carrascosa",
+     "year": null,
+     "hometown": "East Hanover, N.J."
+    },
+    {
+     "name": "Victoria Kisch",
+     "year": null,
+     "hometown": "Parker, Colo."
+    },
+    {
+     "name": "Kaylee Larson",
+     "year": null,
+     "hometown": "Ladera Ranch, Calif."
+    },
+    {
+     "name": "Sophie Patterson",
+     "year": null,
+     "hometown": "New Westminster, British Columbia"
+    },
+    {
+     "name": "Genesis PeBenito",
+     "year": null,
+     "hometown": "Las Vegas, Nev."
+    },
+    {
+     "name": "Meling Esperanza",
+     "year": null,
+     "hometown": "Martinez, Calif."
+    },
+    {
+     "name": "Camdyn Foster",
+     "year": null,
+     "hometown": "Trophy Club, Texas"
+    },
+    {
+     "name": "McKenzie Matsui",
+     "year": null,
+     "hometown": "Seattle, Wash."
+    },
+    {
+     "name": "Allanah Portalatin",
+     "year": null,
+     "hometown": "Easton, Pa."
+    },
+    {
+     "name": "Sydney Schreiber",
+     "year": null,
+     "hometown": "Boulder, Colo."
+    },
+    {
+     "name": "Vanessa Stubblefield",
+     "year": null,
+     "hometown": "Surprise, Ariz."
+    }
+   ]
+  },
+  "southern-utah": {
+   "name": "Southern Utah",
+   "ok": true,
+   "discontinued": false,
+   "url": "https://suutbirds.com/sports/womens-gymnastics/roster",
+   "parser": "html",
+   "error": null,
+   "athletes": [
+    {
+     "name": "Brinlee Christensen",
+     "year": "Sr.",
+     "hometown": null
+    },
+    {
+     "name": "Stella Dairon",
+     "year": "So.",
+     "hometown": null
+    },
+    {
+     "name": "Marisa de Groot",
+     "year": "Sr.",
+     "hometown": null
+    },
+    {
+     "name": "Gillian Durbin",
+     "year": "Fr.",
+     "hometown": null
+    },
+    {
+     "name": "Maria Ferguson",
+     "year": "Sr.",
+     "hometown": null
+    },
+    {
+     "name": "Sienna Fretwell",
+     "year": "Fr.",
+     "hometown": null
+    },
+    {
+     "name": "Berlin Hall",
+     "year": "So.",
+     "hometown": null
+    },
+    {
+     "name": "Mia Hampton",
+     "year": "Jr.",
+     "hometown": null
+    },
+    {
+     "name": "Elliot Harper",
+     "year": "Sr.",
+     "hometown": null
+    },
+    {
+     "name": "Jeslie Jessop",
+     "year": "Fr.",
+     "hometown": null
+    },
+    {
+     "name": "Mackenzie Kelly",
+     "year": "Sr.",
+     "hometown": null
+    },
+    {
+     "name": "Harper Knox",
+     "year": "Fr.",
+     "hometown": null
+    },
+    {
+     "name": "Vinciane Le Pen",
+     "year": "So.",
+     "hometown": null
+    },
+    {
+     "name": "Cally Lichfield",
+     "year": "Fr.",
+     "hometown": null
+    },
+    {
+     "name": "Carilia Martinez",
+     "year": "Sr.",
+     "hometown": null
+    },
+    {
+     "name": "Kendall McGuire",
+     "year": "Sr.",
+     "hometown": null
+    },
+    {
+     "name": "Rylee Miller",
+     "year": "Sr.",
+     "hometown": null
+    },
+    {
+     "name": "Emma Nipper",
+     "year": "Jr.",
+     "hometown": null
+    },
+    {
+     "name": "Mya North",
+     "year": "Jr.",
+     "hometown": null
+    },
+    {
+     "name": "Sage Paladino",
+     "year": "Jr.",
+     "hometown": null
+    },
+    {
+     "name": "Kayla Pardue",
+     "year": "Gr.",
+     "hometown": null
+    },
+    {
+     "name": "Niya Randolph",
+     "year": "Sr.",
+     "hometown": null
+    },
+    {
+     "name": "Alex Routsis",
+     "year": "Sr.",
+     "hometown": null
+    }
+   ]
+  },
+  "stanford": {
+   "name": "Stanford",
+   "ok": true,
+   "discontinued": false,
+   "url": "https://gostanford.com/sports/womens-gymnastics/roster",
+   "parser": "sidearm-nuxt",
+   "error": null,
+   "athletes": [
+    {
+     "name": "Victoria Cluck",
+     "year": null,
+     "hometown": "Frisco, Texas"
+    },
+    {
+     "name": "Temple Landry",
+     "year": null,
+     "hometown": "Maple Grove, Minnesota"
+    },
+    {
+     "name": "Sienna Robinson",
+     "year": null,
+     "hometown": "Las Vegas, Nev."
+    },
+    {
+     "name": "Alana Walker",
+     "year": null,
+     "hometown": "West Orange, N.J."
+    },
+    {
+     "name": "Ui Soma",
+     "year": null,
+     "hometown": "Belmont, Calif."
+    },
+    {
+     "name": "Levi Jung-Ruivivar",
+     "year": null,
+     "hometown": "Los Angeles, Calif."
+    },
+    {
+     "name": "Jaime Dugan",
+     "year": null,
+     "hometown": "Woodinville, Wash."
+    },
+    {
+     "name": "Kendra Chang",
+     "year": null,
+     "hometown": "Cupertino, Calif."
+    },
+    {
+     "name": "Ana Bărbosu",
+     "year": null,
+     "hometown": "Unirea, Odobești, România"
+    },
+    {
+     "name": "Jennifer Williams",
+     "year": null,
+     "hometown": "Stockholm, Sweden"
+    },
+    {
+     "name": "Summer Gronski",
+     "year": null,
+     "hometown": "Newport Beach, Calif."
+    },
+    {
+     "name": "Maeya Sagna",
+     "year": null,
+     "hometown": "New York, N.Y."
+    },
+    {
+     "name": "Natalie Siljander",
+     "year": null,
+     "hometown": "Encinitas, Calif."
+    },
+    {
+     "name": "Ondine Achampong",
+     "year": null,
+     "hometown": "Kings Langley, England"
+    },
+    {
+     "name": "Mya Wiley",
+     "year": null,
+     "hometown": "Silverdale, Wash."
+    },
+    {
+     "name": "Alicia Zhou",
+     "year": null,
+     "hometown": "San Antonio, Texas"
+    },
+    {
+     "name": "Raeya Linton",
+     "year": null,
+     "hometown": "Columbia, Md."
+    },
+    {
+     "name": "Sydney Fleming",
+     "year": null,
+     "hometown": "Orlando, Fla."
+    }
+   ]
+  },
+  "temple": {
+   "name": "Temple",
+   "ok": true,
+   "discontinued": false,
+   "url": "https://owlsports.com/sports/womens-gymnastics/roster",
+   "parser": "sidearm-nuxt",
+   "error": null,
+   "athletes": [
+    {
+     "name": "Ella Beck",
+     "year": "So.",
+     "hometown": "Westerville, OH."
+    },
+    {
+     "name": "Hailey Best",
+     "year": "Sr.",
+     "hometown": "New Milford, Conn."
+    },
+    {
+     "name": "Kaiya Brown",
+     "year": "Fr.",
+     "hometown": "Daytona Beach, Fla."
+    },
+    {
+     "name": "Mariella Brueck",
+     "year": "Sr.",
+     "hometown": "Boca Raton, Fla."
+    },
+    {
+     "name": "Amelia Budd",
+     "year": "Sr.",
+     "hometown": "Charlotte, N.C."
+    },
+    {
+     "name": "Anjali Buradagunta",
+     "year": "So.",
+     "hometown": "Westborough, Mass."
+    },
+    {
+     "name": "Ava Cirillo",
+     "year": "Fr.",
+     "hometown": "Orlando, Fla."
+    },
+    {
+     "name": "Robyn Dunne",
+     "year": "Jr.",
+     "hometown": "Louisville, Colorado"
+    },
+    {
+     "name": "Tali Flanigan",
+     "year": "So.",
+     "hometown": "Bethlehem, Pa."
+    },
+    {
+     "name": "Harmony Haro",
+     "year": "Jr.",
+     "hometown": "Fairfield, Ohio"
+    },
+    {
+     "name": "NazstaziaSimone Henry-Jubitana",
+     "year": "Jr.",
+     "hometown": "Miami, Florida"
+    },
+    {
+     "name": "Rylee Jean-Baptiste",
+     "year": "Fr.",
+     "hometown": "West Islip, N.Y."
+    },
+    {
+     "name": "Ahnna Kalmes",
+     "year": "So.",
+     "hometown": "Andover, Minn."
+    },
+    {
+     "name": "Ava Kelly",
+     "year": "So.",
+     "hometown": "Stony Brook, N.Y."
+    },
+    {
+     "name": "Payton Monk",
+     "year": "Sr.",
+     "hometown": "Hanover Township, Pa."
+    },
+    {
+     "name": "Emma Reathaford",
+     "year": "Jr.",
+     "hometown": "Tarzana, Calif."
+    },
+    {
+     "name": "Nikki Rengifo",
+     "year": "Jr.",
+     "hometown": "Coral Spring, Fla."
+    },
+    {
+     "name": "Kennedy Smith",
+     "year": "Fr.",
+     "hometown": "Ellicott City, Md."
+    },
+    {
+     "name": "Ella Soles",
+     "year": "So.",
+     "hometown": "Eastampton, N.J."
+    },
+    {
+     "name": "Ava Sutphen",
+     "year": "So.",
+     "hometown": "Whitehouse, N.J."
+    },
+    {
+     "name": "Brooklyn Thomas",
+     "year": "So.",
+     "hometown": "Frederick, Md."
+    },
+    {
+     "name": "Kate Walendzak",
+     "year": "Fr.",
+     "hometown": "Perrysburg, Ohio"
+    },
+    {
+     "name": "Hannah Weklar",
+     "year": "Sr.",
+     "hometown": "Guilderland, N.Y."
+    },
+    {
+     "name": "Megan White",
+     "year": "Sr.",
+     "hometown": "Hollis, N.H."
+    }
+   ]
+  },
+  "towson": {
+   "name": "Towson",
+   "ok": true,
+   "discontinued": false,
+   "url": "https://towsontigers.com/sports/womens-gymnastics/roster",
+   "parser": "html",
+   "error": null,
+   "athletes": [
+    {
+     "name": "Keira Anastasi",
+     "year": "Fr.",
+     "hometown": null
+    },
+    {
+     "name": "Bri Bordalo",
+     "year": "Fr.",
+     "hometown": null
+    },
+    {
+     "name": "Kennedy Brown",
+     "year": "Jr.",
+     "hometown": null
+    },
+    {
+     "name": "Siena Commodari",
+     "year": "Fr.",
+     "hometown": null
+    },
+    {
+     "name": "Madison Draser",
+     "year": "So.",
+     "hometown": null
+    },
+    {
+     "name": "Hayden Gough",
+     "year": "Sr.",
+     "hometown": null
+    },
+    {
+     "name": "Ava Harper",
+     "year": "Jr.",
+     "hometown": null
+    },
+    {
+     "name": "Charlotte Holmberg",
+     "year": "Fr.",
+     "hometown": null
+    },
+    {
+     "name": "Jocelyn Lannon",
+     "year": "So.",
+     "hometown": null
+    },
+    {
+     "name": "Laynie Lee",
+     "year": "Fr.",
+     "hometown": null
+    },
+    {
+     "name": "Natalie Lindgren",
+     "year": "So.",
+     "hometown": null
+    },
+    {
+     "name": "Ava Pizzi",
+     "year": "Fr.",
+     "hometown": null
+    },
+    {
+     "name": "Brissa Portillo",
+     "year": "Sr.",
+     "hometown": null
+    },
+    {
+     "name": "Alison Ritch",
+     "year": "So.",
+     "hometown": null
+    },
+    {
+     "name": "Faye Rodio",
+     "year": "Jr.",
+     "hometown": null
+    },
+    {
+     "name": "Sydney Schultz",
+     "year": "Fr.",
+     "hometown": null
+    },
+    {
+     "name": "Piper Slocum",
+     "year": "Jr.",
+     "hometown": null
+    },
+    {
+     "name": "Kyndall Smith",
+     "year": "Fr.",
+     "hometown": null
+    },
+    {
+     "name": "Reese Toland",
+     "year": "Jr.",
+     "hometown": null
+    },
+    {
+     "name": "Celia Trotter",
+     "year": "Gr.",
+     "hometown": null
+    }
+   ]
+  },
+  "uc-davis": {
+   "name": "UC Davis",
+   "ok": true,
+   "discontinued": false,
+   "url": "https://ucdavisaggies.com/sports/womens-gymnastics/roster",
+   "parser": "html",
+   "error": null,
+   "athletes": [
+    {
+     "name": "Jillian Arangorin",
+     "year": "Fr.",
+     "hometown": null
+    },
+    {
+     "name": "Karina Au",
+     "year": "Fr.",
+     "hometown": null
+    },
+    {
+     "name": "Cady Chiu",
+     "year": "Jr.",
+     "hometown": null
+    },
+    {
+     "name": "Ava Franco",
+     "year": "Fr.",
+     "hometown": null
+    },
+    {
+     "name": "Adia Friesen",
+     "year": "Sr.",
+     "hometown": null
+    },
+    {
+     "name": "Alana Kim",
+     "year": "Sr.",
+     "hometown": null
+    },
+    {
+     "name": "McKenna Knecht",
+     "year": "Jr.",
+     "hometown": null
+    },
+    {
+     "name": "Avery Marshall",
+     "year": "Jr.",
+     "hometown": null
+    },
+    {
+     "name": "Molly Osborne",
+     "year": "So.",
+     "hometown": null
+    },
+    {
+     "name": "Ayumi Oshiro",
+     "year": "Sr.",
+     "hometown": null
+    },
+    {
+     "name": "Selena Pappas",
+     "year": "So.",
+     "hometown": null
+    },
+    {
+     "name": "Sophia Pujols",
+     "year": "Jr.",
+     "hometown": null
+    },
+    {
+     "name": "Avah Reichow",
+     "year": "Jr.",
+     "hometown": null
+    },
+    {
+     "name": "Devyn Robinson",
+     "year": "So.",
+     "hometown": null
+    },
+    {
+     "name": "Chloe Segimoto",
+     "year": "Fr.",
+     "hometown": null
+    },
+    {
+     "name": "Stella Unger",
+     "year": "Fr.",
+     "hometown": null
+    },
+    {
+     "name": "Jadyn Wakita",
+     "year": "Sr.",
+     "hometown": null
+    },
+    {
+     "name": "Eleanor Wyly",
+     "year": "Jr.",
+     "hometown": null
+    },
+    {
+     "name": "Sophia Yatsko",
+     "year": "Fr.",
+     "hometown": null
+    }
+   ]
+  },
+  "ucla": {
+   "name": "UCLA",
+   "ok": true,
+   "discontinued": false,
+   "url": "https://uclabruins.com/sports/womens-gymnastics/roster",
+   "parser": "sidearm-nuxt",
+   "error": null,
+   "athletes": [
+    {
+     "name": "Ava Callahan",
+     "year": "Fr.",
+     "hometown": "Cary, N.C."
+    },
+    {
+     "name": "Jordis Eichman",
+     "year": "Fr.",
+     "hometown": "Colorado Springs, Colo."
+    },
+    {
+     "name": "Sydney Barros",
+     "year": "Fr.",
+     "hometown": "Lewisville, Texas"
+    },
+    {
+     "name": "Bronwyn Hoffman",
+     "year": "Fr.",
+     "hometown": "Los Angeles, Calif."
+    },
+    {
+     "name": "Sasha Fujisaka",
+     "year": "Fr.",
+     "hometown": "San Jose, Calif."
+    },
+    {
+     "name": "Kai Mattei",
+     "year": "Fr.",
+     "hometown": "New York, N.Y."
+    },
+    {
+     "name": "Riley Jenkins",
+     "year": "Fr.",
+     "hometown": "Burbank, Calif."
+    },
+    {
+     "name": "Nola Matthews",
+     "year": "Fr.",
+     "hometown": "Gilroy, Calif."
+    },
+    {
+     "name": "Macy McGowan",
+     "year": "Fr.",
+     "hometown": "Seattle, Wash."
+    },
+    {
+     "name": "Katelyn Rosen",
+     "year": "Fr.",
+     "hometown": "Boerne, Texas"
+    },
+    {
+     "name": "Tiana Sumanasekera",
+     "year": "Fr.",
+     "hometown": "Pleasanton, Calif."
+    },
+    {
+     "name": "Mika Webster-Longin",
+     "year": "So.",
+     "hometown": "Richmond, Calif."
+    },
+    {
+     "name": "Ashlee Sullivan",
+     "year": "Fr.",
+     "hometown": "Richardson, Texas"
+    },
+    {
+     "name": "Alilah Alvarado",
+     "year": null,
+     "hometown": "Rancho Cucamonga, Calif."
+    },
+    {
+     "name": "Brooke Katz",
+     "year": null,
+     "hometown": "Las Vegas, Nev."
+    },
+    {
+     "name": "Jolyn Sicat Valeros",
+     "year": null,
+     "hometown": "Chino Hills, Calif."
+    },
+    {
+     "name": "Taz Stewart",
+     "year": null,
+     "hometown": "Chicago, Ill."
+    },
+    {
+     "name": "Cami Tassone",
+     "year": null,
+     "hometown": "Chicago, Ill."
+    },
+    {
+     "name": "Zoey Molomo",
+     "year": null,
+     "hometown": "Frisco, Texas"
+    },
+    {
+     "name": "Michelle Pineda",
+     "year": null,
+     "hometown": "Allen, Texas"
+    }
+   ]
+  },
+  "utah": {
+   "name": "Utah",
+   "ok": true,
+   "discontinued": false,
+   "url": "https://utahutes.com/sports/womens-gymnastics/roster",
+   "parser": "sidearm-nuxt",
+   "error": null,
+   "athletes": [
+    {
+     "name": "Norah Christian",
+     "year": "So.",
+     "hometown": "Bremerton, Washington"
+    },
+    {
+     "name": "Sage Curtis",
+     "year": "So.",
+     "hometown": "Riverton, Utah"
+    },
+    {
+     "name": "Elizabeth Gantner",
+     "year": "Sr.",
+     "hometown": "Indianapolis, Ind."
+    },
+    {
+     "name": "Léonie Gervais",
+     "year": "Fr.",
+     "hometown": "Trois-Rivières, Quebec, Canada"
+    },
+    {
+     "name": "Zoe Johnson",
+     "year": "Jr.",
+     "hometown": "Durham, N.C."
+    },
+    {
+     "name": "Ayla Miller",
+     "year": "Fr.",
+     "hometown": "Big Lake, Minnesota"
+    },
+    {
+     "name": "Avery Neff",
+     "year": "Jr.",
+     "hometown": "South Jordan, Utah"
+    },
+    {
+     "name": "Clara Raposo",
+     "year": "Jr.",
+     "hometown": "Toronto, Canada"
+    },
+    {
+     "name": "Abbi Ryssman",
+     "year": "So.",
+     "hometown": "Rochester, Minnesota"
+    },
+    {
+     "name": "Poppy-Grace Stickler",
+     "year": "Jr.",
+     "hometown": "Cardiff, Wales"
+    },
+    {
+     "name": "Bailey Stroud",
+     "year": "So.",
+     "hometown": "New Palestine, Indiana"
+    },
+    {
+     "name": "Lilly Tubbs",
+     "year": "Gr.",
+     "hometown": "Pflugerville, Texas"
+    },
+    {
+     "name": "Arielle Ward",
+     "year": "Gr.",
+     "hometown": "Frisco, Texas"
+    },
+    {
+     "name": "Camie Winger",
+     "year": "Sr.",
+     "hometown": "Orem, Utah"
+    },
+    {
+     "name": "Ella Zirbes",
+     "year": "Sr.",
+     "hometown": "Stillwater, Minn."
+    }
+   ]
+  },
+  "utah-state": {
+   "name": "Utah State",
+   "ok": false,
+   "discontinued": false,
+   "url": null,
+   "parser": null,
+   "error": "no roster parsed",
+   "athletes": []
+  },
+  "washington": {
+   "name": "Washington",
+   "ok": true,
+   "discontinued": false,
+   "url": "https://gohuskies.com/sports/womens-gymnastics/roster",
+   "parser": "sidearm-nuxt",
+   "error": null,
+   "athletes": [
+    {
+     "name": "Hayden Anderton",
+     "year": null,
+     "hometown": " Chandler, A.Z. "
+    },
+    {
+     "name": "Jada Beswick",
+     "year": null,
+     "hometown": " Egg Harbor Township, N.J."
+    },
+    {
+     "name": "Kira Bolden",
+     "year": null,
+     "hometown": "Reseda, Calif."
+    },
+    {
+     "name": "Elena Brian",
+     "year": null,
+     "hometown": "Fontana, Calif."
+    },
+    {
+     "name": "Andie Buzanis",
+     "year": null,
+     "hometown": "Dallas, TX"
+    },
+    {
+     "name": "Olivia Choi",
+     "year": null,
+     "hometown": " Issaquah, W.A."
+    },
+    {
+     "name": "Evelyn DeYoung",
+     "year": null,
+     "hometown": "Puyallup, Wash."
+    },
+    {
+     "name": "Haley Fichiera",
+     "year": null,
+     "hometown": "Chandler, Ariz."
+    },
+    {
+     "name": "Charlotte Gray",
+     "year": null,
+     "hometown": "Los Angeles, California "
+    },
+    {
+     "name": "Chelsea Hallinan",
+     "year": null,
+     "hometown": "Silverdale, Wash."
+    },
+    {
+     "name": "Kristin Lin",
+     "year": null,
+     "hometown": "Santa Clara, Calif."
+    },
+    {
+     "name": "Mary McDonough",
+     "year": null,
+     "hometown": "Franklin, Tenn."
+    },
+    {
+     "name": "Lex Mouyenga",
+     "year": null,
+     "hometown": "Maple Grove, Minn."
+    },
+    {
+     "name": "Ava NovoGradac",
+     "year": null,
+     "hometown": "Houston, TX"
+    },
+    {
+     "name": "Lydia Rak",
+     "year": null,
+     "hometown": "San Carlos, Calif."
+    },
+    {
+     "name": "Jessica Reith",
+     "year": null,
+     "hometown": "Scarsdale, N.Y."
+    },
+    {
+     "name": "Jessica Schaffer",
+     "year": null,
+     "hometown": "Phoenix, Ariz."
+    },
+    {
+     "name": "Emma Schrady",
+     "year": null,
+     "hometown": "Truckee, Calif."
+    }
+   ]
+  },
+  "west-virginia": {
+   "name": "West Virginia",
+   "ok": true,
+   "discontinued": false,
+   "url": "https://wvusports.com/sports/womens-gymnastics/roster",
+   "parser": "sidearm-nuxt",
+   "error": null,
+   "athletes": [
+    {
+     "name": "Kaylei Adams",
+     "year": "Sr.",
+     "hometown": "Raleigh, N.C."
+    },
+    {
+     "name": "Aubriana Alderete",
+     "year": "Fr.",
+     "hometown": "Mesa, Ariz."
+    },
+    {
+     "name": "Isabella Beach",
+     "year": "Fr.",
+     "hometown": "Collegeville, Pa."
+    },
+    {
+     "name": "Julia Brown",
+     "year": "Sr.",
+     "hometown": "Moon Township, Pa."
+    },
+    {
+     "name": "Zaara Burnett",
+     "year": "Fr.",
+     "hometown": "Gaithersburg, Md."
+    },
+    {
+     "name": "Karleigh DiCello",
+     "year": "Jr.",
+     "hometown": "Boyds, Md."
+    },
+    {
+     "name": "Allie Howell",
+     "year": "Fr.",
+     "hometown": "Morgantown, W.Va."
+    },
+    {
+     "name": "Jurnee Lane",
+     "year": "Sr.",
+     "hometown": "LaVergne, Tenn."
+    },
+    {
+     "name": "Amber Lowe",
+     "year": "Sr.",
+     "hometown": "Acworth, Ga."
+    },
+    {
+     "name": "Jayden McDonnell",
+     "year": "Sr.",
+     "hometown": "Northport, N.Y."
+    },
+    {
+     "name": "Haley Mendoza",
+     "year": "So.",
+     "hometown": "West Chester, Ohio"
+    },
+    {
+     "name": "McKenzie Morris",
+     "year": "Fr.",
+     "hometown": "Sugar Land, Texas"
+    },
+    {
+     "name": "Carlee Nelson",
+     "year": null,
+     "hometown": "Marietta, Ohio"
+    },
+    {
+     "name": "Auden Pederson",
+     "year": "So.",
+     "hometown": "Forest Lake, Minnesota"
+    },
+    {
+     "name": "Sophia Rice",
+     "year": "Jr.",
+     "hometown": "Morgantown, W.Va."
+    },
+    {
+     "name": "Kaelyn Skeel",
+     "year": "Jr.",
+     "hometown": "Pittsburgh, Pa."
+    },
+    {
+     "name": "Emerson Smith",
+     "year": "Jr.",
+     "hometown": "Westerville, Ohio"
+    },
+    {
+     "name": "Kayla Smith",
+     "year": "So.",
+     "hometown": "Richmond, Va."
+    },
+    {
+     "name": "Dru Thames",
+     "year": "Fr.",
+     "hometown": "Collierville, Tenn."
+    },
+    {
+     "name": "Taylor Tuohy",
+     "year": "Jr.",
+     "hometown": "Dover, Pa."
+    },
+    {
+     "name": "Eden Webster",
+     "year": "Jr.",
+     "hometown": "Braselton, Ga."
+    }
+   ]
+  },
+  "western-michigan": {
+   "name": "Western Michigan",
+   "ok": true,
+   "discontinued": false,
+   "url": "https://wmubroncos.com/sports/womens-gymnastics/roster",
+   "parser": "html",
+   "error": null,
+   "athletes": [
+    {
+     "name": "Mallory Simon",
+     "year": null,
+     "hometown": null
+    },
+    {
+     "name": "Mikayla Brown",
+     "year": "Sr.",
+     "hometown": null
+    },
+    {
+     "name": "Isabella Ciolfi",
+     "year": "So.",
+     "hometown": null
+    },
+    {
+     "name": "Kennedy Cooper",
+     "year": "Jr.",
+     "hometown": null
+    },
+    {
+     "name": "Breanna Ford",
+     "year": "So.",
+     "hometown": null
+    },
+    {
+     "name": "Reilan Garvey",
+     "year": "Jr.",
+     "hometown": null
+    },
+    {
+     "name": "Brooke Gelesko",
+     "year": "Sr.",
+     "hometown": null
+    },
+    {
+     "name": "Aliyah Kelly",
+     "year": "Jr.",
+     "hometown": null
+    },
+    {
+     "name": "Julie Korfhage",
+     "year": "Sr.",
+     "hometown": null
+    },
+    {
+     "name": "Tricia Mills",
+     "year": "Jr.",
+     "hometown": null
+    },
+    {
+     "name": "Hannah Milton",
+     "year": "Sr.",
+     "hometown": null
+    },
+    {
+     "name": "Casey Mooney",
+     "year": "So.",
+     "hometown": null
+    },
+    {
+     "name": "Kate Parks",
+     "year": "Sr.",
+     "hometown": null
+    },
+    {
+     "name": "Amy Robins",
+     "year": "So.",
+     "hometown": null
+    },
+    {
+     "name": "Molly Sabin",
+     "year": "So.",
+     "hometown": null
+    },
+    {
+     "name": "Olivia Sabin",
+     "year": "So.",
+     "hometown": null
+    },
+    {
+     "name": "Reese Samuelson",
+     "year": "Sr.",
+     "hometown": null
+    },
+    {
+     "name": "Danica Signarowski",
+     "year": "Fr.",
+     "hometown": null
+    },
+    {
+     "name": "Linda Uro",
+     "year": "So.",
+     "hometown": null
+    },
+    {
+     "name": "Kyler Webster",
+     "year": "Jr.",
+     "hometown": null
+    }
+   ]
+  },
+  "william-and-mary": {
+   "name": "William & Mary",
+   "ok": true,
+   "discontinued": false,
+   "url": "https://tribeathletics.com/sports/womens-gymnastics/roster",
+   "parser": "html",
+   "error": null,
+   "athletes": [
+    {
+     "name": "Kendall Anderson",
+     "year": "Fr.",
+     "hometown": null
+    },
+    {
+     "name": "Nora Bailey",
+     "year": "Fr.",
+     "hometown": null
+    },
+    {
+     "name": "Samantha Burd",
+     "year": "Sr.",
+     "hometown": null
+    },
+    {
+     "name": "Melanie Faulkner",
+     "year": "Sr.",
+     "hometown": null
+    },
+    {
+     "name": "Madeline Frazier",
+     "year": "Sr.",
+     "hometown": null
+    },
+    {
+     "name": "Melissa Gao",
+     "year": "Jr.",
+     "hometown": null
+    },
+    {
+     "name": "Mikayla Hirsch",
+     "year": "Fr.",
+     "hometown": null
+    },
+    {
+     "name": "Mei Li Ho",
+     "year": "Fr.",
+     "hometown": null
+    },
+    {
+     "name": "Jasmine Hou",
+     "year": "So.",
+     "hometown": null
+    },
+    {
+     "name": "Ella Isley",
+     "year": "Jr.",
+     "hometown": null
+    },
+    {
+     "name": "Olivia Mile",
+     "year": "Sr.",
+     "hometown": null
+    },
+    {
+     "name": "McKenna Mullins",
+     "year": "So.",
+     "hometown": null
+    },
+    {
+     "name": "Addison Pabellon",
+     "year": "So.",
+     "hometown": null
+    },
+    {
+     "name": "Kate Peebles",
+     "year": "So.",
+     "hometown": null
+    },
+    {
+     "name": "Summer Penzi",
+     "year": "Sr.",
+     "hometown": null
+    },
+    {
+     "name": "Ashley Ruedy",
+     "year": "Jr.",
+     "hometown": null
+    },
+    {
+     "name": "Sophia Summers",
+     "year": "So.",
+     "hometown": null
+    },
+    {
+     "name": "Elizabeth Vigil",
+     "year": "Fr.",
+     "hometown": null
+    },
+    {
+     "name": "Sally Wood",
+     "year": "Jr.",
+     "hometown": null
+    }
+   ]
+  },
+  "yale": {
+   "name": "Yale",
+   "ok": true,
+   "discontinued": false,
+   "url": "https://yalebulldogs.com/sports/womens-gymnastics/roster",
+   "parser": "html",
+   "error": null,
+   "athletes": [
+    {
+     "name": "Taylor Adair",
+     "year": null,
+     "hometown": null
+    },
+    {
+     "name": "Annie Bilbe",
+     "year": "So.",
+     "hometown": null
+    },
+    {
+     "name": "Lauren Burt",
+     "year": "Jr.",
+     "hometown": null
+    },
+    {
+     "name": "Emmy Casselman",
+     "year": null,
+     "hometown": null
+    },
+    {
+     "name": "Chloe DeJoy",
+     "year": "Sr.",
+     "hometown": null
+    },
+    {
+     "name": "Allie Forbes",
+     "year": "Jr.",
+     "hometown": null
+    },
+    {
+     "name": "Ella Hargreaves",
+     "year": "So.",
+     "hometown": null
+    },
+    {
+     "name": "Ellie Kearns",
+     "year": "Jr.",
+     "hometown": null
+    },
+    {
+     "name": "Hailey Kriz",
+     "year": "Jr.",
+     "hometown": null
+    },
+    {
+     "name": "Lauren Luu",
+     "year": "Sr.",
+     "hometown": null
+    },
+    {
+     "name": "Olivia Norris",
+     "year": null,
+     "hometown": null
+    },
+    {
+     "name": "Eva Rosenberg",
+     "year": "So.",
+     "hometown": null
+    },
+    {
+     "name": "Ashley Stafford",
+     "year": "So.",
+     "hometown": null
+    },
+    {
+     "name": "Camryn Summa-Barbour",
+     "year": null,
+     "hometown": null
+    },
+    {
+     "name": "Ella Tashjian",
+     "year": "Sr.",
+     "hometown": null
+    },
+    {
+     "name": "Sadie Witten",
+     "year": null,
+     "hometown": null
+    },
+    {
+     "name": "Charlotte Zaun",
+     "year": "Jr.",
+     "hometown": null
+    },
+    {
+     "name": "Makayla Zhou",
+     "year": null,
+     "hometown": null
+    }
+   ]
+  }
+ }
+}

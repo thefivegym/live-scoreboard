@@ -1,3 +1,39 @@
 {
- "entries": []
+ "entries": [
+  {
+   "date": "2026-12-04",
+   "at": "2026-12-04T19:42:49.035Z",
+   "added": [],
+   "transferred": [],
+   "removed": [
+    {
+     "name": "Kaia Bochow",
+     "team": "Arkansas",
+     "teamSlug": "arkansas"
+    },
+    {
+     "name": "Raquel Simmons",
+     "team": "Arkansas",
+     "teamSlug": "arkansas"
+    },
+    {
+     "name": "Lauren Williams",
+     "team": "Arkansas",
+     "teamSlug": "arkansas"
+    },
+    {
+     "name": "Helen Geiger",
+     "team": "Clemson",
+     "teamSlug": "clemson"
+    }
+   ],
+   "held": [
+    {
+     "team": "Utah State",
+     "teamSlug": "utah-state",
+     "reason": "roster fetch failed"
+    }
+   ]
+  }
+ ]
 }

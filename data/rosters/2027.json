@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-29T13:16:22.331Z",
+ "generated_at": "2026-12-04T19:42:48.969Z",
  "season": 2027,
  "teams": {
   "air-force": {
@@ -12689,7 +12689,7 @@
     {
      "id": 34262,
      "name": "Ahnna Kalmes",
-     "year": "Fr.",
+     "year": "So.",
      "yearRaw": 1,
      "hometown": "Andover, MN",
      "vt": null,
@@ -15441,6 +15441,6 @@
    }
   ],
   "school_added": 0,
-  "school_parsed": 1192
+  "school_parsed": 1189
  }
 }
