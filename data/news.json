@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T07:01:56-06:00",
+  "updated_at": "2026-12-04T17:53:12-06:00",
   "note": "Breaking News feed for the scoreboard. Every item must link a real source (school athletics site, reputable outlet, or the athlete's or program's own post). Never add an item without a source URL. Newest first.",
   "categories": {
     "transfer": "Transfers",
@@ -10,6 +10,40 @@
     "program": "Program news"
   },
   "items": [
+    {
+      "date": "2026-12-04",
+      "category": "commitment",
+      "headline": "Swiss national team member Samira Raffin commits to UCLA for 2028-29",
+      "summary": "Samira Raffin, who represented Switzerland at the World Championships this year and placed 6th all-around at Swiss Championships, has verbally committed to UCLA on a full scholarship starting in 2028-29, per CollegeGymFans. She also visited Florida.",
+      "teams": [
+        "ucla"
+      ],
+      "people": [
+        "Samira Raffin"
+      ],
+      "source": {
+        "name": "CollegeGymFans",
+        "url": "https://collegegymfans.com/recruiting-news/item/16909-raffin-to-ucla.html"
+      },
+      "id": "2026-12-04-samira-raffin-ucla-commitment"
+    },
+    {
+      "date": "2026-12-04",
+      "category": "injury",
+      "headline": "UCLA freshman Michelle Pineda tears her UCL",
+      "summary": "UCLA freshman Michelle Pineda announced on Dec. 4 that she has torn her UCL, per Gymnastics Now.",
+      "teams": [
+        "ucla"
+      ],
+      "people": [
+        "Michelle Pineda"
+      ],
+      "source": {
+        "name": "Gymnastics Now",
+        "url": "https://x.com/Gymnastics_Now/status/2128985824976892369"
+      },
+      "id": "2026-12-04-michelle-pineda-ucla-injury"
+    },
     {
       "date": "2026-12-04",
       "category": "commitment",
