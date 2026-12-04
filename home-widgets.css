@@ -83,3 +83,66 @@ body.home-page {
   .hw-arrow { top: auto; bottom: 14px; transform: none; }
   .hw-card-feature .hw-arrow { top: 50%; bottom: auto; transform: translateY(-50%); }
 }
+
+/* Gymnastic Community strip: a horizontal logo row under the widgets on Home.
+   With one logo it stays centered, with no arrows, dots, or auto-scroll.
+   Extra logos can later turn this track into a slider. */
+.gc-strip {
+  margin: 22px 0 0;
+  padding: 18px 2px 4px;
+  border-top: 1px solid var(--line);
+}
+.gc-label {
+  margin: 0 0 14px;
+  text-align: center;
+  font-size: .82rem;
+  font-weight: 800;
+  letter-spacing: .02em;
+  color: var(--muted);
+}
+.gc-track {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  justify-content: safe center;
+  gap: 16px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.gc-track::-webkit-scrollbar { display: none; }
+.gc-logo {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  padding: 10px 14px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform .12s ease, border-color .12s ease, box-shadow .12s ease;
+}
+.gc-logo:hover, .gc-logo:focus-visible {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(20,17,43,.08), 0 8px 22px rgba(20,17,43,.12);
+}
+.gc-logo:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.gc-logo:active { transform: scale(.985); }
+.gc-logo img {
+  display: block;
+  width: auto;
+  height: 72px;
+  max-width: min(200px, 72vw);
+  object-fit: contain;
+}
+@media (min-width: 600px) {
+  .gc-logo { padding: 12px 18px; }
+  .gc-logo img { height: 92px; max-width: 260px; }
+}
