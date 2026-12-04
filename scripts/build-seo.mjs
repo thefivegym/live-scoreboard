@@ -196,7 +196,7 @@ ${cta ? `<p class="seo-cta-row"><a class="seo-cta" href="${esc(cta.href)}">${esc
     <p>Schedules and scores courtesy of <a href="https://www.roadtonationals.com" target="_blank" rel="noopener">Road to Nationals</a> and <a href="https://virti.us" target="_blank" rel="noopener">Virtius</a>. Unofficial fan project; always confirm with official results.</p>
   </div>
 </footer>
-<script src="/site-nav.js?v=20261204a" defer></script>
+<script src="/site-nav.js?v=20261204b" defer></script>
 </body>
 </html>
 `;

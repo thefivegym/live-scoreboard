@@ -547,7 +547,7 @@ export function renderAthleteDirectory(archive, conferences = {}) {
     <p>Scores belong to their original sources. This is a free, ad-free fan project and is not affiliated with the NCAA, Virtius, Road to Nationals or any school.</p>
   </div>
 </footer>
-<script src="/site-nav.js?v=20261204a" defer></script>
+<script src="/site-nav.js?v=20261204b" defer></script>
 <script>${SEARCH_JS}</script>
 </body>
 </html>

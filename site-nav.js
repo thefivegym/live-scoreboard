@@ -2,6 +2,13 @@
   var header = document.querySelector('.site-header');
   var btn = document.getElementById('site-nav-toggle');
   var label = btn && btn.querySelector('.site-nav-toggle-label');
+  function closeMenu() {
+    if (!btn || !header) return;
+    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-label', 'Open site menu');
+    header.classList.remove('is-nav-open');
+    if (label) label.textContent = 'Menu';
+  }
   if (btn && header) {
     btn.addEventListener('click', function () {
       var open = btn.getAttribute('aria-expanded') === 'true';
@@ -11,6 +18,13 @@
       if (label) label.textContent = open ? 'Menu' : 'Close';
     });
   }
+
+  // The home-page Home button and title run goHome, which calls preventDefault.
+  // That keeps the page from reloading, so an open menu would stay open.
+  // Close it here so the top-left Home control always dismisses the menu.
+  document.querySelectorAll('.home-btn, .title-home').forEach(function (a) {
+    a.addEventListener('click', closeMenu);
+  });
 
   var path = location.pathname || '/';
   function current(href) {
