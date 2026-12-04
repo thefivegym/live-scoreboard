@@ -143,7 +143,7 @@ ${published ? `<meta property="article:published_time" content="${published}">\n
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
-<link rel="stylesheet" href="/styles.css?v=${V}">
+<link rel="stylesheet" href="/styles.css?v=20261204a">
 <link rel="stylesheet" href="/seo.css?v=${V}">
 <link rel="stylesheet" href="/site-nav.css?v=20261204c">
 ${css.map(c => `<link rel="stylesheet" href="${c}">`).join('\n')}

@@ -458,7 +458,7 @@ export function renderAthleteDirectory(archive, conferences = {}) {
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314112b'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='34' font-weight='700' text-anchor='middle' fill='%23ffcf4a'%3E5%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="/styles.css?v=20261203f">
+<link rel="stylesheet" href="/styles.css?v=20261204a">
 <link rel="stylesheet" href="/site-nav.css?v=20261204c">
 <link rel="stylesheet" href="/athlete-directory.css?v=20261203b">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://thefivethatscore.com/#org","name":"The Five That Score","url":"https://thefivethatscore.com/","logo":{"@type":"ImageObject","url":"https://thefivethatscore.com/icons/icon-512.png","width":512,"height":512},"sameAs":["https://www.instagram.com/thefivethatscore/","https://x.com/FiveThatScore"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://thefivethatscore.com/"},{"@type":"ListItem","position":2,"name":"Athlete Directory","item":"https://thefivethatscore.com/athlete-directory/"}]},{"@type":"CollectionPage","name":"Athlete Directory","url":"https://thefivethatscore.com/athlete-directory/","description":${JSON.stringify(desc)},"isPartOf":{"@id":"https://thefivethatscore.com/#website"}}]}</script>
@@ -539,10 +539,6 @@ export function renderAthleteDirectory(archive, conferences = {}) {
 </main>
 <footer class="site-footer">
   <div class="wrap">
-    <div class="footer-meta">
-      <a class="handle handle-ig" href="https://www.instagram.com/TheFiveThatScore/" target="_blank" rel="noopener" title="Instagram @TheFiveThatScore">@TheFiveThatScore</a>
-      <a class="handle handle-x" href="https://x.com/FiveThatScore" target="_blank" rel="noopener" title="X @FiveThatScore">@FiveThatScore</a>
-    </div>
     <p>Scores belong to their original sources. This is a free, ad-free fan project and is not affiliated with the NCAA, Virtius, Road to Nationals or any school.</p>
   </div>
 </footer>

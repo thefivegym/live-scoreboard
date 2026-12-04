@@ -60,28 +60,14 @@ main.wrap { flex: 1; padding-top: 10px; padding-bottom: 30px; }
 .home-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .home-icon { display: block; flex-shrink: 0; }
 .header-meta { display: flex; align-items: center; justify-content: flex-end; gap: 8px 10px; flex-wrap: wrap; margin-left: auto; }
-.handle { color: #cfcaf5; text-decoration: none; font-size: .82rem; font-weight: 600; white-space: nowrap; }
-.handle:hover { color: #fff; text-decoration: underline; }
 @media (max-width: 430px) {
   .site-header { padding: 10px 0 10px; padding-top: max(10px, env(safe-area-inset-top)); }
   .site-header h1 { font-size: 1rem; }
   .home-btn { height: 28px; padding: 0 9px 0 7px; font-size: .72rem; }
-  .handle { font-size: .75rem; }
 }
 .visit-count {
-  margin: 0;
-  display: inline-flex;
-  align-items: center;
-  background: var(--accent);
-  color: #14112b;
-  font-size: .75rem;
-  font-weight: 800;
-  letter-spacing: .02em;
+  margin: 0 0 8px;
   font-variant-numeric: tabular-nums;
-  padding: 4px 10px;
-  border-radius: 999px;
-  line-height: 1.2;
-  white-space: nowrap;
 }
 
 .datebar { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
@@ -1769,14 +1755,6 @@ body.view-day .fav-strip { display: none !important; }
 }
 
 /* ---- Social handles + visit counter, moved from the header into the footer ---- */
-.site-footer .footer-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 14px; margin: 2px 0 10px; padding: 9px 14px; background: var(--brand); border-radius: var(--radius); border-bottom: 2px solid var(--accent); }
-.site-footer .footer-meta .handle { color: #cfcaf5; font-weight: 600; font-size: .82rem; text-decoration: none; }
-.site-footer .footer-meta .handle:hover, .site-footer .footer-meta .handle:focus-visible { color: var(--accent); text-decoration: underline; }
-@media (max-width: 430px) {
-  .site-footer .footer-meta { gap: 6px 12px; padding: 8px 10px; }
-  .site-footer .footer-meta .handle { font-size: .78rem; }
-}
-
 /* ---- Dedicated meet scoring page (?meet=&date=) ---- */
 .meet-page { margin: 0 0 24px; }
 .meet-page[hidden] { display: none !important; }
