@@ -360,12 +360,96 @@ const monthGroups = season => {
   return [...by.entries()].map(([mo, arr]) => `<h3>${MONTHS[mo - 1]} ${season}</h3><ul class="seo-list seo-cols">${arr.map(d => `<li><a href="/day/${d}/">${esc(fullDate(d).replace(/, \d{4}$/, ''))}</a> <span class="seo-n">${meetsByDate.get(d).length}</span></li>`).join('')}</ul>`).join('');
 };
 const n27 = meets.filter(x => x.season === 2027).length;
+const whereOf = x => [x.venue, x.city].filter(Boolean).join(', ');
+const byWhen = (a, b) => a.date.localeCompare(b.date) || String(a.m.time_et || '99:99:99').localeCompare(String(b.m.time_et || '99:99:99')) || String(a.id).localeCompare(String(b.id));
+const meetBits = x => {
+  const bits = [];
+  if (x.m.time_et) bits.push(esc(timeEt(x.m.time_et)));
+  const where = whereOf(x);
+  if (where) bits.push(esc(where));
+  return bits.length ? ' · ' + bits.join(' · ') : '';
+};
+const listedTeams = x => {
+  const out = [];
+  for (const n of [...x.away, ...x.home, ...x.d1]) if (n && !out.includes(n)) out.push(n);
+  return out;
+};
+const teamMeetLabel = (x, teamName) => {
+  const others = listedTeams(x).filter(n => n !== teamName);
+  if (!others.length) return x.event || meetName(x);
+  if (others.length > 4 && x.event) return x.event;
+  const prefix = x.away.includes(teamName) && x.home.length ? 'at ' : 'vs ';
+  return prefix + list(others);
+};
+const fullByDate = season => {
+  const ds = dates.filter(d => d.startsWith(season + '-'));
+  const by = new Map();
+  for (const d of ds) { const mo = Number(d.slice(5, 7)); if (!by.has(mo)) by.set(mo, []); by.get(mo).push(d); }
+  return [...by.entries()].map(([mo, arr]) => `<h2>${MONTHS[mo - 1]} ${season}</h2>` + arr.map(d => {
+    const ms = [...meetsByDate.get(d)].sort(byWhen);
+    const rows = ms.map(x => `<li><a href="${x.url}"><strong>${esc(meetName(x))}</strong></a>${meetBits(x)}</li>`).join('');
+    return `<h3><a href="/day/${d}/">${esc(fullDate(d))}</a> <span class="seo-n">${ms.length} meet${ms.length === 1 ? '' : 's'}</span></h3><ul class="seo-list seo-meets">${rows}</ul>`;
+  }).join('')).join('');
+};
+const teams27 = [...meetsByTeam.keys()].filter(n => (meetsByTeam.get(n) || []).some(x => x.season === 2027)).sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' }));
+const teamAnchor = n => 'team-' + slugify(n);
+const fullByTeam = `<details class="sched-team-index"><summary>Jump to a team</summary><nav aria-label="Jump to a team">${teams27.map(n => `<a href="#${teamAnchor(n)}">${esc(n)}</a>`).join('')}</nav></details>` + teams27.map(n => {
+  const ms = [...(meetsByTeam.get(n) || [])].filter(x => x.season === 2027).sort(byWhen);
+  const href = teamByName.get(n) ? `/teams/${teamByName.get(n).slug}/` : '';
+  const title = href ? `<a href="${href}">${esc(n)}</a>` : esc(n);
+  const rows = ms.map(x => `<li><span class="sched-when">${esc(shortDate(x.date))}</span> <a href="${x.url}"><strong>${esc(teamMeetLabel(x, n))}</strong></a>${meetBits(x)}</li>`).join('');
+  return `<section class="sched-team" id="${teamAnchor(n)}"><h2>${title} <span class="seo-n">${ms.length} meet${ms.length === 1 ? '' : 's'}</span></h2><ul class="seo-list seo-meets">${rows}</ul></section>`;
+}).join('');
+const schedSortScript = `<script>
+(function () {
+  var date = document.getElementById('sched-sort-date');
+  var team = document.getElementById('sched-sort-team');
+  if (!date || !team) return;
+  function wanted() {
+    var q = new URLSearchParams(location.search).get('sort');
+    var h = (location.hash || '').replace(/^#/, '').toLowerCase();
+    if ((q || '').toLowerCase() === 'team' || h === 'team') return 'team';
+    if (h.indexOf('team-') === 0) return 'team';
+    return 'date';
+  }
+  function apply(mode, updateUrl) {
+    (mode === 'team' ? team : date).checked = true;
+    if (!updateUrl) return;
+    var url = new URL(location.href);
+    if (mode === 'team') url.searchParams.set('sort', 'team');
+    else url.searchParams.delete('sort');
+    if ((url.hash || '').replace(/^#/, '').toLowerCase() === 'team' || (url.hash || '').replace(/^#/, '').toLowerCase() === 'date') url.hash = '';
+    history.replaceState(null, '', url.pathname + url.search + url.hash);
+  }
+  apply(wanted(), false);
+  var jump = (location.hash || '').replace(/^#/, '');
+  if (jump.indexOf('team-') === 0) {
+    var el = document.getElementById(jump);
+    if (el) el.scrollIntoView();
+  }
+  date.addEventListener('change', function () { if (date.checked) apply('date', true); });
+  team.addEventListener('change', function () { if (team.checked) apply('team', true); });
+})();
+</script>`;
+const nDates27 = dates.filter(d => d.startsWith('2027')).length;
 write('schedule/index.html', page({
-  title: 'College Gymnastics Meets 2027: Full NCAA D1 Schedule by Date | The Five That Score',
-  desc: `Every announced 2027 NCAA Division I women's gymnastics meet by date: ${n27} meets from ${longDate(dates.find(d => d.startsWith('2027')) || '2027-01-01')} on, with teams, locations and live scores. Plus the 2026 archive.`,
+  title: 'College Gymnastics Meets 2027: Full NCAA D1 Schedule by Date or Team | The Five That Score',
+  desc: `Every announced 2027 NCAA Division I women's gymnastics meet, sorted by date or by team: ${n27} meets from ${longDate(dates.find(d => d.startsWith('2027')) || '2027-01-01')} on, with start times, locations and live scores. Plus the 2026 archive.`,
   path: '/schedule/', h1: "College Gymnastics Meets: 2027 NCAA D1 Schedule",
   crumbList: [['Home', '/'], ['Schedule', '/schedule/']],
-  body: `<p class="seo-lead">${n27} announced meets on ${dates.filter(d => d.startsWith('2027')).length} dates. The number next to each date is how many meets are on it.</p><h2>2027 season</h2>${monthGroups(2027)}<h2>2026 season archive</h2>${monthGroups(2026)}`,
+  body: `<p class="seo-lead">${n27} announced meets on ${nDates27} dates. Sort the full schedule by date or by team.</p>
+<div class="sched-switch">
+<input class="sched-sort-input" type="radio" name="sched-sort" id="sched-sort-date" checked>
+<input class="sched-sort-input" type="radio" name="sched-sort" id="sched-sort-team">
+<div class="sched-sort-btns" role="group" aria-label="Sort the schedule">
+<label for="sched-sort-date">Sort by date</label>
+<label for="sched-sort-team">Sort by team</label>
+</div>
+<section class="sched-panel sched-by-date" aria-label="2027 schedule by date">${fullByDate(2027)}</section>
+<section class="sched-panel sched-by-team" aria-label="2027 schedule by team">${fullByTeam}</section>
+</div>
+<h2>2026 season archive</h2>${monthGroups(2026)}
+${schedSortScript}`,
   ld: [], cta: { href: '/', label: 'Open the live scoreboard' },
 }));
 sitemap.push({ loc: '/schedule/', lastmod: scheduleGen, priority: '0.8' });
