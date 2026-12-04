@@ -489,15 +489,15 @@ export function renderAthleteDirectory(archive, conferences = {}) {
   <nav class="site-nav" id="site-nav" aria-label="Site">
     <div class="wrap">
       <div class="site-nav-links">
-        <a href="/">Home</a>
-        <a href="/news.html">Breaking News</a>
-        <a href="/pickem.html">Pick'em</a>
-        <a href="/newsletter/">Newsletter</a>
-        <a href="/recap/">Week in Review</a>
         <a href="/athlete-directory/">Athlete Directory</a>
-        <a href="/tickets-camps.html">Tickets &amp; Camps</a>
-        <a href="/giveaway/">Guess the 10s</a>
+        <a href="/news.html">Breaking News</a>
         <a href="/contact/">Contact</a>
+        <a href="/giveaway/">Guess the 10s</a>
+        <a href="/">Home</a>
+        <a href="/newsletter/">Newsletter</a>
+        <a href="/pickem.html">Pick'em</a>
+        <a href="/tickets-camps.html">Tickets &amp; Camps</a>
+        <a href="/recap/">Week in Review</a>
       </div>
     </div>
   </nav>
