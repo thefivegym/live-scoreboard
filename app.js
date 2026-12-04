@@ -3832,20 +3832,22 @@
   (function trackVisits() {
     const elCount = document.getElementById('visit-count');
     if (!elCount) return;
-    const FLOOR = 233;
     const base = 'https://countapi.mileshilliard.com/api/v1';
     const key = 'thefivegym-live-scoreboard-visits';
     const countedKey = 'tfts-visit-counted';
-    const lastKey = 'tfts-visit-last';
+    const lastKey = 'tfts-visit-last-v2'; // new key after the Dec 4 2026 reset so an old saved total cannot come back
     const format = n => `${n.toLocaleString('en-US')} visits`;
     const readLast = () => { try { return Number(localStorage.getItem(lastKey)); } catch { return 0; } };
     const saveLast = n => { try { localStorage.setItem(lastKey, String(n)); } catch { /* ignore */ } };
+    // Show the Count API value as-is (0 is valid). Before the fetch returns, show the last value seen, if any.
     const show = n => {
-      const last = readLast();
-      const v = Math.max(FLOOR, Number.isFinite(n) ? n : 0, Number.isFinite(last) ? last : 0);
+      let v = n;
+      if (!Number.isFinite(v)) { const last = readLast(); v = Number.isFinite(last) && last >= 0 && localStorageHas() ? last : null; }
+      if (v === null) return;
       elCount.textContent = format(v);
       saveLast(v);
     };
+    const localStorageHas = () => { try { return localStorage.getItem(lastKey) !== null; } catch { return false; } };
     show();
     let already = false;
     try { already = sessionStorage.getItem(countedKey) === '1'; } catch { /* private mode */ }
@@ -3855,7 +3857,7 @@
       return r.json();
     }).then(data => {
       const n = Number(data && data.value);
-      if (!Number.isFinite(n) || n < 1) return;
+      if (!Number.isFinite(n) || n < 0) return;
       if (!already) {
         try { sessionStorage.setItem(countedKey, '1'); } catch { /* ignore */ }
       }
