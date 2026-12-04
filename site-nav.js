@@ -19,10 +19,10 @@
     });
   }
 
-  // The home-page Home button and title run goHome, which calls preventDefault.
+  // The home-page title runs goHome, which calls preventDefault.
   // That keeps the page from reloading, so an open menu would stay open.
-  // Close it here so the top-left Home control always dismisses the menu.
-  document.querySelectorAll('.home-btn, .title-home').forEach(function (a) {
+  // Close it here so the brand title always dismisses the menu.
+  document.querySelectorAll('.title-home').forEach(function (a) {
     a.addEventListener('click', closeMenu);
   });
 

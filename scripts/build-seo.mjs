@@ -145,7 +145,7 @@ ${published ? `<meta property="article:published_time" content="${published}">\n
 <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
 <link rel="stylesheet" href="/styles.css?v=${V}">
 <link rel="stylesheet" href="/seo.css?v=${V}">
-<link rel="stylesheet" href="/site-nav.css?v=20261203e">
+<link rel="stylesheet" href="/site-nav.css?v=20261204c">
 ${css.map(c => `<link rel="stylesheet" href="${c}">`).join('\n')}
 ${jsonLd({ '@context': 'https://schema.org', '@graph': [ORG, crumbs(crumbList), ...ld] })}
 </head>
@@ -153,7 +153,10 @@ ${jsonLd({ '@context': 'https://schema.org', '@graph': [ORG, crumbs(crumbList), 
 <header class="site-header">
   <div class="wrap">
     <div class="header-brand">
-      <a class="home-btn" href="/" title="Back to the live scoreboard"><span class="home-label">Scoreboard</span></a>
+      <span class="social-links">
+        <a class="social-link" href="https://www.instagram.com/thefivethatscore/" title="Instagram @thefivethatscore" aria-label="The Five That Score on Instagram"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="3.25" y="3.25" width="17.5" height="17.5" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="currentColor"/></svg></a>
+        <a class="social-link" href="https://x.com/FiveThatScore" title="X @FiveThatScore" aria-label="The Five That Score on X"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      </span>
       <p class="seo-brand"><a class="title-home" href="/"><span class="brand">The Five That Score</span> <span class="dash">—</span> <span class="sub">Live D1 Scoreboard</span></a></p>
     </div>
     <button type="button" class="site-nav-toggle" id="site-nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open site menu">
@@ -196,7 +199,7 @@ ${cta ? `<p class="seo-cta-row"><a class="seo-cta" href="${esc(cta.href)}">${esc
     <p>Schedules and scores courtesy of <a href="https://www.roadtonationals.com" target="_blank" rel="noopener">Road to Nationals</a> and <a href="https://virti.us" target="_blank" rel="noopener">Virtius</a>. Unofficial fan project; always confirm with official results.</p>
   </div>
 </footer>
-<script src="/site-nav.js?v=20261204b" defer></script>
+<script src="/site-nav.js?v=20261204c" defer></script>
 </body>
 </html>
 `;
