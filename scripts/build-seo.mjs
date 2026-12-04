@@ -12,7 +12,7 @@ import { loadResvg, makeCardRenderer } from './lib-recap-card.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://thefivethatscore.com';
-const V = '20261204b';                       // asset ?v= (keep in step with index.html)
+const V = '20261204c';                       // asset ?v= (keep in step with index.html)
 const GENERATED = ['meets', 'day', 'teams', 'schedule', 'rankings', 'recap'];
 const rd = f => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
 const exists = f => fs.existsSync(path.join(ROOT, f));
@@ -548,10 +548,6 @@ ${scheduleCalendar}
 <div class="sched-switch">
 <input class="sched-sort-input" type="radio" name="sched-sort" id="sched-sort-date" checked>
 <input class="sched-sort-input" type="radio" name="sched-sort" id="sched-sort-team">
-<div class="sched-sort-btns" role="group" aria-label="Sort the schedule">
-<label for="sched-sort-date">Sort by date</label>
-<label for="sched-sort-team">Sort by team</label>
-</div>
 <section class="sched-panel sched-by-date" aria-label="2027 schedule by date">${fullByDate(2027)}</section>
 <section class="sched-panel sched-by-team" aria-label="2027 schedule by team">${fullByTeam}</section>
 </div>
