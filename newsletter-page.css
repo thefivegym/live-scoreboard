@@ -159,3 +159,10 @@ body.newsletter-page .nl-msg.err {
 @media print {
   body.newsletter-page .nl-form, body.newsletter-page .nl-btn { break-inside: avoid; }
 }
+/* Forgot login page (reuses the newsletter page layout) */
+body.newsletter-page .fl-form { flex-direction: column; }
+body.newsletter-page .fl-form .nl-email,
+body.newsletter-page .fl-form .nl-btn { flex: none; width: 100%; }
+body.newsletter-page .fl-game { appearance: auto; }
+.fl-link { font-size: .85rem; }
+.fl-link a { color: inherit; }
