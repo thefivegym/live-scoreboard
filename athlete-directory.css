@@ -42,7 +42,7 @@ body.aa-page .wrap { max-width: 960px; }
 }
 .aa-bar {
   position: sticky;
-  top: 0;
+  top: var(--site-header-height, 3.25rem);
   z-index: 5;
   background: color-mix(in srgb, var(--bg) 90%, transparent);
   backdrop-filter: blur(8px);
@@ -70,7 +70,7 @@ body.aa-page .wrap { max-width: 960px; }
   border-color: var(--accent);
 }
 .aa-count { font-size: .78rem; color: var(--muted); margin: 6px 2px 0; }
-.team { margin: 16px 0 0; scroll-margin-top: 110px; }
+.team { margin: 16px 0 0; scroll-margin-top: calc(var(--site-header-height, 3.25rem) + 110px); }
 .team-h {
   display: flex;
   align-items: baseline;

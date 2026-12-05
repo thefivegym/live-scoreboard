@@ -80,7 +80,7 @@
 }
 .sched-by-date h3 a { color: inherit; text-decoration: none; }
 .sched-by-date h3 a:hover, .sched-by-date h3 a:focus-visible { text-decoration: underline; }
-.sched-team { scroll-margin-top: 12px; }
+.sched-team { scroll-margin-top: calc(var(--site-header-height, 3.25rem) + 12px); }
 .sched-team h2 a { color: inherit; }
 .sched-when { display: inline-block; min-width: 6.6rem; color: var(--muted); font-weight: 700; }
 .sched-team-index {
@@ -135,7 +135,7 @@
   font-weight: 700;
 }
 .sched-team-pick select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.sched-by-date h3 { scroll-margin-top: 12px; }
+.sched-by-date h3 { scroll-margin-top: calc(var(--site-header-height, 3.25rem) + 12px); }
 .sched-cal {
   margin: 14px 0 16px;
   background: #14112b;

@@ -1,6 +1,14 @@
 /* Site menu. Navy and gold, compact under the header on desktop,
    one button on smaller screens so it does not crowd the scores. */
 
+:root { --site-header-height: 4.75rem; }
+@media (max-width: 799px) { :root { --site-header-height: 2.5rem; } }
+html { scroll-padding-top: var(--site-header-height); }
+body { padding-top: var(--site-header-height); }
+html.is-site-nav-open,
+html.is-site-nav-open body { overflow: hidden; }
+html.is-site-nav-open .tc-scroll { overflow: hidden; }
+
 .site-nav-toggle {
   display: none;
   margin-left: auto;
@@ -76,7 +84,18 @@
 
 /* Compact header: social logos, "The Five That Score", and the menu.
    The page name stays in the HTML for screen readers and search, but is not drawn. */
-.site-header { padding: 8px 0 8px; padding-top: max(8px, env(safe-area-inset-top)); }
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: 15;
+  background: var(--brand);
+  padding: 8px 0 8px;
+  padding-top: max(8px, env(safe-area-inset-top));
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--accent) 22%, transparent);
+}
 .site-header .wrap { gap: 6px 10px; }
 .header-brand { gap: 10px; }
 .site-header h1, .site-header .seo-brand { font-size: 1.02rem; line-height: 1.2; }
@@ -125,8 +144,24 @@
   .header-brand { flex: 1 1 auto; }
   .site-nav-toggle { display: inline-flex; }
   .site-nav { display: none; border-top: 0; }
-  .site-header.is-nav-open .site-nav { display: block; }
-  .site-header.is-nav-open { padding-bottom: 10px; }
+  .site-header.is-nav-open .site-nav {
+    display: block;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    z-index: 16;
+    max-height: calc(100svh - var(--site-header-height));
+    max-height: calc(100dvh - var(--site-header-height));
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    background: var(--brand);
+    padding-bottom: max(10px, env(safe-area-inset-bottom));
+    box-shadow: 0 16px 28px rgba(20, 17, 43, .35);
+    border-top: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
+  }
   .site-nav .wrap {
     display: block;
     min-height: 0;

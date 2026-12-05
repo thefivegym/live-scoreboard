@@ -2,21 +2,42 @@
   var header = document.querySelector('.site-header');
   var btn = document.getElementById('site-nav-toggle');
   var label = btn && btn.querySelector('.site-nav-toggle-label');
-  function closeMenu() {
+  function setNavOpen(open) {
     if (!btn || !header) return;
-    btn.setAttribute('aria-expanded', 'false');
-    btn.setAttribute('aria-label', 'Open site menu');
-    header.classList.remove('is-nav-open');
-    if (label) label.textContent = 'Menu';
+    btn.setAttribute('aria-expanded', String(!!open));
+    btn.setAttribute('aria-label', open ? 'Close site menu' : 'Open site menu');
+    header.classList.toggle('is-nav-open', !!open);
+    document.documentElement.classList.toggle('is-site-nav-open', !!open);
+    if (label) label.textContent = open ? 'Close' : 'Menu';
   }
+  function closeMenu() { setNavOpen(false); }
   if (btn && header) {
     btn.addEventListener('click', function () {
-      var open = btn.getAttribute('aria-expanded') === 'true';
-      btn.setAttribute('aria-expanded', String(!open));
-      btn.setAttribute('aria-label', open ? 'Open site menu' : 'Close site menu');
-      header.classList.toggle('is-nav-open', !open);
-      if (label) label.textContent = open ? 'Menu' : 'Close';
+      setNavOpen(btn.getAttribute('aria-expanded') !== 'true');
     });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeMenu();
+    });
+    if (window.matchMedia) {
+      var mq = window.matchMedia('(max-width: 799px)');
+      var onMq = function (e) { if (!e.matches) closeMenu(); };
+      if (mq.addEventListener) mq.addEventListener('change', onMq);
+      else if (mq.addListener) mq.addListener(onMq);
+    }
+  }
+  function syncHeaderHeight() {
+    if (!header) return;
+    var h = Math.ceil(header.getBoundingClientRect().height);
+    if (h < 1) return;
+    document.documentElement.style.setProperty('--site-header-height', h + 'px');
+  }
+  if (header) {
+    if (typeof ResizeObserver === 'function') {
+      new ResizeObserver(syncHeaderHeight).observe(header);
+    } else {
+      window.addEventListener('resize', syncHeaderHeight);
+    }
+    syncHeaderHeight();
   }
 
   // The home-page title runs goHome, which calls preventDefault.
@@ -42,6 +63,7 @@
     return false;
   }
   document.querySelectorAll('.site-nav-links a').forEach(function (a) {
+    a.addEventListener('click', closeMenu);
     if (current(a.getAttribute('href'))) {
       a.classList.add('is-current');
       a.setAttribute('aria-current', 'page');

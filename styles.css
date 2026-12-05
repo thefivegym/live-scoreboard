@@ -73,7 +73,7 @@ main.wrap { flex: 1; padding-top: 10px; padding-bottom: 30px; }
   font-variant-numeric: tabular-nums;
 }
 
-.datebar { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.datebar { position: sticky; top: var(--site-header-height, 3.25rem); z-index: 5; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
 .datebar .wrap { display: flex; align-items: center; gap: 8px; padding-top: 8px; padding-bottom: 8px; }
 .nav-btn, .today-btn { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 10px; height: 40px; min-width: 40px; font-size: 1.3rem; cursor: pointer; }
 .today-btn { font-size: .85rem; font-weight: 600; padding: 0 12px; }
@@ -502,7 +502,7 @@ a.card-head:hover .open-meet-cta, a.card-head:focus-visible .open-meet-cta { col
 .site-footer { border-top: 1px solid var(--line); font-size: .8rem; color: var(--muted); padding: 14px 0 max(18px, env(safe-area-inset-bottom)); }
 .site-footer p { margin: 4px 0; line-height: 1.5; }
 .site-footer a { color: inherit; font-weight: 600; }
-.card { scroll-margin-top: 64px; }
+.card { scroll-margin-top: calc(var(--site-header-height, 3.25rem) + 64px); }
 @media (max-width: 420px) {
   .rot-table { font-size: .8rem; }
   .rot-table th, .rot-table td { padding: 5px 3px; }
@@ -1117,7 +1117,7 @@ a.tv-badge:hover { border-color: var(--up); color: var(--up); }
   background: color-mix(in srgb, var(--accent) 42%, var(--card));
   box-shadow: 8px 0 8px -8px color-mix(in srgb, var(--accent) 55%, rgba(20,17,43,.18));
 }
-.roster-table tbody tr[data-athlete] { scroll-margin-top: 72px; }
+.roster-table tbody tr[data-athlete] { scroll-margin-top: calc(var(--site-header-height, 3.25rem) + 72px); }
 .roster-table tbody tr.is-focus-athlete {
   box-shadow: inset 3px 0 0 var(--accent);
 }

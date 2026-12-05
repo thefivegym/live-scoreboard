@@ -19,7 +19,7 @@
 .rc-fine a { color: var(--accent); }
 
 /* Story card: self-contained (light card) so it reads on the navy panel and on the light SEO pages. */
-.rc-card { background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: 12px; padding: 14px 14px 12px; margin: 0 0 12px; scroll-margin-top: 12px; }
+.rc-card { background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: 12px; padding: 14px 14px 12px; margin: 0 0 12px; scroll-margin-top: calc(var(--site-header-height, 3.25rem) + 12px); }
 .rc-card:target, .rc-card.is-target { outline: 3px solid var(--accent); outline-offset: 2px; }
 .rc-meta { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
 .rc-meta time { font-size: .74rem; color: var(--muted); font-weight: 600; }

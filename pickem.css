@@ -47,7 +47,7 @@ main.wrap { flex: 1; padding-top: 10px; padding-bottom: 30px; }
 .header-meta { display: flex; align-items: center; justify-content: flex-end; gap: 8px 10px; flex-wrap: wrap; margin-left: auto; }
 .handle { color: #cfcaf5; text-decoration: none; font-size: .82rem; font-weight: 600; white-space: nowrap; }
 
-.weekbar { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.weekbar { position: sticky; top: var(--site-header-height, 3.25rem); z-index: 5; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
 .weekbar .wrap { display: flex; align-items: center; gap: 8px; padding-top: 8px; padding-bottom: 8px; }
 .nav-btn, .today-btn { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 10px; height: 40px; min-width: 40px; font-size: 1.3rem; cursor: pointer; }
 .today-btn { font-size: .85rem; font-weight: 600; padding: 0 12px; }

@@ -12,7 +12,7 @@ import { loadResvg, makeCardRenderer } from './lib-recap-card.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://thefivethatscore.com';
-const V = '20261204c';                       // asset ?v= (keep in step with index.html)
+const V = '20261205a';                       // asset ?v= (keep in step with index.html)
 const GENERATED = ['meets', 'day', 'teams', 'schedule', 'rankings', 'recap'];
 const rd = f => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
 const exists = f => fs.existsSync(path.join(ROOT, f));
@@ -143,9 +143,9 @@ ${published ? `<meta property="article:published_time" content="${published}">\n
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
-<link rel="stylesheet" href="/styles.css?v=20261204a">
+<link rel="stylesheet" href="/styles.css?v=20261205a">
 <link rel="stylesheet" href="/seo.css?v=${V}">
-<link rel="stylesheet" href="/site-nav.css?v=20261204e">
+<link rel="stylesheet" href="/site-nav.css?v=20261205a">
 ${css.map(c => `<link rel="stylesheet" href="${c}">`).join('\n')}
 ${jsonLd({ '@context': 'https://schema.org', '@graph': [ORG, crumbs(crumbList), ...ld] })}
 </head>
@@ -200,7 +200,7 @@ ${cta ? `<p class="seo-cta-row"><a class="seo-cta" href="${esc(cta.href)}">${esc
     <p>Schedules and scores courtesy of <a href="https://www.roadtonationals.com" target="_blank" rel="noopener">Road to Nationals</a> and <a href="https://virti.us" target="_blank" rel="noopener">Virtius</a>. Unofficial fan project; always confirm with official results.</p>
   </div>
 </footer>
-<script src="/site-nav.js?v=20261204e" defer></script>
+<script src="/site-nav.js?v=20261205a" defer></script>
 </body>
 </html>
 `;
@@ -595,7 +595,7 @@ if (rk) {
 // comes from that file. Empty file => only the friendly empty-state hub is written (and not added to the sitemap).
 const recap = exists('data/recap.json') ? rd('data/recap.json') : { weekends: [] };
 const recapWeekends = (recap.weekends || []).filter(w => w && w.id && Array.isArray(w.stories) && w.stories.length).sort((a, b) => (a.id < b.id ? 1 : -1));
-const RV = '20261203i';                       // recap asset ?v=
+const RV = '20261205a';                       // recap asset ?v=
 const RC_CSS = [`/recap.css?v=${RV}`];
 const TYPE_LABEL = RC.TYPES;
 // Branded text card per story (no school/athletics photos on the site; any image fields in the data are ignored).
