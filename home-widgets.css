@@ -84,9 +84,8 @@ body.home-page {
   .hw-card-feature .hw-arrow { top: 50%; bottom: auto; transform: translateY(-50%); }
 }
 
-/* Gymnastic Community strip: a horizontal logo row under the widgets on Home.
-   With one logo it stays centered, with no arrows, dots, or auto-scroll.
-   Extra logos can later turn this track into a slider. */
+/* Gymnastic Community strip: logo cards under the widgets on Home.
+   Two cards sit side by side when they fit, and wrap on very narrow screens. */
 .gc-strip {
   margin: 22px 0 0;
   padding: 18px 2px 4px;
@@ -102,23 +101,19 @@ body.home-page {
 }
 .gc-track {
   display: flex;
-  flex-wrap: nowrap;
-  align-items: center;
+  flex-wrap: wrap;
+  align-items: stretch;
   justify-content: center;
-  justify-content: safe center;
-  gap: 16px;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
-  overscroll-behavior-x: contain;
+  gap: 12px 16px;
 }
-.gc-track::-webkit-scrollbar { display: none; }
 .gc-logo {
-  flex: 0 0 auto;
+  flex: 1 1 150px;
   display: flex;
   align-items: center;
   justify-content: center;
-  max-width: 100%;
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 280px;
   padding: 10px 14px;
   background: #fff;
   border: 1px solid var(--line);
@@ -139,10 +134,10 @@ body.home-page {
   display: block;
   width: auto;
   height: 72px;
-  max-width: min(200px, 72vw);
+  max-width: 100%;
   object-fit: contain;
 }
 @media (min-width: 600px) {
   .gc-logo { padding: 12px 18px; }
-  .gc-logo img { height: 92px; max-width: 260px; }
+  .gc-logo img { height: 92px; }
 }
