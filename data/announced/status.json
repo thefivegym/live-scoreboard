@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-29T13:15:34.000Z",
+ "generated_at": "2026-12-06T13:13:16.000Z",
  "schools": [
   {
    "school": "Air Force",
@@ -56,8 +56,8 @@
    "parser": "ld+json",
    "title": "2027 Sun Devil Gymnastics Schedule - Sun Devil\u00ae Athletics",
    "season": 2027,
-   "n_raw": 18,
-   "n_kept": 18,
+   "n_raw": 20,
+   "n_kept": 20,
    "error": null,
    "http": 200
   },
@@ -289,8 +289,8 @@
    "parser": "ld+json",
    "title": "2027 Gymnastics Schedule - Illinois State University Athletics",
    "season": 2027,
-   "n_raw": 23,
-   "n_kept": 23,
+   "n_raw": 24,
+   "n_kept": 24,
    "error": null,
    "http": 200
   },
@@ -338,31 +338,14 @@
   {
    "school": "Kent State",
    "ok": true,
-   "url": "https://kentstatesports.com/sports/gymnastics/schedule",
+   "url": "https://kentstatesports.com/sports/womens-gymnastics/schedule/2026-27",
    "parser": "sidearm-nuxt",
    "title": "2026-27 Gymnastics Schedule - Kent State Golden Flashes",
    "season": 2027,
-   "n_raw": 0,
-   "n_kept": 0,
-   "error": "HTTP Error 404: Page Not Found",
-   "http": 200,
-   "tried": [
-    "https://kentstatesports.com/sports/womens-gymnastics/schedule/2026-27 -> 200",
-    "https://kentstatesports.com/sports/womens-gymnastics/schedule/2026-27/ -> 200",
-    "https://kentstatesports.com/sports/gymnastics/schedule/2026-27 -> 200",
-    "https://kentstatesports.com/sports/gymnastics/schedule/2026-27/ -> 200",
-    "https://kentstatesports.com/sports/wgym/schedule/2026-27 -> 200",
-    "https://kentstatesports.com/sports/wgym/schedule/2026-27/ -> 200",
-    "https://kentstatesports.com/sports/w-gym/schedule/2026-27 -> 200",
-    "https://kentstatesports.com/sports/w-gym/schedule/2026-27/ -> 200",
-    "https://kentstatesports.com/sport/w-gym/schedule/2026-27 -> 404",
-    "https://kentstatesports.com/sport/w-gym/schedule/2026-27/ -> 404",
-    "https://kentstatesports.com/sports/womens-gymnastics/schedule -> 200",
-    "https://kentstatesports.com/sports/gymnastics/schedule -> 200",
-    "https://kentstatesports.com/sports/wgym/schedule -> 200",
-    "https://kentstatesports.com/sports/w-gym/schedule -> 200",
-    "https://kentstatesports.com/sport/w-gym/schedule/ -> 404"
-   ]
+   "n_raw": 5,
+   "n_kept": 5,
+   "error": null,
+   "http": 200
   },
   {
    "school": "Kentucky",
@@ -693,8 +676,8 @@
    "parser": "sidearm-nuxt",
    "title": "2027 Women's Gymnastics Schedule - Temple",
    "season": 2027,
-   "n_raw": 29,
-   "n_kept": 29,
+   "n_raw": 31,
+   "n_kept": 31,
    "error": null,
    "http": 200
   },
@@ -748,32 +731,15 @@
   },
   {
    "school": "Utah State",
-   "ok": false,
-   "url": null,
-   "parser": null,
-   "title": null,
-   "season": null,
-   "n_raw": 0,
-   "n_kept": 0,
-   "error": "HTTP Error 404: Not Found",
-   "http": null,
-   "tried": [
-    "https://utahstateaggies.com/sports/womens-gymnastics/schedule/2026-27 -> 200",
-    "https://utahstateaggies.com/sports/womens-gymnastics/schedule/2026-27/ -> 200",
-    "https://utahstateaggies.com/sports/gymnastics/schedule/2026-27 -> 200",
-    "https://utahstateaggies.com/sports/gymnastics/schedule/2026-27/ -> 200",
-    "https://utahstateaggies.com/sports/wgym/schedule/2026-27 -> 200",
-    "https://utahstateaggies.com/sports/wgym/schedule/2026-27/ -> 200",
-    "https://utahstateaggies.com/sports/w-gym/schedule/2026-27 -> 200",
-    "https://utahstateaggies.com/sports/w-gym/schedule/2026-27/ -> 200",
-    "https://utahstateaggies.com/sport/w-gym/schedule/2026-27 -> 404",
-    "https://utahstateaggies.com/sport/w-gym/schedule/2026-27/ -> 404",
-    "https://utahstateaggies.com/sports/womens-gymnastics/schedule -> 200",
-    "https://utahstateaggies.com/sports/gymnastics/schedule -> 200",
-    "https://utahstateaggies.com/sports/wgym/schedule -> 200",
-    "https://utahstateaggies.com/sports/w-gym/schedule -> 200",
-    "https://utahstateaggies.com/sport/w-gym/schedule/ -> 404"
-   ]
+   "ok": true,
+   "url": "https://utahstateaggies.com/sports/womens-gymnastics/schedule",
+   "parser": "ld+json",
+   "title": "2027 Women's Gymnastics Schedule - Utah State University Athletics",
+   "season": 2027,
+   "n_raw": 18,
+   "n_kept": 18,
+   "error": null,
+   "http": 200
   },
   {
    "school": "Washington",
@@ -814,31 +780,14 @@
   {
    "school": "William & Mary",
    "ok": true,
-   "url": "https://tribeathletics.com/sports/wgym/schedule",
-   "parser": "none",
+   "url": "https://tribeathletics.com/sports/womens-gymnastics/schedule/2026-27",
+   "parser": "ld+json",
    "title": "2026-27 Women's Gymnastics Schedule - William & Mary Athletics",
    "season": 2027,
-   "n_raw": 0,
-   "n_kept": 0,
-   "error": "HTTP Error 404: Not Found",
-   "http": 200,
-   "tried": [
-    "https://tribeathletics.com/sports/womens-gymnastics/schedule/2026-27 -> 200",
-    "https://tribeathletics.com/sports/womens-gymnastics/schedule/2026-27/ -> 200",
-    "https://tribeathletics.com/sports/gymnastics/schedule/2026-27 -> 200",
-    "https://tribeathletics.com/sports/gymnastics/schedule/2026-27/ -> 200",
-    "https://tribeathletics.com/sports/wgym/schedule/2026-27 -> 200",
-    "https://tribeathletics.com/sports/wgym/schedule/2026-27/ -> 200",
-    "https://tribeathletics.com/sports/w-gym/schedule/2026-27 -> 200",
-    "https://tribeathletics.com/sports/w-gym/schedule/2026-27/ -> 200",
-    "https://tribeathletics.com/sport/w-gym/schedule/2026-27 -> 404",
-    "https://tribeathletics.com/sport/w-gym/schedule/2026-27/ -> 404",
-    "https://tribeathletics.com/sports/womens-gymnastics/schedule -> 200",
-    "https://tribeathletics.com/sports/gymnastics/schedule -> 200",
-    "https://tribeathletics.com/sports/wgym/schedule -> 200",
-    "https://tribeathletics.com/sports/w-gym/schedule -> 200",
-    "https://tribeathletics.com/sport/w-gym/schedule/ -> 404"
-   ]
+   "n_raw": 10,
+   "n_kept": 10,
+   "error": null,
+   "http": 200
   },
   {
    "school": "Yale",
@@ -853,8 +802,8 @@
    "http": 200
   }
  ],
- "meet_count": 297,
- "raw_event_count": 947,
+ "meet_count": 302,
+ "raw_event_count": 985,
  "team_counts": {
   "Air Force": 13,
   "Alabama": 12,
@@ -871,7 +820,7 @@
   "California": 11,
   "Central Michigan": 11,
   "Clemson": 12,
-  "Cornell": 7,
+  "Cornell": 9,
   "Denver": 12,
   "Eastern Michigan": 11,
   "Florida": 11,
@@ -881,7 +830,7 @@
   "Illinois State": 12,
   "Iowa": 11,
   "Iowa State": 0,
-  "Kent State": 8,
+  "Kent State": 10,
   "Kentucky": 11,
   "LIU": 12,
   "LSU": 11,
@@ -897,7 +846,7 @@
   "Northern Illinois": 12,
   "Ohio State": 11,
   "Oklahoma": 12,
-  "Oregon State": 8,
+  "Oregon State": 9,
   "Penn State": 12,
   "Pennsylvania": 12,
   "Pittsburgh": 11,
@@ -912,11 +861,11 @@
   "UC Davis": 11,
   "UCLA": 11,
   "Utah": 11,
-  "Utah State": 10,
+  "Utah State": 12,
   "Washington": 13,
   "West Virginia": 14,
   "Western Michigan": 12,
-  "William & Mary": 7,
+  "William & Mary": 10,
   "Yale": 11
  },
  "missing_teams": [

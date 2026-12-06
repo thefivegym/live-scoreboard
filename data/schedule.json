@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-05T19:16:35.783Z",
- "today": "2026-12-05",
+ "generated_at": "2026-12-06T13:16:00.439Z",
+ "today": "2026-12-06",
  "requested_season": 2027,
  "season": 2027,
  "season_published": true,
@@ -414,7 +414,9 @@
    "stats_link": null,
    "video_link": null,
    "video_desc": null,
-   "rtn_url": "https://www.roadtonationals.com/results/schedule/women/meet/32893"
+   "rtn_url": "https://www.roadtonationals.com/results/schedule/women/meet/32893",
+   "location": null,
+   "venue": "Memorial Athletic and Convocation Center"
   },
   {
    "id": 32897,
@@ -791,7 +793,9 @@
    "stats_link": null,
    "video_link": null,
    "video_desc": null,
-   "rtn_url": "https://www.roadtonationals.com/results/schedule/women/meet/32940"
+   "rtn_url": "https://www.roadtonationals.com/results/schedule/women/meet/32940",
+   "location": "Dee Glen Smith Spectrum",
+   "venue": null
   },
   {
    "id": 32949,
@@ -1014,7 +1018,7 @@
    "video_link": null,
    "video_desc": null,
    "rtn_url": "https://www.roadtonationals.com/results/schedule/women/meet/32974",
-   "location": "Washington, DC",
+   "location": "Washington, D.C.",
    "venue": "Charles E. Smith Center"
   },
   {
@@ -1290,7 +1294,7 @@
    "video_link": null,
    "video_desc": null,
    "rtn_url": "https://www.roadtonationals.com/results/schedule/women/meet/33009",
-   "location": "SECU Arena",
+   "location": "Towson, Md.",
    "venue": null
   },
   {
@@ -1558,7 +1562,7 @@
    "video_link": null,
    "video_desc": null,
    "rtn_url": "https://www.roadtonationals.com/results/schedule/women/meet/33043",
-   "location": "Logan, Utah",
+   "location": "Dee Glen Smith Spectrum",
    "venue": null
   },
   {
@@ -2288,7 +2292,7 @@
    "video_link": null,
    "video_desc": null,
    "rtn_url": "https://www.roadtonationals.com/results/schedule/women/meet/33124",
-   "location": "Norman, Okla.",
+   "location": "Lloyd Noble Center",
    "venue": "Lloyd Noble Center"
   },
   {
@@ -2456,7 +2460,9 @@
    "stats_link": null,
    "video_link": null,
    "video_desc": null,
-   "rtn_url": "https://www.roadtonationals.com/results/schedule/women/meet/33138"
+   "rtn_url": "https://www.roadtonationals.com/results/schedule/women/meet/33138",
+   "location": "West Chester, Pa.",
+   "venue": null
   },
   {
    "id": 33140,
@@ -3138,7 +3144,7 @@
    "video_link": null,
    "video_desc": null,
    "rtn_url": "https://www.roadtonationals.com/results/schedule/women/meet/33222",
-   "location": "Logan, UT",
+   "location": "Dee Glen Smith Spectrum",
    "venue": null
   },
   {
@@ -3282,7 +3288,9 @@
    "stats_link": null,
    "video_link": null,
    "video_desc": null,
-   "rtn_url": "https://www.roadtonationals.com/results/schedule/women/meet/33235"
+   "rtn_url": "https://www.roadtonationals.com/results/schedule/women/meet/33235",
+   "location": "Ithaca, N.Y.",
+   "venue": null
   },
   {
    "id": 33237,
@@ -3432,7 +3440,7 @@
    "video_desc": null,
    "rtn_url": "https://www.roadtonationals.com/results/schedule/women/meet/33254",
    "location": "Kent, Ohio",
-   "venue": null
+   "venue": "Memorial Athletic and Convocation Center"
   },
   {
    "id": 33256,
@@ -3800,7 +3808,7 @@
    "video_link": null,
    "video_desc": null,
    "rtn_url": "https://www.roadtonationals.com/results/schedule/women/meet/33315",
-   "location": "Denton, Texas",
+   "location": "Kitty Magee Arena",
    "venue": null
   },
   {
@@ -3827,7 +3835,7 @@
    "video_link": null,
    "video_desc": null,
    "rtn_url": "https://www.roadtonationals.com/results/schedule/women/meet/33295",
-   "location": "USAF Academy, CO",
+   "location": "USAF Academy, Colo.",
    "venue": "Cadet West Gym - Gymnastics"
   },
   {
@@ -4048,7 +4056,7 @@
    "video_link": null,
    "video_desc": null,
    "rtn_url": "https://www.roadtonationals.com/results/schedule/women/meet/33331",
-   "location": "Brockport, N.Y. – Tuttle North Gymnastics Center",
+   "location": "Tuttle North Gymnastics Center",
    "venue": null
   },
   {
@@ -4375,7 +4383,7 @@
    "video_link": null,
    "video_desc": null,
    "rtn_url": "https://www.roadtonationals.com/results/schedule/women/meet/33373",
-   "location": "Fort Worth, Texas",
+   "location": "Fort Worth Convention Center",
    "venue": null
   },
   {
@@ -5347,7 +5355,7 @@
    "video_link": null,
    "video_desc": null,
    "rtn_url": "https://www.roadtonationals.com/results/schedule/women/meet/33494",
-   "location": "Logan, Utah",
+   "location": "Dee Glen Smith Spectrum",
    "venue": null
   },
   {
@@ -5498,7 +5506,7 @@
    "video_link": null,
    "video_desc": null,
    "rtn_url": "https://www.roadtonationals.com/results/schedule/women/meet/33512",
-   "location": "Durham, N.H. – Lundholm Gymnasium",
+   "location": "Lundholm Gymnasium",
    "venue": "Lundholm Gymnasium"
   },
   {
@@ -5571,7 +5579,7 @@
    "video_desc": null,
    "rtn_url": "https://www.roadtonationals.com/results/schedule/women/meet/33524",
    "location": "Kent, OH",
-   "venue": null
+   "venue": "Memorial Athletic and Convocation Center"
   },
   {
    "id": 33526,
@@ -6113,7 +6121,7 @@
    "video_link": null,
    "video_desc": null,
    "rtn_url": "https://www.roadtonationals.com/results/schedule/women/meet/33568",
-   "location": "Boise, Idaho",
+   "location": "ExtraMile Arena",
    "venue": "ExtraMile Arena"
   },
   {
@@ -6210,7 +6218,9 @@
    "stats_link": null,
    "video_link": null,
    "video_desc": null,
-   "rtn_url": "https://www.roadtonationals.com/results/schedule/women/meet/33604"
+   "rtn_url": "https://www.roadtonationals.com/results/schedule/women/meet/33604",
+   "location": "Kaplan Arena",
+   "venue": null
   },
   {
    "id": 33616,
@@ -6308,7 +6318,7 @@
    "video_desc": null,
    "rtn_url": "https://www.roadtonationals.com/results/schedule/women/meet/33623",
    "location": "Kent, OH",
-   "venue": null
+   "venue": "Memorial Athletic and Convocation Center"
   },
   {
    "id": 33625,
@@ -6385,7 +6395,7 @@
    "video_link": null,
    "video_desc": null,
    "rtn_url": "https://www.roadtonationals.com/results/schedule/women/meet/33638",
-   "location": "Columbus, Ohio – Covelli Center",
+   "location": "Seattle, Wash.",
    "venue": "Covelli Center"
   },
   {
@@ -6465,7 +6475,7 @@
    "video_link": null,
    "video_desc": null,
    "rtn_url": "https://www.roadtonationals.com/results/schedule/women/meet/33629",
-   "location": "Columbus, Ohio – Covelli Center",
+   "location": "Seattle, Wash.",
    "venue": "Covelli Center"
   },
   {
@@ -7342,7 +7352,7 @@
    "video_link": null,
    "video_desc": null,
    "rtn_url": "https://www.roadtonationals.com/results/schedule/women/meet/33762",
-   "location": "New Haven, Conn.",
+   "location": "New Haven, Conn. (hosted by SCSU)",
    "venue": null
   },
   {
@@ -7569,7 +7579,7 @@
    "video_link": null,
    "video_desc": null,
    "rtn_url": "https://www.roadtonationals.com/results/schedule/women/meet/33815",
-   "location": "New Haven, Conn.",
+   "location": "New Haven, Conn. (hosted by SCSU)",
    "venue": null
   },
   {

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-29T13:16:00.513Z",
+ "generated_at": "2026-12-06T13:13:40.693Z",
  "source": "Official school athletics coaching staff / roster pages",
  "teams": {
   "air-force": {
@@ -16,7 +16,7 @@
     {
      "name": "Eddie Penev",
      "title": "Assistant Coach",
-     "bio": "",
+     "bio": "Eddie Penev joined the Air Force women’s gymnastics coaching staff in November 2026, bringing experience in collegiate and international gymnastics as both a coach and athlete. Penev has served as a member of the U.S.",
      "role": "assistant"
     },
     {
@@ -408,13 +408,13 @@
     {
      "name": "Elisabeth Crandall-Howell",
      "title": "Co-Head Coach",
-     "bio": "2x College Gym News Coaching Staff of the Year (21, 24) 2016 NACGC/W National Assistant Coach of the Year NACGC/W Region Assistant Coach of the Year (2015, 2016) Elisabeth Crandall-Howell – a distinguished international brevet-level judge, an internationally experienced gymnast, and a collegiate All-American – has served as co-head coach of the Clemson gymnastics program since May 2025, and has already made a significant impact.",
+     "bio": "2025 Co-ACC Coach of the Year 2024 WCGA West Region Coach of the Year 2023 WCGA National Co-Coach of the Year 2x WCGA Region 6 Coach of the Year (2020, 2021) 2x Pac-12 Coach of the Year (2021, 2024) 2x College Gym News Coaching Staff of the Year (21, 24) 2016 NACGC/W National Assistant Coach of the Year NACGC/W Region Assistant Coach of the Year (2015, 2016) Elisabeth Crandall-Howell – a distinguished international brevet-level judge, an internationally experienced gymnast, and a collegiate…",
      "role": "head"
     },
     {
      "name": "Justin Howell",
      "title": "Co-Head Coach",
-     "bio": "2-time College Gym News Coaching Staff of the Year (2021, 2024) 2016 Jamaican Olympic Coach Justin Howell was named as the co-head coach of the Clemson gymnastics program in May of 2025, after spending 13 seasons at the helm of the Cal Golden Bears’ Women’s Gymnastics program. Howell was named the head coach at Cal in June of 2012, then in 2018 he took on the role of Co-Head Coach with his wife, Co-Head Coach Elisabeth Crandall-Howell.",
+     "bio": "2025 Co-ACC Coach of the Year 2024 WCGA West Region Coach of the Year 2023 WCGA National Co-Coach of the Year 2016 NACGC/W National Coach of the Year 6-time NACGC/W Region I Coach of the Year (2013, 2014, 2015, 2016, 2020, 2021) 4-time Pac-12 Coach of the Year (2013, 2016, 2021, 2024) 2-time College Gym News Coaching Staff of the Year (2021, 2024) 2016 Jamaican Olympic Coach Justin Howell was named as the co-head coach of the Clemson gymnastics program in May of 2025, after spending 13 seasons…",
      "role": "head"
     },
     {
@@ -756,25 +756,25 @@
     {
      "name": "Tim Garrison",
      "title": "Head Coach",
-     "bio": "Tim Garrison enters his 15th season as gymnastics head coach at the University of Kentucky in 2026, following more than a decade of unprecedented success at the helm. Prior to Garrison’s tenure, the program’s highest single-meet score stood at 196.375 for a full decade.",
+     "bio": "Tim Garrison enters his 16th season as gymnastics head coach at the University of Kentucky in 2027, following more than a decade of unprecedented success at the helm. Prior to Garrison’s tenure, the program’s highest single-meet score stood at 196.375 for a full decade.",
      "role": "head"
     },
     {
      "name": "Rachel Garrison",
      "title": "Associate Head Coach",
-     "bio": "Rachel Garrison enters her eighth season as gymnastics associate head coach—after a four-year stint as assistant coach and four additional years volunteering with the program—at the University of Kentucky in 2026. Garrison, a 2018 and 2023 National Association of Collegiate Gymnastics Coaches/Women National Assistant Coach of the Year, has helped guide the Wildcats to over 100 wins while splitting duties as a recruiter and beam coach.",
+     "bio": "Rachel Garrison enters her ninth season as gymnastics associate head coach—after a four-year stint as assistant coach and four additional years volunteering with the program—at the University of Kentucky in 2027. Garrison, a 2018 and 2023 National Association of Collegiate Gymnastics Coaches/Women National Assistant Coach of the Year, has helped guide the Wildcats to over 100 wins while splitting duties as a recruiter and beam coach.",
      "role": "assistant"
     },
     {
      "name": "Anna Marsh",
      "title": "Assistant Coach",
-     "bio": "Anna Marsh is entering her first season as an assistant coach in 2026. Marsh was a Wildcat gymnast from 2019-2022, earning All-SEC honors in 2021.",
+     "bio": "Anna Marsh is entering her second season as an assistant coach in 2027. Marsh was a Wildcat gymnast from 2019-2022, earning All-SEC honors in 2021.",
      "role": "assistant"
     },
     {
      "name": "Chad Wiest",
      "title": "Assistant Coach",
-     "bio": "Chad Wiest enters his fifth season as gymnastics assistant coach at the University of Kentucky in 2025. With a major role in recruiting, Wiest leads the Wildcats on vault and floor exercise.",
+     "bio": "Chad Wiest enters his sixth season as gymnastics assistant coach at the University of Kentucky in 2027. With a major role in recruiting, Wiest leads the Wildcats on vault and floor exercise.",
      "role": "assistant"
     }
    ]
@@ -1842,6 +1842,6 @@
   "with_head_coach": 62,
   "teams_with_at_least_one_bio": 48,
   "coaches": 233,
-  "bios": 181
+  "bios": 182
  }
 }
