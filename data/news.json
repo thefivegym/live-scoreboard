@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-05T05:51:59-06:00",
+  "updated_at": "2026-12-06T05:54:49-06:00",
   "note": "Breaking News feed for the scoreboard. Every item must link a real source (school athletics site, reputable outlet, or the athlete's or program's own post). Never add an item without a source URL. Newest first.",
   "categories": {
     "transfer": "Transfers",
@@ -10,6 +10,40 @@
     "program": "Program news"
   },
   "items": [
+    {
+      "date": "2026-12-06",
+      "category": "commitment",
+      "headline": "Level 10 Peyton Scott commits to Ball State for 2027-28",
+      "summary": "Gymnastics World of Ohio Level 10 Peyton Scott has accepted a full athletic scholarship offer from Ball State and will join the Cardinals in 2027-28. A three-time L10 nationals qualifier, she was 39th all-around at 2026 nationals, per CollegeGymFans.",
+      "teams": [
+        "ball-state"
+      ],
+      "people": [
+        "Peyton Scott"
+      ],
+      "source": {
+        "name": "CollegeGymFans",
+        "url": "https://collegegymfans.com/recruiting-news/item/16911-2027-2028-p-scott-to-ball-state.html"
+      },
+      "id": "2026-12-06-peyton-scott-ball-state-commitment"
+    },
+    {
+      "date": "2026-12-06",
+      "category": "commitment",
+      "headline": "Level 10 Anslee Hill commits to George Washington for 2027-28",
+      "summary": "Georgia Elite Level 10 Anslee Hill has committed to George Washington on scholarship and will start with the Revolutionaries in 2027-28. She placed 30th all-around at 2026 L10 nationals, per CollegeGymFans.",
+      "teams": [
+        "george-washington"
+      ],
+      "people": [
+        "Anslee Hill"
+      ],
+      "source": {
+        "name": "CollegeGymFans",
+        "url": "https://collegegymfans.com/recruiting-news/item/16910-2027-2028-a-hill-to-gwu.html"
+      },
+      "id": "2026-12-06-anslee-hill-george-washington-commitment"
+    },
     {
       "date": "2026-12-05",
       "category": "roster",
