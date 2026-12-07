@@ -53,8 +53,11 @@
     if (href === '/news.html') return /\/news\.html$/.test(path);
     if (href === '/pickem.html') return /\/pickem\.html$/.test(path);
     if (href === '/newsletter/') return path.indexOf('/newsletter') === 0;
-    if (href === '/athlete-directory/') return path.indexOf('/athlete-directory') === 0;
-    if (href === '/recruits/') return path.indexOf('/recruits') === 0;
+    // Combined sections (Dec 7, 2026): "Athletes" covers /athletes/, /athlete-directory/ and /recruits/;
+    // "Games" covers /games/, /giveaway/ and /pickem.html.
+    if (href === '/athletes/') return /^\/(athletes|athlete-directory|recruits)(\/|$)/.test(path);
+    if (href === '/games/') return /^\/(games|giveaway)(\/|$)/.test(path) || /\/pickem\.html$/.test(path);
+    if (href === '/how-scoring-works/') return path.indexOf('/how-scoring-works') === 0;
     if (href === '/tickets-camps.html') return /tickets-camps/.test(path);
     if (href === '/giveaway/') return path.indexOf('/giveaway') === 0;
     if (href === '/contact/') return path.indexOf('/contact') === 0;

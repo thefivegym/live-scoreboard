@@ -1,0 +1,5 @@
+/* How Scoring Works page (/how-scoring-works/): the guide moved here from the Scoreboard's
+   ?view=scoring view. The .sg-* styles live in styles.css. */
+body.hsw-page { background-color: var(--bg); }
+.hsw-main { padding-top: 14px; }
+.hsw-main .scoring-guide { margin-bottom: 0; }

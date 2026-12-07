@@ -1,0 +1,4 @@
+/* /athletes/ and /games/ landing pages (Dec 7, 2026), built on the Home card style (home-widgets.css). */
+.sec-main .ath-tabs { margin-bottom: 18px; }
+.sec-grid { grid-template-columns: 1fr !important; }
+.sec-grid .hw-card { min-height: 110px; }

@@ -168,17 +168,15 @@ ${jsonLd({ '@context': 'https://schema.org', '@graph': [ORG, crumbs(crumbList), 
     <div class="wrap">
       <div class="site-nav-links">
         <a href="/">Home</a>
-        <a href="/athlete-directory/">Athlete Directory</a>
-        <a href="/news.html">Breaking News</a>
-        <a href="/contact/">Contact</a>
-        <a href="/newsletter/">Newsletter</a>
-        <a href="/recruits/">Recruits</a>
-        <a href="/schedule/">Schedule</a>
         <a href="/scoreboard/">Scoreboard</a>
+        <a href="/schedule/">Schedule</a>
+        <a href="/news.html">Breaking News</a>
+        <a href="/athletes/">Athletes</a>
+        <a href="/how-scoring-works/">How Scoring Works</a>
+        <a href="/newsletter/">Newsletter</a>
         <a href="/tickets-camps.html">Tickets &amp; Camps</a>
-        <a href="/giveaway/">Guess the 10s</a>
-        <a href="/pickem.html">Pick'em</a>
-        <a href="https://trivia.thefivethatscore.com">Trivia</a>
+        <a href="/games/">Games</a>
+        <a href="/contact/">Contact</a>
       </div>
     </div>
   </nav>
@@ -198,7 +196,7 @@ ${cta ? `<p class="seo-cta-row"><a class="seo-cta" href="${esc(cta.href)}">${esc
     <p>Schedules and scores courtesy of <a href="https://www.roadtonationals.com" target="_blank" rel="noopener">Road to Nationals</a> and <a href="https://virti.us" target="_blank" rel="noopener">Virtius</a>. Unofficial fan project; always confirm with official results.</p>
   </div>
 </footer>
-<script src="/site-nav.js?v=20261205a" defer></script>
+<script src="/site-nav.js?v=20261207b" defer></script>
 </body>
 </html>
 `;
@@ -611,6 +609,9 @@ const staticPages = [
   ['/contact/', TODAY, '0.4'],
   ['/tickets-camps.html', scheduleGen, '0.6'],
   ['/pickem.html', scheduleGen, '0.6'],
+  ['/how-scoring-works/', TODAY, '0.6'],
+  ['/athletes/', TODAY, '0.5'],
+  ['/games/', TODAY, '0.5'],
 ];
 const urls = [...staticPages.map(([loc, lastmod, priority]) => ({ loc, lastmod, priority })), ...sitemap];
 const seen = new Set();

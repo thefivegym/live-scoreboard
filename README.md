@@ -86,7 +86,7 @@ data/rankings.json                 preseason poll + weekly RTN NQS rankings
 data/season-stats.json             perfect 10s, all-around and event performances (for the top 3 lists), highest all-around, and weekend 197+ / event highs
 data/virtius-score-cache.json      extracted Virtius scores so stats can update incrementally
 data/giveaway.json                hand-edited Guess the 10s giveaway tallies (not overwritten by the data refresh workflow)
-giveaway/index.html, giveaway.js, giveaway-page.css  Guess the 10s giveaway page (site menu only; not on the home page)
+giveaway/index.html, giveaway.js, giveaway-page.css  Guess the 10s giveaway page (linked from the Games page; not on the home page)
 pickem.html, pickem.js, pickem.css  The Pick'em Challenge page (API: worker-pickem/)
 athlete-directory/index.html, athlete-directory.css, data/athletes.json  D1 athlete directory
 tickets-camps.html, tickets-camps.js, tickets-camps.css  2027 season tickets and camp sign-up links
@@ -172,5 +172,25 @@ The Meet Standouts and Gymnast of the Week now go in The Five That Score Weekly 
 
 ## Guess the 10s giveaway
 
-`/giveaway/` (`giveaway/index.html`) is the Guess the 10s giveaway page, linked from the site menu just before Contact. It shows the giveaway card — rules, the guess range from `data/giveaway.json`, and the Enter on Instagram link to the pinned post, or the closed-state copy after entries close. The card is not on the home page. `?giveaway=open` or `?giveaway=closed` previews the CTA vs. closed copy. Entries stay open until January 1, 2027.
+`/giveaway/` (`giveaway/index.html`) is the Guess the 10s giveaway page, linked from the Games page (`/games/`); it is no longer its own site-menu item. It shows the giveaway card — rules, the guess range from `data/giveaway.json`, and the Enter on Instagram link to the pinned post, or the closed-state copy after entries close. The card is not on the home page. `?giveaway=open` or `?giveaway=closed` previews the CTA vs. closed copy. Entries stay open until January 1, 2027.
 
+## Site menu, Athletes, Games and How Scoring Works (Dec 7, 2026)
+
+- **Menu order (approved by Zachary, Dec 7, 2026), 10 items everywhere** (static pages, the deploy-generated pages from
+  `scripts/build-seo.mjs`, the `scripts/athlete-directory.mjs` template, and the trivia app menu):
+  Home, Scoreboard, Schedule, Breaking News, Athletes, How Scoring Works, Newsletter, Tickets & Camps, Games, Contact.
+  The menu is **not** alphabetical. Do not reorder it alphabetically.
+- **Athletes** (`/athletes/`) is a landing page with two tabs, "Athlete Directory" (`/athlete-directory/`) and "Recruits"
+  (`/recruits/`). The same tab bar (`athletes-tabs.css`) sits at the top of `/athlete-directory/` (also in the
+  `scripts/athlete-directory.mjs` template, so daily regenerations keep it) and `/recruits/`. The menu item shows as
+  current on all three (`site-nav.js`).
+- **Games** (`/games/`) has three cards in alphabetical order: Guess the 10s (`/giveaway/`), Pick'em (`/pickem.html`)
+  and Trivia (https://trivia.thefivethatscore.com/). The menu item shows as current on `/games/`, `/giveaway/` and `/pickem.html`.
+- **How Scoring Works** (`/how-scoring-works/`) is the scoring guide that used to be the Scoreboard's `?view=scoring`
+  view (built in `app.js` by `scoringGuideHtml()`). The wording is unchanged. The Scoreboard banner and the Home and
+  Scoreboard footer links now read "How scoring works →" and point to the new page. Old `/scoreboard/?view=scoring`
+  and `#scoring` links redirect there (`openScoring()` in `app.js`).
+- Home cards follow the menu order, with Scoreboard as the full-width banner card.
+- `/how-scoring-works/`, `/athletes/` and `/games/` are in the sitemap (`staticPages` in `scripts/build-seo.mjs`).
+- Every older URL (/, /scoreboard/, /schedule/, /news.html, /recruits/, /athlete-directory/, /giveaway/, /pickem.html,
+  /newsletter/, /tickets-camps.html, /contact/, /forgot-login/) is unchanged and still loads its own page.

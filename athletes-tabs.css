@@ -1,0 +1,29 @@
+/* Athletes section tabs (Dec 7, 2026): shared by /athletes/, /athlete-directory/ and /recruits/. */
+.ath-tabs {
+  display: flex;
+  gap: 6px;
+  margin: 0 0 14px;
+  padding: 5px;
+  background: #14112b;
+  border: 1px solid color-mix(in srgb, #ffcf4a 35%, transparent);
+  border-radius: 999px;
+}
+.ath-tabs a {
+  flex: 1 1 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  color: #efe9d6;
+  font-weight: 800;
+  font-size: .92rem;
+  text-decoration: none;
+  text-align: center;
+  white-space: nowrap;
+}
+.ath-tabs a:hover, .ath-tabs a:focus-visible { color: #ffcf4a; background: color-mix(in srgb, #ffcf4a 14%, transparent); }
+.ath-tabs a:focus-visible { outline: 2px solid #ffcf4a; outline-offset: 2px; }
+.ath-tabs a.is-current { background: #ffcf4a; color: #14112b; }
+.ath-tabs a.is-current:hover { color: #14112b; }

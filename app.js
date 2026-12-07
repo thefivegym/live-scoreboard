@@ -846,6 +846,10 @@
     });
   }
   function openScoring({ push = false } = {}) {
+    // Dec 7, 2026: the guide moved to its own page, /how-scoring-works/. Old links such as
+    // /scoreboard/?view=scoring and #scoring now go there.
+    location.replace('/how-scoring-works/');
+    return;
     closeChrome();
     closeTeam();
     closeMeetView();
