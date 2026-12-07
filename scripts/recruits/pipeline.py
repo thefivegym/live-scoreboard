@@ -244,8 +244,8 @@ def factor_labels():
         "trend": "Whether her all-around standing rose or fell from the previous season (neutral in a first season)",
         "years_at_level": "How many seasons she appears at Elite or Level 10 in these results",
         "meet_count": "How many scored meets she has in these results",
-        "nationals_streak": "Consecutive years at Development Program Nationals (Level 10) or U.S. Championships (Elite), through her most recent appearance",
-        "nationals_placement": "Where her all-around finished in that nationals field (the whole Level 10 championship, or her U.S. Championships division)",
+        "nationals_streak": "Consecutive years reaching the national championship for her level, through her most recent appearance",
+        "nationals_placement": "Where her all-around finished in that national field",
         "elite_bonus": "A bonus for gymnasts who competed Elite, larger when that was in a recent season",
     }
 
@@ -277,27 +277,16 @@ def build_public(classes, config, meets, scored, omitted):
         "updated": time.strftime("%Y-%m-%d"),
         "coverage": {
             "summary": (
-                "Level 10 coverage is the full field at USA Gymnastics Women's Development "
-                "Program National Championships for 2023, 2024, 2025, and 2026 (about 690 "
-                "gymnasts a year). It is not every Level 10 in the country: gymnasts who "
-                "did not reach Nationals are not listed. Elite coverage is U.S. Championships, "
-                "U.S. Classic, and Winter Cup over those same seasons. A result file is used "
-                "only when its header matches the meet year and a Level 10 or Elite field. "
-                "Several American Classic and qualifier files on the event pages did not, so "
-                "they are not included. Gymnasts need a 2025 or 2026 result to be listed; "
-                "older seasons are history for those gymnasts. Class year is the recruiting "
-                "class on the College Gym News database, which currently publishes classes "
-                "through 2028. Anyone without a class there is under Unknown class, "
-                "including most gymnasts in the classes of 2029 and later. Classes of 2026 "
-                "and earlier are left off. So is anyone already on a current NCAA Division I "
-                "roster, or whose latest club in these results is a Division I program."
+                "Rankings use national-level competition results from 2023 through 2026 "
+                "for Level 10 and Elite. This is not every Level 10 gymnast in the country: "
+                "gymnasts who did not reach the national field are not listed. A gymnast "
+                "needs a 2025 or 2026 result to be listed; older seasons are history for "
+                "those gymnasts. Class year is the published recruiting class. Classes "
+                "through 2028 are the ones currently available, so most gymnasts in the "
+                "classes of 2029 and later are under Unknown class. Classes of 2026 and "
+                "earlier are left off, as is anyone already competing in college."
             ),
             "seasons_in_the_file": [2023, 2024, 2025, 2026],
-            "meets": meets,
-            "sources": [
-                {"name": "USA Gymnastics event results", "url": "https://usagym.org/results/"},
-                {"name": "College Gym News recruit database (class year only)", "url": "https://collegegymnews.com/commits-by-school/"},
-            ],
             "athletes_published": published,
             "class_unknown": unknown,
             "not_ranked": not_ranked,
@@ -308,14 +297,18 @@ def build_public(classes, config, meets, scored, omitted):
             "weights": weights,
             "stars": stars,
             "star_note": "Stars are assigned inside the class, then lowered when the Recruit Score is under that star's floor. The floors keep a small or weaker class from filling the top bands.",
-            "class_year_note": "Class year is the recruiting class College Gym News publishes, which is usually the high school graduating class. When they move a gymnast for a deferral, this board follows that published class. It is not taken from a score.",
+            "class_year_note": "Class year is the published recruiting class, usually the high school graduating class. When a gymnast is moved for a deferral, this board follows that published class. It is not taken from a score.",
         },
         "classes": classes,
     }
 
 
 def assert_public_safe(payload):
-    banned = {"vt", "ub", "bb", "fx", "aa", "composite", "score", "club", "meet", "average", "placement"}
+    blob = json.dumps(payload).lower()
+    for phrase in ("usa gymnastics", "usagym", "college gym news", "collegegymnews", "meetscores", "myusagym", "http://", "https://"):
+        if phrase in blob:
+            raise SystemExit(f"refusing to publish a source mention: {phrase}")
+    banned = {"vt", "ub", "bb", "fx", "aa", "composite", "score", "club", "meet", "average", "placement", "source", "url"}
     def walk(node, path):
         if isinstance(node, dict):
             for key, value in node.items():

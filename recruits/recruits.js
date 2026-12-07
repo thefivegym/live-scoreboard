@@ -122,18 +122,12 @@
     host.innerHTML = html;
 
     var cov = document.getElementById("rk-coverage");
-    var meets = (cover.meets || []).map(function (m) { return "<li>" + escapeText(m) + "</li>"; }).join("");
-    var sources = (cover.sources || []).map(function (s) {
-      return '<li><a href="' + escapeAttr(s.url) + '" target="_blank" rel="noopener">' + escapeText(s.name) + "</a></li>";
-    }).join("");
     cov.innerHTML =
       "<p>" + escapeText(cover.summary) + "</p>" +
       "<p>Updated " + escapeText(data.updated || "") + ". " +
       (cover.athletes_published || 0) + " gymnasts are on the board. " +
       (cover.class_unknown || 0) + " of them have no published class year. " +
-      (cover.not_ranked || 0) + " are Not Ranked.</p>" +
-      "<h3>Meets included</h3><ul>" + meets + "</ul>" +
-      "<h3>Sources</h3><ul>" + sources + "</ul>";
+      (cover.not_ranked || 0) + " are Not Ranked.</p>";
     var updated = document.getElementById("rk-updated");
     if (data.updated) updated.textContent = "Updated " + data.updated + ".";
   }
@@ -143,9 +137,6 @@
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;");
-  }
-  function escapeAttr(value) {
-    return escapeText(value).replace(/"/g, "&quot;");
   }
 
   document.getElementById("rk-search").addEventListener("input", renderTable);
