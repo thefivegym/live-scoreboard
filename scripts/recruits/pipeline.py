@@ -280,14 +280,13 @@ def build_public(athletes, config, meets, scored, omitted):
                 "for Level 10 and Elite. This is not every Level 10 gymnast in the country: "
                 "gymnasts who did not reach the national field are not listed. A gymnast "
                 "needs a 2025 or 2026 result to be listed; older seasons are history for "
-                "those gymnasts. Everyone who remains is ranked on one board, from first "
-                "to last. Gymnasts already competing in college, and those whose graduating "
-                "class is 2026 or earlier, are left off."
+                "those gymnasts. Everyone eligible is ranked on one board, from first "
+                "to last, and stars are assigned once across that list. Gymnasts already "
+                "competing in college are left off."
             ),
             "seasons_in_the_file": [2023, 2024, 2025, 2026],
             "athletes_published": published,
             "not_ranked": not_ranked,
-            "omitted_college_or_older_class": omitted,
         },
         "method": {
             "minimum": "A gymnast needs at least one meet with a complete four-event all-around. Otherwise she is Not Ranked.",
@@ -301,7 +300,10 @@ def build_public(athletes, config, meets, scored, omitted):
 
 def assert_public_safe(payload):
     blob = json.dumps(payload).lower()
-    for phrase in ("usa gymnastics", "usagym", "college gym news", "collegegymnews", "meetscores", "myusagym", "http://", "https://"):
+    for phrase in (
+        "usa gymnastics", "usagym", "college gym news", "collegegymnews", "meetscores", "myusagym",
+        "http://", "https://", "graduating class", "class of", "class year", "per class", "per-class",
+    ):
         if phrase in blob:
             raise SystemExit(f"refusing to publish a source mention: {phrase}")
     banned = {"vt", "ub", "bb", "fx", "aa", "composite", "score", "club", "meet", "average", "placement", "source", "url"}

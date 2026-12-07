@@ -3,9 +3,9 @@
     "Every weight is a share of the 0-100 Recruit Score. The weights sum to 1.",
     "Score pieces are percentiles within the same level (Level 10 or Elite) and the same season, so a Level 10 score is never lined up against an elite score. Seasons are then blended with the recency half-life.",
     "Counting pieces (years, meets, nationals streak) use the fixed scales below, not a guess at a score.",
-    "Stars are assigned inside one graduating class. cumulative_from_top is the share of that class, measured from the first name. floors are Recruit Score minimums: anyone short of the floor drops to the highest star whose floor she still clears. A thin or weak class therefore cannot fill the top bands.",
+    "Stars are assigned once across the full board. cumulative_from_top is the share of that board, measured from the first name. floors are Recruit Score minimums: anyone short of the floor drops to the highest star whose floor she still clears. A thinner pool therefore cannot fill the top bands.",
     "Not Ranked means fewer than min_valid_aa_meets meets with a complete four-event all-around in the ingested results.",
-    "Class year is the recruiting class College Gym News publishes for that gymnast (usually her high school graduating class; a deferral is listed in the class they currently publish). Gymnasts with no published class stay in Class year unknown and are ranked only inside that group.",
+    "A gymnast already in college, or with a class year before include_class_years_from, is left off the board. A missing class year is still ranked with everyone else. Class year is never written to the public file.",
     "The public file stores rank, name, and stars only. Do not add scores to it."
   ],
   "recency_half_life_years": 1.5,

@@ -1,7 +1,7 @@
 {
   "updated": "2026-12-07",
   "coverage": {
-    "summary": "Rankings use national-level competition results from 2023 through 2026 for Level 10 and Elite. This is not every Level 10 gymnast in the country: gymnasts who did not reach the national field are not listed. A gymnast needs a 2025 or 2026 result to be listed; older seasons are history for those gymnasts. Everyone who remains is ranked on one board, from first to last. Gymnasts already competing in college, and those whose graduating class is 2026 or earlier, are left off.",
+    "summary": "Rankings use national-level competition results from 2023 through 2026 for Level 10 and Elite. This is not every Level 10 gymnast in the country: gymnasts who did not reach the national field are not listed. A gymnast needs a 2025 or 2026 result to be listed; older seasons are history for those gymnasts. Everyone eligible is ranked on one board, from first to last, and stars are assigned once across that list. Gymnasts already competing in college are left off.",
     "seasons_in_the_file": [
       2023,
       2024,
@@ -9,8 +9,7 @@
       2026
     ],
     "athletes_published": 757,
-    "not_ranked": 12,
-    "omitted_college_or_older_class": 414
+    "not_ranked": 12
   },
   "method": {
     "minimum": "A gymnast needs at least one meet with a complete four-event all-around. Otherwise she is Not Ranked.",
