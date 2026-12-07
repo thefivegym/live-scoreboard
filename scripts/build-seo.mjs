@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://thefivethatscore.com';
-const V = '20261205a';                       // asset ?v= (keep in step with index.html)
+const V = '20261207s';                       // asset ?v= (keep in step with index.html)
 const GENERATED = ['meets', 'day', 'teams', 'schedule', 'rankings', 'recap'];
 const rd = f => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
 const exists = f => fs.existsSync(path.join(ROOT, f));
@@ -387,15 +387,29 @@ const fullByDate = season => {
   const ds = dates.filter(d => d.startsWith(season + '-'));
   const by = new Map();
   for (const d of ds) { const mo = Number(d.slice(5, 7)); if (!by.has(mo)) by.set(mo, []); by.get(mo).push(d); }
-  return [...by.entries()].map(([mo, arr]) => `<h2>${MONTHS[mo - 1]} ${season}</h2>` + arr.map(d => {
+  return [...by.entries()].map(([mo, arr]) => `<div class="sched-month"><h2>${MONTHS[mo - 1]} ${season}</h2>` + arr.map(d => {
     const ms = [...meetsByDate.get(d)].sort(byWhen);
     const rows = ms.map(x => `<li><a href="${x.url}"><strong>${esc(meetName(x))}</strong></a>${meetBits(x)}</li>`).join('');
-    return `<h3 id="day-${d}"><a href="/day/${d}/">${esc(fullDate(d))}</a> <span class="seo-n">${ms.length} meet${ms.length === 1 ? '' : 's'}</span></h3><ul class="seo-list seo-meets">${rows}</ul>`;
-  }).join('')).join('');
+    return `<section class="sched-day" id="day-${d}" data-sched-date="${d}" data-sched-label="${esc(fullDate(d))}"><h3><a href="/day/${d}/">${esc(fullDate(d))}</a> <span class="seo-n">${ms.length} meet${ms.length === 1 ? '' : 's'}</span></h3><ul class="seo-list seo-meets">${rows}</ul></section>`;
+  }).join('') + '</div>').join('');
 };
 const teams27 = [...meetsByTeam.keys()].filter(n => (meetsByTeam.get(n) || []).some(x => x.season === 2027)).sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' }));
 const teamAnchor = n => 'team-' + slugify(n);
-const teamPicker = `<div class="sched-team-pick"><label for="sched-team-pick">Pick a team</label><select id="sched-team-pick"><option value="">Choose a team</option>${teams27.map(n => `<option value="${teamAnchor(n)}">${esc(n)}</option>`).join('')}</select></div>`;
+// Team schedule pages live at /schedule/<team-slug>/ (team-meta slug). Old in-page anchors used 'team-' + slugify(name).
+const schedSlug = n => (teamByName.get(n) ? teamByName.get(n).slug : slugify(n));
+const schedTeams = [...new Map([...teamMeta.map(t => [t.name, t]), ...teams27.filter(n => !teamByName.has(n)).map(n => [n, { name: n, slug: slugify(n) }])]).values()]
+  .sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }));
+const teamHashMap = {};
+for (const t of schedTeams) { teamHashMap[t.slug] = t.slug; teamHashMap[slugify(t.name)] = t.slug; teamHashMap['team-' + slugify(t.name)] = t.slug; teamHashMap['team-' + t.slug] = t.slug; }
+const teamOptions = (selected = '') => `<option value="">${selected ? 'Choose another team' : 'Choose a team'}</option>${schedTeams.map(t => `<option value="${esc(t.slug)}"${t.slug === selected ? ' selected' : ''}>${esc(t.name)}</option>`).join('')}`;
+const teamPicker = `<div class="sched-team-pick"><label for="sched-team-pick">Pick a team</label><select id="sched-team-pick">${teamOptions()}</select></div>`;
+const dates27 = dates.filter(d => d.startsWith('2027-'));
+const datePicker = `<div class="sched-date-pick"><label for="sched-date-pick">Pick a date</label><select id="sched-date-pick"><option value="">All dates</option>${dates27.map(d => { const n = meetsByDate.get(d).length; return `<option value="${d}">${esc(DOW[dparts(d).dow].slice(0, 3))}, ${esc(shortDate(d).replace(/, \d{4}$/, ''))} (${n})</option>`; }).join('')}</select></div>`;
+const filterBar = `<div class="sched-filters" id="sched-filters">
+<div class="sched-filters-row">${teamPicker}${datePicker}</div>
+<div class="sched-filter-actions"><button type="button" class="sched-all-dates" id="sched-all-dates" hidden>✕ All dates</button><p class="sched-filter-status" id="sched-filter-status" role="status" aria-live="polite" hidden></p></div>
+</div>`;
+const backToTop = `<button type="button" class="sched-top" id="sched-top" hidden><span aria-hidden="true">↑</span> Back to top</button>`;
 const fullByTeam = teams27.map(n => {
   const ms = [...(meetsByTeam.get(n) || [])].filter(x => x.season === 2027).sort(byWhen);
   const href = teamByName.get(n) ? `/teams/${teamByName.get(n).slug}/` : '';
@@ -408,70 +422,125 @@ const schedSortScript = `<script>
   var date = document.getElementById('sched-sort-date');
   var team = document.getElementById('sched-sort-team');
   if (!date || !team) return;
-  function wanted() {
-    var q = new URLSearchParams(location.search).get('sort');
-    var h = (location.hash || '').replace(/^#/, '').toLowerCase();
-    if ((q || '').toLowerCase() === 'team' || h === 'team') return 'team';
-    if (h.indexOf('team-') === 0) return 'team';
-    return 'date';
-  }
-  function apply(mode, updateUrl) {
-    (mode === 'team' ? team : date).checked = true;
-    if (!updateUrl) return;
-    var url = new URL(location.href);
-    if (mode === 'team') url.searchParams.set('sort', 'team');
-    else url.searchParams.delete('sort');
-    if ((url.hash || '').replace(/^#/, '').toLowerCase() === 'team' || (url.hash || '').replace(/^#/, '').toLowerCase() === 'date') url.hash = '';
-    history.replaceState(null, '', url.pathname + url.search + url.hash);
-  }
-  apply(wanted(), false);
-  var jump = (location.hash || '').replace(/^#/, '');
-  if (jump.indexOf('team-') === 0) {
-    var el = document.getElementById(jump);
-    if (el) el.scrollIntoView();
-  }
-  date.addEventListener('change', function () { if (date.checked) apply('date', true); });
-  team.addEventListener('change', function () { if (team.checked) apply('team', true); });
+  var teamMap = ${JSON.stringify(teamHashMap)};
 
-  function goTeam(id) {
-    if (!id) return;
-    apply('team', true);
-    var target = document.getElementById(id);
-    if (!target) return;
-    var url = new URL(location.href);
-    url.searchParams.set('sort', 'team');
-    url.hash = id;
-    history.replaceState(null, '', url.pathname + url.search + url.hash);
-    target.scrollIntoView({ block: 'start' });
+  // Old in-page team anchors (/schedule/#team-alabama, /schedule/?sort=team#team-alabama) now open the team page.
+  function teamFromHash() {
+    var h = (location.hash || '').replace(/^#/, '').toLowerCase();
+    try { h = decodeURIComponent(h); } catch (e) {}
+    if (!h) return '';
+    if (teamMap[h]) return teamMap[h];
+    if (h.indexOf('team-') === 0 && teamMap[h.slice(5)]) return teamMap[h.slice(5)];
+    return '';
   }
+  function redirectTeamHash() {
+    var slug = teamFromHash();
+    if (!slug) return false;
+    location.replace('/schedule/' + slug + '/');
+    return true;
+  }
+  if (redirectTeamHash()) return;
+  window.addEventListener('hashchange', redirectTeamHash);
+
+  // Team picker: go straight to that team's schedule page.
   var pick = document.getElementById('sched-team-pick');
   if (pick) {
-    var startHash = (location.hash || '').replace(/^#/, '');
-    if (startHash.indexOf('team-') === 0) pick.value = startHash;
-    pick.addEventListener('change', function () { goTeam(pick.value); });
+    pick.value = '';
+    pick.addEventListener('change', function () {
+      if (pick.value) location.href = '/schedule/' + pick.value + '/';
+    });
+    window.addEventListener('pageshow', function (e) { if (e.persisted) pick.value = ''; });
   }
 
-  function goDay(ymd) {
-    apply('date', true);
-    var target = document.getElementById('day-' + ymd);
-    if (!target) return;
+  // Date filter: show only the chosen date's meets, right under the sticky filter bar.
+  var byDate = document.querySelector('.sched-by-date');
+  var datePick = document.getElementById('sched-date-pick');
+  var allBtn = document.getElementById('sched-all-dates');
+  var status = document.getElementById('sched-filter-status');
+  var bar = document.getElementById('sched-filters');
+  var cal = document.querySelector('.sched-cal');
+  var dayBlocks = Array.prototype.slice.call(document.querySelectorAll('.sched-day'));
+  var monthBlocks = Array.prototype.slice.call(document.querySelectorAll('.sched-month'));
+  var validDates = {};
+  dayBlocks.forEach(function (b) { validDates[b.getAttribute('data-sched-date')] = b; });
+
+  function dateFromUrl() {
+    var q = new URLSearchParams(location.search).get('date');
+    if (q && validDates[q]) return q;
+    var h = (location.hash || '').replace(/^#/, '');
+    if (h.indexOf('day-') === 0 && validDates[h.slice(4)]) return h.slice(4);
+    return '';
+  }
+  function headerH() {
+    var v = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--site-header-height'));
+    return isNaN(v) ? 48 : v;
+  }
+  function scrollToResults() {
+    if (!byDate) return;
+    var top = byDate.getBoundingClientRect().top + window.pageYOffset - headerH() - (bar ? bar.offsetHeight : 0) - 8;
+    window.scrollTo({ top: Math.max(0, top), behavior: 'auto' });
+  }
+  function applyDate(ymd, scroll) {
+    var on = !!(ymd && validDates[ymd]);
+    date.checked = true;
+    dayBlocks.forEach(function (b) { b.hidden = on && b.getAttribute('data-sched-date') !== ymd; });
+    monthBlocks.forEach(function (m) {
+      m.hidden = on && !m.querySelector('.sched-day:not([hidden])');
+    });
+    document.documentElement.classList.toggle('sched-date-filtered', on);
+    if (cal) cal.hidden = on;
+  var archive = document.querySelector('.sched-archive');
+  if (archive) archive.hidden = on;
+    if (datePick) datePick.value = on ? ymd : '';
+    if (allBtn) allBtn.hidden = !on;
+    document.querySelectorAll('[data-sched-day]').forEach(function (a) {
+      var sel = on && a.getAttribute('data-sched-day') === ymd;
+      a.classList.toggle('is-selected', sel);
+      if (sel) a.setAttribute('aria-current', 'date'); else a.removeAttribute('aria-current');
+    });
+    if (status) {
+      var b = on ? validDates[ymd] : null;
+      var label = b ? (b.getAttribute('data-sched-label') || '') : '';
+      var n = b ? b.querySelectorAll('li').length : 0;
+      status.textContent = on ? 'Showing ' + label + ' · ' + n + ' meet' + (n === 1 ? '' : 's') : '';
+      status.hidden = !on;
+    }
+    if (scroll) {
+      if (on) scrollToResults();
+      else window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+  }
+  function setUrl(ymd, push) {
     var url = new URL(location.href);
     url.searchParams.delete('sort');
-    url.hash = 'day-' + ymd;
-    history.replaceState(null, '', url.pathname + url.search + url.hash);
-    target.scrollIntoView({ block: 'start' });
+    if (ymd) url.searchParams.set('date', ymd); else url.searchParams.delete('date');
+    if ((url.hash || '').indexOf('#day-') === 0) url.hash = '';
+    var next = url.pathname + url.search + url.hash;
+    if (next === location.pathname + location.search + location.hash) return;
+    if (push) history.pushState({ schedDate: ymd || '' }, '', next);
+    else history.replaceState({ schedDate: ymd || '' }, '', next);
   }
+  function chooseDate(ymd) {
+    if (!ymd || !validDates[ymd]) return;
+    setUrl(ymd, true);
+    applyDate(ymd, true);
+  }
+  function resetDate() {
+    setUrl('', true);
+    applyDate('', true);
+  }
+  if (datePick) datePick.addEventListener('change', function () { if (datePick.value) chooseDate(datePick.value); else resetDate(); });
+  if (allBtn) allBtn.addEventListener('click', resetDate);
   document.querySelectorAll('[data-sched-day]').forEach(function (a) {
     a.addEventListener('click', function (e) {
       e.preventDefault();
-      goDay(a.getAttribute('data-sched-day'));
+      chooseDate(a.getAttribute('data-sched-day'));
     });
   });
-  var dayHash = (location.hash || '').replace(/^#/, '');
-  if (dayHash.indexOf('day-') === 0) {
-    var dayEl = document.getElementById(dayHash);
-    if (dayEl) { apply('date', false); dayEl.scrollIntoView({ block: 'start' }); }
-  }
+  window.addEventListener('popstate', function () { applyDate(dateFromUrl(), true); });
+  var initial = dateFromUrl();
+  if (initial) setUrl(initial, false);
+  applyDate(initial, !!initial);
 
   var months = Array.prototype.slice.call(document.querySelectorAll('.sched-cal-month'));
   function showMonth(i) {
@@ -485,6 +554,18 @@ const schedSortScript = `<script>
       showMonth(next);
     });
   });
+
+  // Floating Back to top button on long schedule views.
+  var topBtn = document.getElementById('sched-top');
+  if (topBtn) {
+    var syncTop = function () { topBtn.hidden = window.pageYOffset < 600; };
+    window.addEventListener('scroll', syncTop, { passive: true });
+    topBtn.addEventListener('click', function () {
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    });
+    syncTop();
+  }
 })();
 </script>`;
 const schedCalMonths = [[2027, 1], [2027, 2], [2027, 3], [2027, 4]];
@@ -544,7 +625,7 @@ write('schedule/index.html', page({
   path: '/schedule/', h1: "College Gymnastics Meets: 2027 NCAA D1 Schedule",
   crumbList: [['Home', '/'], ['Schedule', '/schedule/']],
   body: `<p class="seo-lead">${n27} announced meets on ${nDates27} dates. Sort the full schedule by date or by team.</p>
-${teamPicker}
+${filterBar}
 ${scheduleCalendar}
 <div class="sched-switch">
 <input class="sched-sort-input" type="radio" name="sched-sort" id="sched-sort-date" checked>
@@ -552,11 +633,89 @@ ${scheduleCalendar}
 <section class="sched-panel sched-by-date" aria-label="2027 schedule by date">${fullByDate(2027)}</section>
 <section class="sched-panel sched-by-team" aria-label="2027 schedule by team">${fullByTeam}</section>
 </div>
-<h2>2026 season archive</h2>${monthGroups(2026)}
+<div class="sched-archive"><h2>2026 season archive</h2>${monthGroups(2026)}</div>
+${backToTop}
 ${schedSortScript}`,
   ld: [], cta: { href: '/', label: 'Open the live scoreboard' },
 }));
 sitemap.push({ loc: '/schedule/', lastmod: scheduleGen, priority: '0.8' });
+
+// ---------- team schedule pages: /schedule/<team-slug>/ ----------
+// One page per D1 team (data/team-meta.json), built from the same 2027 schedule data as /schedule/.
+// Facts only: date, opponent, home/away/neutral, venue and start time come from the meet record; no TV/stream
+// field exists in the data, so none is shown.
+const haOf = (x, name) => (x.home.includes(name) ? 'Home' : (x.away.includes(name) && x.home.length ? 'Away' : 'Neutral'));
+const oppOf = (x, name) => {
+  const others = listedTeams(x).filter(n => n !== name);
+  const ev = x.event ? `<span class="sched-ev">${esc(x.event)}</span>` : '';
+  if (!others.length) return ev || esc(meetName(x));
+  if (others.length > 4 && ev) return ev;
+  return esc(list(others)) + (ev ? `<br>${ev}` : '');
+};
+const venueOf = x => {
+  const parts = [];
+  for (const p of [x.venue, x.city]) for (const q of String(p || '').split('|').map(s => s.trim()).filter(Boolean)) {
+    if (!parts.some(e => e.toLowerCase() === q.toLowerCase())) parts.push(q);
+  }
+  return parts.join(', ');
+};
+const dowShort = ymd => DOW[dparts(ymd).dow].slice(0, 3);
+const teamSchedTop = `<script>
+(function () {
+  var pick = document.getElementById('sched-team-pick');
+  if (pick) {
+    var cur = pick.value;
+    pick.addEventListener('change', function () {
+      location.href = pick.value ? '/schedule/' + pick.value + '/' : '/schedule/';
+    });
+    window.addEventListener('pageshow', function (e) { if (e.persisted) pick.value = cur; });
+  }
+  var topBtn = document.getElementById('sched-top');
+  if (topBtn) {
+    var syncTop = function () { topBtn.hidden = window.pageYOffset < 600; };
+    window.addEventListener('scroll', syncTop, { passive: true });
+    topBtn.addEventListener('click', function () {
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    });
+    syncTop();
+  }
+})();
+</script>`;
+let teamSchedCount = 0;
+for (const t of schedTeams) {
+  const ms = [...(meetsByTeam.get(t.name) || [])].filter(x => x.season === 2027).sort(byWhen);
+  const teamHref = teamByName.get(t.name) ? `/teams/${t.slug}/` : '';
+  const nHome = ms.filter(x => haOf(x, t.name) === 'Home').length;
+  const nAway = ms.filter(x => haOf(x, t.name) === 'Away').length;
+  const nNeutral = ms.length - nHome - nAway;
+  const first = ms[0], last = ms[ms.length - 1];
+  const rows = ms.map(x => {
+    const ha = haOf(x, t.name);
+    const venue = venueOf(x);
+    return `<li class="sched-meet"><div class="sched-meet-date"><span class="sched-meet-dow">${esc(dowShort(x.date))}</span><span class="sched-meet-md">${esc(shortDate(x.date).replace(/, \d{4}$/, ''))}</span><span class="sched-meet-yr">${x.date.slice(0, 4)}</span></div><div class="sched-meet-main"><a class="sched-meet-opp" href="${x.url}">${oppOf(x, t.name)}</a><div class="sched-meet-meta"><span class="sched-ha sched-ha-${ha.toLowerCase()}">${ha}</span>${x.m.time_et ? `<span>${esc(timeEt(x.m.time_et))}</span>` : ''}${venue ? `<span>${esc(venue)}</span>` : ''}</div></div></li>`;
+  }).join('\n');
+  const summary = ms.length
+    ? `${ms.length} meet${ms.length === 1 ? '' : 's'} from ${esc(shortDate(first.date))} to ${esc(shortDate(last.date))}: ${[nHome ? `${nHome} home` : '', nAway ? `${nAway} away` : '', nNeutral ? `${nNeutral} neutral-site` : ''].filter(Boolean).join(', ')}.`
+    : `No 2027 meets have been announced for ${esc(t.name)} yet. Check back as schools release their schedules.`;
+  const body = `<p class="sched-back"><a href="/schedule/">← Full schedule</a></p>
+<div class="sched-filters sched-filters-team" id="sched-filters"><div class="sched-filters-row"><div class="sched-team-pick"><label for="sched-team-pick">Jump to another team</label><select id="sched-team-pick">${teamOptions(t.slug).replace('<option value="">Choose another team</option>', '<option value="">Full schedule (all teams)</option>')}</select></div></div></div>
+<p class="seo-lead">${summary}${teamHref ? ` See also the <a href="${teamHref}">${esc(t.name)} team page</a> for scores, results and rankings.` : ''}</p>
+${ms.length ? `<ol class="sched-meet-list" aria-label="${esc(t.name)} 2027 schedule">\n${rows}\n</ol>` : ''}
+<p class="sched-back"><a href="/schedule/">← Full schedule</a></p>
+${backToTop}
+${teamSchedTop}`;
+  const title = `${t.name} Gymnastics Schedule 2027: Dates, Opponents & Times | The Five That Score`;
+  const desc = clip(`${t.name} women's gymnastics 2027 schedule${t.conference ? ` (${t.conference})` : ''}: ${ms.length ? `${ms.length} meet${ms.length === 1 ? '' : 's'}, ${shortDate(first.date)} to ${shortDate(last.date)}, with opponents, home or away, venues and start times.` : 'announced meet dates, opponents, venues and start times as they are released.'} Live scores on The Five That Score.`, 300);
+  const ld = ms.length ? [{ '@type': 'ItemList', name: `${t.name} women's gymnastics 2027 schedule`, itemListElement: ms.map((x, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + x.url, name: `${shortDate(x.date)}: ${meetName(x)}` })) }] : [];
+  write(`schedule/${t.slug}/index.html`, page({
+    title, desc, path: `/schedule/${t.slug}/`, h1: `${t.name} Gymnastics 2027 Schedule`,
+    crumbList: [['Home', '/'], ['Schedule', '/schedule/'], [t.name, `/schedule/${t.slug}/`]], body, ld,
+    cta: { href: `/?team=${encodeURIComponent(t.slug)}`, label: `Open ${t.name} on the live scoreboard` },
+  }));
+  teamSchedCount++;
+  sitemap.push({ loc: `/schedule/${t.slug}/`, lastmod: scheduleGen, priority: '0.6' });
+}
 
 // Rankings: newest published list (2027 weekly/preseason once available, else 2026 final standings).
 function pickRanking() {
@@ -621,4 +780,4 @@ write('sitemap.xml', xml);
 write('data/seo-meets.json', JSON.stringify(idMap));
 fresh.push('/', '/news.html', '/athlete-directory/', '/rankings/');
 if (process.env.SEO_FRESH_OUT) fs.writeFileSync(process.env.SEO_FRESH_OUT, JSON.stringify([...new Set(fresh)].map(u => SITE + u)));
-console.log(`SEO build: ${count.meets} meet pages, ${count.days} day pages, ${count.teams} team pages, hubs (teams, schedule${rk ? ', rankings' : ''}); /recap/ redirect; sitemap ${seen.size} URLs.`);
+console.log(`SEO build: ${count.meets} meet pages, ${count.days} day pages, ${count.teams} team pages, hubs (teams, schedule${rk ? ', rankings' : ''}), ${teamSchedCount} team schedule pages; /recap/ redirect; sitemap ${seen.size} URLs.`);
