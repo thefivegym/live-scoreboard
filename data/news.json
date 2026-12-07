@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-06T05:54:49-06:00",
+  "updated_at": "2026-12-07T11:57:10-06:00",
   "note": "Breaking News feed for the scoreboard. Every item must link a real source (school athletics site, reputable outlet, or the athlete's or program's own post). Never add an item without a source URL. Newest first.",
   "categories": {
     "transfer": "Transfers",
@@ -10,6 +10,23 @@
     "program": "Program news"
   },
   "items": [
+    {
+      "date": "2026-12-07",
+      "category": "transfer",
+      "headline": "Former Florida gymnast Lily Bruce signals plans to transfer for 2027",
+      "summary": "Lily Bruce, removed from Florida's roster in October, added \"2027 transfer\" to her recruiting Instagram bio, a sign she means to continue her career elsewhere. No destination has been announced, per College Gym News.",
+      "teams": [
+        "florida"
+      ],
+      "people": [
+        "Lily Bruce"
+      ],
+      "source": {
+        "name": "College Gym News",
+        "url": "https://collegegymnews.com/2026/12/07/last-week-in-college-gym-december-7/"
+      },
+      "id": "2026-12-07-lily-bruce-florida-transfer"
+    },
     {
       "date": "2026-12-06",
       "category": "commitment",
