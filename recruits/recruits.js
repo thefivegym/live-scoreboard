@@ -1,6 +1,5 @@
 (function () {
   var data = null;
-  var classIndex = 0;
   var sortKey = "rank";
   var sortDir = "asc";
 
@@ -17,10 +16,6 @@
     for (var i = 0; i < n; i++) on += "★";
     for (var j = n; j < 5; j++) off += "★";
     return '<span class="rk-stars" aria-label="' + starLabel(n) + '"><span class="on">' + on + '</span><span class="off">' + off + '</span></span>';
-  }
-
-  function currentClass() {
-    return data.classes[classIndex];
   }
 
   function matches(athlete, query, star) {
@@ -48,30 +43,10 @@
     return a.name.localeCompare(b.name);
   }
 
-  function renderTabs() {
-    var host = document.getElementById("rk-tabs");
-    host.innerHTML = "";
-    data.classes.forEach(function (cls, i) {
-      var btn = document.createElement("button");
-      btn.type = "button";
-      btn.setAttribute("role", "tab");
-      btn.setAttribute("aria-selected", i === classIndex ? "true" : "false");
-      btn.id = "rk-tab-" + i;
-      btn.textContent = cls.label;
-      btn.addEventListener("click", function () {
-        classIndex = i;
-        renderTabs();
-        renderTable();
-      });
-      host.appendChild(btn);
-    });
-  }
-
   function renderTable() {
     var query = document.getElementById("rk-search").value.trim().toLowerCase();
     var star = document.getElementById("rk-stars").value;
-    var cls = currentClass();
-    var rows = cls.athletes.filter(function (a) { return matches(a, query, star); });
+    var rows = data.athletes.filter(function (a) { return matches(a, query, star); });
     rows.sort(compare);
     var body = document.getElementById("rk-body");
     body.innerHTML = "";
@@ -92,7 +67,7 @@
     });
     document.getElementById("rk-empty").hidden = rows.length !== 0;
     var noun = rows.length === 1 ? "gymnast" : "gymnasts";
-    document.getElementById("rk-count").textContent = rows.length + " " + noun + " in " + cls.label;
+    document.getElementById("rk-count").textContent = rows.length + " " + noun;
     document.querySelectorAll(".rk-table th").forEach(function (th) {
       var key = th.querySelector("button").getAttribute("data-sort");
       th.setAttribute("aria-sort", key === sortKey ? (sortDir === "asc" ? "ascending" : "descending") : "none");
@@ -118,7 +93,6 @@
     });
     html += "<li><strong>Not Ranked.</strong> " + escapeText(method.minimum) + "</li>";
     html += "</ul>";
-    html += "<p>" + escapeText(method.class_year_note) + "</p>";
     host.innerHTML = html;
 
     var cov = document.getElementById("rk-coverage");
@@ -126,7 +100,6 @@
       "<p>" + escapeText(cover.summary) + "</p>" +
       "<p>Updated " + escapeText(data.updated || "") + ". " +
       (cover.athletes_published || 0) + " gymnasts are on the board. " +
-      (cover.class_unknown || 0) + " of them have no published class year. " +
       (cover.not_ranked || 0) + " are Not Ranked.</p>";
     var updated = document.getElementById("rk-updated");
     if (data.updated) updated.textContent = "Updated " + data.updated + ".";
@@ -160,12 +133,6 @@
     })
     .then(function (json) {
       data = json;
-      var preferred = 0;
-      data.classes.forEach(function (cls, i) {
-        if (cls.year === 2027) preferred = i;
-      });
-      classIndex = preferred;
-      renderTabs();
       renderTable();
       renderMethod();
     })

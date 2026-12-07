@@ -250,16 +250,16 @@ def factor_labels():
     }
 
 
-def build_public(classes, config, meets, scored, omitted):
+def build_public(athletes, config, meets, scored, omitted):
     labels = factor_labels()
     weights = [{"id": key, "label": labels[key], "weight": config["weights"][key]} for key in config["weights"]]
     bands = config["stars"]["cumulative_from_top"]
     floors = config["stars"]["floors"]
     descriptions = {
-        "5": "Top 4% of the class",
-        "4": "Next 10% of the class",
-        "3": "Next 20% of the class",
-        "2": "Next 25% of the class",
+        "5": "Top 4% of the board",
+        "4": "Next 10% of the board",
+        "3": "Next 20% of the board",
+        "2": "Next 25% of the board",
         "1": "Everyone else who cleared the data minimum",
     }
     stars = []
@@ -270,9 +270,8 @@ def build_public(classes, config, meets, scored, omitted):
             "band": descriptions[star],
             "floor": floors[star],
         })
-    published = sum(len(c["athletes"]) for c in classes)
-    unknown = next((len(c["athletes"]) for c in classes if c["year"] is None), 0)
-    not_ranked = sum(1 for c in classes for a in c["athletes"] if a["stars"] == "NR")
+    published = len(athletes)
+    not_ranked = sum(1 for a in athletes if a["stars"] == "NR")
     return {
         "updated": time.strftime("%Y-%m-%d"),
         "coverage": {
@@ -281,14 +280,12 @@ def build_public(classes, config, meets, scored, omitted):
                 "for Level 10 and Elite. This is not every Level 10 gymnast in the country: "
                 "gymnasts who did not reach the national field are not listed. A gymnast "
                 "needs a 2025 or 2026 result to be listed; older seasons are history for "
-                "those gymnasts. Class year is the published recruiting class. Classes "
-                "through 2028 are the ones currently available, so most gymnasts in the "
-                "classes of 2029 and later are under Unknown class. Classes of 2026 and "
-                "earlier are left off, as is anyone already competing in college."
+                "those gymnasts. Everyone who remains is ranked on one board, from first "
+                "to last. Gymnasts already competing in college, and those whose graduating "
+                "class is 2026 or earlier, are left off."
             ),
             "seasons_in_the_file": [2023, 2024, 2025, 2026],
             "athletes_published": published,
-            "class_unknown": unknown,
             "not_ranked": not_ranked,
             "omitted_college_or_older_class": omitted,
         },
@@ -296,10 +293,9 @@ def build_public(classes, config, meets, scored, omitted):
             "minimum": "A gymnast needs at least one meet with a complete four-event all-around. Otherwise she is Not Ranked.",
             "weights": weights,
             "stars": stars,
-            "star_note": "Stars are assigned inside the class, then lowered when the Recruit Score is under that star's floor. The floors keep a small or weaker class from filling the top bands.",
-            "class_year_note": "Class year is the published recruiting class, usually the high school graduating class. When a gymnast is moved for a deferral, this board follows that published class. It is not taken from a score.",
+            "star_note": "Stars are assigned once across the whole board, then lowered when the Recruit Score is under that star's floor. The floors keep a thinner pool from filling the top bands.",
         },
-        "classes": classes,
+        "athletes": athletes,
     }
 
 
@@ -319,21 +315,17 @@ def assert_public_safe(payload):
             for i, value in enumerate(node[:50]):
                 walk(value, f"{path}[{i}]")
     walk(payload, "rankings")
-    for cls in payload["classes"]:
-        for athlete in cls["athletes"]:
-            extra = set(athlete) - {"rank", "name", "stars"}
-            if extra:
-                raise SystemExit(f"athlete has extra fields: {extra}")
+    for athlete in payload["athletes"]:
+        extra = set(athlete) - {"rank", "name", "stars"}
+        if extra:
+            raise SystemExit(f"athlete has extra fields: {extra}")
 
 
-def tier_counts(classes):
-    out = {}
-    for cls in classes:
-        counts = {5: 0, 4: 0, 3: 0, 2: 0, 1: 0, "NR": 0}
-        for athlete in cls["athletes"]:
-            counts[athlete["stars"]] = counts.get(athlete["stars"], 0) + 1
-        out[cls["label"]] = counts
-    return out
+def tier_counts(athletes):
+    counts = {5: 0, 4: 0, 3: 0, 2: 0, 1: 0, "NR": 0}
+    for athlete in athletes:
+        counts[athlete["stars"]] = counts.get(athlete["stars"], 0) + 1
+    return counts
 
 
 def main():
@@ -372,8 +364,8 @@ def main():
     print(f"  {len(class_rows)} class-year rows")
     exact, by_last = roster_index()
     scored = score_people(perfs, config, class_rows, exact, by_last, college_club_keys())
-    classes, omitted = public_board(scored, config, exact)
-    payload = build_public(classes, config, meets, scored, omitted)
+    athletes, omitted = public_board(scored, config, exact)
+    payload = build_public(athletes, config, meets, scored, omitted)
     assert_public_safe(payload)
     PUBLIC.parent.mkdir(parents=True, exist_ok=True)
     PUBLIC.write_text(json.dumps(payload, indent=2) + "\n")
@@ -382,12 +374,10 @@ def main():
         "l10_nationals_gymnasts": l10_counts,
         "elite_gymnasts": len({name_key(p["name"]) for p in perfs if p["level"] == "Elite"}),
         "composite": composite_summary(scored),
-        "tiers": tier_counts(classes),
+        "tiers": tier_counts(athletes),
         "omitted": omitted,
-        "top": {
-            cls["label"]: [a["name"] for a in cls["athletes"] if a["rank"] is not None][:10]
-            for cls in classes
-        },
+        "published": len(athletes),
+        "top": [a["name"] for a in athletes if a["rank"] is not None][:15],
     }
     CACHE.mkdir(parents=True, exist_ok=True)
     (CACHE / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")

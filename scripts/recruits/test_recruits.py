@@ -93,15 +93,21 @@ class RankTests(unittest.TestCase):
             })
         assign_nationals_places(perfs)
         class_rows = [{"name": "Ada North", "class": 2028, "club": "North Club TX"}]
+        class_rows.append({"name": "Bea South", "class": 2026, "club": "South Club"})
         scored = score_people(perfs, CONFIG, class_rows)
-        classes, omitted = public_board(scored, CONFIG, roster_keys=set())
-        self.assertEqual(omitted, 0)
-        flat = []
-        for cls in classes:
-            for athlete in cls["athletes"]:
-                flat.append(athlete)
-                self.assertEqual(set(athlete), {"rank", "name", "stars"})
-        self.assertIn("Ada North", [a["name"] for a in flat])
+        # A third gymnast with no class year still belongs on the one board.
+        scored.append({
+            "name": "Cora West", "class_year": None, "composite": 40.0,
+            "eligible": True, "in_college": False,
+        })
+        athletes, omitted = public_board(scored, CONFIG, roster_keys=set())
+        self.assertEqual(omitted, 1)
+        names = [a["name"] for a in athletes]
+        self.assertIn("Ada North", names)
+        self.assertIn("Cora West", names)
+        self.assertNotIn("Bea South", names)
+        for athlete in athletes:
+            self.assertEqual(set(athlete), {"rank", "name", "stars"})
 
     def test_college_club_and_nickname_are_left_off_the_board(self):
         perfs = [{
@@ -116,9 +122,9 @@ class RankTests(unittest.TestCase):
             roster_last={"example": ["maddy"]},
             college_keys={"uofflorida"},
         )
-        classes, omitted = public_board(scored, CONFIG, set())
+        athletes, omitted = public_board(scored, CONFIG, set())
         self.assertEqual(omitted, 1)
-        self.assertEqual(classes, [])
+        self.assertEqual(athletes, [])
 
 
 if __name__ == "__main__":

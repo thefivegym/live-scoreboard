@@ -462,7 +462,10 @@ def assign_stars(group, config):
 
 
 def public_board(scored, config, roster_keys):
-    """Drop college gymnasts and classes that have already graduated. Stars are per class."""
+    """One board. College gymnasts and graduating classes before the cutoff are left off.
+
+    A missing class year does not keep someone off the board. Stars are assigned once, across everyone who remains.
+    """
     minimum = int(config["include_class_years_from"])
     kept = []
     omitted = 0
@@ -475,31 +478,13 @@ def public_board(scored, config, roster_keys):
             omitted += 1
             continue
         kept.append(athlete)
-
-    groups = defaultdict(list)
-    for athlete in kept:
-        groups[athlete["class_year"]].append(athlete)
-
-    classes = []
-    years = sorted(y for y in groups if y is not None)
-    for year in years:
-        assign_stars(groups[year], config)
-        classes.append(_public_class(year, f"Class of {year}", groups[year]))
-    if None in groups:
-        assign_stars(groups[None], config)
-        classes.append(_public_class(None, "Unknown class", groups[None]))
-    return classes, omitted
-
-
-def _public_class(year, label, athletes):
-    ranked = [a for a in athletes if a["rank"] is not None]
-    unranked = [a for a in athletes if a["rank"] is None]
+    assign_stars(kept, config)
+    ranked = [a for a in kept if a["rank"] is not None]
+    unranked = [a for a in kept if a["rank"] is None]
     ranked.sort(key=lambda a: (a["rank"], a["name"]))
     unranked.sort(key=lambda a: a["name"])
-    out = []
-    for a in ranked + unranked:
-        out.append({"rank": a["rank"], "name": a["name"], "stars": a["stars"]})
-    return {"year": year, "label": label, "athletes": out}
+    public = [{"rank": a["rank"], "name": a["name"], "stars": a["stars"]} for a in ranked + unranked]
+    return public, omitted
 
 
 def composite_summary(scored):
