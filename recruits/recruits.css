@@ -187,3 +187,13 @@
 @media (max-width: 400px) {
   .rk-board-tabs button { font-size: .8rem; padding: 6px 2px; }
 }
+
+/* Criteria line (Dec 7, 2026) */
+.rk-criteria {
+  margin: 12px 0 0;
+  color: var(--ink);
+  font-weight: 800;
+  font-size: 1.02rem;
+  line-height: 1.4;
+}
+.rk-criteria + .rk-lede { margin-top: 8px; }

@@ -48,7 +48,20 @@
       window.history.pushState({ board: board }, "", url.pathname + url.search + url.hash);
     }
     paintTabs();
+    syncStarFilter();
     renderTable();
+  }
+
+  // Event boards have no Not Ranked entries, so hide that option there.
+  // If it was selected, fall back to All ratings.
+  function syncStarFilter() {
+    var nr = document.getElementById("rk-stars-nr");
+    if (!nr) return;
+    var eventBoard = board !== "aa";
+    nr.hidden = eventBoard;
+    nr.disabled = eventBoard;
+    var select = document.getElementById("rk-stars");
+    if (eventBoard && select.value === "NR") select.value = "all";
   }
 
   function starLabel(stars) {
@@ -179,6 +192,7 @@
   });
   board = boardFromUrl();
   paintTabs();
+  syncStarFilter();
 
   fetch("/recruits/rankings.json")
     .then(function (r) {

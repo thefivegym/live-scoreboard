@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Recruit Rankings — The Five That Score</title>
-<meta name="description" content="One overall ranking of women's Elite and Level 10 gymnasts, with a college-recruit star rating. From The Five That Score.">
+<meta name="description" content="All-Around and per-event recruit rankings of women's Elite and Level 10 gymnasts, ranked using The Five That Score's own unique criteria and ranking system.">
 <link rel="canonical" href="https://thefivethatscore.com/recruits/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:site_name" content="The Five That Score">
 <meta property="og:title" content="Recruit Rankings — The Five That Score">
-<meta property="og:description" content="One overall ranking of Elite and Level 10 gymnasts, with a 5-star to 1-star rating.">
+<meta property="og:description" content="All-Around and per-event recruit rankings of Elite and Level 10 gymnasts, ranked using The Five That Score's own unique criteria and ranking system.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://thefivethatscore.com/recruits/">
 <meta property="og:image" content="https://thefivethatscore.com/og-image.png?v=4">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@FiveThatScore">
 <meta name="twitter:title" content="Recruit Rankings — The Five That Score">
-<meta name="twitter:description" content="One overall ranking of Elite and Level 10 gymnasts, with a 5-star to 1-star rating.">
+<meta name="twitter:description" content="All-Around and per-event recruit rankings of Elite and Level 10 gymnasts, ranked using The Five That Score's own unique criteria and ranking system.">
 <meta name="twitter:image" content="https://thefivethatscore.com/og-image.png?v=4">
 <meta name="theme-color" content="#14112b">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -25,8 +25,8 @@
 <link rel="stylesheet" href="/styles.css?v=20261204a">
 <link rel="stylesheet" href="/site-nav.css?v=20261205a">
 <link rel="stylesheet" href="/athletes-tabs.css?v=20261207a">
-<link rel="stylesheet" href="/recruits/recruits.css?v=20261207d">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://thefivethatscore.com/#org","name":"The Five That Score","url":"https://thefivethatscore.com/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://thefivethatscore.com/"},{"@type":"ListItem","position":2,"name":"Recruit rankings","item":"https://thefivethatscore.com/recruits/"}]},{"@type":"WebPage","name":"Recruit rankings","url":"https://thefivethatscore.com/recruits/","description":"One overall ranking of women's Elite and Level 10 gymnasts, with a star rating.","isPartOf":{"@id":"https://thefivethatscore.com/#website"}}]}</script>
+<link rel="stylesheet" href="/recruits/recruits.css?v=20261207e">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://thefivethatscore.com/#org","name":"The Five That Score","url":"https://thefivethatscore.com/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://thefivethatscore.com/"},{"@type":"ListItem","position":2,"name":"Recruit rankings","item":"https://thefivethatscore.com/recruits/"}]},{"@type":"WebPage","name":"Recruit rankings","url":"https://thefivethatscore.com/recruits/","description":"All-Around and per-event recruit rankings of women's Elite and Level 10 gymnasts, ranked using The Five That Score's own unique criteria and ranking system.","isPartOf":{"@id":"https://thefivethatscore.com/#website"}}]}</script>
 </head>
 <body class="recruits-page">
 <header class="site-header">
@@ -77,7 +77,8 @@
   <section class="rk-hero">
     <p class="rk-kicker">Women's Elite and Level 10</p>
     <h2 class="rk-title">Recruit rankings</h2>
-    <p class="rk-lede">Gymnasts from the national meets we track, ranked from first to last, with a star rating from 5-star down to 1-star. Pick a board: All-Around, or one event at a time. The All-Around board needs a complete four-event all-around, and Not Ranked there means there was not enough information to score her. Each event board ranks that event on its own, so gymnasts who shine on one or two events, the kind colleges recruit as specialists, show up there.</p>
+    <p class="rk-criteria">Ranked using The Five That Score's own unique criteria and ranking system.</p>
+    <p class="rk-lede">Choose the All-Around board or one event at a time. The All-Around board needs a complete four-event all-around; Not Ranked there means there was not enough information to rank her. Each event board ranks that event on its own, so gymnasts who shine on one or two events, the kind colleges recruit as specialists, show up there.</p>
     <p class="rk-updated" id="rk-updated"></p>
   </section>
 
@@ -103,7 +104,7 @@
         <option value="3">3-star</option>
         <option value="2">2-star</option>
         <option value="1">1-star</option>
-        <option value="NR">Not Ranked</option>
+        <option value="NR" id="rk-stars-nr">Not Ranked</option>
       </select>
     </label>
   </div>
@@ -128,7 +129,7 @@
     <div id="rk-method"></div>
     <h3>Where this comes from</h3>
     <div id="rk-coverage"></div>
-    <p class="rk-disclaimer">The Five That Score Recruit Rankings are an independent, data-driven rating, based on national-level competition results. There is an All-Around board and a board for each event: Vault, Bars, Beam, and Floor. Stars are assigned separately on each board. They are not affiliated with or endorsed by USA Gymnastics, the NCAA, or any club or college program, and coverage is limited to national-level qualifiers.</p>
+    <p class="rk-disclaimer">The Five That Score Recruit Rankings are an independent rating built on The Five That Score's own criteria and ranking system, using national-level competition results. There is an All-Around board and a board for each event: Vault, Bars, Beam, and Floor. Stars are assigned separately on each board. They are not affiliated with or endorsed by USA Gymnastics, the NCAA, or any club or college program, and coverage is limited to national-level qualifiers.</p>
     <p class="rk-removal">Gymnast or parent/guardian who'd like a name removed? <a href="/contact/">Contact us</a>.</p>
   </section>
 </main>
@@ -136,11 +137,11 @@
 <footer class="site-footer">
   <div class="wrap">
     <p class="footer-explore"><a href="/">Home</a> · <a href="/athlete-directory/">Athlete Directory</a> · <a href="/scoreboard/">Scoreboard</a> · <a href="#methodology">Methodology</a></p>
-    <p>Recruit rankings from national-level competition results, 2023 through 2026: an All-Around board and a board for each event. Stars are assigned separately on each board. Gymnast or parent/guardian who'd like a name removed? <a href="/contact/">Contact us</a>.</p>
+    <p>Recruit rankings built on The Five That Score's own criteria and ranking system, using national-level competition results from 2023 through 2026: an All-Around board and a board for each event. Stars are assigned separately on each board. Gymnast or parent/guardian who'd like a name removed? <a href="/contact/">Contact us</a>.</p>
     <p>Built by The Five That Score · <a href="https://www.instagram.com/TheFiveThatScore/" target="_blank" rel="noopener">Instagram</a> · <a href="https://x.com/FiveThatScore" target="_blank" rel="noopener">X</a></p>
   </div>
 </footer>
 <script src="/site-nav.js?v=20261207b" defer></script>
-<script src="/recruits/recruits.js?v=20261207f" defer></script>
+<script src="/recruits/recruits.js?v=20261207g" defer></script>
 </body>
 </html>
