@@ -172,6 +172,7 @@ ${jsonLd({ '@context': 'https://schema.org', '@graph': [ORG, crumbs(crumbList), 
         <a href="/news.html">Breaking News</a>
         <a href="/contact/">Contact</a>
         <a href="/newsletter/">Newsletter</a>
+        <a href="/recruits/">Recruits</a>
         <a href="/schedule/">Schedule</a>
         <a href="/scoreboard/">Scoreboard</a>
         <a href="/tickets-camps.html">Tickets &amp; Camps</a>
