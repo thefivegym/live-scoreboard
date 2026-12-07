@@ -53,7 +53,6 @@
     if (href === '/news.html') return /\/news\.html$/.test(path);
     if (href === '/pickem.html') return /\/pickem\.html$/.test(path);
     if (href === '/newsletter/') return path.indexOf('/newsletter') === 0;
-    if (href === '/recap/') return path.indexOf('/recap') === 0 || /\/recap\.html$/.test(path);
     if (href === '/athlete-directory/') return path.indexOf('/athlete-directory') === 0;
     if (href === '/recruits/') return path.indexOf('/recruits') === 0;
     if (href === '/tickets-camps.html') return /tickets-camps/.test(path);

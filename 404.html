@@ -15,6 +15,10 @@ nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:6px}
 a{color:#14112b;background:#ffcf4a;font-weight:800;text-decoration:none;padding:11px 18px;border-radius:999px}
 a.alt{background:transparent;color:#ffcf4a;border:1px solid #ffcf4a}
 </style>
+<script>
+// Retired Week in Review (Dec 7, 2026): old /recap/... links go to the newsletter.
+if (/^\/recap(\/|\.html$|$)/i.test(location.pathname)) location.replace('https://thefivethatscore.com/newsletter/');
+</script>
 </head>
 <body>
 <h1>That page is out of bounds</h1>

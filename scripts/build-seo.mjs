@@ -1,14 +1,12 @@
 #!/usr/bin/env node
 // Build crawlable static pages + sitemap.xml from the data already in data/.
 // Runs in the "Update data & deploy" workflow's deploy job (nothing generated is committed).
-//   node scripts/build-seo.mjs            -> writes meets/, day/, teams/, schedule/, rankings/, recap/, sitemap.xml, data/seo-meets.json
+//   node scripts/build-seo.mjs            -> writes meets/, day/, teams/, schedule/, rankings/, recap/ (redirect to /newsletter/), sitemap.xml, data/seo-meets.json
 //   node scripts/build-seo.mjs --clean    -> removes generated output only
 // Facts only: every number/name comes from data/*.json. Nothing is invented; missing data is simply omitted.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import * as RC from './lib-recap.mjs';
-import { loadResvg, makeCardRenderer } from './lib-recap-card.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://thefivethatscore.com';
@@ -180,7 +178,6 @@ ${jsonLd({ '@context': 'https://schema.org', '@graph': [ORG, crumbs(crumbList), 
         <a href="/scoreboard/">Scoreboard</a>
         <a href="/tickets-camps.html">Tickets &amp; Camps</a>
         <a href="https://trivia.thefivethatscore.com">Trivia</a>
-        <a href="/recap/">Week in Review</a>
       </div>
     </div>
   </nav>
@@ -192,7 +189,7 @@ ${jsonLd({ '@context': 'https://schema.org', '@graph': [ORG, crumbs(crumbList), 
 ${body}
 ${cta ? `<p class="seo-cta-row"><a class="seo-cta" href="${esc(cta.href)}">${esc(cta.label)} <span aria-hidden="true">→</span></a></p>` : ''}
 </article>
-<nav class="seo-hubs" aria-label="Explore"><a href="/">Live scoreboard</a><a href="/rankings/">Rankings</a><a href="/schedule/">2027 schedule</a><a href="/teams/">All teams</a><a href="/athlete-directory/">Athlete Directory</a><a href="/news.html">Breaking news</a><a href="/recap/">Week in review</a><a href="/tickets-camps.html">Tickets &amp; camps</a><a href="/pickem.html">Pick'em</a></nav>
+<nav class="seo-hubs" aria-label="Explore"><a href="/">Live scoreboard</a><a href="/rankings/">Rankings</a><a href="/schedule/">2027 schedule</a><a href="/teams/">All teams</a><a href="/athlete-directory/">Athlete Directory</a><a href="/news.html">Breaking news</a><a href="/tickets-camps.html">Tickets &amp; camps</a><a href="/pickem.html">Pick'em</a></nav>
 </main>
 <footer class="site-footer">
   <div class="wrap">
@@ -590,103 +587,15 @@ if (rk) {
   sitemap.push({ loc: '/rankings/', lastmod: (rankings[rk.y]?.current?.date && rk.y === '2027' ? rankings['2027'].current.date : (scheduleGen)), priority: '0.9' });
 }
 
-// ---------- Week in Review: /recap/, /recap/<weekend>/, /recap/<weekend>/<story>/ ----------
-// Source: data/recap.json (hand/CLI curated via scripts/add-recap.mjs). Facts only: every name, score and link
-// comes from that file. Empty file => only the friendly empty-state hub is written (and not added to the sitemap).
-const recap = exists('data/recap.json') ? rd('data/recap.json') : { weekends: [] };
-const recapWeekends = (recap.weekends || []).filter(w => w && w.id && Array.isArray(w.stories) && w.stories.length).sort((a, b) => (a.id < b.id ? 1 : -1));
-const RV = '20261205a';                       // recap asset ?v=
-const RC_CSS = [`/recap.css?v=${RV}`];
-const TYPE_LABEL = RC.TYPES;
-// Branded text card per story (no school/athletics photos on the site; any image fields in the data are ignored).
-// Needs @resvg/resvg-js (installed by the deploy workflow). If it is missing, pages fall back to the default og-image and show no card.
-const Resvg = recapWeekends.length ? await loadResvg() : null;
-const renderCard = Resvg ? makeCardRenderer(Resvg) : null;
-if (recapWeekends.length && !renderCard) console.warn('WARN: @resvg/resvg-js not installed; recap story cards skipped (default og-image used).');
-const cardPath = (w, s) => `${RC.storyPath(w.id, s.id)}card.png`;
-const storyImg = (w, s) => renderCard ? { url: `${SITE}${cardPath(w, s)}`, alt: `${s.headline}. The Five That Score week in review card.`, w: 1200, h: 630 } : null;
-const firstPara = s => (s.body || '').split(/\n\s*\n/)[0].replace(/\s+/g, ' ').trim();
-const paras = s => (s.body || '').split(/\n\s*\n/).map(x => x.trim()).filter(Boolean).map(x => `<p>${esc(x).replace(/\n/g, '<br>')}</p>`).join('');
-const orderStories = ss => [...ss].sort((a, b) => (a.type === 'gymnast-of-the-week') === (b.type === 'gymnast-of-the-week') ? 0 : a.type === 'gymnast-of-the-week' ? -1 : 1);
-function storyCard(w, s, { full = false } = {}) {
-  const url = SITE + RC.storyPath(w.id, s.id);
-  const team = teamMeta.find(t => t.slug === s.team);
-  const facts = [
-    ['Athlete', `${esc(s.athlete)}${team ? `, <a href="/teams/${team.slug}/">${esc(team.name)}</a>` : ''}`],
-    ['Meet', esc(s.meet)],
-    ['Date', esc(longDate(s.meet_date))],
-  ];
-  const scores = (s.scores || []).length ? `<ul class="rc-scores">${s.scores.map(x => `<li><span class="rc-score-l">${esc(x.label)}</span> <strong>${esc(x.value)}</strong></li>`).join('')}</ul>` : '';
-  const fig = full && renderCard ? `<figure class="rc-fig"><img src="${cardPath(w, s)}" width="1200" height="630" alt="${esc(s.headline)}. The Five That Score week in review card."></figure>` : '';
-  const src = (s.sources || []).length ? `<p class="rc-sources">Sources: ${s.sources.map(x => `<a href="${esc(x.url)}" rel="noopener nofollow" target="_blank">${esc(x.name)}</a>`).join(' · ')}</p>` : '';
-  const social = [s.x_url ? `<a class="rc-btn rc-btn-ghost" href="${esc(s.x_url)}" target="_blank" rel="noopener">View on X</a>` : '', s.ig_url ? `<a class="rc-btn rc-btn-ghost" href="${esc(s.ig_url)}" target="_blank" rel="noopener">View on Instagram</a>` : ''].join('');
-  return `<article class="rc-card${full ? ' rc-full' : ''}" id="${esc(s.id)}">
-<div class="rc-meta"><span class="rc-chip rc-chip-${esc(s.type)}">${esc(TYPE_LABEL[s.type] || s.type)}</span><time datetime="${esc(s.published)}">${esc(shortDate(s.published))}</time></div>
-<h2 class="rc-headline">${full ? esc(s.headline) : `<a href="${RC.storyPath(w.id, s.id)}">${esc(s.headline)}</a>`}</h2>
-${fig}
-<dl class="rc-facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
-${scores}
-<div class="rc-body">${full ? paras(s) : `<p>${esc(clip(firstPara(s), 240))}</p>`}</div>
-${full ? src : ''}
-<div class="rc-actions"><button type="button" class="rc-btn" data-copy="${esc(url)}">Copy link</button>${full ? '' : `<a class="rc-btn rc-btn-ghost" href="${RC.storyPath(w.id, s.id)}">Read story</a>`}${social}</div>
-</article>`;
-}
-const rcScript = '<script src="/recap.js?v=' + RV + '" defer></script>';
-const rcCrumbs = (...c) => [['Home', '/'], ['Week in Review', '/recap/'], ...c];
-const stripTags = h => h.replace(/<[^>]+>/g, '');
-
-// hub
-write('recap/index.html', page({
-  title: "Week in Review: College Gymnastics Meet Standouts & Gymnast of the Week | The Five That Score",
-  desc: "Week in Review of NCAA D1 women's gymnastics: a Meet Standout for each meet and the Gymnast of the Week, each as its own story with scores and sources.",
-  path: '/recap/', h1: 'Week in Review', crumbList: [['Home', '/'], ['Week in Review', '/recap/']], css: RC_CSS,
-  body: recapWeekends.length
-    ? `<p class="seo-lead">Meet Standouts and the Gymnast of the Week from every college gymnastics weekend, each with its own link to share.</p><ul class="rc-weekends">${recapWeekends.map(w => `<li><a href="${RC.weekendPath(w.id)}">${esc(w.title)}</a> <span class="seo-n">${w.stories.length} ${w.stories.length === 1 ? 'story' : 'stories'}</span></li>`).join('')}</ul>${rcScript}`
-    : `<div class="rc-empty"><p class="seo-lead">Week in Review is coming after the first meets of the 2027 season on January 8.</p><p>Each Monday during the season you'll find a Meet Standout for each meet and the Gymnast of the Week here, every one with its own link. Until then, follow the <a href="/schedule/">2027 schedule</a> and the live scoreboard.</p></div>`,
-  ld: recapWeekends.length ? [{ '@type': 'ItemList', name: 'Week in Review', itemListElement: recapWeekends.map((w, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + RC.weekendPath(w.id), name: w.title })) }] : [],
-  cta: { href: '/', label: 'Open the live scoreboard' },
-}));
-if (recapWeekends.length) sitemap.push({ loc: '/recap/', lastmod: recapWeekends[0].stories.map(s => s.published).sort().pop(), priority: '0.7' });
-
-let rcStories = 0;
-for (const w of recapWeekends) {
-  const stories = orderStories(w.stories);
-  const inNl = stories.filter(s => s.in_newsletter), more = stories.filter(s => !s.in_newsletter);
-  const split = inNl.length > 0 && more.length > 0;
-  const names = stories.map(s => { const t = teamMeta.find(x => x.slug === s.team); return `${s.athlete}${t ? ` (${t.name})` : ''}`; });
-  const lastPub = stories.map(s => s.published).sort().pop();
-  const wdesc = clip(`${stories.length} ${stories.length === 1 ? 'story' : 'stories'} from the ${w.title.toLowerCase().replace('weekend of', 'weekend of')} in NCAA D1 women's gymnastics: ${list(names)}.`, 200);
-  const sec = (title, ss) => `<section class="rc-group"><h2 class="rc-group-title">${esc(title)}</h2>${ss.map(s => storyCard(w, s)).join('')}</section>`;
-  write(`recap/${w.id}/index.html`, page({
-    title: `${w.title}: Week in Review | The Five That Score`, desc: wdesc,
-    path: RC.weekendPath(w.id), h1: `${w.title}: Week in Review`, css: RC_CSS, crumbList: rcCrumbs([w.title, RC.weekendPath(w.id)]),
-    image: storyImg(w, stories[0]),
-    body: `<p class="seo-lead">Meet Standouts and the Gymnast of the Week from NCAA D1 women's gymnastics, ${esc(w.title.replace('Weekend of ', ''))}. Copy any story's link to share it.</p>` +
-      (split ? sec('More from the weekend', more) + sec('Also in this week’s newsletter', inNl) : stories.map(s => storyCard(w, s)).join('')) +
-      `${meetsByDate.has(w.id) ? `<p class="seo-cta-row"><a class="seo-cta" href="/day/${w.id}/">All meets on ${esc(longDate(w.id))} <span aria-hidden="true">→</span></a></p>` : ''}${rcScript}`,
-    ld: [{ '@type': 'ItemList', name: `${w.title} Week in Review`, itemListElement: stories.map((s, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + RC.storyPath(w.id, s.id), name: s.headline })) }],
-    cta: { href: '/', label: 'Open the live scoreboard' },
-  }));
-  sitemap.push({ loc: RC.weekendPath(w.id), lastmod: lastPub, priority: '0.7' });
-  if (lastPub >= addDays(TODAY, -2)) fresh.push(RC.weekendPath(w.id));
-  for (const s of stories) {
-    const team = teamMeta.find(t => t.slug === s.team);
-    const sdesc = clip(firstPara(s), 200);
-    if (renderCard) write(`recap/${w.id}/${s.id}/card.png`, renderCard({ type: s.type, athlete: s.athlete, teamName: team ? team.name : '', meet: s.meet, dateText: fullDate(s.meet_date), scores: s.scores || [], weekendTitle: w.title }));
-    write(`recap/${w.id}/${s.id}/index.html`, page({
-      title: clip(s.headline, 90) + ' | The Five That Score', desc: sdesc,
-      path: RC.storyPath(w.id, s.id), h1: s.headline, css: RC_CSS, ogType: 'article', published: s.published, image: storyImg(w, s),
-      crumbList: rcCrumbs([w.title, RC.weekendPath(w.id)], [s.athlete, RC.storyPath(w.id, s.id)]),
-      body: storyCard(w, s, { full: true }).replace(/<h2 class="rc-headline">.*?<\/h2>\n/, '') +
-        `<ul class="seo-list"><li><a href="${RC.weekendPath(w.id)}">More from ${esc(w.title)}</a></li>${team ? `<li><a href="/teams/${team.slug}/">${esc(team.name)} gymnastics schedule, scores and ranking</a></li>` : ''}</ul>${rcScript}`,
-      ld: [{ '@type': 'Article', headline: s.headline, description: sdesc, datePublished: s.published, dateModified: s.published, mainEntityOfPage: SITE + RC.storyPath(w.id, s.id), author: { '@id': `${SITE}/#org` }, publisher: { '@id': `${SITE}/#org` }, ...(renderCard ? { image: `${SITE}${cardPath(w, s)}` } : {}), about: { '@type': 'Person', name: s.athlete, ...(team ? { affiliation: { '@type': 'SportsTeam', name: `${team.name} women's gymnastics`, url: `${SITE}/teams/${team.slug}/` } } : {}) } }],
-      cta: { href: `/?team=${encodeURIComponent(s.team)}`, label: `Open ${team ? team.name : 'the team'} on the scoreboard` },
-    }));
-    sitemap.push({ loc: RC.storyPath(w.id, s.id), lastmod: s.published, priority: '0.6' });
-    if (s.published >= addDays(TODAY, -2)) fresh.push(RC.storyPath(w.id, s.id));
-    rcStories++;
-  }
-}
+// ---------- Retired Week in Review: /recap/ now redirects to /newsletter/ ----------
+// Retired Dec 7, 2026 at Zachary's request: the Meet Standouts and Gymnast of the Week now go in the
+// weekly newsletter instead of a site section. /recap/ (generated at deploy time, never committed) is a
+// noindex redirect to https://thefivethatscore.com/newsletter/. No /recap/<weekend>/ or story pages are
+// written and nothing under /recap/ is added to sitemap.xml, even if data/recap.json gets stories.
+// GitHub Pages cannot do server-side redirects, so old /recap/<weekend>/ links fall through to 404.html,
+// which sends /recap/... paths to the newsletter as well.
+const RECAP_REDIRECT = "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Moved to The Five That Score Weekly</title>\n<link rel=\"canonical\" href=\"https://thefivethatscore.com/newsletter/\">\n<meta http-equiv=\"refresh\" content=\"0;url=https://thefivethatscore.com/newsletter/\">\n<script>\n(function () {\n  location.replace('https://thefivethatscore.com/newsletter/');\n})();\n</script>\n<meta name=\"robots\" content=\"noindex\">\n</head>\n<body>\n<p>Week in Review is now part of The Five That Score Weekly. <a href=\"https://thefivethatscore.com/newsletter/\">Continue to the newsletter</a></p>\n</body>\n</html>\n";
+write('recap/index.html', RECAP_REDIRECT);
 
 // ---------- static pages + sitemap ----------
 const newsUpd = exists('data/news.json') ? (rd('data/news.json').updated_at || '').slice(0, 10) : '';
@@ -710,4 +619,4 @@ write('sitemap.xml', xml);
 write('data/seo-meets.json', JSON.stringify(idMap));
 fresh.push('/', '/news.html', '/athlete-directory/', '/rankings/');
 if (process.env.SEO_FRESH_OUT) fs.writeFileSync(process.env.SEO_FRESH_OUT, JSON.stringify([...new Set(fresh)].map(u => SITE + u)));
-console.log(`SEO build: ${count.meets} meet pages, ${count.days} day pages, ${count.teams} team pages, hubs (teams, schedule${rk ? ', rankings' : ''}), ${recapWeekends.length} recap weekends / ${rcStories} recap stories; sitemap ${seen.size} URLs.`);
+console.log(`SEO build: ${count.meets} meet pages, ${count.days} day pages, ${count.teams} team pages, hubs (teams, schedule${rk ? ', rankings' : ''}); /recap/ redirect; sitemap ${seen.size} URLs.`);

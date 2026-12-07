@@ -498,7 +498,6 @@ export function renderAthleteDirectory(archive, conferences = {}) {
         <a href="/scoreboard/">Scoreboard</a>
         <a href="/tickets-camps.html">Tickets &amp; Camps</a>
         <a href="https://trivia.thefivethatscore.com">Trivia</a>
-        <a href="/recap/">Week in Review</a>
       </div>
     </div>
   </nav>

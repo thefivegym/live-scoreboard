@@ -153,16 +153,18 @@ Live scores: [Virtius](https://virti.us). Schedule, national rankings (NQS) and 
 Add items with `node scripts/add-news.mjs items.json` (validates, dedupes, sorts, caps at 60 days / 50 items). The
 scheduled scrapers never touch `data/news.json`. See /workspace/live-gym-scoreboard-notes/breaking-news-scan.md for the scan runbook.
 
-## Week in Review
+## Week in Review (retired Dec 7, 2026)
 
-`recap.html` + `recap.js` + `recap.css` list every weekend in `data/recap.json` (newest first; empty state until the season starts). Each story is
-a Meet Standout / Gymnast of the Week write-up with a permalink and a Copy link button. `scripts/build-seo.mjs` (deploy job, never committed)
-prerenders `/recap/`, `/recap/<weekend>/` and `/recap/<weekend>/<story>/` with per-story title, description, `og:image` and Twitter card so X/IG
-show a rich preview. The image is a branded 1200x630 text card (`/recap/<weekend>/<story>/card.png`, rendered at deploy time by
-`scripts/lib-recap-card.mjs` with `@resvg/resvg-js` and the fonts in `fonts/card/`); **no school/athletics photos are used on the site**, and adds them to `sitemap.xml`. A weekend is keyed by its Sunday (`2027-01-10` = "Weekend of Jan 8-10, 2027").
-Add stories with `node scripts/add-recap.mjs stories.json` (validates team slug, sources, photo credit, no hashtags, no future dates; see the
-header of the script, plus `--list`, `--update <weekend>/<id> --x-url/--ig-url`, `--newsletter <weekend> id1,id2`).
-Never add athletes, meets or scores that are not in a linked source.
+Retired on Dec 7, 2026 at Zachary's request: "My goal is to remove the week in review section and just have the newsletter."
+The Meet Standouts and Gymnast of the Week now go in The Five That Score Weekly newsletter instead of a site section.
+
+- The Week in Review menu item, the Home card, the scoreboard entry and the footer "Week in review" links are removed.
+- `recap.html` and the deploy-generated `/recap/index.html` (`scripts/build-seo.mjs`) are small noindex redirect pages to
+  `https://thefivethatscore.com/newsletter/` (meta refresh + canonical + `location.replace`). `404.html` also sends any
+  `/recap/...` path (old weekend/story links) to the newsletter. Nothing under `/recap/` is in `sitemap.xml`.
+- `recap.js` and `recap.css` are deleted. `scripts/build-seo.mjs` no longer generates recap pages or story cards.
+- `data/recap.json` and `scripts/add-recap.mjs` / `scripts/lib-recap*.mjs` are kept but unused by the build; do not use them to
+  publish recap pages again without Zachary's OK.
 
 ## Weekly newsletter sign-up page
 
