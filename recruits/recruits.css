@@ -149,10 +149,6 @@
 }
 .rk-removal { margin-top: 10px; }
 .rk-removal a, .site-footer .rk-removal a { font-weight: 700; }
-.rk-weight { font-variant-numeric: tabular-nums; font-weight: 800; color: var(--brand); }
-@media (prefers-color-scheme: dark) {
-  .rk-weight { color: var(--accent); }
-}
 
 @media (max-width: 560px) {
   .rk-main { width: min(760px, calc(100% - 20px)); }

@@ -5,6 +5,7 @@ import json
 import unittest
 from pathlib import Path
 
+from names import peel_known_club
 from parse_pdf import parse_result_text
 from rank import assign_nationals_places, assign_stars, percentile, public_board, score_people
 
@@ -21,6 +22,20 @@ May 9-10, 2026
                                     South Club FL                                              2                  2       2          2                    2
 3        103      Cora West                                                              0.000                 9.400   9.300      9.200             27.900
                                     West Club CA                                              3                  3       3          3                    3
+4        104      Mary Ann Van Pelt                                                      9.100                 9.200   9.300      9.400             37.000
+                                    North Club TX                                              4                  4       4          4                    4
+"""
+
+ONE_LINE = """2026 Women Dev Nationals
+Women / 10 / All-Star
+May 9-10, 2026
+
+1        1414      Paige Hasling                        World Class VA                              9.475      9.425   9.550    9.100           37.550
+2        1415      Paige Hasling Jr                     World Class VA                              9.200      9.200   9.200    9.200           36.800
+3        1416      Anne-Marie Smith-Jones               Flight School CA                            9.100      9.100   9.100    9.100           36.400
+4        1417      Whitney Torchia                      Gym Acad Charleston                         9.600      9.325   9.350    9.075           37.350
+5        1236 Shea Orlando                                                               9.900                 9.775   9.775     9.875             39.325
+                                    Metroplex TX                                               1                  1       1          1                    1
 """
 
 ELITE_TEXT = """2026 U.S. Championships - Women Day 2
@@ -39,13 +54,63 @@ class ParseTests(unittest.TestCase):
         meta = {"meet": "Dev", "meet_id": "m", "year": 2026, "kind": "l10_nationals", "source": "x"}
         rows, status = parse_result_text(L10_TEXT, meta)
         self.assertEqual(status, "ok")
-        self.assertEqual(len(rows), 3)
+        self.assertEqual(len(rows), 4)
         by_name = {r["name"]: r for r in rows}
         self.assertEqual(by_name["Ada North"]["aa"], 38.6)
         self.assertEqual(by_name["Ada North"]["state"], "TX")
         self.assertIsNone(by_name["Cora West"]["aa"])
         self.assertIsNone(by_name["Cora West"]["vt"])
         self.assertEqual(by_name["Cora West"]["ub"], 9.4)
+        self.assertEqual(by_name["Mary Ann Van Pelt"]["name"], "Mary Ann Van Pelt")
+        self.assertEqual(by_name["Mary Ann Van Pelt"]["club"], "North Club")
+
+    def test_one_line_keeps_the_name_and_puts_the_club_aside(self):
+        meta = {"meet": "Dev", "meet_id": "m", "year": 2026, "kind": "l10_nationals", "source": "x"}
+        rows, status = parse_result_text(ONE_LINE, meta)
+        self.assertEqual(status, "ok")
+        by_name = {r["name"]: r for r in rows}
+        self.assertEqual(set(by_name), {
+            "Paige Hasling", "Paige Hasling Jr", "Anne-Marie Smith-Jones", "Whitney Torchia", "Shea Orlando",
+        })
+        self.assertEqual(by_name["Shea Orlando"]["club"], "Metroplex")
+        self.assertEqual(by_name["Shea Orlando"]["state"], "TX")
+        self.assertEqual(by_name["Paige Hasling"]["club"], "World Class")
+        self.assertEqual(by_name["Paige Hasling"]["state"], "VA")
+        self.assertEqual(by_name["Anne-Marie Smith-Jones"]["state"], "CA")
+        self.assertEqual(by_name["Whitney Torchia"]["club"], "Gym Acad Charleston")
+        self.assertIsNone(by_name["Whitney Torchia"]["state"])
+
+    def test_glued_club_peels_only_a_known_club(self):
+        name, club, state = peel_known_club(
+            "* Larissa Chamorro Alva Wildfire CA",
+            ["Wildfire", "World Class"],
+        )
+        self.assertEqual(name, "Larissa Chamorro Alva")
+        self.assertEqual(club, "Wildfire")
+        self.assertEqual(state, "CA")
+        # A two-word surname is not a club, and an unknown suffix stays put.
+        kept, club, state = peel_known_club("Mary Ann Van Pelt", ["Wildfire"])
+        self.assertEqual(kept, "Mary Ann Van Pelt")
+        self.assertIsNone(club)
+
+    def test_same_person_from_both_layouts_is_one_athlete(self):
+        meta = {"meet": "Dev", "meet_id": "one", "year": 2026, "kind": "l10_nationals", "source": "x"}
+        one, status = parse_result_text(ONE_LINE, meta)
+        self.assertEqual(status, "ok")
+        two_line = """2025 Women Dev Nationals
+Women / 10 / Senior A
+May 10-11, 2025
+
+1        200      Paige Hasling                                                          9.500                 9.400   9.300      9.200             37.400
+                                    World Class VA                                             1                  1       1          1                    1
+"""
+        two, status = parse_result_text(two_line, {"meet": "Dev", "meet_id": "two", "year": 2025, "kind": "l10_nationals", "source": "x"})
+        self.assertEqual(status, "ok")
+        hasling = [r for r in one + two if r["name"] == "Paige Hasling"]
+        self.assertEqual(len(hasling), 2)
+        scored = score_people(hasling, CONFIG, [])
+        athletes, _omitted = public_board(scored, CONFIG, set())
+        self.assertEqual([a["name"] for a in athletes], ["Paige Hasling"])
 
     def test_elite_two_days(self):
         meta = {"meet": "Champs", "meet_id": "c", "year": 2026, "kind": "us_champs", "source": "x"}

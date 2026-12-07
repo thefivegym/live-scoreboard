@@ -78,22 +78,7 @@
     var method = data.method;
     var cover = data.coverage;
     var host = document.getElementById("rk-method");
-    var html = "";
-    html += "<p>" + escapeText(method.minimum) + "</p>";
-    html += "<p>Each ranked gymnast gets a Recruit Score from 0 to 100. These are the pieces and how much each one counts. Score pieces are judged against other gymnasts at the same level in the same season, so Level 10 and Elite are not lined up against each other. Newer seasons count more than older ones.</p>";
-    html += "<ol>";
-    method.weights.forEach(function (w) {
-      html += "<li><span class=\"rk-weight\">" + Math.round(w.weight * 100) + "%</span> " + escapeText(w.label) + "</li>";
-    });
-    html += "</ol>";
-    html += "<p>" + escapeText(method.star_note) + "</p>";
-    html += "<ul>";
-    method.stars.forEach(function (s) {
-      html += "<li><strong>" + escapeText(s.label) + ".</strong> " + escapeText(s.band) + ". Recruit Score at least " + s.floor + ".</li>";
-    });
-    html += "<li><strong>Not Ranked.</strong> " + escapeText(method.minimum) + "</li>";
-    html += "</ul>";
-    host.innerHTML = html;
+    host.innerHTML = "<p>" + escapeText(method.summary || "") + "</p>";
 
     var cov = document.getElementById("rk-coverage");
     cov.innerHTML =
