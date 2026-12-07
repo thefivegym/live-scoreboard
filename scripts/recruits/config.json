@@ -6,7 +6,10 @@
     "Stars are assigned once across the full board. cumulative_from_top is the share of that board, measured from the first name. floors are Recruit Score minimums: anyone short of the floor drops to the highest star whose floor she still clears. A thinner pool therefore cannot fill the top bands.",
     "Not Ranked means fewer than min_valid_aa_meets meets with a complete four-event all-around in the ingested results.",
     "A gymnast already in college, or with a class year before include_class_years_from, is left off the board. A missing class year is still ranked with everyone else. Class year is never written to the public file.",
-    "The public file stores rank, name, and stars only. Do not add scores to it."
+    "The public file stores rank, name, and stars only. Do not add scores to it.",
+    "Event boards (vault, bars, beam, floor) use event_weights. Each piece is the same building block as the All-Around board, measured on that one event only: event_season_average and event_season_high are percentiles within the same level and season, blended by the recency half-life; event_consistency is the inverse spread of her event scores in her latest season on it (50 when she has one score); event_trend compares her event percentile with her previous season on it (50 with no earlier season); years_on_event and meets_on_event count seasons and meets with a score on that event, on the same scales; nationals_streak counts consecutive nationals where she has a score on that event; nationals_event_placement places her event score within that nationals field on that event (placement_if_no_nationals when she has none); elite_bonus applies when she has an elite score on that event.",
+    "The All-Around board's season_events piece (0.16) is the average of her four event percentiles. On a single-event board that piece is the event itself, so its 0.16 is folded into event_season_average (0.22 + 0.16 = 0.38). Every other event weight matches the All-Around weight.",
+    "A gymnast is on an event board when she has at least one valid score on that event in a recent season. Event boards have no Not Ranked entries. Stars on each event board use the same cumulative_from_top shares and floors, applied to that board."
   ],
   "recency_half_life_years": 1.5,
   "current_season": 2026,
@@ -23,6 +26,17 @@
     "meet_count": 0.05,
     "nationals_streak": 0.09,
     "nationals_placement": 0.11,
+    "elite_bonus": 0.04
+  },
+  "event_weights": {
+    "event_season_average": 0.38,
+    "event_season_high": 0.10,
+    "event_consistency": 0.08,
+    "event_trend": 0.07,
+    "years_on_event": 0.08,
+    "meets_on_event": 0.05,
+    "nationals_streak": 0.09,
+    "nationals_event_placement": 0.11,
     "elite_bonus": 0.04
   },
   "scales": {

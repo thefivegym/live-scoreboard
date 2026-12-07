@@ -155,3 +155,35 @@
   .rk-table th button, .rk-table td { padding-left: 10px; padding-right: 10px; }
   .rk-name { font-size: .95rem; }
 }
+
+/* Board tabs (Dec 7, 2026): All-Around | Vault | Bars | Beam | Floor. */
+.rk-board-tabs {
+  display: grid;
+  grid-template-columns: 1.35fr repeat(4, 1fr);
+  gap: 4px;
+  margin: 18px 0 14px;
+  padding: 4px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.rk-board-tabs button {
+  min-width: 0;
+  min-height: 40px;
+  padding: 6px 4px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: .86rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.rk-board-tabs button:hover { background: color-mix(in srgb, #ffcf4a 18%, transparent); }
+.rk-board-tabs button[aria-selected="true"] { background: #ffcf4a; color: #14112b; }
+.rk-board-tabs button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+@media (max-width: 400px) {
+  .rk-board-tabs button { font-size: .8rem; padding: 6px 2px; }
+}

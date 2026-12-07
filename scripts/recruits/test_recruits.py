@@ -192,5 +192,53 @@ class RankTests(unittest.TestCase):
         self.assertEqual(athletes, [])
 
 
+class EventBoardTests(unittest.TestCase):
+    @staticmethod
+    def _row(name, year, vt=None, ub=None, bb=None, fx=None, aa=None, kind="l10_nationals", level="L10", day="session"):
+        return {
+            "name": name, "club": "Club", "state": "TX", "place": 1,
+            "vt": vt, "ub": ub, "bb": bb, "fx": fx, "aa": aa,
+            "day": day, "meet": "Dev", "meet_id": f"{kind}-{year}", "year": year,
+            "level": level, "division": "All", "kind": kind, "source": "x",
+        }
+
+    def test_event_weights_sum_to_one(self):
+        self.assertAlmostEqual(sum(CONFIG["event_weights"].values()), 1.0, places=6)
+
+    def test_specialist_is_on_her_event_boards_only(self):
+        from rank import event_boards
+        perfs = [
+            self._row("Ada North", 2026, vt=9.5, ub=9.4, bb=9.3, fx=9.2, aa=37.4),
+            self._row("Bea South", 2026, vt=9.6, ub=9.7, bb=9.1, fx=9.0, aa=37.4),
+            # Bars and beam only: no complete all-around.
+            self._row("Cleo Specialist", 2026, ub=9.8, bb=9.6),
+            # Older season only: not a recent season, so on no board.
+            self._row("Dora Past", 2023, vt=9.9, ub=9.9, bb=9.9, fx=9.9, aa=39.6),
+        ]
+        boards = event_boards(perfs, CONFIG, [])
+        self.assertEqual(set(boards), {"vault", "bars", "beam", "floor_exercise"})
+        names = {label: [a["name"] for a in board] for label, board in boards.items()}
+        self.assertIn("Cleo Specialist", names["bars"])
+        self.assertIn("Cleo Specialist", names["beam"])
+        self.assertNotIn("Cleo Specialist", names["vault"])
+        self.assertNotIn("Cleo Specialist", names["floor_exercise"])
+        for label in boards:
+            self.assertNotIn("Dora Past", names[label])
+            for athlete in boards[label]:
+                self.assertEqual(set(athlete), {"rank", "name", "stars"})
+                self.assertNotEqual(athlete["stars"], "NR")
+
+    def test_event_board_leaves_off_college_and_older_classes(self):
+        from rank import event_boards
+        perfs = [
+            self._row("Ada North", 2026, vt=9.5, ub=9.4, bb=9.3, fx=9.2, aa=37.4),
+            self._row("Bea South", 2026, vt=9.6, ub=9.7, bb=9.1, fx=9.0, aa=37.4),
+        ]
+        class_rows = [{"name": "Bea South", "class": 2026, "club": "Club"}]
+        boards = event_boards(perfs, CONFIG, class_rows)
+        for board in boards.values():
+            self.assertEqual([a["name"] for a in board], ["Ada North"])
+
+
 if __name__ == "__main__":
     unittest.main()

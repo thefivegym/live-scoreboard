@@ -2,6 +2,54 @@
   var data = null;
   var sortKey = "rank";
   var sortDir = "asc";
+  // Board tabs (Dec 7, 2026). ?event=vt|ub|bb|fx picks an event board; anything else is All-Around.
+  var BOARDS = {
+    aa: { label: "All-Around", key: null },
+    vt: { label: "Vault", key: "vault" },
+    ub: { label: "Bars", key: "bars" },
+    bb: { label: "Beam", key: "beam" },
+    fx: { label: "Floor", key: "floor_exercise" }
+  };
+  var board = "aa";
+
+  function boardFromUrl() {
+    try {
+      var value = (new URLSearchParams(window.location.search).get("event") || "").toLowerCase();
+      return BOARDS[value] ? value : "aa";
+    } catch (e) {
+      return "aa";
+    }
+  }
+
+  function boardRows() {
+    if (board !== "aa" && data.event_boards && data.event_boards[BOARDS[board].key]) {
+      return data.event_boards[BOARDS[board].key];
+    }
+    return data.athletes;
+  }
+
+  function paintTabs() {
+    document.querySelectorAll("#rk-board-tabs button").forEach(function (btn) {
+      var on = btn.getAttribute("data-board") === board;
+      btn.setAttribute("aria-selected", on ? "true" : "false");
+      btn.tabIndex = on ? 0 : -1;
+    });
+    var panel = document.getElementById("rk-board");
+    if (panel) panel.setAttribute("aria-labelledby", "rk-tab-" + board);
+  }
+
+  function selectBoard(next, push) {
+    if (!BOARDS[next]) next = "aa";
+    board = next;
+    if (push && window.history && window.history.pushState) {
+      var url = new URL(window.location.href);
+      if (board === "aa") url.searchParams.delete("event");
+      else url.searchParams.set("event", board);
+      window.history.pushState({ board: board }, "", url.pathname + url.search + url.hash);
+    }
+    paintTabs();
+    renderTable();
+  }
 
   function starLabel(stars) {
     if (stars === "NR") return "Not Ranked";
@@ -44,9 +92,10 @@
   }
 
   function renderTable() {
+    if (!data) return;
     var query = document.getElementById("rk-search").value.trim().toLowerCase();
     var star = document.getElementById("rk-stars").value;
-    var rows = data.athletes.filter(function (a) { return matches(a, query, star); });
+    var rows = boardRows().filter(function (a) { return matches(a, query, star); });
     rows.sort(compare);
     var body = document.getElementById("rk-body");
     body.innerHTML = "";
@@ -67,7 +116,7 @@
     });
     document.getElementById("rk-empty").hidden = rows.length !== 0;
     var noun = rows.length === 1 ? "gymnast" : "gymnasts";
-    document.getElementById("rk-count").textContent = rows.length + " " + noun;
+    document.getElementById("rk-count").textContent = BOARDS[board].label + ": " + rows.length + " " + noun;
     document.querySelectorAll(".rk-table th").forEach(function (th) {
       var key = th.querySelector("button").getAttribute("data-sort");
       th.setAttribute("aria-sort", key === sortKey ? (sortDir === "asc" ? "ascending" : "descending") : "none");
@@ -110,6 +159,26 @@
       renderTable();
     });
   });
+
+  var tabButtons = Array.prototype.slice.call(document.querySelectorAll("#rk-board-tabs button"));
+  tabButtons.forEach(function (btn, index) {
+    btn.addEventListener("click", function () {
+      selectBoard(btn.getAttribute("data-board"), true);
+    });
+    btn.addEventListener("keydown", function (event) {
+      var step = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
+      if (!step) return;
+      event.preventDefault();
+      var target = tabButtons[(index + step + tabButtons.length) % tabButtons.length];
+      target.focus();
+      selectBoard(target.getAttribute("data-board"), true);
+    });
+  });
+  window.addEventListener("popstate", function () {
+    if (data) selectBoard(boardFromUrl(), false);
+  });
+  board = boardFromUrl();
+  paintTabs();
 
   fetch("/recruits/rankings.json")
     .then(function (r) {

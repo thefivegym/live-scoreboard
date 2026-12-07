@@ -495,3 +495,197 @@ def composite_summary(scored):
         idx = min(len(vals) - 1, max(0, int(round((len(vals) - 1) * p))))
         return round(vals[idx], 2)
     return {"n": len(vals), "min": vals[0], "p25": q(0.25), "p50": q(0.50), "p75": q(0.75), "p90": q(0.90), "max": vals[-1]}
+
+
+# ---------------------------------------------------------------------------
+# Event boards (Dec 7, 2026): Vault, Bars, Beam, Floor.
+#
+# Each event board ranks gymnasts on that one event, with the same building
+# blocks as the All-Around board and the same per-level, per-season percentile
+# approach. A gymnast is on an event board when she has at least one valid
+# score on that event in a recent season, so a specialist who never posted a
+# complete four-event all-around still shows up on the events she competed.
+# The All-Around board (score_people / public_board) is not changed.
+# ---------------------------------------------------------------------------
+
+EVENT_BOARDS = (("vt", "vault"), ("ub", "bars"), ("bb", "beam"), ("fx", "floor_exercise"))
+_NATIONALS_KINDS = ("l10_nationals", "us_champs")
+
+
+def _season_levels(person):
+    by_year = defaultdict(list)
+    for row in person["rows"]:
+        by_year[row["year"]].append(row)
+    return {year: _level_for_rows(rows) for year, rows in by_year.items()}
+
+
+def build_event_distributions(people):
+    """One observation per gymnast per season: her event-season average, her event-season high,
+    and (with two or more scores) the spread of her event scores."""
+    dist = defaultdict(list)
+    for person in people:
+        levels = _season_levels(person)
+        by_year = defaultdict(list)
+        for row in person["rows"]:
+            by_year[row["year"]].append(row)
+        for year, rows in by_year.items():
+            level = levels[year]
+            for event, _label in EVENT_BOARDS:
+                scores = [r[event] for r in rows if r.get(event) is not None]
+                if not scores:
+                    continue
+                dist[(event, level, year)].append(_mean(scores))
+                dist[(event + "_high", level, year)].append(max(scores))
+                std = _stdev(scores)
+                if std is not None:
+                    dist[(event + "_std", level, year)].append(std)
+    return dist
+
+
+def nationals_event_placements(people, event):
+    """{(person index, year): 0-100} for that event within the nationals field.
+
+    Level 10: the whole Development Program Nationals field. Elite: within the
+    division at the U.S. championships. A gymnast's nationals event score is her
+    average on that event across the days of that championship. First is 100,
+    last is 0, ties share a place (competition ranking).
+    """
+    groups = defaultdict(lambda: defaultdict(list))
+    for idx, person in enumerate(people):
+        for row in person["rows"]:
+            if row["kind"] not in _NATIONALS_KINDS or row.get(event) is None:
+                continue
+            if row["kind"] == "l10_nationals":
+                key = ("l10", row["year"])
+            else:
+                key = ("champs", row["year"], row.get("division") or "")
+            groups[key][idx].append(row[event])
+    out = {}
+    for key, members in groups.items():
+        year = key[1]
+        values = {idx: _mean(scores) for idx, scores in members.items()}
+        ordered = sorted(values.items(), key=lambda kv: -kv[1])
+        field = len(ordered)
+        place = 0
+        prev = None
+        for i, (idx, value) in enumerate(ordered, start=1):
+            if prev is None or value != prev:
+                place = i
+            prev = value
+            pct = 100.0 if field <= 1 else 100.0 * (field - place) / (field - 1)
+            slot = (idx, year)
+            out[slot] = max(out[slot], pct) if slot in out else pct
+    return out
+
+
+def score_event(people, event, config, dist, placements, roster_exact=None, roster_last=None, college_keys=None):
+    """Score every gymnast who has a score on this event in a recent season."""
+    current = int(config["current_season"])
+    half = float(config["recency_half_life_years"])
+    scales = config["scales"]
+    recent = set(config["recent_seasons"])
+    weights = config["event_weights"]
+    scored = []
+    for idx, person in enumerate(people):
+        rows = [r for r in person["rows"] if r.get(event) is not None]
+        if not rows:
+            continue
+        years = sorted({r["year"] for r in rows})
+        if not (set(years) & recent):
+            continue
+        by_year = defaultdict(list)
+        for row in rows:
+            by_year[row["year"]].append(row)
+        levels = _season_levels(person)
+
+        avg_items = []
+        high_items = []
+        for year, yrows in by_year.items():
+            scores = [r[event] for r in yrows]
+            level = levels[year]
+            avg_items.append((year, percentile(_mean(scores), dist[(event, level, year)])))
+            high_items.append((year, percentile(max(scores), dist[(event + "_high", level, year)])))
+        event_average = _weighted(avg_items, current, half)
+        event_high = _weighted(high_items, current, half)
+
+        latest = max(years)
+        latest_scores = [r[event] for r in by_year[latest]]
+        std = _stdev(latest_scores)
+        consistency = 50.0
+        if std is not None:
+            popped = percentile(std, dist[(event + "_std", levels[latest], latest)])
+            if popped is not None:
+                consistency = 100.0 - popped
+
+        trend = 50.0
+        prev_years = [y for y in years if y < latest]
+        if prev_years:
+            prev = max(prev_years)
+            prev_pct = percentile(_mean([r[event] for r in by_year[prev]]), dist[(event, levels[prev], prev)])
+            latest_pct = percentile(_mean(latest_scores), dist[(event, levels[latest], latest)])
+            if prev_pct is not None and latest_pct is not None:
+                trend = max(0.0, min(100.0, 50.0 + (latest_pct - prev_pct) / 2.0))
+
+        meets = {r["meet_id"] + "|" + r["day"] for r in rows}
+        latest_level = levels[latest]
+        l10_years = sorted({r["year"] for r in rows if r["kind"] == "l10_nationals"})
+        champ_years = sorted({r["year"] for r in rows if r["kind"] == "us_champs"})
+        streak = _streak(champ_years) if latest_level == "Elite" else _streak(l10_years)
+
+        nat_years = sorted({r["year"] for r in rows if r["kind"] in _NATIONALS_KINDS})
+        placement = placements.get((idx, max(nat_years))) if nat_years else None
+        if placement is None:
+            placement = float(scales["placement_if_no_nationals"])
+
+        elite_years = {r["year"] for r in rows if r["level"] == "Elite"}
+        if elite_years & recent:
+            elite_bonus = float(scales["elite_bonus_recent"])
+        elif elite_years:
+            elite_bonus = float(scales["elite_bonus_past"])
+        else:
+            elite_bonus = 0.0
+
+        parts = {
+            "event_season_average": event_average if event_average is not None else 50.0,
+            "event_season_high": event_high if event_high is not None else 50.0,
+            "event_consistency": consistency,
+            "event_trend": trend,
+            "years_on_event": _cap(len(years), scales["years_for_100"]),
+            "meets_on_event": _cap(len(meets), scales["meets_for_100"]),
+            "nationals_streak": _cap(streak, scales["streak_for_100"]),
+            "nationals_event_placement": placement,
+            "elite_bonus": elite_bonus,
+        }
+        composite = sum(float(weights[k]) * float(parts[k]) for k in weights)
+
+        display = _best_name(person["rows"])
+        latest_row = max(person["rows"], key=lambda r: (r["year"], r["meet_id"]))
+        in_college = _roster_hit(display, roster_exact or set(), roster_last or {}) or _college_club(
+            latest_row.get("club"), college_keys or set()
+        )
+        scored.append({
+            "name": display,
+            "class_year": person["class_year"],
+            "composite": round(composite, 4),
+            "eligible": True,
+            "in_college": in_college,
+        })
+    return scored
+
+
+def event_boards(perfs, config, class_rows, roster_exact=None, roster_last=None, college_keys=None):
+    """{"vault": [...], "bars": [...], "beam": [...], "floor": [...]} of rank, name, stars.
+
+    Same exclusions as the All-Around board (already in college, class year before the cutoff)
+    and the same star banding, applied to each event board on its own.
+    """
+    people = _group_people(perfs)
+    attach_class_years(people, class_rows)
+    dist = build_event_distributions(people)
+    boards = {}
+    for event, label in EVENT_BOARDS:
+        placements = nationals_event_placements(people, event)
+        scored = score_event(people, event, config, dist, placements, roster_exact, roster_last, college_keys)
+        public, _omitted = public_board(scored, config, roster_exact or set())
+        boards[label] = public
+    return boards

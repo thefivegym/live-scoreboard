@@ -31,6 +31,7 @@ from parse_pdf import parse_result_text  # noqa: E402
 from rank import (  # noqa: E402
     assign_nationals_places,
     composite_summary,
+    event_boards,
     public_board,
     score_people,
 )
@@ -250,7 +251,7 @@ def college_club_keys():
     return keys
 
 
-def build_public(athletes, config, meets, scored, omitted):
+def build_public(athletes, config, meets, scored, omitted, boards=None):
     published = len(athletes)
     not_ranked = sum(1 for a in athletes if a["stars"] == "NR")
     return {
@@ -261,18 +262,29 @@ def build_public(athletes, config, meets, scored, omitted):
                 "for Level 10 and Elite. This is not every Level 10 gymnast in the country: "
                 "gymnasts who did not reach the national field are not listed. A gymnast "
                 "needs a 2025 or 2026 result to be listed; older seasons are history for "
-                "those gymnasts. Everyone eligible is ranked on one board, from first "
-                "to last, and stars are assigned once across that list. Gymnasts already "
-                "competing in college are left off."
+                "those gymnasts. The All-Around board lists everyone from first to last, "
+                "and Not Ranked there means no meet with a complete four-event all-around "
+                "in these results. Each event board (Vault, Bars, "
+                "Beam, Floor) ranks gymnasts on that one event, and a gymnast is on an "
+                "event board when she has a score on that event in 2025 or 2026. Stars are "
+                "assigned separately on each board. Gymnasts already competing in college "
+                "are left off."
             ),
             "seasons_in_the_file": [2023, 2024, 2025, 2026],
             "athletes_published": published,
             "not_ranked": not_ranked,
         },
         "method": {
-            "summary": "Ratings are built from national-level competition results, consistency, and experience.",
+            "summary": (
+                "Ratings are built from national-level competition results, consistency, and experience. "
+                "The All-Around board needs a complete four-event all-around. Each event board scores "
+                "that event on its own, using the same approach, so a gymnast who competes one or two "
+                "events can be ranked on the events she competed."
+            ),
         },
         "athletes": athletes,
+        # Event boards (Dec 7, 2026). The "athletes" array above stays the All-Around board.
+        "event_boards": boards or {},
     }
 
 
@@ -303,6 +315,13 @@ def assert_public_safe(payload):
         extra = set(athlete) - {"rank", "name", "stars"}
         if extra:
             raise SystemExit(f"athlete has extra fields: {extra}")
+    for label, board in (payload.get("event_boards") or {}).items():
+        if label not in ("vault", "bars", "beam", "floor_exercise"):
+            raise SystemExit(f"unknown event board {label}")
+        for athlete in board:
+            extra = set(athlete) - {"rank", "name", "stars"}
+            if extra:
+                raise SystemExit(f"event board athlete has extra fields: {extra}")
 
 
 def tier_counts(athletes):
@@ -317,6 +336,9 @@ def main():
     weight_sum = round(sum(config["weights"].values()), 6)
     if abs(weight_sum - 1) > 1e-6:
         raise SystemExit(f"weights sum to {weight_sum}, not 1")
+    event_weight_sum = round(sum(config["event_weights"].values()), 6)
+    if abs(event_weight_sum - 1) > 1e-6:
+        raise SystemExit(f"event_weights sum to {event_weight_sum}, not 1")
     events = load_json(HERE / "events.json")["events"]
     cached = CACHE / "performances.json"
     use_cache = "--from-cache" in sys.argv and cached.exists()
@@ -349,7 +371,8 @@ def main():
     exact, by_last = roster_index()
     scored = score_people(perfs, config, class_rows, exact, by_last, college_club_keys())
     athletes, omitted = public_board(scored, config, exact)
-    payload = build_public(athletes, config, meets, scored, omitted)
+    boards = event_boards(perfs, config, class_rows, exact, by_last, college_club_keys())
+    payload = build_public(athletes, config, meets, scored, omitted, boards)
     assert_public_safe(payload)
     PUBLIC.parent.mkdir(parents=True, exist_ok=True)
     PUBLIC.write_text(json.dumps(payload, indent=2) + "\n")
@@ -362,6 +385,14 @@ def main():
         "omitted": omitted,
         "published": len(athletes),
         "top": [a["name"] for a in athletes if a["rank"] is not None][:15],
+        "event_boards": {
+            label: {
+                "published": len(board),
+                "tiers": tier_counts(board),
+                "top": [f"{a['rank']}. {a['name']} ({a['stars']})" for a in board[:10]],
+            }
+            for label, board in boards.items()
+        },
     }
     CACHE.mkdir(parents=True, exist_ok=True)
     (CACHE / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
