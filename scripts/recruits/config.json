@@ -1,0 +1,52 @@
+{
+  "notes": [
+    "Every weight is a share of the 0-100 Recruit Score. The weights sum to 1.",
+    "Score pieces are percentiles within the same level (Level 10 or Elite) and the same season, so a Level 10 score is never lined up against an elite score. Seasons are then blended with the recency half-life.",
+    "Counting pieces (years, meets, nationals streak) use the fixed scales below, not a guess at a score.",
+    "Stars are assigned inside one graduating class. cumulative_from_top is the share of that class, measured from the first name. floors are Recruit Score minimums: anyone short of the floor drops to the highest star whose floor she still clears. A thin or weak class therefore cannot fill the top bands.",
+    "Not Ranked means fewer than min_valid_aa_meets meets with a complete four-event all-around in the ingested results.",
+    "Class year is the recruiting class College Gym News publishes for that gymnast (usually her high school graduating class; a deferral is listed in the class they currently publish). Gymnasts with no published class stay in Class year unknown and are ranked only inside that group.",
+    "The public file stores rank, name, and stars only. Do not add scores to it."
+  ],
+  "recency_half_life_years": 1.5,
+  "current_season": 2026,
+  "recent_seasons": [2025, 2026],
+  "min_valid_aa_meets": 1,
+  "include_class_years_from": 2027,
+  "weights": {
+    "season_aa": 0.22,
+    "season_events": 0.16,
+    "season_high": 0.10,
+    "consistency": 0.08,
+    "trend": 0.07,
+    "years_at_level": 0.08,
+    "meet_count": 0.05,
+    "nationals_streak": 0.09,
+    "nationals_placement": 0.11,
+    "elite_bonus": 0.04
+  },
+  "scales": {
+    "years_for_100": 4,
+    "meets_for_100": 6,
+    "streak_for_100": 3,
+    "elite_bonus_recent": 100,
+    "elite_bonus_past": 50,
+    "placement_if_no_nationals": 20
+  },
+  "stars": {
+    "cumulative_from_top": {
+      "5": 0.04,
+      "4": 0.14,
+      "3": 0.34,
+      "2": 0.59,
+      "1": 1.0
+    },
+    "floors": {
+      "5": 76,
+      "4": 64,
+      "3": 52,
+      "2": 40,
+      "1": 0
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "notes": "Official USA Gymnastics event pages. The pipeline reads the women's result PDFs linked on each page. Hopes, men's, team-only, and event-final files are skipped.",
+  "events": [
+    {"year": 2023, "kind": "l10_nationals", "title": "2023 Women's Development Program National Championships", "url": "https://usagym.org/events/2023-womens-development-program-national-championships/"},
+    {"year": 2024, "kind": "l10_nationals", "title": "2024 Women's Development Program National Championships", "url": "https://usagym.org/events/2024-womens-development-program-national-championships/"},
+    {"year": 2025, "kind": "l10_nationals", "title": "2025 Women's Development Program National Championships", "url": "https://usagym.org/events/2025-womens-development-program-national-championships/"},
+    {"year": 2026, "kind": "l10_nationals", "title": "2026 Women's Development Program National Championships", "url": "https://usagym.org/events/2026-womens-development-program-national-championships/"},
+
+    {"year": 2023, "kind": "us_champs", "title": "2023 Xfinity U.S. Gymnastics Championships", "url": "https://usagym.org/events/2023-u-s-gymnastics-championships/"},
+    {"year": 2024, "kind": "us_champs", "title": "2024 Xfinity U.S. Gymnastics Championships", "url": "https://usagym.org/events/2024-xfinity-u-s-gymnastics-championships/"},
+    {"year": 2025, "kind": "us_champs", "title": "2025 Xfinity U.S. Gymnastics Championships", "url": "https://usagym.org/events/2025-u-s-gymnastics-championships/"},
+    {"year": 2026, "kind": "us_champs", "title": "2026 Xfinity U.S. Gymnastics Championships", "url": "https://usagym.org/events/2026-xfinity-u-s-gymnastics-championships/"},
+
+    {"year": 2023, "kind": "elite", "title": "2023 Core Hydration Classic", "url": "https://usagym.org/events/2023-core-hydration-classic/"},
+    {"year": 2024, "kind": "elite", "title": "2024 Core Hydration Classic", "url": "https://usagym.org/events/2024-core-hydration-classic/"},
+    {"year": 2025, "kind": "elite", "title": "2025 U.S. Classic", "url": "https://usagym.org/events/2025-u-s-classic/"},
+    {"year": 2026, "kind": "elite", "title": "2026 U.S. Classic", "url": "https://usagym.org/events/2026-u-s-classic/"},
+
+    {"year": 2023, "kind": "elite", "title": "2023 American Classic", "url": "https://usagym.org/events/2023-american-classic/"},
+    {"year": 2024, "kind": "elite", "title": "2024 American Classic", "url": "https://usagym.org/events/2024-american-classic-and-hopes-classic/"},
+    {"year": 2025, "kind": "elite", "title": "2025 American Classic", "url": "https://usagym.org/events/2025-american-classic-and-hopes-classic/"},
+    {"year": 2026, "kind": "elite", "title": "2026 American Classic", "url": "https://usagym.org/events/2026-american-classic-and-hopes-classic/"},
+
+    {"year": 2023, "kind": "elite", "title": "2023 Winter Cup", "url": "https://usagym.org/events/2023-winter-cup/"},
+    {"year": 2024, "kind": "elite", "title": "2024 Winter Cup", "url": "https://usagym.org/events/2024-winter-cup/"},
+    {"year": 2025, "kind": "elite", "title": "2025 Winter Cup", "url": "https://usagym.org/events/2025-winter-cup/"},
+    {"year": 2026, "kind": "elite", "title": "2026 Winter Cup", "url": "https://usagym.org/events/2026-winter-cup/"},
+
+    {"year": 2024, "kind": "elite", "title": "2024 Women's National Elite Qualifiers", "url": "https://usagym.org/events/2024-womens-national-elite-qualifiers/"},
+    {"year": 2025, "kind": "elite", "title": "2025 Buckeye Classic and Elite National Qualifier", "url": "https://usagym.org/events/2025-buckeye-classic-and-elite-national-qualifier/"},
+    {"year": 2025, "kind": "elite", "title": "2025 GAGE Elite National Qualifier", "url": "https://usagym.org/events/2025-gage-elite-national-qualifier/"},
+    {"year": 2025, "kind": "elite", "title": "2025 KPAC Cup and Elite National Qualifier", "url": "https://usagym.org/events/2025-kpac-cup-and-elite-national-qualifier/"},
+    {"year": 2025, "kind": "elite", "title": "2025 Metroplex Challenge and Elite National Qualifier", "url": "https://usagym.org/events/2025-metroplex-challenge-and-elite-national-qualifier/"},
+    {"year": 2025, "kind": "elite", "title": "2025 Dragon Invitational and Elite National Qualifier", "url": "https://usagym.org/events/2025-dragon-invitational-and-elite-national-qualifier/"},
+    {"year": 2025, "kind": "elite", "title": "2025 Pikes Peak Cup and National Qualifier", "url": "https://usagym.org/events/2025-pikes-peak-cup-and-national-qualifier/"},
+    {"year": 2025, "kind": "elite", "title": "2025 Vegas Cup and National Qualifier", "url": "https://usagym.org/events/2025-vegas-cup-and-national-qualifier/"},
+    {"year": 2026, "kind": "elite", "title": "2026 Kentucky Winter Classic and Elite National Qualifier", "url": "https://usagym.org/events/2026-kentucky-winter-classic-and-elite-national-qualifier/"},
+    {"year": 2026, "kind": "elite", "title": "2026 Rochester Elite National Qualifier", "url": "https://usagym.org/events/2026-rochester-elite-national-qualifier/"},
+    {"year": 2026, "kind": "elite", "title": "2026 Next Era Elite National Qualifier", "url": "https://usagym.org/events/2026-next-era-elite-national-qualifier/"},
+    {"year": 2026, "kind": "elite", "title": "2026 Biles Invitational Elite National Qualifier", "url": "https://usagym.org/events/2026-biles-invitational-elite-national-qualifier/"},
+    {"year": 2026, "kind": "elite", "title": "2026 Vegas Cup and Elite National Qualifier", "url": "https://usagym.org/events/2026-vegas-cup-and-elite-national-qualifier/"}
+  ]
+}
