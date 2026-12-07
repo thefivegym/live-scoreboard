@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-06T13:13:16.000Z",
+ "generated_at": "2026-12-07T14:52:34.000Z",
  "season": 2027,
  "source": "announced school athletics schedules (Sidearm / WMT), scraped by scripts/scrape-announced-schedule",
  "meets": [
@@ -248,16 +248,16 @@
    "desc": "Zou to the Lou",
    "home": [
     "Missouri",
+    "Iowa",
     "Illinois",
-    "Nebraska",
-    "Iowa"
+    "Nebraska"
    ],
    "away": [],
    "d1_teams": [
     "Missouri",
+    "Iowa",
     "Illinois",
-    "Nebraska",
-    "Iowa"
+    "Nebraska"
    ],
    "virtius": null,
    "stats_link": null,
@@ -268,9 +268,9 @@
    "venue": "Family Arena",
    "sources": [
     "https://fightingillini.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://huskers.com/sports/womens-gymnastics/schedule",
     "https://hawkeyesports.com/sports/wgym/schedule",
-    "https://mutigers.com/sports/womens-gymnastics/schedule",
-    "https://huskers.com/sports/womens-gymnastics/schedule"
+    "https://mutigers.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -3117,8 +3117,8 @@
    "location": "Lincoln, Neb. (Devaney Center)",
    "venue": null,
    "sources": [
-    "https://scarletknights.com/sports/womens-gymnastics/schedule/2026-27",
-    "https://huskers.com/sports/womens-gymnastics/schedule"
+    "https://huskers.com/sports/womens-gymnastics/schedule",
+    "https://scarletknights.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -3285,10 +3285,10 @@
    "video_desc": null,
    "rtn_url": null,
    "location": "Raleigh, N.C.",
-   "venue": "Reynolds Coliseum",
+   "venue": "James T. Valvano Arena at William Neal Reynolds Coliseum",
    "sources": [
-    "https://goheels.com/sports/womens-gymnastics/schedule/2026-27",
-    "https://gopack.com/sports/womens-gymnastics/schedule/2026-27"
+    "https://gopack.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://goheels.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -3315,8 +3315,8 @@
    "location": "Columbus, Ohio",
    "venue": "Covelli Center",
    "sources": [
-    "https://ohiostatebuckeyes.com/sports/womens-gymnastics/schedule/2026-27",
-    "https://huskers.com/sports/womens-gymnastics/schedule"
+    "https://huskers.com/sports/womens-gymnastics/schedule",
+    "https://ohiostatebuckeyes.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -3860,8 +3860,8 @@
    "sources": [
     "https://thesundevils.com/sports/gymnastics/schedule",
     "https://clemsontigers.com/sports/gymnastics/schedule",
-    "https://ukathletics.com/sports/wgym/schedule/",
-    "https://pittsburghpanthers.com/sports/womens-gymnastics/schedule/2026-27"
+    "https://pittsburghpanthers.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://ukathletics.com/sports/wgym/schedule/"
    ]
   },
   {
@@ -4322,8 +4322,8 @@
    "location": "Chapel Hill, N.C.",
    "venue": "Carmichael Arena",
    "sources": [
-    "https://goheels.com/sports/womens-gymnastics/schedule/2026-27",
-    "https://gopack.com/sports/womens-gymnastics/schedule/2026-27"
+    "https://gopack.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://goheels.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -5396,8 +5396,8 @@
    "location": "Lincoln, Neb.",
    "venue": null,
    "sources": [
-    "https://hawkeyesports.com/sports/wgym/schedule",
-    "https://huskers.com/sports/womens-gymnastics/schedule"
+    "https://huskers.com/sports/womens-gymnastics/schedule",
+    "https://hawkeyesports.com/sports/wgym/schedule"
    ]
   },
   {
@@ -6880,8 +6880,8 @@
    "location": "Morgantown, W.Va.",
    "venue": "Hope Coliseum",
    "sources": [
-    "https://gopsusports.com/sports/womens-gymnastics/schedule",
-    "https://wvusports.com/sports/womens-gymnastics/schedule/2026-27"
+    "https://wvusports.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://gopsusports.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -7414,8 +7414,8 @@
    "sources": [
     "https://gopack.com/sports/womens-gymnastics/schedule/2026-27",
     "https://pennathletics.com/sports/womens-gymnastics/schedule/2026-27",
-    "https://gopsusports.com/sports/womens-gymnastics/schedule",
-    "https://wvusports.com/sports/womens-gymnastics/schedule/2026-27"
+    "https://wvusports.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://gopsusports.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -7442,8 +7442,8 @@
    "location": "Lincoln, Neb.",
    "venue": null,
    "sources": [
-    "https://niuhuskies.com/sports/womens-gymnastics/schedule",
-    "https://huskers.com/sports/womens-gymnastics/schedule"
+    "https://huskers.com/sports/womens-gymnastics/schedule",
+    "https://niuhuskies.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -7678,8 +7678,8 @@
    "sources": [
     "https://clemsontigers.com/sports/gymnastics/schedule",
     "https://msuspartans.com/sports/womens-gymnastics/schedule/2026-27",
-    "https://gopsusports.com/sports/womens-gymnastics/schedule",
-    "https://wvusports.com/sports/womens-gymnastics/schedule/2026-27"
+    "https://wvusports.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://gopsusports.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -8343,10 +8343,10 @@
     "Michigan",
     "Michigan State",
     "Minnesota",
+    "Nebraska",
     "Iowa",
     "Ohio State",
     "Rutgers",
-    "Nebraska",
     "Washington",
     "UCLA",
     "Session I",
@@ -8360,10 +8360,10 @@
     "Michigan",
     "Michigan State",
     "Minnesota",
+    "Nebraska",
     "Iowa",
     "Ohio State",
     "Rutgers",
-    "Nebraska",
     "Washington",
     "UCLA",
     "Penn State"
@@ -8381,10 +8381,10 @@
     "https://mgoblue.com/sports/womens-gymnastics/schedule/2026-27",
     "https://msuspartans.com/sports/womens-gymnastics/schedule/2026-27",
     "https://gophersports.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://huskers.com/sports/womens-gymnastics/schedule",
     "https://hawkeyesports.com/sports/wgym/schedule",
     "https://ohiostatebuckeyes.com/sports/womens-gymnastics/schedule/2026-27",
     "https://scarletknights.com/sports/womens-gymnastics/schedule/2026-27",
-    "https://huskers.com/sports/womens-gymnastics/schedule",
     "https://gohuskies.com/sports/womens-gymnastics/schedule/2026-27",
     "https://uclabruins.com/sports/womens-gymnastics/schedule",
     "https://gopsusports.com/sports/womens-gymnastics/schedule"
@@ -8757,16 +8757,16 @@
    "away": [
     "California",
     "Clemson",
-    "North Carolina",
     "North Carolina State",
+    "North Carolina",
     "Pittsburgh",
     "Stanford"
    ],
    "d1_teams": [
     "California",
     "Clemson",
-    "North Carolina",
     "North Carolina State",
+    "North Carolina",
     "Pittsburgh",
     "Stanford"
    ],
@@ -8780,8 +8780,8 @@
    "sources": [
     "https://calbears.com/sports/womens-gymnastics/schedule/2026-27",
     "https://clemsontigers.com/sports/gymnastics/schedule",
-    "https://goheels.com/sports/womens-gymnastics/schedule/2026-27",
     "https://gopack.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://goheels.com/sports/womens-gymnastics/schedule/2026-27",
     "https://pittsburghpanthers.com/sports/womens-gymnastics/schedule/2026-27",
     "https://gostanford.com/sports/womens-gymnastics/schedule"
    ]
