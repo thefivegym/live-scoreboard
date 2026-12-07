@@ -125,11 +125,19 @@ jobs:
           SEO_FRESH_OUT: ${{ runner.temp }}/seo-fresh.json
         run: node scripts/build-seo.mjs
       # Keep node_modules out of the published Pages artifact (path: .).
+      # scripts/ is build-only. The Pages archive already skips .git and .github.
+      # Move scripts aside so event lists and pipeline notes are not served at
+      # thefivethatscore.com/scripts/, then put them back for IndexNow.
       - name: Remove build-only dependencies
-        run: rm -rf node_modules package.json package-lock.json
+        run: |
+          rm -rf node_modules package.json package-lock.json
+          mv scripts "$RUNNER_TEMP/site-scripts"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
+      - name: Restore scripts for IndexNow
+        if: always()
+        run: mv "$RUNNER_TEMP/site-scripts" scripts
       - id: deployment
         uses: actions/deploy-pages@v4
       # IndexNow (Bing, Yandex): ping today's fresh URLs. Best effort; never fails the deploy.

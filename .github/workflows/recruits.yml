@@ -1,0 +1,38 @@
+name: Refresh recruit rankings
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Monday 13:40 UTC, after the morning scoreboard refresh.
+    - cron: '40 13 * * 1'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: recruits
+  cancel-in-progress: false
+
+jobs:
+  recruits:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install PDF tools
+        run: sudo apt-get update && sudo apt-get install -y poppler-utils
+      - name: Rebuild rankings
+        run: python3 scripts/recruits/pipeline.py
+      - name: Commit the public board only
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Rank, name, and stars only. The pipeline refuses to write scores into this file.
+          git add recruits/rankings.json
+          if git diff --cached --quiet; then
+            echo "No ranking change"
+          else
+            git commit -m "recruits: refresh class rankings"
+            git pull --rebase origin "${GITHUB_REF_NAME}"
+            git push
+          fi

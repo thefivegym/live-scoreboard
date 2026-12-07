@@ -9,6 +9,11 @@ worker/.dev.vars
 
 data/rosters/.cache/
 
+# Recruit pipeline cache. Raw scores never go in this public repo or on Pages.
+/scripts/recruits/cache/
+__pycache__/
+*.pyc
+
 # SEO output is generated at deploy time by scripts/build-seo.mjs (never committed)
 /meets/
 /day/
