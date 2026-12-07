@@ -28,8 +28,11 @@ permissions:
   pages: write
   id-token: write
 
+# Renamed from "scoreboard" on 2026-12-07. A workflow_dispatch run stayed
+# queued with zero jobs and held that group, so the merge push died as
+# startup_failure before any job existed. A new group does not wait on it.
 concurrency:
-  group: scoreboard
+  group: scoreboard-deploy
   cancel-in-progress: false
 
 jobs:
@@ -124,20 +127,20 @@ jobs:
         env:
           SEO_FRESH_OUT: ${{ runner.temp }}/seo-fresh.json
         run: node scripts/build-seo.mjs
-      # Keep node_modules out of the published Pages artifact (path: .).
-      # scripts/ is build-only. The Pages archive already skips .git and .github.
-      # Move scripts aside so event lists and pipeline notes are not served at
-      # thefivethatscore.com/scripts/, then put them back for IndexNow.
+      # Keep node_modules out of the published Pages artifact.
+      # scripts/ is build-only. Copy the site aside without it so the Pages
+      # archive does not serve /scripts/, and leave the workspace copy in
+      # place for the IndexNow step below. The upload action already skips
+      # .git and .github.
       - name: Remove build-only dependencies
+        run: rm -rf node_modules package.json package-lock.json
+      - name: Stage the site without build scripts
         run: |
-          rm -rf node_modules package.json package-lock.json
-          mv scripts "$RUNNER_TEMP/site-scripts"
+          mkdir -p "$RUNNER_TEMP/pages-site"
+          tar --exclude=scripts --exclude=node_modules --exclude=.git -cf - . | tar -C "$RUNNER_TEMP/pages-site" -xf -
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: .
-      - name: Restore scripts for IndexNow
-        if: always()
-        run: mv "$RUNNER_TEMP/site-scripts" scripts
+          path: ${{ runner.temp }}/pages-site
       - id: deployment
         uses: actions/deploy-pages@v4
       # IndexNow (Bing, Yandex): ping today's fresh URLs. Best effort; never fails the deploy.
