@@ -26,7 +26,7 @@ ROSTER = ROOT / "data" / "athletes.json"
 CLASS_API = "https://4q5qszblui.execute-api.us-east-2.amazonaws.com/Production/getGymnastsNew"
 
 sys.path.insert(0, str(HERE))
-from names import name_key  # noqa: E402
+from names import name_key, peel_known_club  # noqa: E402
 from parse_pdf import parse_result_text  # noqa: E402
 from rank import (  # noqa: E402
     assign_nationals_places,
@@ -140,7 +140,22 @@ def ingest(pdfs):
         perfs.extend(rows)
         if event["title"] not in used_meets:
             used_meets.append(event["title"])
-    return dedupe(perfs), used_meets
+    return dedupe(separate_stuck_clubs(perfs)), used_meets
+
+
+def separate_stuck_clubs(perfs):
+    """If a result printed the club in the name column, peel a club we already know."""
+    known = {p.get("club") or "" for p in perfs}
+    for perf in perfs:
+        cleaned, club, state = peel_known_club(perf["name"], known)
+        if cleaned == perf["name"]:
+            continue
+        perf["name"] = cleaned
+        if club and not perf.get("club"):
+            perf["club"] = club
+        if state and not perf.get("state"):
+            perf["state"] = state
+    return perfs
 
 
 def dedupe(perfs):
@@ -235,41 +250,7 @@ def college_club_keys():
     return keys
 
 
-def factor_labels():
-    return {
-        "season_aa": "Recent all-around level, compared with gymnasts at the same level in the same season, with newer seasons counting more",
-        "season_events": "Recent vault, bars, beam, and floor level, compared the same way and averaged",
-        "season_high": "Best all-around in a season, compared with other season bests at that level",
-        "consistency": "How tightly her all-around scores clustered when she has more than one meet (neutral when she has only one)",
-        "trend": "Whether her all-around standing rose or fell from the previous season (neutral in a first season)",
-        "years_at_level": "How many seasons she appears at Elite or Level 10 in these results",
-        "meet_count": "How many scored meets she has in these results",
-        "nationals_streak": "Consecutive years reaching the national championship for her level, through her most recent appearance",
-        "nationals_placement": "Where her all-around finished in that national field",
-        "elite_bonus": "A bonus for gymnasts who competed Elite, larger when that was in a recent season",
-    }
-
-
 def build_public(athletes, config, meets, scored, omitted):
-    labels = factor_labels()
-    weights = [{"id": key, "label": labels[key], "weight": config["weights"][key]} for key in config["weights"]]
-    bands = config["stars"]["cumulative_from_top"]
-    floors = config["stars"]["floors"]
-    descriptions = {
-        "5": "Top 4% of the board",
-        "4": "Next 10% of the board",
-        "3": "Next 20% of the board",
-        "2": "Next 25% of the board",
-        "1": "Everyone else who cleared the data minimum",
-    }
-    stars = []
-    for star in ("5", "4", "3", "2", "1"):
-        stars.append({
-            "stars": int(star),
-            "label": f"{star}-star",
-            "band": descriptions[star],
-            "floor": floors[star],
-        })
     published = len(athletes)
     not_ranked = sum(1 for a in athletes if a["stars"] == "NR")
     return {
@@ -289,10 +270,7 @@ def build_public(athletes, config, meets, scored, omitted):
             "not_ranked": not_ranked,
         },
         "method": {
-            "minimum": "A gymnast needs at least one meet with a complete four-event all-around. Otherwise she is Not Ranked.",
-            "weights": weights,
-            "stars": stars,
-            "star_note": "Stars are assigned once across the whole board, then lowered when the Recruit Score is under that star's floor. The floors keep a thinner pool from filling the top bands.",
+            "summary": "Ratings are built from national-level competition results, consistency, and experience.",
         },
         "athletes": athletes,
     }
@@ -303,9 +281,13 @@ def assert_public_safe(payload):
     for phrase in (
         "usa gymnastics", "usagym", "college gym news", "collegegymnews", "meetscores", "myusagym",
         "http://", "https://", "graduating class", "class of", "class year", "per class", "per-class",
+        "recruit score", "%",
     ):
         if phrase in blob:
-            raise SystemExit(f"refusing to publish a source mention: {phrase}")
+            raise SystemExit(f"refusing to publish a source mention or a weight: {phrase}")
+    for key in ("weight", "weights", "floor", "floors", "band"):
+        if f'"{key}"' in blob:
+            raise SystemExit(f"refusing to publish {key}")
     banned = {"vt", "ub", "bb", "fx", "aa", "composite", "score", "club", "meet", "average", "placement", "source", "url"}
     def walk(node, path):
         if isinstance(node, dict):
