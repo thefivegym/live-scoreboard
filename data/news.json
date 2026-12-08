@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-07T11:57:10-06:00",
+  "updated_at": "2026-12-08T05:52:15-06:00",
   "note": "Breaking News feed for the scoreboard. Every item must link a real source (school athletics site, reputable outlet, or the athlete's or program's own post). Never add an item without a source URL. Newest first.",
   "categories": {
     "transfer": "Transfers",
@@ -10,6 +10,40 @@
     "program": "Program news"
   },
   "items": [
+    {
+      "date": "2026-12-08",
+      "category": "commitment",
+      "headline": "Level 10 Sydney Wallisch commits to Utah State for 2028-29",
+      "summary": "Sydney Wallisch, a Level 10 from Legacy in Minnesota, has committed to Utah State starting in 2028-29, per CollegeGymFans. As a Level 9 in 2025 she won the Region 4 all-around and was runner-up on floor at WDP Level 9 Western Nationals.",
+      "teams": [
+        "utah-state"
+      ],
+      "people": [
+        "Sydney Wallisch"
+      ],
+      "source": {
+        "name": "CollegeGymFans",
+        "url": "https://collegegymfans.com/recruiting-news/item/16912-2028-2029-wallisch-to-utah-state.html"
+      },
+      "id": "2026-12-08-sydney-wallisch-utah-state-commitment"
+    },
+    {
+      "date": "2026-12-07",
+      "category": "coaching",
+      "headline": "Former LIU gymnast Renee Figueroa joins the Sharks' staff as a volunteer assistant",
+      "summary": "Renee Figueroa, a former LIU gymnast, is now listed on LIU's coaching staff as a volunteer assistant coach alongside head coach Taylor Colwell and assistant Dalton Struebin, per LIU Athletics and College Gym News.",
+      "teams": [
+        "liu"
+      ],
+      "people": [
+        "Renee Figueroa"
+      ],
+      "source": {
+        "name": "LIU Athletics",
+        "url": "https://www.liuathletics.com/sports/womens-gymnastics/roster/coaches/renee-figueroa/1141"
+      },
+      "id": "2026-12-07-renee-figueroa-liu-coaching"
+    },
     {
       "date": "2026-12-07",
       "category": "transfer",
