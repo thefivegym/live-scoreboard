@@ -138,13 +138,13 @@ const PROGRAMS = [
   {
     "school": "Maryland",
     "conference": "Big Ten",
-    "ticketUrl": "https://umterps.com/sports/womens-gymnastics/schedule/2026#:~:text=Maryland%20gymnastics%20meets%20are%20free%20admission",
-    "ticketKind": "Gymnastics tickets",
+    "ticketUrl": "https://umterps.evenue.net/events/GY",
+    "ticketKind": "Tickets",
     "price": "Free admission",
     "campUrl": "https://www.marylandgymnasticscamps.com/",
     "campKind": "Camp registration",
     "campDates": "",
-    "ticketsConfirmed": false,
+    "ticketsConfirmed": true,
     "campsConfirmed": true
   },
   {
