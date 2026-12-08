@@ -147,10 +147,11 @@ jobs:
       # .git and .github.
       - name: Remove build-only dependencies
         run: rm -rf node_modules package.json package-lock.json
+      # data/news.json (Breaking News) stays in the repo for the news scan but is not published (taken off the site Dec 8, 2026).
       - name: Stage the site without build scripts
         run: |
           mkdir -p "$RUNNER_TEMP/pages-site"
-          tar --exclude=scripts --exclude=node_modules --exclude=.git -cf - . | tar -C "$RUNNER_TEMP/pages-site" -xf -
+          tar --exclude=scripts --exclude=node_modules --exclude=.git --exclude=./data/news.json -cf - . | tar -C "$RUNNER_TEMP/pages-site" -xf -
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ${{ runner.temp }}/pages-site

@@ -50,17 +50,11 @@
   var path = location.pathname || '/';
   function current(href) {
     if (href === '/') return path === '/' || path === '/index.html';
-    if (href === '/news.html') return /\/news\.html$/.test(path);
-    if (href === '/pickem.html') return /\/pickem\.html$/.test(path);
-    if (href === '/newsletter/') return path.indexOf('/newsletter') === 0;
-    // Combined sections (Dec 7, 2026): "Athletes" covers /athletes/, /athlete-directory/ and /recruits/;
-    // "Games" covers /games/, /giveaway/ and /pickem.html.
-    if (href === '/athletes/') return /^\/(athletes|athlete-directory|recruits)(\/|$)/.test(path);
-    if (href === '/games/') return /^\/(games|giveaway)(\/|$)/.test(path) || /\/pickem\.html$/.test(path);
+    if (href === '/pickem.html') return /\/pickem\.html$/.test(path) || path.indexOf('/forgot-login') === 0;
+    if (href === '/athlete-directory/') return path.indexOf('/athlete-directory') === 0;
+    if (href === '/recap/') return /^\/recap(\/|\.html$|$)/.test(path);
     if (href === '/how-scoring-works/') return path.indexOf('/how-scoring-works') === 0;
     if (href === '/tickets-camps.html') return /tickets-camps/.test(path);
-    if (href === '/giveaway/') return path.indexOf('/giveaway') === 0;
-    if (href === '/contact/') return path.indexOf('/contact') === 0;
     if (href === '/schedule/') return path.indexOf('/schedule') === 0;
     if (href === '/scoreboard/') return path.indexOf('/scoreboard') === 0;
     return false;

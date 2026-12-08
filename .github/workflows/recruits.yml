@@ -1,10 +1,9 @@
 name: Refresh recruit rankings
 
+# DISABLED Dec 8, 2026: recruit rankings were taken off the site at Zachary's request.
+# To restore: put the schedule back (cron '40 13 * * 1', Monday 13:40 UTC) and remove the `if: false` below.
 on:
   workflow_dispatch:
-  schedule:
-    # Monday 13:40 UTC, after the morning scoreboard refresh.
-    - cron: '40 13 * * 1'
 
 permissions:
   contents: write
@@ -15,6 +14,7 @@ concurrency:
 
 jobs:
   recruits:
+    if: ${{ false }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:

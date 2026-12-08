@@ -153,7 +153,7 @@ Live scores: [Virtius](https://virti.us). Schedule, national rankings (NQS) and 
 Add items with `node scripts/add-news.mjs items.json` (validates, dedupes, sorts, caps at 60 days / 50 items). The
 scheduled scrapers never touch `data/news.json`. See /workspace/live-gym-scoreboard-notes/breaking-news-scan.md for the scan runbook.
 
-## Week in Review (retired Dec 7, 2026)
+## Week in Review (retired Dec 7, 2026; restored Dec 8, 2026, see Site cutback)
 
 Retired on Dec 7, 2026 at Zachary's request: "My goal is to remove the week in review section and just have the newsletter."
 The Meet Standouts and Gymnast of the Week now go in The Five That Score Weekly newsletter instead of a site section.
@@ -174,7 +174,23 @@ The Meet Standouts and Gymnast of the Week now go in The Five That Score Weekly 
 
 `/giveaway/` (`giveaway/index.html`) is the Guess the 10s giveaway page, linked from the Games page (`/games/`); it is no longer its own site-menu item. It shows the giveaway card — rules, the guess range from `data/giveaway.json`, and the Enter on Instagram link to the pinned post, or the closed-state copy after entries close. The card is not on the home page. `?giveaway=open` or `?giveaway=closed` previews the CTA vs. closed copy. Entries stay open until January 1, 2027.
 
-## Site menu, Athletes, Games and How Scoring Works (Dec 7, 2026)
+## Site cutback (Dec 8, 2026)
+
+At Zachary's request the site keeps exactly seven sections, each its own page, in this menu order everywhere (static pages,
+`scripts/build-seo.mjs`, the `scripts/athlete-directory.mjs` template): Scoreboard (`/scoreboard/`), Schedule (`/schedule/`),
+How Scoring Works (`/how-scoring-works/`), Tickets & Camps (`/tickets-camps.html`), Athlete Directory (`/athlete-directory/`),
+Pick'em (`/pickem.html`) and Week in Review (`/recap/`, `recap.html`). Home (`/`) shows the same seven cards.
+
+- Removed from the site; each old URL is a small noindex redirect page (meta refresh + canonical + `location.replace`):
+  `/athletes/` and `/recruits/` -> `/athlete-directory/`; `/games/` -> `/pickem.html`; `/giveaway/`, `/news.html`,
+  `/newsletter/`, `/newsletter.html` and `/contact/` -> `/`. The Breaking News feed, newsletter band and Recruits/Athletes tabs are gone.
+- `/newsletter/archive/` (redirect to the newsletter Worker archive) and the newsletter header PNGs stay for links inside sent issues.
+- `data/news.json` stays in the repo for the Breaking News scan but the deploy job excludes it from the Pages artifact.
+- The recruit rankings Monday Action (`.github/workflows/recruits.yml`) is disabled (`if: false`, no schedule); `scripts/recruits/`
+  is kept. Restore `recruits/` files from git (commit before the cutback) if the board ever comes back.
+- Week in Review is restored (see `data/recap.json`, `scripts/add-recap.mjs`): it is hand-curated, nothing builds stories automatically.
+
+## Site menu, Athletes, Games and How Scoring Works (Dec 7, 2026) (superseded Dec 8, 2026)
 
 - **Menu order (approved by Zachary, Dec 7, 2026), 10 items everywhere** (static pages, the deploy-generated pages from
   `scripts/build-seo.mjs`, the `scripts/athlete-directory.mjs` template, and the trivia app menu):

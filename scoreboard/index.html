@@ -61,7 +61,6 @@
 <!-- Asset URLs carry ?v=: bump it whenever styles.css / app.js / newsletter.js change,
      so a new index.html never pairs with a cached older file. -->
 <link rel="stylesheet" href="styles.css?v=20261205a">
-<link rel="stylesheet" href="news.css?v=20261202f">
 <link rel="stylesheet" href="/site-nav.css?v=20261205a">
 <link rel="stylesheet" href="/scoreboard-page.css?v=20261204b">
 </head>
@@ -89,16 +88,13 @@
   <nav class="site-nav" id="site-nav" aria-label="Site">
     <div class="wrap">
       <div class="site-nav-links">
-        <a href="/">Home</a>
         <a href="/scoreboard/">Scoreboard</a>
         <a href="/schedule/">Schedule</a>
-        <a href="/news.html">Breaking News</a>
-        <a href="/athletes/">Athletes</a>
         <a href="/how-scoring-works/">How Scoring Works</a>
-        <a href="/newsletter/">Newsletter</a>
         <a href="/tickets-camps.html">Tickets &amp; Camps</a>
-        <a href="/games/">Games</a>
-        <a href="/contact/">Contact</a>
+        <a href="/athlete-directory/">Athlete Directory</a>
+        <a href="/pickem.html">Pick'em</a>
+        <a href="/recap/">Week in Review</a>
       </div>
     </div>
   </nav>
@@ -140,7 +136,7 @@
   </div>
 </div>
 
-<noscript><section class="wrap" style="padding:14px"><h2>College gymnastics live scores, rankings &amp; meets</h2><p>The Five That Score is a free live scoreboard for NCAA Division I women's gymnastics: scores, rotations, schedules and rankings. Enable JavaScript for live scores, or browse: <a href="/rankings/">rankings</a>, <a href="/schedule/">2027 meet schedule</a>, <a href="/teams/">all teams</a>, <a href="news.html">breaking news</a>.</p></section></noscript>
+<noscript><section class="wrap" style="padding:14px"><h2>College gymnastics live scores, rankings &amp; meets</h2><p>The Five That Score is a free live scoreboard for NCAA Division I women's gymnastics: scores, rotations, schedules and rankings. Enable JavaScript for live scores, or browse: <a href="/rankings/">rankings</a>, <a href="/schedule/">2027 meet schedule</a>, <a href="/teams/">all teams</a>.</p></section></noscript>
 <main class="wrap">
 
   <div id="banner" class="banner" hidden></div>
@@ -158,24 +154,8 @@
     </span>
     <span class="pickem-cta">Play the Pick'em Challenge <span aria-hidden="true">→</span></span>
   </a>
-  <section class="newsletter-band" id="newsletter" aria-labelledby="newsletter-title">
-    <div class="nl-inner">
-      <h2 id="newsletter-title" class="nl-title"><span class="nl-brand">The Five That Score Weekly Newsletter</span><span class="nl-tag"> — get it every Monday</span></h2>
-      <form class="nl-form" id="nl-form" action="https://api.thefivethatscore.com/subscribe" method="post" novalidate>
-        <label for="nl-username" class="nl-sr">Username</label>
-        <input id="nl-username" class="nl-email nl-username" type="text" name="username" placeholder="Username" autocomplete="username" autocapitalize="none" spellcheck="false" minlength="3" maxlength="20" pattern="[A-Za-z0-9_]{3,20}" required>
-        <label for="nl-email" class="nl-sr">Email address</label>
-        <input id="nl-email" class="nl-email" type="email" name="email" placeholder="Your email" autocomplete="email" inputmode="email" required>
-        <div class="nl-hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-        <input type="hidden" name="source" value="scoreboard">
-        <button type="submit" class="nl-btn">Subscribe</button>
-      </form>
-      <p class="nl-msg" id="nl-msg" role="status" aria-live="polite"></p>
-    </div>
-  </section>
   <section id="season-hero" class="hero" aria-label="Perfect 10s and top 3 all-around"></section>
   <section id="season-pulse" class="pulse" aria-label="National rankings"></section>
-  <section id="breaking-news" class="breaking-news" aria-label="Breaking News"></section>
   <section class="camps-entry" id="camps-entry" aria-labelledby="camps-entry-title">
     <div class="camps-entry-main">
       <span class="camps-entry-icon" aria-hidden="true">
@@ -205,7 +185,7 @@
 
 <footer class="site-footer">
   <div class="wrap">
-    <p class="footer-explore"><a href="/rankings/">NCAA gymnastics rankings</a> · <a href="/schedule/">College gymnastics meets 2027</a> · <a href="/teams/">All D1 teams</a> · <a href="/recruits/">Recruit rankings</a> · <a href="news.html">Breaking news</a></p>
+    <p class="footer-explore"><a href="/rankings/">NCAA gymnastics rankings</a> · <a href="/schedule/">College gymnastics meets 2027</a> · <a href="/teams/">All D1 teams</a> · <a href="/recap/">Week in review</a></p>
     <p>Live scores courtesy of <a href="https://virti.us" target="_blank" rel="noopener">Virtius</a>. Schedule, national rankings (NQS), final championship standings and backup results courtesy of <a href="https://www.roadtonationals.com" target="_blank" rel="noopener">Road to Nationals</a>. Preseason rankings from the <a href="https://usagym.org/college/national-rankings/" target="_blank" rel="noopener">WCGA / CGA coaches poll</a>. Start times are shown in your local timezone.</p>
     <p>Scores belong to their original sources. This is a free, ad-free fan project and is not affiliated with the NCAA, Virtius, Road to Nationals or any school. Data owners with questions or removal requests can reach us at <a href="https://x.com/FiveThatScore" target="_blank" rel="noopener">@FiveThatScore</a> on X or <a href="https://www.instagram.com/TheFiveThatScore/" target="_blank" rel="noopener">@TheFiveThatScore</a> on Instagram.</p>
     <p>Built by The Five That Score · <a href="https://www.instagram.com/TheFiveThatScore/" target="_blank" rel="noopener">Instagram</a> · <a href="https://x.com/FiveThatScore" target="_blank" rel="noopener">X</a> · Unofficial; always confirm with official results. · <a href="/how-scoring-works/">How scoring works →</a></p>
@@ -224,9 +204,7 @@
     </div>
   </div>
 </div>
-<script src="news.js?v=20261202l" defer></script>
 <script src="app.js?v=20261207a" defer></script>
-<script src="newsletter.js?v=20261204n" defer></script>
 <script src="/site-nav.js?v=20261207b" defer></script>
 </body>
 </html>

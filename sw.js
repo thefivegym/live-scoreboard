@@ -8,9 +8,7 @@
    answered from the browser's HTTP cache with a file up to 10 minutes old,
    e.g. a new index.html with an old styles.css right after a deploy.
    The offline fallback (Cache Storage) is unchanged. Bump CACHE on changes. */
-// data/news.json is auto-updated by the news scan: every request above is network-first with cache:'no-cache',
-// so a fresh news.json always wins; Cache Storage is only an offline fallback.
-const CACHE = 'tfts-scoreboard-v81';
+const CACHE = 'tfts-scoreboard-v82';
 
 self.addEventListener('install', event => {
   self.skipWaiting();
