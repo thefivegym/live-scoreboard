@@ -197,3 +197,48 @@
   line-height: 1.4;
 }
 .rk-criteria + .rk-lede { margin-top: 8px; }
+
+/* Commitment badges and weekly note (Dec 7, 2026) */
+@font-face {
+  font-family: "TFTS Poppins Badge";
+  src: url("/recruits/fonts/poppins-bold-cs.woff") format("woff");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+.rk-cs {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  margin-left: .4rem;
+  border-radius: 50%;
+  font-family: "TFTS Poppins Badge", Poppins, system-ui, sans-serif;
+  font-weight: 700;
+  font-size: .74rem;
+  line-height: 1;
+  vertical-align: middle;
+  position: relative;
+  top: -1px;
+  box-sizing: border-box;
+}
+.rk-cs-c { background: #ffcf4a; color: #14112b; border: 1.5px solid #ffcf4a; }
+.rk-cs-s { background: #14112b; color: #ffcf4a; border: 1.5px solid #ffcf4a; }
+@media (prefers-color-scheme: light) {
+  .rk-cs-s { border-color: #14112b; }
+}
+.rk-cs-key {
+  margin: -2px 0 12px;
+  color: var(--muted);
+  font-size: .84rem;
+  line-height: 1.6;
+}
+.rk-cs-key .rk-cs { margin: 0 .1rem 0 0; }
+.rk-cs-item { white-space: nowrap; }
+.rk-cs-sep { padding: 0 .25rem; }
+@media (max-width: 480px) {
+  .rk-cs-key .rk-cs-item { display: block; }
+  .rk-cs-sep { display: none; }
+}
+.rk-criteria + .rk-updated { margin-top: 6px; }

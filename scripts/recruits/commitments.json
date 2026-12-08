@@ -1,0 +1,2761 @@
+{
+  "note": "PRIVATE. Not served on the site (scripts/ is not published). Commitment status for the recruit boards. The recruit pipeline (pipeline.py) reads this file on every run, including the Monday Action, and writes only a one-letter flag into recruits/rankings.json: cs = \"C\" (verbally committed) or \"S\" (signed). School and source stay here and are never written to the public file. A signing supersedes a commit. Only gymnasts with a cited public report are listed. To change a status, edit this file and re-run the pipeline.",
+  "compiled": "2026-12-07",
+  "sources_checked": [
+    "CollegeGymFans 2027-2028 commits list: https://collegegymfans.com/recruiting-news/item/15562-2027-2028-commits.html (fetched 2026-12-07; italic entries are unverified rumors and were not used)",
+    "CollegeGymFans 2028-2029 commits list: https://collegegymfans.com/recruiting-news/item/16534-2028-2029-commits.html (fetched 2026-12-07)",
+    "College Gym News, Tracking the Class of 2027 Signings: https://collegegymnews.com/2026/11/11/tracking-the-class-of-2027-signings/ (fetched 2026-12-07; no longer updated after 2026-11-19)",
+    "Official school signing-day releases linked from the CollegeGymFans list (Nov 2026 early signing period)",
+    "Breaking News feed in the repo (data/news.json) commitment items, plus individual CollegeGymFans recruiting-news posts"
+  ],
+  "aliases": {
+    "Adelia May Occhipinti": "Adelia Occhipinti",
+    "Amaya Anaranijo": "Amaya Adaranijo",
+    "Arianna \"Ari\" Espinoza": "Ari Espinoza",
+    "Berea Nicolson": "Berea Nicholson",
+    "Cat Palladio": "Catarina Palladio",
+    "GiGi Giankou": "Gigi Giagkou",
+    "Halle Wittenberg": "Halle Shea Wittenberg",
+    "Katy Saul": "Kaity Saul",
+    "Lindsay Knox": "Lindsey Knox",
+    "Lucy Jo Stephenson": "Lucy Stephenson",
+    "Lyllianah Getman": "Lylli Getman",
+    "Maddi Lewis": "Maddie Lewis",
+    "Mariel Garcia Chapa": "Mariel Garcia",
+    "Mavie Fitzgerland": "Mavie Fitzgerald",
+    "Olivia \"Liv\" Vandervander": "Liv Vandevander",
+    "Olivia Vandevander": "Liv Vandevander",
+    "Rayna Campbell": "Reyna Campbell",
+    "Abigail Gutterman": "Abby Gutterman",
+    "Abrielle \"Abby\" Bianchi": "Abby Bianchi",
+    "Sullivan \"Sully\" Resich": "Sully Resich",
+    "SiQi Gundrum**": "Si Qi Gundrum",
+    "JurzieBlu Cromartie": "Jurzie Blu Cromartie",
+    "Carlina Moran": "Carli Moran"
+  },
+  "skipped": [
+    {
+      "name": "Madison Denlinger (board) / Madison Dellinger (CollegeGymFans, Utah)",
+      "reason": "Spelling differs and the Utah release and CGN tracker do not list her; not matched."
+    },
+    {
+      "name": "Nia Peterson",
+      "reason": "Italic (rumor) on CollegeGymFans; CGN tracker status blank."
+    },
+    {
+      "name": "Raegen Feigenbaum",
+      "reason": "CGN tracker: Did not sign; italic on CollegeGymFans."
+    },
+    {
+      "name": "Riley Hardin",
+      "reason": "CGN tracker: Did not sign; italic 'not in Fall release' on CollegeGymFans."
+    },
+    {
+      "name": "Allegra Lessard",
+      "reason": "Italic (rumor) on CollegeGymFans only."
+    },
+    {
+      "name": "Wylie Pappas",
+      "reason": "Italic (rumor) on CollegeGymFans; CGN tracker status blank."
+    },
+    {
+      "name": "Erin Halle",
+      "reason": "Italic (rumor) on CollegeGymFans; CGN tracker status blank."
+    },
+    {
+      "name": "Kate Roberts",
+      "reason": "Italic (rumor) on CollegeGymFans; CGN tracker status blank."
+    },
+    {
+      "name": "Tabitha Kelly",
+      "reason": "CGN tracker status blank; not on the CollegeGymFans lists."
+    },
+    {
+      "name": "Haley Irving",
+      "reason": "CGN tracker status blank (Ithaca)."
+    },
+    {
+      "name": "Mia Lauritzen",
+      "reason": "CGN tracker status blank (UW-La Crosse)."
+    }
+  ],
+  "entries": [
+    {
+      "name": "Aaliyah Coleman",
+      "status": "signed",
+      "school": "Florida",
+      "source": "https://collegegymfans.com/recruiting-news/item/16893-2027-2028-a-coleman-flips-commit-to-florida.html",
+      "source_name": "Breaking News 2026-11-25: Aaliyah Coleman flips from Ohio State to Florida",
+      "evidence": [
+        "committed | Ohio State | CollegeGymFans 2027-28 commits list",
+        "signed | florida,ohio-state | Breaking News 2026-11-25: Aaliyah Coleman flips from Ohio State to Florida"
+      ]
+    },
+    {
+      "name": "Aaliyah Oglesby",
+      "status": "signed",
+      "school": "Auburn",
+      "source": "https://auburntigers.com/news/2026/11/11/gymnastics-signs-three-for-2028-season",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | Auburn | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | Auburn | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Abby Bianchi",
+      "status": "signed",
+      "school": "Boise State",
+      "source": "https://broncosports.com/news/2026/11/11/womens-gymnastics-boise-state-gymnastics-signs-five",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | Boise State | CollegeGymFans 2027-28 commits list (school signing release linked)"
+      ]
+    },
+    {
+      "name": "Abby Gutterman",
+      "status": "signed",
+      "school": "NC State",
+      "source": "https://scarletknights.com/news/2026/11/13/womens-gymnastics-gymnastics-adds-three-on-national-signing-day",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | North Carolina State | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | N.C. State | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Abby Harrington",
+      "status": "signed",
+      "school": "Bridgeport",
+      "source": "https://collegegymnews.com/2026/11/11/tracking-the-class-of-2027-signings/",
+      "source_name": "College Gym News Class of 2027 signing tracker (Confirmed; Team Post)",
+      "evidence": [
+        "signed | Bridgeport | College Gym News Class of 2027 signing tracker (Confirmed; Team Post)"
+      ]
+    },
+    {
+      "name": "Abby Moore",
+      "status": "signed",
+      "school": "North Carolina",
+      "source": "https://collegegymnews.com/2026/11/11/tracking-the-class-of-2027-signings/",
+      "source_name": "College Gym News Class of 2027 signing tracker (Confirmed; Signing)",
+      "evidence": [
+        "signed | North Carolina | College Gym News Class of 2027 signing tracker (Confirmed; Signing)"
+      ]
+    },
+    {
+      "name": "Abigail Ballard",
+      "status": "committed",
+      "school": "Alabama",
+      "source": "https://collegegymfans.com/recruiting-news/item/16534-2028-2029-commits.html",
+      "source_name": "CollegeGymFans 2028-29 commits list",
+      "evidence": [
+        "committed | Alabama | CollegeGymFans 2028-29 commits list"
+      ]
+    },
+    {
+      "name": "Abigail Laird",
+      "status": "committed",
+      "school": "Western Michigan",
+      "source": "https://collegegymfans.com/recruiting-news/item/16896-2028-2029-laird-to-wmu.html",
+      "source_name": "Breaking News 2026-11-25: Level 10 Abigail Laird commits to Western Michigan for 2028-29",
+      "evidence": [
+        "committed |  | Breaking News 2026-11-25: Level 10 Abigail Laird commits to Western Michigan for 2028-29"
+      ]
+    },
+    {
+      "name": "Abigail Sikon",
+      "status": "signed",
+      "school": "Minnesota",
+      "source": "https://gophersports.com/news/2026/11/11/gymnastics-gopher-gymnastic-announces-five-signees-in-2027-class",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | Minnesota | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | Minnesota | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Addison Siecker",
+      "status": "signed",
+      "school": "Washington",
+      "source": "https://collegegymnews.com/2026/11/11/tracking-the-class-of-2027-signings/",
+      "source_name": "College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)",
+      "evidence": [
+        "signed | Washington | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Addisyn Kelley",
+      "status": "signed",
+      "school": "Nebraska",
+      "source": "https://huskers.com/news/2026/11/11/jones-signs-three-talented-gymnasts-to-2027-28-squad",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | Nebraska | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | Nebraska | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Adelia Occhipinti",
+      "status": "signed",
+      "school": "Georgia",
+      "source": "https://georgiadogs.com/news/2026/11/11/georgia-gymnastics-signing-day-central",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | Georgia | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | Georgia | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Ainsley Jencks",
+      "status": "committed",
+      "school": "Iowa",
+      "source": "https://collegegymfans.com/recruiting-news/item/16534-2028-2029-commits.html",
+      "source_name": "CollegeGymFans 2028-29 commits list",
+      "evidence": [
+        "committed | Iowa | CollegeGymFans 2028-29 commits list"
+      ]
+    },
+    {
+      "name": "Aleigh St. Romain",
+      "status": "signed",
+      "school": "West Virginia",
+      "source": "https://wvusports.com/news/2026/11/12/gymnastics-butts-adds-five-on-national-signing-day",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | West Virginia | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | West Virginia | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Alessia Rosa",
+      "status": "committed",
+      "school": "Stanford",
+      "source": "https://collegegymfans.com/recruiting-news/item/16534-2028-2029-commits.html",
+      "source_name": "CollegeGymFans 2028-29 commits list",
+      "evidence": [
+        "committed | Stanford | CollegeGymFans 2028-29 commits list"
+      ]
+    },
+    {
+      "name": "Alexia Schmidt",
+      "status": "signed",
+      "school": "George Washington",
+      "source": "https://collegegymnews.com/2026/11/11/tracking-the-class-of-2027-signings/",
+      "source_name": "College Gym News Class of 2027 signing tracker (Confirmed; Team Post)",
+      "evidence": [
+        "committed | George Washington | CollegeGymFans 2027-28 commits list",
+        "signed | George Washington | College Gym News Class of 2027 signing tracker (Confirmed; Team Post)"
+      ]
+    },
+    {
+      "name": "Alli Szymanski",
+      "status": "signed",
+      "school": "Ball State",
+      "source": "https://ballstatesports.com/news/2026/11/11/gymnastics-signs-one-highly-regarded-student-athlete",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | Ball State | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | Ball State | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Allie Elcock",
+      "status": "signed",
+      "school": "Oregon State",
+      "source": "https://osubeavers.com/news/2026/11/12/womens-gymnastics-oregon-state-gymnastics-welcomes-four-on-signing-day",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | Oregon State | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | Oregon State | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Ally Damelio",
+      "status": "signed",
+      "school": "Alabama",
+      "source": "https://rolltide.com/news/2026/11/11/gymnastics-inks-four-to-class-of-2027",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | Alabama | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | Alabama | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Alyssa McLeod",
+      "status": "committed",
+      "school": "New Hampshire",
+      "source": "https://collegegymfans.com/recruiting-news/item/16534-2028-2029-commits.html",
+      "source_name": "CollegeGymFans 2028-29 commits list",
+      "evidence": [
+        "committed | New Hampshire | CollegeGymFans 2028-29 commits list"
+      ]
+    },
+    {
+      "name": "Amaris Torian",
+      "status": "committed",
+      "school": "Denver",
+      "source": "https://collegegymfans.com/recruiting-news/item/16534-2028-2029-commits.html",
+      "source_name": "CollegeGymFans 2028-29 commits list",
+      "evidence": [
+        "committed | Denver | CollegeGymFans 2028-29 commits list"
+      ]
+    },
+    {
+      "name": "Amaya Adaranijo",
+      "status": "signed",
+      "school": "California",
+      "source": "https://calbears.com/news/2026/11/13/womens-gymnastics-cal-womens-gymnastics-signs-5-recruits",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | California, Berkeley (Cal) | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | California | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Amaya Umphrey",
+      "status": "committed",
+      "school": "Stanford",
+      "source": "https://collegegymfans.com/recruiting-news/item/16534-2028-2029-commits.html",
+      "source_name": "CollegeGymFans 2028-29 commits list",
+      "evidence": [
+        "committed | Stanford | CollegeGymFans 2028-29 commits list"
+      ]
+    },
+    {
+      "name": "Amina Mackalo",
+      "status": "signed",
+      "school": "Michigan State",
+      "source": "https://collegegymnews.com/2026/11/11/tracking-the-class-of-2027-signings/",
+      "source_name": "College Gym News Class of 2027 signing tracker (Confirmed; Club Post Team Post)",
+      "evidence": [
+        "signed | Michigan State | College Gym News Class of 2027 signing tracker (Confirmed; Club Post Team Post)"
+      ]
+    },
+    {
+      "name": "Andie Marshall",
+      "status": "committed",
+      "school": "Utah",
+      "source": "https://collegegymfans.com/recruiting-news/item/16534-2028-2029-commits.html",
+      "source_name": "CollegeGymFans 2028-29 commits list",
+      "evidence": [
+        "committed | Utah | CollegeGymFans 2028-29 commits list"
+      ]
+    },
+    {
+      "name": "Angelina Donnarumma",
+      "status": "signed",
+      "school": "Boise State",
+      "source": "https://broncosports.com/news/2026/11/11/womens-gymnastics-boise-state-gymnastics-signs-five",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | Boise State | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | Boise State | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Anna Engelmayer",
+      "status": "signed",
+      "school": "Boise State",
+      "source": "https://broncosports.com/news/2026/11/11/womens-gymnastics-boise-state-gymnastics-signs-five",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | Boise State | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | Boise State | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Annie Cole",
+      "status": "committed",
+      "school": "Missouri",
+      "source": "https://collegegymfans.com/recruiting-news/item/16534-2028-2029-commits.html",
+      "source_name": "CollegeGymFans 2028-29 commits list",
+      "evidence": [
+        "committed | Missouri | CollegeGymFans 2028-29 commits list"
+      ]
+    },
+    {
+      "name": "Anslee Hill",
+      "status": "committed",
+      "school": "George Washington",
+      "source": "https://collegegymfans.com/recruiting-news/item/16910-2027-2028-a-hill-to-gwu.html",
+      "source_name": "Breaking News 2026-12-06: Level 10 Anslee Hill commits to George Washington for 2027-28",
+      "evidence": [
+        "committed | george-washington | Breaking News 2026-12-06: Level 10 Anslee Hill commits to George Washington for 2027-28"
+      ]
+    },
+    {
+      "name": "Anuka Gomboluudev",
+      "status": "signed",
+      "school": "Penn",
+      "source": "https://collegegymnews.com/2026/11/11/tracking-the-class-of-2027-signings/",
+      "source_name": "College Gym News Class of 2027 signing tracker (Confirmed; IG Story)",
+      "evidence": [
+        "signed | Penn | College Gym News Class of 2027 signing tracker (Confirmed; IG Story)"
+      ]
+    },
+    {
+      "name": "Ari Espinoza",
+      "status": "signed",
+      "school": "Arkansas",
+      "source": "https://arkansasrazorbacks.com/arkansas-gymnastics-adds-top-five-signing-class-for-2027-28/",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | Arkansas | CollegeGymFans 2027-28 commits list (school signing release linked)"
+      ]
+    },
+    {
+      "name": "Aria Smith",
+      "status": "committed",
+      "school": "Arkansas",
+      "source": "https://collegegymfans.com/recruiting-news/item/16534-2028-2029-commits.html",
+      "source_name": "CollegeGymFans 2028-29 commits list",
+      "evidence": [
+        "committed | Arkansas | CollegeGymFans 2028-29 commits list"
+      ]
+    },
+    {
+      "name": "Ariana Barksdale",
+      "status": "signed",
+      "school": "Florida",
+      "source": "https://floridagators.com/news/2026/11/11/five-sign-with-gator-gymnastics-team",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | Florida | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | Florida | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Arin Cuvala",
+      "status": "signed",
+      "school": "San Jose State",
+      "source": "https://collegegymnews.com/2026/11/11/tracking-the-class-of-2027-signings/",
+      "source_name": "College Gym News Class of 2027 signing tracker (Confirmed; Club Post)",
+      "evidence": [
+        "signed | San Jose State | College Gym News Class of 2027 signing tracker (Confirmed; Club Post)"
+      ]
+    },
+    {
+      "name": "Ashlyn Tejeda",
+      "status": "signed",
+      "school": "California",
+      "source": "https://calbears.com/news/2026/11/13/womens-gymnastics-cal-womens-gymnastics-signs-5-recruits",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | California, Berkeley (Cal) | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | California | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Aspen Foster",
+      "status": "committed",
+      "school": "Stanford",
+      "source": "https://collegegymfans.com/recruiting-news/item/16534-2028-2029-commits.html",
+      "source_name": "CollegeGymFans 2028-29 commits list",
+      "evidence": [
+        "committed | Stanford | CollegeGymFans 2028-29 commits list"
+      ]
+    },
+    {
+      "name": "Aubrey Hula",
+      "status": "signed",
+      "school": "UC Davis",
+      "source": "https://collegegymnews.com/2026/11/11/tracking-the-class-of-2027-signings/",
+      "source_name": "College Gym News Class of 2027 signing tracker (Confirmed; Team Post)",
+      "evidence": [
+        "committed | California, Davis (UC Davis) | CollegeGymFans 2027-28 commits list",
+        "signed | UC Davis | College Gym News Class of 2027 signing tracker (Confirmed; Team Post)"
+      ]
+    },
+    {
+      "name": "Aubrie Pearson",
+      "status": "signed",
+      "school": "Arizona State",
+      "source": "https://thesundevils.com/news/2026/11/11/gym-devils-sign-two-for-2028",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | Arizona State | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | Arizona State | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Audrey Collins",
+      "status": "signed",
+      "school": "Oklahoma",
+      "source": "https://soonersports.com/news/2026/11/11/womens-gymnastics-kindler-announces-signing-of-audrey-collins",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | Oklahoma | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | Oklahoma | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Ava Estrella",
+      "status": "committed",
+      "school": "Maryland",
+      "source": "https://collegegymfans.com/recruiting-news/item/16534-2028-2029-commits.html",
+      "source_name": "CollegeGymFans 2028-29 commits list",
+      "evidence": [
+        "committed | Maryland | CollegeGymFans 2028-29 commits list"
+      ]
+    },
+    {
+      "name": "Ava Jen",
+      "status": "signed",
+      "school": "Arizona",
+      "source": "https://arizonawildcats.com/news/2026/11/17/gymnastics-signs-five-on-signing-day",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | Arizona | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | Arizona | College Gym News Class of 2027 signing tracker (Confirmed; Team Post)"
+      ]
+    },
+    {
+      "name": "Ava McCullough",
+      "status": "signed",
+      "school": "Ohio State",
+      "source": "https://collegegymnews.com/2026/11/11/tracking-the-class-of-2027-signings/",
+      "source_name": "College Gym News Class of 2027 signing tracker (Confirmed; Team Post)",
+      "evidence": [
+        "committed | Ohio State | CollegeGymFans 2027-28 commits list",
+        "signed | Ohio State | College Gym News Class of 2027 signing tracker (Confirmed; Team Post)"
+      ]
+    },
+    {
+      "name": "Ava Mickey",
+      "status": "signed",
+      "school": "Iowa",
+      "source": "https://hawkeyesports.com/news/2026/11/11/gymhawks-sign-3-for-2027",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | Iowa | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | Iowa | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Ava Trezza",
+      "status": "committed",
+      "school": "Clemson",
+      "source": "https://collegegymfans.com/recruiting-news/item/16534-2028-2029-commits.html",
+      "source_name": "CollegeGymFans 2028-29 commits list",
+      "evidence": [
+        "committed | Clemson | CollegeGymFans 2028-29 commits list"
+      ]
+    },
+    {
+      "name": "Avery Bluhm",
+      "status": "committed",
+      "school": "Iowa",
+      "source": "https://collegegymfans.com/recruiting-news/item/16534-2028-2029-commits.html",
+      "source_name": "CollegeGymFans 2028-29 commits list",
+      "evidence": [
+        "committed | Iowa | CollegeGymFans 2028-29 commits list"
+      ]
+    },
+    {
+      "name": "Avery Pivoda",
+      "status": "committed",
+      "school": "Arizona",
+      "source": "https://collegegymfans.com/recruiting-news/item/16534-2028-2029-commits.html",
+      "source_name": "CollegeGymFans 2028-29 commits list",
+      "evidence": [
+        "committed | Arizona | CollegeGymFans 2028-29 commits list"
+      ]
+    },
+    {
+      "name": "Bayli Guenther",
+      "status": "signed",
+      "school": "Georgia",
+      "source": "https://georgiadogs.com/news/2026/11/11/georgia-gymnastics-signing-day-central",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | Georgia | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | Georgia | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Berea Nicholson",
+      "status": "committed",
+      "school": "Clemson",
+      "source": "https://collegegymfans.com/recruiting-news/item/16534-2028-2029-commits.html",
+      "source_name": "CollegeGymFans 2028-29 commits list",
+      "evidence": [
+        "committed | Clemson | CollegeGymFans 2028-29 commits list"
+      ]
+    },
+    {
+      "name": "Blake Green",
+      "status": "committed",
+      "school": "Minnesota",
+      "source": "https://collegegymfans.com/recruiting-news/item/16534-2028-2029-commits.html",
+      "source_name": "CollegeGymFans 2028-29 commits list",
+      "evidence": [
+        "committed | Minnesota | CollegeGymFans 2028-29 commits list"
+      ]
+    },
+    {
+      "name": "Bodhi Voigt",
+      "status": "committed",
+      "school": "North Carolina",
+      "source": "https://collegegymfans.com/recruiting-news/item/16534-2028-2029-commits.html",
+      "source_name": "CollegeGymFans 2028-29 commits list",
+      "evidence": [
+        "committed | North Carolina | CollegeGymFans 2028-29 commits list"
+      ]
+    },
+    {
+      "name": "Bri Bodo",
+      "status": "signed",
+      "school": "UC Davis",
+      "source": "https://collegegymnews.com/2026/11/11/tracking-the-class-of-2027-signings/",
+      "source_name": "College Gym News Class of 2027 signing tracker (Confirmed; Team Post)",
+      "evidence": [
+        "committed | California, Davis (UC Davis) | CollegeGymFans 2027-28 commits list",
+        "signed | UC Davis | College Gym News Class of 2027 signing tracker (Confirmed; Team Post)"
+      ]
+    },
+    {
+      "name": "Brianna Butkus",
+      "status": "signed",
+      "school": "Brown",
+      "source": "https://collegegymnews.com/2026/11/11/tracking-the-class-of-2027-signings/",
+      "source_name": "College Gym News Class of 2027 signing tracker (Confirmed; Signing)",
+      "evidence": [
+        "signed | Brown | College Gym News Class of 2027 signing tracker (Confirmed; Signing)"
+      ]
+    },
+    {
+      "name": "Bridget Karl",
+      "status": "signed",
+      "school": "Illinois",
+      "source": "https://fightingillini.com/news/2026/11/11/illinois-womens-gymnastics-pens-five-in-class-of-2027-signing-class",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | Illinois | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | Illinois | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Brielle Rousseau",
+      "status": "signed",
+      "school": "North Carolina",
+      "source": "https://goheels.com/news/2026/11/11/womens-gymnastics-gymnastics-signs-three-on-national-signing-day",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | North Carolina | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | North Carolina | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Brooke Flanigan",
+      "status": "signed",
+      "school": "Central Michigan",
+      "source": "https://collegegymnews.com/2026/11/11/tracking-the-class-of-2027-signings/",
+      "source_name": "College Gym News Class of 2027 signing tracker (Confirmed; Club Post Team Post)",
+      "evidence": [
+        "committed | Central Michigan | CollegeGymFans 2028-29 commits list",
+        "signed | Central Michigan | College Gym News Class of 2027 signing tracker (Confirmed; Club Post Team Post)"
+      ]
+    },
+    {
+      "name": "Brooke Reingold",
+      "status": "signed",
+      "school": "Georgia",
+      "source": "https://georgiadogs.com/news/2026/11/11/georgia-gymnastics-signing-day-central",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | Georgia | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | Georgia | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Brooklyn Niemerg",
+      "status": "signed",
+      "school": "Southeast Missouri State",
+      "source": "https://collegegymnews.com/2026/11/11/tracking-the-class-of-2027-signings/",
+      "source_name": "College Gym News Class of 2027 signing tracker (Confirmed; Signing)",
+      "evidence": [
+        "signed | SEMO | College Gym News Class of 2027 signing tracker (Confirmed; Signing)"
+      ]
+    },
+    {
+      "name": "Brynn Bayoneta",
+      "status": "signed",
+      "school": "Sacramento State",
+      "source": "https://collegegymnews.com/2026/11/11/tracking-the-class-of-2027-signings/",
+      "source_name": "College Gym News Class of 2027 signing tracker (Confirmed; Team Post)",
+      "evidence": [
+        "committed | Sacramento State | CollegeGymFans 2027-28 commits list",
+        "signed | Sacramento State | College Gym News Class of 2027 signing tracker (Confirmed; Team Post)"
+      ]
+    },
+    {
+      "name": "Brystol Lambert",
+      "status": "committed",
+      "school": "Utah State",
+      "source": "https://collegegymfans.com/recruiting-news/item/16534-2028-2029-commits.html",
+      "source_name": "CollegeGymFans 2028-29 commits list",
+      "evidence": [
+        "committed | Utah State | CollegeGymFans 2028-29 commits list"
+      ]
+    },
+    {
+      "name": "Cadyn Nyland",
+      "status": "signed",
+      "school": "Brown",
+      "source": "https://collegegymnews.com/2026/11/11/tracking-the-class-of-2027-signings/",
+      "source_name": "College Gym News Class of 2027 signing tracker (Confirmed; Signing)",
+      "evidence": [
+        "signed | Brown | College Gym News Class of 2027 signing tracker (Confirmed; Signing)"
+      ]
+    },
+    {
+      "name": "Cailin Dewell",
+      "status": "signed",
+      "school": "California",
+      "source": "https://calbears.com/news/2026/11/13/womens-gymnastics-cal-womens-gymnastics-signs-5-recruits",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | California, Berkeley (Cal) | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | California | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Cailyn Waibel",
+      "status": "committed",
+      "school": "Michigan State",
+      "source": "https://collegegymfans.com/recruiting-news/item/16534-2028-2029-commits.html",
+      "source_name": "CollegeGymFans 2028-29 commits list",
+      "evidence": [
+        "committed | Michigan State | CollegeGymFans 2028-29 commits list"
+      ]
+    },
+    {
+      "name": "Cali Kruer",
+      "status": "signed",
+      "school": "Illinois State",
+      "source": "https://collegegymnews.com/2026/11/11/tracking-the-class-of-2027-signings/",
+      "source_name": "College Gym News Class of 2027 signing tracker (Confirmed; Club Post Release)",
+      "evidence": [
+        "signed | Illinois State | College Gym News Class of 2027 signing tracker (Confirmed; Club Post Release)"
+      ]
+    },
+    {
+      "name": "Cambry Haynes",
+      "status": "signed",
+      "school": "Arkansas",
+      "source": "https://arkansasrazorbacks.com/arkansas-gymnastics-adds-top-five-signing-class-for-2027-28/",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | Arkansas | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | Arkansas | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Cameron Rose",
+      "status": "committed",
+      "school": "Arizona",
+      "source": "https://collegegymfans.com/recruiting-news/item/16534-2028-2029-commits.html",
+      "source_name": "CollegeGymFans 2028-29 commits list",
+      "evidence": [
+        "committed | Arizona | CollegeGymFans 2028-29 commits list"
+      ]
+    },
+    {
+      "name": "Camie Westerman",
+      "status": "signed",
+      "school": "Clemson",
+      "source": "https://clemsontigers.com/news/2026/11/11/gymnastics-signs-six-on-national-signing-day",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | Clemson | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | Clemson | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Camila Betancourt",
+      "status": "signed",
+      "school": "Minnesota",
+      "source": "https://gophersports.com/news/2026/11/11/gymnastics-gopher-gymnastic-announces-five-signees-in-2027-class",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | Minnesota | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | Minnesota | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Camryn Foster",
+      "status": "signed",
+      "school": "Maryland",
+      "source": "https://umterps.com/news/2026/11/8/gymnastics-nelligan-adds-four-gymnasts-to-2027-recruiting-class",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | Maryland | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | Maryland | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Camryn Shepard",
+      "status": "signed",
+      "school": "Arkansas",
+      "source": "https://arkansasrazorbacks.com/arkansas-gymnastics-adds-top-five-signing-class-for-2027-28/",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | Arkansas | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | Arkansas | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Carli Moran",
+      "status": "signed",
+      "school": "Bridgeport",
+      "source": "https://collegegymnews.com/2026/11/11/tracking-the-class-of-2027-signings/",
+      "source_name": "College Gym News Class of 2027 signing tracker (Confirmed; Team Post)",
+      "evidence": [
+        "committed | Bridgeport (Div II) | CollegeGymFans 2027-28 commits list",
+        "signed | Bridgeport | College Gym News Class of 2027 signing tracker (Confirmed; Team Post)"
+      ]
+    },
+    {
+      "name": "Caroline Moreau",
+      "status": "committed",
+      "school": "LSU",
+      "source": "https://collegegymfans.com/recruiting-news/item/16885-2028-2029-moreau-to-lsu.html",
+      "source_name": "CollegeGymFans recruiting news post",
+      "evidence": [
+        "committed | LSU | CollegeGymFans recruiting news post"
+      ]
+    },
+    {
+      "name": "Caroline Musschoot",
+      "status": "committed",
+      "school": "Southern Utah",
+      "source": "https://collegegymfans.com/recruiting-news/item/16908-2028-2029-musschoot-to-suu.html",
+      "source_name": "Breaking News 2026-12-04: Level 10 Caroline Musschoot commits to Southern Utah for 2028-29",
+      "evidence": [
+        "committed | southern-utah | Breaking News 2026-12-04: Level 10 Caroline Musschoot commits to Southern Utah for 2028-29"
+      ]
+    },
+    {
+      "name": "Carter Kempton",
+      "status": "signed",
+      "school": "Oregon State",
+      "source": "https://collegegymnews.com/2026/11/11/tracking-the-class-of-2027-signings/",
+      "source_name": "College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)",
+      "evidence": [
+        "signed | Oregon State | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Catarina Palladio",
+      "status": "committed",
+      "school": "Michigan State",
+      "source": "https://collegegymfans.com/recruiting-news/item/16534-2028-2029-commits.html",
+      "source_name": "CollegeGymFans 2028-29 commits list",
+      "evidence": [
+        "committed | Michigan State | CollegeGymFans 2028-29 commits list"
+      ]
+    },
+    {
+      "name": "Catherine Guy",
+      "status": "signed",
+      "school": "UCLA",
+      "source": "https://uclabruins.com/news/2026/11/11/ucla-gymnastics-signs-flack-guy-for-2028-season",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | California, Los Angeles (UCLA) | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | UCLA | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Caylee Cain",
+      "status": "committed",
+      "school": "Arkansas",
+      "source": "https://collegegymfans.com/recruiting-news/item/16534-2028-2029-commits.html",
+      "source_name": "CollegeGymFans 2028-29 commits list",
+      "evidence": [
+        "committed | Arkansas | CollegeGymFans 2028-29 commits list"
+      ]
+    },
+    {
+      "name": "Charleigh Bullock",
+      "status": "committed",
+      "school": "LSU",
+      "source": "https://collegegymfans.com/recruiting-news/item/16902-2028-2029-bullock-to-lsu.html",
+      "source_name": "Breaking News 2026-12-01: U.S. Senior National Team member Charleigh Bullock commits to LSU",
+      "evidence": [
+        "committed | lsu | Breaking News 2026-12-01: U.S. Senior National Team member Charleigh Bullock commits to LSU"
+      ]
+    },
+    {
+      "name": "Charlotte Migliero",
+      "status": "committed",
+      "school": "Michigan",
+      "source": "https://collegegymfans.com/recruiting-news/item/16534-2028-2029-commits.html",
+      "source_name": "CollegeGymFans 2028-29 commits list",
+      "evidence": [
+        "committed | Michigan | CollegeGymFans 2028-29 commits list"
+      ]
+    },
+    {
+      "name": "Charlotte Smith",
+      "status": "committed",
+      "school": "North Carolina",
+      "source": "https://collegegymfans.com/recruiting-news/item/16534-2028-2029-commits.html",
+      "source_name": "CollegeGymFans 2028-29 commits list",
+      "evidence": [
+        "committed | North Carolina | CollegeGymFans 2028-29 commits list"
+      ]
+    },
+    {
+      "name": "Cheyenne Machen",
+      "status": "committed",
+      "school": "Oregon State",
+      "source": "https://collegegymfans.com/recruiting-news/item/16534-2028-2029-commits.html",
+      "source_name": "CollegeGymFans 2028-29 commits list",
+      "evidence": [
+        "committed | Oregon State | CollegeGymFans 2028-29 commits list"
+      ]
+    },
+    {
+      "name": "Claire Bazan",
+      "status": "committed",
+      "school": "Western Michigan",
+      "source": "https://collegegymfans.com/recruiting-news/item/15562-2027-2028-commits.html",
+      "source_name": "CollegeGymFans 2027-28 commits list",
+      "evidence": [
+        "committed | Western Michigan | CollegeGymFans 2027-28 commits list"
+      ]
+    },
+    {
+      "name": "Claire Gilmer",
+      "status": "signed",
+      "school": "Minnesota",
+      "source": "https://collegegymnews.com/2026/11/11/tracking-the-class-of-2027-signings/",
+      "source_name": "College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)",
+      "evidence": [
+        "signed | Minnesota | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Claire Pease",
+      "status": "signed",
+      "school": "Utah",
+      "source": "https://utahutes.com/news/2026/11/11/gymnastics-red-rocks-sign-world-champion-three-national-champions",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | Utah | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | Utah | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)",
+        "committed | utah | Breaking News 2026-12-02: World floor champion Claire Pease will defer Utah enrollment to train for LA28"
+      ]
+    },
+    {
+      "name": "Clementine Chen-Lau",
+      "status": "committed",
+      "school": "California",
+      "source": "https://collegegymfans.com/recruiting-news/item/16534-2028-2029-commits.html",
+      "source_name": "CollegeGymFans 2028-29 commits list",
+      "evidence": [
+        "committed | California, Berkeley (Cal) | CollegeGymFans 2028-29 commits list"
+      ]
+    },
+    {
+      "name": "Colby Kessler",
+      "status": "signed",
+      "school": "Towson",
+      "source": "https://collegegymnews.com/2026/11/11/tracking-the-class-of-2027-signings/",
+      "source_name": "College Gym News Class of 2027 signing tracker (Confirmed; Signing Team Post)",
+      "evidence": [
+        "committed | Towson | CollegeGymFans 2027-28 commits list",
+        "signed | Towson | College Gym News Class of 2027 signing tracker (Confirmed; Signing Team Post)"
+      ]
+    },
+    {
+      "name": "Cora Burke",
+      "status": "committed",
+      "school": "Iowa",
+      "source": "https://collegegymfans.com/recruiting-news/item/16534-2028-2029-commits.html",
+      "source_name": "CollegeGymFans 2028-29 commits list",
+      "evidence": [
+        "committed | Iowa | CollegeGymFans 2028-29 commits list"
+      ]
+    },
+    {
+      "name": "Danica Ruggiano",
+      "status": "committed",
+      "school": "Air Force",
+      "source": "https://collegegymfans.com/recruiting-news/item/15562-2027-2028-commits.html",
+      "source_name": "CollegeGymFans 2027-28 commits list",
+      "evidence": [
+        "committed | Air Force | CollegeGymFans 2027-28 commits list"
+      ]
+    },
+    {
+      "name": "Darielis Aviles",
+      "status": "signed",
+      "school": "Minnesota",
+      "source": "https://gophersports.com/news/2026/11/11/gymnastics-gopher-gymnastic-announces-five-signees-in-2027-class",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | Minnesota | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | Minnesota | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Desiree Colon",
+      "status": "committed",
+      "school": "Minnesota",
+      "source": "https://collegegymfans.com/recruiting-news/item/16534-2028-2029-commits.html",
+      "source_name": "CollegeGymFans 2028-29 commits list",
+      "evidence": [
+        "committed | Minnesota | CollegeGymFans 2028-29 commits list"
+      ]
+    },
+    {
+      "name": "Devyn Oliveira",
+      "status": "signed",
+      "school": "Pittsburgh",
+      "source": "https://pittsburghpanthers.com/news/2026/11/11/womens-gymnastics-gymnastics-signs-three-for-2028",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | Pittsburgh | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | Pittsburgh | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Dulcy Caylor",
+      "status": "committed",
+      "school": "Florida",
+      "source": "https://collegegymfans.com/recruiting-news/item/16534-2028-2029-commits.html",
+      "source_name": "CollegeGymFans 2028-29 commits list",
+      "evidence": [
+        "committed | Florida | CollegeGymFans 2028-29 commits list"
+      ]
+    },
+    {
+      "name": "Eliot Buteux",
+      "status": "signed",
+      "school": "West Virginia",
+      "source": "https://wvusports.com/news/2026/11/12/gymnastics-butts-adds-five-on-national-signing-day",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | West Virginia | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | West Virginia | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Elisabeth Antone",
+      "status": "committed",
+      "school": "Arizona State",
+      "source": "https://collegegymfans.com/recruiting-news/item/16534-2028-2029-commits.html",
+      "source_name": "CollegeGymFans 2028-29 commits list",
+      "evidence": [
+        "committed | Arizona State | CollegeGymFans 2028-29 commits list"
+      ]
+    },
+    {
+      "name": "Emalani Capistrant",
+      "status": "signed",
+      "school": "Kentucky",
+      "source": "https://ukathletics.com/news/2026/11/11/kentucky-gymnastics-signs-two-to-class-of-2027/",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | Kentucky | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | Kentucky | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Emma Belle Gaskins",
+      "status": "signed",
+      "school": "Kentucky",
+      "source": "https://ukathletics.com/news/2026/11/11/kentucky-gymnastics-signs-two-to-class-of-2027/",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | Kentucky | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | Kentucky | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Emma Escobar",
+      "status": "signed",
+      "school": "Texas State",
+      "source": "https://txst.com/news/2026/11/11/texas-state-gymnastics-makes-history-with-inaugural-signing-class.aspx",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | Texas State | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | Texas State | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Emma Heaton",
+      "status": "signed",
+      "school": "Florida",
+      "source": "https://floridagators.com/news/2026/11/11/five-sign-with-gator-gymnastics-team",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | Florida | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | Florida | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Emma Howells",
+      "status": "signed",
+      "school": "Utah",
+      "source": "https://utahutes.com/news/2026/11/11/gymnastics-red-rocks-sign-world-champion-three-national-champions",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | Utah | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | Utah | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Emma Roppatte",
+      "status": "signed",
+      "school": "Arizona State",
+      "source": "https://thesundevils.com/news/2026/11/11/gym-devils-sign-two-for-2028",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | Arizona State | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | Arizona State | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Emma Schollhammer",
+      "status": "signed",
+      "school": "West Chester",
+      "source": "https://collegegymnews.com/2026/11/11/tracking-the-class-of-2027-signings/",
+      "source_name": "College Gym News Class of 2027 signing tracker (Confirmed; Team Post)",
+      "evidence": [
+        "committed | West Chester | CollegeGymFans 2027-28 commits list",
+        "signed | West Chester | College Gym News Class of 2027 signing tracker (Confirmed; Team Post)"
+      ]
+    },
+    {
+      "name": "Emree Hofseth",
+      "status": "signed",
+      "school": "Clemson",
+      "source": "https://clemsontigers.com/news/2026/11/11/gymnastics-signs-six-on-national-signing-day",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | Clemson | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | Clemson | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Erin Davis",
+      "status": "signed",
+      "school": "Florida",
+      "source": "https://floridagators.com/news/2026/11/11/five-sign-with-gator-gymnastics-team",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | Florida | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | Florida | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Esphyr Koren",
+      "status": "signed",
+      "school": "Arizona",
+      "source": "https://arizonawildcats.com/news/2026/11/17/gymnastics-signs-five-on-signing-day",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | Arizona | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | Arizona | College Gym News Class of 2027 signing tracker (Confirmed; Team Post)"
+      ]
+    },
+    {
+      "name": "Evelyn Jehl",
+      "status": "committed",
+      "school": "Central Michigan",
+      "source": "https://collegegymfans.com/recruiting-news/item/16534-2028-2029-commits.html",
+      "source_name": "CollegeGymFans 2028-29 commits list",
+      "evidence": [
+        "committed | Central Michigan | CollegeGymFans 2028-29 commits list"
+      ]
+    },
+    {
+      "name": "Evyn Hillstrom",
+      "status": "committed",
+      "school": "Washington",
+      "source": "https://collegegymfans.com/recruiting-news/item/16534-2028-2029-commits.html",
+      "source_name": "CollegeGymFans 2028-29 commits list",
+      "evidence": [
+        "committed | Washington | CollegeGymFans 2028-29 commits list"
+      ]
+    },
+    {
+      "name": "Flora Sherman",
+      "status": "signed",
+      "school": "Nebraska",
+      "source": "https://huskers.com/news/2026/11/11/jones-signs-three-talented-gymnasts-to-2027-28-squad",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | Nebraska | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | Nebraska | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Galilee Vestnys",
+      "status": "signed",
+      "school": "Utah",
+      "source": "https://utahutes.com/news/2026/11/11/gymnastics-red-rocks-sign-world-champion-three-national-champions",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | Utah | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | Utah | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Gianna Micco",
+      "status": "signed",
+      "school": "Texas State",
+      "source": "https://txst.com/news/2026/11/11/texas-state-gymnastics-makes-history-with-inaugural-signing-class.aspx",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | Texas State | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | Texas State | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Gigi Giagkou",
+      "status": "signed",
+      "school": "Illinois",
+      "source": "https://fightingillini.com/news/2026/11/11/illinois-womens-gymnastics-pens-five-in-class-of-2027-signing-class",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | Illinois | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | Illinois | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Giselle Reda",
+      "status": "signed",
+      "school": "Maryland",
+      "source": "https://umterps.com/news/2026/11/8/gymnastics-nelligan-adds-four-gymnasts-to-2027-recruiting-class",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | Maryland | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | Maryland | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Giuliana Serrao",
+      "status": "committed",
+      "school": "Western Michigan",
+      "source": "https://collegegymfans.com/recruiting-news/item/16888-2027-2028-serrao-to-wmu.html",
+      "source_name": "CollegeGymFans recruiting news post",
+      "evidence": [
+        "committed | Western Michigan | CollegeGymFans recruiting news post"
+      ]
+    },
+    {
+      "name": "Greta Krob",
+      "status": "committed",
+      "school": "Oklahoma",
+      "source": "https://collegegymfans.com/recruiting-news/item/16534-2028-2029-commits.html",
+      "source_name": "CollegeGymFans 2028-29 commits list",
+      "evidence": [
+        "committed | Oklahoma | CollegeGymFans 2028-29 commits list"
+      ]
+    },
+    {
+      "name": "Greta Stowell",
+      "status": "committed",
+      "school": "Utah",
+      "source": "https://collegegymfans.com/recruiting-news/item/16534-2028-2029-commits.html",
+      "source_name": "CollegeGymFans 2028-29 commits list",
+      "evidence": [
+        "committed | Utah | CollegeGymFans 2028-29 commits list"
+      ]
+    },
+    {
+      "name": "Hadara Rostocil",
+      "status": "committed",
+      "school": "Oklahoma",
+      "source": "https://collegegymfans.com/recruiting-news/item/16534-2028-2029-commits.html",
+      "source_name": "CollegeGymFans 2028-29 commits list",
+      "evidence": [
+        "committed | Oklahoma | CollegeGymFans 2028-29 commits list"
+      ]
+    },
+    {
+      "name": "Halle Cunningham",
+      "status": "signed",
+      "school": "BYU",
+      "source": "https://byucougars.com/news/2026/11/10/byu-adds-four-to-2027-gymnastics-signing-class",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | BYU | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | BYU | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Halle Shea Wittenberg",
+      "status": "signed",
+      "school": "Clemson",
+      "source": "https://clemsontigers.com/news/2026/11/11/gymnastics-signs-six-on-national-signing-day",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | Clemson | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | Clemson | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Halley Fusco",
+      "status": "signed",
+      "school": "Alaska",
+      "source": "https://collegegymnews.com/2026/11/11/tracking-the-class-of-2027-signings/",
+      "source_name": "College Gym News Class of 2027 signing tracker (Confirmed; Signing)",
+      "evidence": [
+        "committed | Alaska | CollegeGymFans 2027-28 commits list",
+        "signed | Alaska | College Gym News Class of 2027 signing tracker (Confirmed; Signing)"
+      ]
+    },
+    {
+      "name": "Harlow Buddendeck",
+      "status": "signed",
+      "school": "Stanford",
+      "source": "https://collegegymnews.com/2026/11/11/tracking-the-class-of-2027-signings/",
+      "source_name": "College Gym News Class of 2027 signing tracker (Confirmed; Signing)",
+      "evidence": [
+        "committed | Stanford | CollegeGymFans 2027-28 commits list",
+        "signed | Stanford | College Gym News Class of 2027 signing tracker (Confirmed; Signing)"
+      ]
+    },
+    {
+      "name": "Haylee Garcia",
+      "status": "signed",
+      "school": "Utah State",
+      "source": "https://utahstateaggies.com/news/2026/11/11/womens-gymnastics-utah-state-gymnastics-announces-three-signees-in-2027-recruiting-class.aspx",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | Utah State | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | Utah State | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Hezly Rivera",
+      "status": "signed",
+      "school": "LSU",
+      "source": "https://collegegymnews.com/2026/11/11/tracking-the-class-of-2027-signings/",
+      "source_name": "College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)",
+      "evidence": [
+        "committed | LSU | CollegeGymFans 2028-29 commits list",
+        "signed | LSU | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)",
+        "signed | lsu | Breaking News 2026-11-11: LSU signs the nation's No. 1 class, led by Hezly Rivera and Reese Esponda"
+      ]
+    },
+    {
+      "name": "Isa Malatesta",
+      "status": "committed",
+      "school": "Michigan",
+      "source": "https://collegegymfans.com/recruiting-news/item/16534-2028-2029-commits.html",
+      "source_name": "CollegeGymFans 2028-29 commits list",
+      "evidence": [
+        "committed | Michigan | CollegeGymFans 2028-29 commits list"
+      ]
+    },
+    {
+      "name": "Isla Lazzari",
+      "status": "committed",
+      "school": "Arkansas",
+      "source": "https://collegegymfans.com/recruiting-news/item/16534-2028-2029-commits.html",
+      "source_name": "CollegeGymFans 2028-29 commits list",
+      "evidence": [
+        "committed | Arkansas | CollegeGymFans 2028-29 commits list"
+      ]
+    },
+    {
+      "name": "Jada Oliver",
+      "status": "signed",
+      "school": "LSU",
+      "source": "https://lsusports.net/news/2026/11/11/lsu-gymnastics-signs-nations-no-1-recruiting-class-for-2027",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | LSU | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | LSU | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Jayla Hang",
+      "status": "committed",
+      "school": "Florida",
+      "source": "https://collegegymfans.com/recruiting-news/item/16534-2028-2029-commits.html",
+      "source_name": "CollegeGymFans 2028-29 commits list",
+      "evidence": [
+        "committed | Florida | CollegeGymFans 2028-29 commits list"
+      ]
+    },
+    {
+      "name": "Jocelyn Pydyn",
+      "status": "committed",
+      "school": "Central Michigan",
+      "source": "https://collegegymfans.com/recruiting-news/item/16534-2028-2029-commits.html",
+      "source_name": "CollegeGymFans 2028-29 commits list",
+      "evidence": [
+        "committed | Central Michigan | CollegeGymFans 2028-29 commits list"
+      ]
+    },
+    {
+      "name": "Joelie Berelc",
+      "status": "signed",
+      "school": "Clemson",
+      "source": "https://clemsontigers.com/news/2026/11/11/gymnastics-signs-six-on-national-signing-day",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | Clemson | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | Clemson | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Joelle Unson",
+      "status": "signed",
+      "school": "Stanford",
+      "source": "https://collegegymnews.com/2026/11/11/tracking-the-class-of-2027-signings/",
+      "source_name": "College Gym News Class of 2027 signing tracker (Confirmed; Club Post)",
+      "evidence": [
+        "signed | Stanford | College Gym News Class of 2027 signing tracker (Confirmed; Club Post)"
+      ]
+    },
+    {
+      "name": "Jordan McGuire",
+      "status": "committed",
+      "school": "NC State",
+      "source": "https://collegegymfans.com/recruiting-news/item/16534-2028-2029-commits.html",
+      "source_name": "CollegeGymFans 2028-29 commits list",
+      "evidence": [
+        "committed | North Carolina State | CollegeGymFans 2028-29 commits list"
+      ]
+    },
+    {
+      "name": "Jordan Smith",
+      "status": "signed",
+      "school": "Central Michigan",
+      "source": "https://collegegymnews.com/2026/11/11/tracking-the-class-of-2027-signings/",
+      "source_name": "College Gym News Class of 2027 signing tracker (Confirmed; Team Post)",
+      "evidence": [
+        "committed | Central Michigan | CollegeGymFans 2027-28 commits list",
+        "signed | Central Michigan | College Gym News Class of 2027 signing tracker (Confirmed; Team Post)"
+      ]
+    },
+    {
+      "name": "Josie Lynch",
+      "status": "signed",
+      "school": "LSU",
+      "source": "https://lsusports.net/news/2026/11/11/lsu-gymnastics-signs-nations-no-1-recruiting-class-for-2027",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | LSU | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | LSU | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Julia Sciacchitano",
+      "status": "committed",
+      "school": "Iowa",
+      "source": "https://collegegymfans.com/recruiting-news/item/16534-2028-2029-commits.html",
+      "source_name": "CollegeGymFans 2028-29 commits list",
+      "evidence": [
+        "committed | Iowa | CollegeGymFans 2028-29 commits list"
+      ]
+    },
+    {
+      "name": "Jurzie Blu Cromartie",
+      "status": "signed",
+      "school": "Clemson",
+      "source": "https://clemsontigers.com/news/2026/11/11/gymnastics-signs-six-on-national-signing-day",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | Clemson | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | Clemson | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Kaelyn Thompson",
+      "status": "committed",
+      "school": "Missouri",
+      "source": "https://collegegymfans.com/recruiting-news/item/16534-2028-2029-commits.html",
+      "source_name": "CollegeGymFans 2028-29 commits list",
+      "evidence": [
+        "committed | Missouri | CollegeGymFans 2028-29 commits list"
+      ]
+    },
+    {
+      "name": "Kaira Nguyen",
+      "status": "signed",
+      "school": "San Jose State",
+      "source": "https://sjsuspartans.com/news/2026/11/11/spartan-gymnastics-signs-three-for-2027-28",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | San Jose State | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | San Jose State | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Kaitlyn Marcussen",
+      "status": "committed",
+      "school": "Auburn",
+      "source": "https://collegegymfans.com/recruiting-news/item/16534-2028-2029-commits.html",
+      "source_name": "CollegeGymFans 2028-29 commits list",
+      "evidence": [
+        "committed | Auburn | CollegeGymFans 2028-29 commits list"
+      ]
+    },
+    {
+      "name": "Kaitlyn Perlmutter",
+      "status": "committed",
+      "school": "Denver",
+      "source": "https://collegegymfans.com/recruiting-news/item/16534-2028-2029-commits.html",
+      "source_name": "CollegeGymFans 2028-29 commits list",
+      "evidence": [
+        "committed | Denver | CollegeGymFans 2028-29 commits list"
+      ]
+    },
+    {
+      "name": "Kaity Saul",
+      "status": "committed",
+      "school": "Georgia",
+      "source": "https://collegegymfans.com/recruiting-news/item/16534-2028-2029-commits.html",
+      "source_name": "CollegeGymFans 2028-29 commits list",
+      "evidence": [
+        "committed | Georgia | CollegeGymFans 2028-29 commits list"
+      ]
+    },
+    {
+      "name": "Kaliyah Martin",
+      "status": "signed",
+      "school": "Northern Illinois",
+      "source": "https://niuhuskies.com/news/2026/11/20/womens-gymnastics-huskie-gymnastics-sign-three-for-incoming-class.aspx",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | Northern Illinois | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | Northern Illinois | College Gym News Class of 2027 signing tracker (Confirmed; Club Post Team Post)"
+      ]
+    },
+    {
+      "name": "Karelyn Vega",
+      "status": "signed",
+      "school": "Arkansas",
+      "source": "https://arkansasrazorbacks.com/arkansas-gymnastics-adds-top-five-signing-class-for-2027-28/",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | Arkansas | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | Arkansas | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Kate Seaman",
+      "status": "committed",
+      "school": "Michigan",
+      "source": "https://collegegymfans.com/recruiting-news/item/16534-2028-2029-commits.html",
+      "source_name": "CollegeGymFans 2028-29 commits list",
+      "evidence": [
+        "committed | Michigan | CollegeGymFans 2028-29 commits list"
+      ]
+    },
+    {
+      "name": "Kaylee Sath",
+      "status": "committed",
+      "school": "Florida",
+      "source": "https://collegegymfans.com/recruiting-news/item/16534-2028-2029-commits.html",
+      "source_name": "CollegeGymFans 2028-29 commits list",
+      "evidence": [
+        "committed | Florida | CollegeGymFans 2028-29 commits list"
+      ]
+    },
+    {
+      "name": "Kaylee Wescott",
+      "status": "signed",
+      "school": "Arizona",
+      "source": "https://arizonawildcats.com/news/2026/11/17/gymnastics-signs-five-on-signing-day",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | Arizona | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | Arizona | College Gym News Class of 2027 signing tracker (Confirmed; Team Post)"
+      ]
+    },
+    {
+      "name": "Keira Gontkosky",
+      "status": "signed",
+      "school": "San Jose State",
+      "source": "https://sjsuspartans.com/news/2026/11/11/spartan-gymnastics-signs-three-for-2027-28",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | San Jose State | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | San Jose State | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Kenley Geary",
+      "status": "signed",
+      "school": "New Hampshire",
+      "source": "https://collegegymnews.com/2026/11/11/tracking-the-class-of-2027-signings/",
+      "source_name": "College Gym News Class of 2027 signing tracker (Confirmed; Club Post Team Post)",
+      "evidence": [
+        "signed | New Hampshire | College Gym News Class of 2027 signing tracker (Confirmed; Club Post Team Post)"
+      ]
+    },
+    {
+      "name": "Kennady Chavarria",
+      "status": "signed",
+      "school": "Northern Illinois",
+      "source": "https://niuhuskies.com/news/2026/11/20/womens-gymnastics-huskie-gymnastics-sign-three-for-incoming-class.aspx",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | Northern Illinois | CollegeGymFans 2027-28 commits list (school signing release linked)"
+      ]
+    },
+    {
+      "name": "Kennedy Abercrombie",
+      "status": "signed",
+      "school": "Alabama",
+      "source": "https://rolltide.com/news/2026/11/11/gymnastics-inks-four-to-class-of-2027",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | Alabama | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | Alabama | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Kennedy Deslaurier",
+      "status": "signed",
+      "school": "Boise State",
+      "source": "https://broncosports.com/news/2026/11/11/womens-gymnastics-boise-state-gymnastics-signs-five",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | Boise State | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | Boise State | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Khloe Henshaw",
+      "status": "committed",
+      "school": "West Virginia",
+      "source": "https://collegegymfans.com/recruiting-news/item/16534-2028-2029-commits.html",
+      "source_name": "CollegeGymFans 2028-29 commits list",
+      "evidence": [
+        "committed | West Virginia | CollegeGymFans 2028-29 commits list"
+      ]
+    },
+    {
+      "name": "Kiara Jordan",
+      "status": "signed",
+      "school": "West Virginia",
+      "source": "https://wvusports.com/news/2026/11/12/gymnastics-butts-adds-five-on-national-signing-day",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | West Virginia | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | West Virginia | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Kiari Sparks",
+      "status": "signed",
+      "school": "LSU",
+      "source": "https://lsusports.net/news/2026/11/11/lsu-gymnastics-signs-nations-no-1-recruiting-class-for-2027",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | LSU | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | LSU | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Kieley Restrepo",
+      "status": "signed",
+      "school": "Penn State",
+      "source": "https://gopsusports.com/news/2026/11/11/womens-gymnastics-announces-2027-signing-class",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | Penn State | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | Penn State | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Kirsten Santana",
+      "status": "signed",
+      "school": "Maryland",
+      "source": "https://umterps.com/news/2026/11/8/gymnastics-nelligan-adds-four-gymnasts-to-2027-recruiting-class",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | Maryland | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | Maryland | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Kylie Dacanay",
+      "status": "signed",
+      "school": "Pittsburgh",
+      "source": "https://pittsburghpanthers.com/news/2026/11/11/womens-gymnastics-gymnastics-signs-three-for-2028",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | Pittsburgh | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | Pittsburgh | College Gym News Class of 2027 signing tracker (Confirmed; Signing Team Post Release)"
+      ]
+    },
+    {
+      "name": "Kylie Flannigan",
+      "status": "signed",
+      "school": "New Hampshire",
+      "source": "https://collegegymnews.com/2026/11/11/tracking-the-class-of-2027-signings/",
+      "source_name": "College Gym News Class of 2027 signing tracker (Confirmed; Signing Team Post)",
+      "evidence": [
+        "committed | New Hampshire | CollegeGymFans 2027-28 commits list",
+        "signed | New Hampshire | College Gym News Class of 2027 signing tracker (Confirmed; Signing Team Post)"
+      ]
+    },
+    {
+      "name": "Kyra DiCello",
+      "status": "signed",
+      "school": "West Virginia",
+      "source": "https://wvusports.com/news/2026/11/12/gymnastics-butts-adds-five-on-national-signing-day",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | West Virginia | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | West Virginia | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Kyra Willcox",
+      "status": "committed",
+      "school": "Utah State",
+      "source": "https://collegegymfans.com/recruiting-news/item/16534-2028-2029-commits.html",
+      "source_name": "CollegeGymFans 2028-29 commits list",
+      "evidence": [
+        "committed | Utah State | CollegeGymFans 2028-29 commits list"
+      ]
+    },
+    {
+      "name": "Lauren Supnet",
+      "status": "signed",
+      "school": "Stanford",
+      "source": "https://collegegymnews.com/2026/11/11/tracking-the-class-of-2027-signings/",
+      "source_name": "College Gym News Class of 2027 signing tracker (Confirmed; IG Story)",
+      "evidence": [
+        "committed | Stanford | CollegeGymFans 2027-28 commits list",
+        "signed | Stanford | College Gym News Class of 2027 signing tracker (Confirmed; IG Story)"
+      ]
+    },
+    {
+      "name": "Leah Danielson",
+      "status": "signed",
+      "school": "Penn State",
+      "source": "https://gopsusports.com/news/2026/11/11/womens-gymnastics-announces-2027-signing-class",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | Penn State | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | Penn State | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Lila Richardson",
+      "status": "committed",
+      "school": "Alabama",
+      "source": "https://collegegymfans.com/recruiting-news/item/16534-2028-2029-commits.html",
+      "source_name": "CollegeGymFans 2028-29 commits list",
+      "evidence": [
+        "committed | Alabama | CollegeGymFans 2028-29 commits list"
+      ]
+    },
+    {
+      "name": "Lillie Nicholson",
+      "status": "committed",
+      "school": "Utah State",
+      "source": "https://collegegymfans.com/recruiting-news/item/16534-2028-2029-commits.html",
+      "source_name": "CollegeGymFans 2028-29 commits list",
+      "evidence": [
+        "committed | Utah State | CollegeGymFans 2028-29 commits list"
+      ]
+    },
+    {
+      "name": "Lindsey Knox",
+      "status": "signed",
+      "school": "Missouri",
+      "source": "https://mutigers.com/news/2026/11/11/gymnastics-announces-2027-signing-class-of-four",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | Missouri | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | Missouri | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Liv Vandevander",
+      "status": "signed",
+      "school": "Rutgers",
+      "source": "https://scarletknights.com/news/2026/11/13/womens-gymnastics-gymnastics-adds-three-on-national-signing-day",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | Rutgers | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | Rutgers | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Lola Coffey",
+      "status": "signed",
+      "school": "Boise State",
+      "source": "https://broncosports.com/news/2026/11/11/womens-gymnastics-boise-state-gymnastics-signs-five",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | Boise State | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | Boise State | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Lola Emerson",
+      "status": "signed",
+      "school": "UW-Eau Claire",
+      "source": "https://collegegymnews.com/2026/11/11/tracking-the-class-of-2027-signings/",
+      "source_name": "College Gym News Class of 2027 signing tracker (Confirmed; Club Signing)",
+      "evidence": [
+        "signed | UW-Eau Claire | College Gym News Class of 2027 signing tracker (Confirmed; Club Signing)"
+      ]
+    },
+    {
+      "name": "Lola Reikhrud",
+      "status": "signed",
+      "school": "George Washington",
+      "source": "https://collegegymnews.com/2026/11/11/tracking-the-class-of-2027-signings/",
+      "source_name": "College Gym News Class of 2027 signing tracker (Confirmed; Team Post)",
+      "evidence": [
+        "committed | George Washington | CollegeGymFans 2027-28 commits list",
+        "signed | George Washington | College Gym News Class of 2027 signing tracker (Confirmed; Team Post)"
+      ]
+    },
+    {
+      "name": "Lucy Stephenson",
+      "status": "signed",
+      "school": "Michigan",
+      "source": "https://mgoblue.com/news/2026/11/11/womens-gymnastics-u-m-adds-four-to-2027-signing-class",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | Michigan | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | Michigan | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Lylah Plaisance",
+      "status": "committed",
+      "school": "Clemson",
+      "source": "https://collegegymfans.com/recruiting-news/item/16534-2028-2029-commits.html",
+      "source_name": "CollegeGymFans 2028-29 commits list",
+      "evidence": [
+        "committed | Clemson | CollegeGymFans 2028-29 commits list"
+      ]
+    },
+    {
+      "name": "Lylli Getman",
+      "status": "committed",
+      "school": "Maryland",
+      "source": "https://collegegymfans.com/recruiting-news/item/16534-2028-2029-commits.html",
+      "source_name": "CollegeGymFans 2028-29 commits list",
+      "evidence": [
+        "committed | Maryland | CollegeGymFans 2028-29 commits list"
+      ]
+    },
+    {
+      "name": "Maddie Lewis",
+      "status": "committed",
+      "school": "NC State",
+      "source": "https://collegegymfans.com/recruiting-news/item/16534-2028-2029-commits.html",
+      "source_name": "CollegeGymFans 2028-29 commits list",
+      "evidence": [
+        "committed | North Carolina State | CollegeGymFans 2028-29 commits list"
+      ]
+    },
+    {
+      "name": "Maddy Morin",
+      "status": "signed",
+      "school": "Michigan State",
+      "source": "https://msuspartans.com/news/2026/11/24/womens-gymnastics-gymnastics-announces-2027-signing-class",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | Michigan State | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | Michigan State | College Gym News Class of 2027 signing tracker (Confirmed; Team Post)"
+      ]
+    },
+    {
+      "name": "Madelyn Moore",
+      "status": "signed",
+      "school": "Southeast Missouri State",
+      "source": "https://semoredhawks.com/news/2026/11/12/womens-gymnastics-gymnastics-signs-two-athletes-for-2028-season",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | Southeast Missouri | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | SEMO | College Gym News Class of 2027 signing tracker (Confirmed; Signing Team Post Release)"
+      ]
+    },
+    {
+      "name": "Madison Boggs",
+      "status": "signed",
+      "school": "Maryland",
+      "source": "https://umterps.com/news/2026/11/8/gymnastics-nelligan-adds-four-gymnasts-to-2027-recruiting-class",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | Maryland | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | Maryland | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Madison Taips",
+      "status": "signed",
+      "school": "North Carolina",
+      "source": "https://goheels.com/news/2026/11/11/womens-gymnastics-gymnastics-signs-three-on-national-signing-day",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | North Carolina | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | North Carolina | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Malena Lawless",
+      "status": "signed",
+      "school": "Kent State",
+      "source": "https://kentstatesports.com/news/2026/11/11/kent-state-gymnastics-signs-three-for-2027-recruiting-class",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | Kent State | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | Kent State | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Malia Fang",
+      "status": "committed",
+      "school": "Missouri",
+      "source": "https://collegegymfans.com/recruiting-news/item/16534-2028-2029-commits.html",
+      "source_name": "CollegeGymFans 2028-29 commits list",
+      "evidence": [
+        "committed | Missouri | CollegeGymFans 2028-29 commits list"
+      ]
+    },
+    {
+      "name": "Maliha Tressel",
+      "status": "committed",
+      "school": "Auburn",
+      "source": "https://collegegymfans.com/recruiting-news/item/16534-2028-2029-commits.html",
+      "source_name": "CollegeGymFans 2028-29 commits list",
+      "evidence": [
+        "committed | Auburn | CollegeGymFans 2028-29 commits list"
+      ]
+    },
+    {
+      "name": "Mariah Moore",
+      "status": "signed",
+      "school": "Arkansas",
+      "source": "https://arkansasrazorbacks.com/arkansas-gymnastics-adds-top-five-signing-class-for-2027-28/",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | Arkansas | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | Arkansas | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Mariel Garcia",
+      "status": "signed",
+      "school": "NC State",
+      "source": "https://scarletknights.com/news/2026/11/13/womens-gymnastics-gymnastics-adds-three-on-national-signing-day",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | North Carolina State | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | N.C. State | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Marin Bronski",
+      "status": "signed",
+      "school": "Denver",
+      "source": "https://denverpioneers.com/news/2026/11/11/denver-gymnastics-signs-three-to-2027-28-roster",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | Denver | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | Denver | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Marissa Bewley",
+      "status": "signed",
+      "school": "Texas State",
+      "source": "https://txst.com/news/2026/11/11/texas-state-gymnastics-makes-history-with-inaugural-signing-class.aspx",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | Texas State | CollegeGymFans 2027-28 commits list (school signing release linked)"
+      ]
+    },
+    {
+      "name": "Marissa Torri",
+      "status": "signed",
+      "school": "Illinois",
+      "source": "https://fightingillini.com/news/2026/11/11/illinois-womens-gymnastics-pens-five-in-class-of-2027-signing-class",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | Illinois | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | Illinois | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Mary Claire Gillis",
+      "status": "signed",
+      "school": "Penn State",
+      "source": "https://collegegymnews.com/2026/11/11/tracking-the-class-of-2027-signings/",
+      "source_name": "College Gym News Class of 2027 signing tracker (Confirmed; Signing Team Post Release)",
+      "evidence": [
+        "signed | Penn State | College Gym News Class of 2027 signing tracker (Confirmed; Signing Team Post Release)"
+      ]
+    },
+    {
+      "name": "Mary Ellie Flack",
+      "status": "signed",
+      "school": "UCLA",
+      "source": "https://uclabruins.com/news/2026/11/11/ucla-gymnastics-signs-flack-guy-for-2028-season",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | California, Los Angeles (UCLA) | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | UCLA | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Mavie Fitzgerald",
+      "status": "committed",
+      "school": "Penn State",
+      "source": "https://collegegymfans.com/recruiting-news/item/16534-2028-2029-commits.html",
+      "source_name": "CollegeGymFans 2028-29 commits list",
+      "evidence": [
+        "committed | Penn State | CollegeGymFans 2028-29 commits list"
+      ]
+    },
+    {
+      "name": "Maxine Cometa",
+      "status": "committed",
+      "school": "NC State",
+      "source": "https://collegegymfans.com/recruiting-news/item/16534-2028-2029-commits.html",
+      "source_name": "CollegeGymFans 2028-29 commits list",
+      "evidence": [
+        "committed | North Carolina State | CollegeGymFans 2028-29 commits list"
+      ]
+    },
+    {
+      "name": "Mia Busser",
+      "status": "committed",
+      "school": "Auburn",
+      "source": "https://collegegymfans.com/recruiting-news/item/16534-2028-2029-commits.html",
+      "source_name": "CollegeGymFans 2028-29 commits list",
+      "evidence": [
+        "committed | Auburn | CollegeGymFans 2028-29 commits list"
+      ]
+    },
+    {
+      "name": "Mia Minton",
+      "status": "signed",
+      "school": "Rutgers",
+      "source": "https://scarletknights.com/news/2026/11/13/womens-gymnastics-gymnastics-adds-three-on-national-signing-day",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | Rutgers | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | Rutgers | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Mia Puig",
+      "status": "signed",
+      "school": "Michigan State",
+      "source": "https://msuspartans.com/news/2026/11/24/womens-gymnastics-gymnastics-announces-2027-signing-class",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | Michigan State | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | Michigan State | College Gym News Class of 2027 signing tracker (Confirmed; Team Post)"
+      ]
+    },
+    {
+      "name": "Michela Cuppari",
+      "status": "committed",
+      "school": "Auburn",
+      "source": "https://collegegymfans.com/recruiting-news/item/16534-2028-2029-commits.html",
+      "source_name": "CollegeGymFans 2028-29 commits list",
+      "evidence": [
+        "committed | Auburn | CollegeGymFans 2028-29 commits list"
+      ]
+    },
+    {
+      "name": "Molly Gilmore",
+      "status": "signed",
+      "school": "Bowling Green",
+      "source": "https://collegegymnews.com/2026/11/11/tracking-the-class-of-2027-signings/",
+      "source_name": "College Gym News Class of 2027 signing tracker (Confirmed; Team Post)",
+      "evidence": [
+        "signed | Bowling Green | College Gym News Class of 2027 signing tracker (Confirmed; Team Post)"
+      ]
+    },
+    {
+      "name": "Morgan Braun",
+      "status": "signed",
+      "school": "Iowa",
+      "source": "https://hawkeyesports.com/news/2026/11/11/gymhawks-sign-3-for-2027",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | Iowa | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | Iowa | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Morgan Western",
+      "status": "signed",
+      "school": "BYU",
+      "source": "https://byucougars.com/news/2026/11/10/byu-adds-four-to-2027-gymnastics-signing-class",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | BYU | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | BYU | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Myah Murchison",
+      "status": "signed",
+      "school": "Sacramento State",
+      "source": "https://collegegymnews.com/2026/11/11/tracking-the-class-of-2027-signings/",
+      "source_name": "College Gym News Class of 2027 signing tracker (Confirmed; Team Post)",
+      "evidence": [
+        "committed | Sacramento State | CollegeGymFans 2027-28 commits list",
+        "signed | Sacramento State | College Gym News Class of 2027 signing tracker (Confirmed; Team Post)"
+      ]
+    },
+    {
+      "name": "Myla Ruck",
+      "status": "signed",
+      "school": "LSU",
+      "source": "https://lsusports.net/news/2026/11/11/lsu-gymnastics-signs-nations-no-1-recruiting-class-for-2027",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | LSU | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | LSU | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Mylah Mayfield",
+      "status": "committed",
+      "school": "Nebraska",
+      "source": "https://collegegymfans.com/recruiting-news/item/16534-2028-2029-commits.html",
+      "source_name": "CollegeGymFans 2028-29 commits list",
+      "evidence": [
+        "committed | Nebraska | CollegeGymFans 2028-29 commits list"
+      ]
+    },
+    {
+      "name": "Nadine Glanville",
+      "status": "signed",
+      "school": "West Virginia",
+      "source": "https://wvusports.com/news/2026/11/12/gymnastics-butts-adds-five-on-national-signing-day",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | West Virginia | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | West Virginia | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Naiomi Haughton",
+      "status": "signed",
+      "school": "Utah State",
+      "source": "https://utahstateaggies.com/news/2026/11/11/womens-gymnastics-utah-state-gymnastics-announces-three-signees-in-2027-recruiting-class.aspx",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | Utah State | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | Utah State | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Nami Elmammann",
+      "status": "signed",
+      "school": "Michigan",
+      "source": "https://mgoblue.com/news/2026/11/11/womens-gymnastics-u-m-adds-four-to-2027-signing-class",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | Michigan | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | Michigan | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Natalia Janes",
+      "status": "committed",
+      "school": "UCLA",
+      "source": "https://collegegymfans.com/recruiting-news/item/16534-2028-2029-commits.html",
+      "source_name": "CollegeGymFans 2028-29 commits list",
+      "evidence": [
+        "committed | California, Los Angeles (UCLA) | CollegeGymFans 2028-29 commits list"
+      ]
+    },
+    {
+      "name": "Niyonna Franklin",
+      "status": "signed",
+      "school": "Auburn",
+      "source": "https://auburntigers.com/news/2026/11/11/gymnastics-signs-three-for-2028-season",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | Auburn | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | Auburn | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Norah Seman",
+      "status": "signed",
+      "school": "Cornell",
+      "source": "https://collegegymnews.com/2026/11/11/tracking-the-class-of-2027-signings/",
+      "source_name": "College Gym News Class of 2027 signing tracker (Confirmed; Club Post)",
+      "evidence": [
+        "signed | Cornell | College Gym News Class of 2027 signing tracker (Confirmed; Club Post)"
+      ]
+    },
+    {
+      "name": "Nova Collins",
+      "status": "signed",
+      "school": "Southeast Missouri State",
+      "source": "https://collegegymnews.com/2026/11/11/tracking-the-class-of-2027-signings/",
+      "source_name": "College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)",
+      "evidence": [
+        "signed | SEMO | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Nyla Williams",
+      "status": "signed",
+      "school": "Rutgers",
+      "source": "https://scarletknights.com/news/2026/11/13/womens-gymnastics-gymnastics-adds-three-on-national-signing-day",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | Rutgers | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | Rutgers | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Olivia Parma",
+      "status": "signed",
+      "school": "Michigan",
+      "source": "https://mgoblue.com/news/2026/11/11/womens-gymnastics-u-m-adds-four-to-2027-signing-class",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | Michigan | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | Michigan | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Olivia Scarlett",
+      "status": "committed",
+      "school": "Washington",
+      "source": "https://collegegymfans.com/recruiting-news/item/16884-2028-2029-scarlett-to-washington.html",
+      "source_name": "CollegeGymFans recruiting news post",
+      "evidence": [
+        "committed | Washington | CollegeGymFans recruiting news post"
+      ]
+    },
+    {
+      "name": "Paige Natysin",
+      "status": "signed",
+      "school": "Arizona",
+      "source": "https://arizonawildcats.com/news/2026/11/17/gymnastics-signs-five-on-signing-day",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | Arizona | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | Arizona | College Gym News Class of 2027 signing tracker (Confirmed; Team Post)"
+      ]
+    },
+    {
+      "name": "Paisley Davis",
+      "status": "signed",
+      "school": "Texas State",
+      "source": "https://txst.com/news/2026/11/11/texas-state-gymnastics-makes-history-with-inaugural-signing-class.aspx",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | Texas State | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | Texas State | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Paityn Adams",
+      "status": "signed",
+      "school": "Missouri",
+      "source": "https://mutigers.com/news/2026/11/11/gymnastics-announces-2027-signing-class-of-four",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | Missouri | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | Missouri | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Pamela Wateska",
+      "status": "signed",
+      "school": "Yale",
+      "source": "https://collegegymnews.com/2026/11/11/tracking-the-class-of-2027-signings/",
+      "source_name": "College Gym News Class of 2027 signing tracker (Confirmed; IG Story)",
+      "evidence": [
+        "signed | Yale | College Gym News Class of 2027 signing tracker (Confirmed; IG Story)"
+      ]
+    },
+    {
+      "name": "Payton Jones",
+      "status": "signed",
+      "school": "NC State",
+      "source": "https://scarletknights.com/news/2026/11/13/womens-gymnastics-gymnastics-adds-three-on-national-signing-day",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | North Carolina State | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | N.C. State | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Payton McClain",
+      "status": "signed",
+      "school": "Nebraska",
+      "source": "https://huskers.com/news/2026/11/11/jones-signs-three-talented-gymnasts-to-2027-28-squad",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | Nebraska | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | Nebraska | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Payton Richardson",
+      "status": "committed",
+      "school": "Texas State",
+      "source": "https://collegegymfans.com/recruiting-news/item/16534-2028-2029-commits.html",
+      "source_name": "CollegeGymFans 2028-29 commits list",
+      "evidence": [
+        "committed | Texas State | CollegeGymFans 2028-29 commits list"
+      ]
+    },
+    {
+      "name": "Peyton Doray",
+      "status": "committed",
+      "school": "North Carolina",
+      "source": "https://collegegymfans.com/recruiting-news/item/16534-2028-2029-commits.html",
+      "source_name": "CollegeGymFans 2028-29 commits list",
+      "evidence": [
+        "committed | North Carolina | CollegeGymFans 2028-29 commits list"
+      ]
+    },
+    {
+      "name": "Peyton Scott",
+      "status": "committed",
+      "school": "Ball State",
+      "source": "https://collegegymfans.com/recruiting-news/item/16911-2027-2028-p-scott-to-ball-state.html",
+      "source_name": "Breaking News 2026-12-06: Level 10 Peyton Scott commits to Ball State for 2027-28",
+      "evidence": [
+        "committed | ball-state | Breaking News 2026-12-06: Level 10 Peyton Scott commits to Ball State for 2027-28"
+      ]
+    },
+    {
+      "name": "Phoebe Forte",
+      "status": "committed",
+      "school": "Nebraska",
+      "source": "https://collegegymfans.com/recruiting-news/item/16534-2028-2029-commits.html",
+      "source_name": "CollegeGymFans 2028-29 commits list",
+      "evidence": [
+        "committed | Nebraska | CollegeGymFans 2028-29 commits list"
+      ]
+    },
+    {
+      "name": "Quinn Abercrombie",
+      "status": "committed",
+      "school": "Oregon State",
+      "source": "https://collegegymfans.com/recruiting-news/item/16534-2028-2029-commits.html",
+      "source_name": "CollegeGymFans 2028-29 commits list",
+      "evidence": [
+        "committed | Oregon State | CollegeGymFans 2028-29 commits list"
+      ]
+    },
+    {
+      "name": "Quinn Harris",
+      "status": "committed",
+      "school": "Denver",
+      "source": "https://collegegymfans.com/recruiting-news/item/16534-2028-2029-commits.html",
+      "source_name": "CollegeGymFans 2028-29 commits list",
+      "evidence": [
+        "committed | Denver | CollegeGymFans 2028-29 commits list"
+      ]
+    },
+    {
+      "name": "Raegan Leary",
+      "status": "committed",
+      "school": "North Carolina",
+      "source": "https://collegegymfans.com/recruiting-news/item/16905-2027-2028-leary-to-unc.html",
+      "source_name": "Breaking News 2026-12-02: Level 10 Raegan Leary commits to North Carolina for 2027-28",
+      "evidence": [
+        "committed | north-carolina | Breaking News 2026-12-02: Level 10 Raegan Leary commits to North Carolina for 2027-28"
+      ]
+    },
+    {
+      "name": "Reagan Dingess",
+      "status": "signed",
+      "school": "Kent State",
+      "source": "https://kentstatesports.com/news/2026/11/11/kent-state-gymnastics-signs-three-for-2027-recruiting-class",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | Kent State | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | Kent State | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Reagan Murphy",
+      "status": "committed",
+      "school": "Alabama",
+      "source": "https://collegegymfans.com/recruiting-news/item/16534-2028-2029-commits.html",
+      "source_name": "CollegeGymFans 2028-29 commits list",
+      "evidence": [
+        "committed | Alabama | CollegeGymFans 2028-29 commits list"
+      ]
+    },
+    {
+      "name": "Reagan Nowak",
+      "status": "signed",
+      "school": "Alabama",
+      "source": "https://rolltide.com/news/2026/11/11/gymnastics-inks-four-to-class-of-2027",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | Alabama | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | Alabama | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Reese Esponda",
+      "status": "signed",
+      "school": "LSU",
+      "source": "https://lsusports.net/news/2026/11/11/lsu-gymnastics-signs-nations-no-1-recruiting-class-for-2027",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | LSU | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | LSU | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)",
+        "signed | lsu | Breaking News 2026-11-11: LSU signs the nation's No. 1 class, led by Hezly Rivera and Reese Esponda"
+      ]
+    },
+    {
+      "name": "Reese Roldan",
+      "status": "committed",
+      "school": "Kentucky",
+      "source": "https://collegegymfans.com/recruiting-news/item/16534-2028-2029-commits.html",
+      "source_name": "CollegeGymFans 2028-29 commits list",
+      "evidence": [
+        "committed | Kentucky | CollegeGymFans 2028-29 commits list"
+      ]
+    },
+    {
+      "name": "Reign Mack",
+      "status": "committed",
+      "school": "Temple",
+      "source": "https://collegegymfans.com/recruiting-news/item/16897-2027-2028-r-mack-to-temple.html",
+      "source_name": "Breaking News 2026-11-25: Level 10 Reign Mack commits to Temple for 2027-28",
+      "evidence": [
+        "committed |  | Breaking News 2026-11-25: Level 10 Reign Mack commits to Temple for 2027-28"
+      ]
+    },
+    {
+      "name": "Remi Fusilero",
+      "status": "signed",
+      "school": "Washington",
+      "source": "https://gohuskies.com/news/2026/11/11/washington-gymnastics-adds-four-new-gymdawgs",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | Washington | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | Washington | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Reyna Campbell",
+      "status": "signed",
+      "school": "Kent State",
+      "source": "https://kentstatesports.com/news/2026/11/11/kent-state-gymnastics-signs-three-for-2027-recruiting-class",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | Kent State | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | Kent State | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Ruthie Wehrung",
+      "status": "signed",
+      "school": "Missouri",
+      "source": "https://mutigers.com/news/2026/11/11/gymnastics-announces-2027-signing-class-of-four",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | Missouri | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | Missouri | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Ryann Stewart",
+      "status": "signed",
+      "school": "Texas State",
+      "source": "https://txst.com/news/2026/11/11/texas-state-gymnastics-makes-history-with-inaugural-signing-class.aspx",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | Texas State | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | Texas State | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Sage Bradford",
+      "status": "signed",
+      "school": "LSU",
+      "source": "https://lsusports.net/news/2026/11/11/lsu-gymnastics-signs-nations-no-1-recruiting-class-for-2027",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | LSU | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | LSU | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Sage Hellbusch",
+      "status": "committed",
+      "school": "Arizona",
+      "source": "https://collegegymfans.com/recruiting-news/item/16534-2028-2029-commits.html",
+      "source_name": "CollegeGymFans 2028-29 commits list",
+      "evidence": [
+        "committed | Arizona | CollegeGymFans 2028-29 commits list"
+      ]
+    },
+    {
+      "name": "Sarah Neumayer",
+      "status": "committed",
+      "school": "Arizona",
+      "source": "https://collegegymfans.com/recruiting-news/item/16534-2028-2029-commits.html",
+      "source_name": "CollegeGymFans 2028-29 commits list",
+      "evidence": [
+        "committed | Arizona | CollegeGymFans 2028-29 commits list"
+      ]
+    },
+    {
+      "name": "Seiko Mallon",
+      "status": "signed",
+      "school": "Missouri",
+      "source": "https://mutigers.com/news/2026/11/11/gymnastics-announces-2027-signing-class-of-four",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | Missouri | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | Missouri | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Si Qi Gundrum",
+      "status": "signed",
+      "school": "Denver",
+      "source": "https://denverpioneers.com/news/2026/11/11/denver-gymnastics-signs-three-to-2027-28-roster",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | Denver | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | Denver | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Sierra Davis",
+      "status": "committed",
+      "school": "Michigan",
+      "source": "https://collegegymfans.com/recruiting-news/item/16534-2028-2029-commits.html",
+      "source_name": "CollegeGymFans 2028-29 commits list",
+      "evidence": [
+        "committed | Michigan | CollegeGymFans 2028-29 commits list"
+      ]
+    },
+    {
+      "name": "Simone Seed",
+      "status": "committed",
+      "school": "Oregon State",
+      "source": "https://collegegymfans.com/recruiting-news/item/16534-2028-2029-commits.html",
+      "source_name": "CollegeGymFans 2028-29 commits list",
+      "evidence": [
+        "committed | Oregon State | CollegeGymFans 2028-29 commits list"
+      ]
+    },
+    {
+      "name": "Skylar Rainisch",
+      "status": "signed",
+      "school": "Western Michigan",
+      "source": "https://collegegymnews.com/2026/11/11/tracking-the-class-of-2027-signings/",
+      "source_name": "College Gym News Class of 2027 signing tracker (Confirmed; Club Post)",
+      "evidence": [
+        "signed | Western Michigan | College Gym News Class of 2027 signing tracker (Confirmed; Club Post)"
+      ]
+    },
+    {
+      "name": "Sloane Mateo",
+      "status": "committed",
+      "school": "Stanford",
+      "source": "https://collegegymfans.com/recruiting-news/item/16534-2028-2029-commits.html",
+      "source_name": "CollegeGymFans 2028-29 commits list",
+      "evidence": [
+        "committed | Stanford | CollegeGymFans 2028-29 commits list"
+      ]
+    },
+    {
+      "name": "Sofia Caslow",
+      "status": "signed",
+      "school": "Iowa",
+      "source": "https://hawkeyesports.com/news/2026/11/11/gymhawks-sign-3-for-2027",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | Iowa | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | Iowa | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Stella Fischer",
+      "status": "committed",
+      "school": "Towson",
+      "source": "https://collegegymfans.com/recruiting-news/item/15562-2027-2028-commits.html",
+      "source_name": "CollegeGymFans 2027-28 commits list",
+      "evidence": [
+        "committed | Towson | CollegeGymFans 2027-28 commits list"
+      ]
+    },
+    {
+      "name": "Stephie Becker",
+      "status": "signed",
+      "school": "Stanford",
+      "source": "https://collegegymnews.com/2026/11/11/tracking-the-class-of-2027-signings/",
+      "source_name": "College Gym News Class of 2027 signing tracker (Confirmed; IG Story)",
+      "evidence": [
+        "committed | Stanford | CollegeGymFans 2027-28 commits list",
+        "signed | Stanford | College Gym News Class of 2027 signing tracker (Confirmed; IG Story)"
+      ]
+    },
+    {
+      "name": "Sully Resich",
+      "status": "committed",
+      "school": "George Washington",
+      "source": "https://collegegymfans.com/recruiting-news/item/16887-2027-2028-resich-to-gwu.html",
+      "source_name": "CollegeGymFans recruiting news post",
+      "evidence": [
+        "committed | George Washington | CollegeGymFans recruiting news post"
+      ]
+    },
+    {
+      "name": "Sydney Fazio",
+      "status": "committed",
+      "school": "Illinois State",
+      "source": "https://collegegymfans.com/recruiting-news/item/16895-2027-2028-fazio-to-illinois-state.html",
+      "source_name": "Breaking News 2026-11-25: Sydney Fazio, formerly a Nebraska commit, picks Illinois State",
+      "evidence": [
+        "committed | illinois-state | Breaking News 2026-11-25: Sydney Fazio, formerly a Nebraska commit, picks Illinois State"
+      ]
+    },
+    {
+      "name": "Sydney Strong",
+      "status": "committed",
+      "school": "Auburn",
+      "source": "https://collegegymfans.com/recruiting-news/item/16534-2028-2029-commits.html",
+      "source_name": "CollegeGymFans 2028-29 commits list",
+      "evidence": [
+        "committed | Auburn | CollegeGymFans 2028-29 commits list"
+      ]
+    },
+    {
+      "name": "Tatum Drusch",
+      "status": "signed",
+      "school": "LSU",
+      "source": "https://collegegymnews.com/2026/11/11/tracking-the-class-of-2027-signings/",
+      "source_name": "College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)",
+      "evidence": [
+        "committed | LSU | CollegeGymFans 2028-29 commits list",
+        "signed | LSU | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Taylor Noble",
+      "status": "signed",
+      "school": "Utah",
+      "source": "https://utahutes.com/news/2026/11/11/gymnastics-red-rocks-sign-world-champion-three-national-champions",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | Utah | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | Utah | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Teneil Turnbull",
+      "status": "committed",
+      "school": "Texas State",
+      "source": "https://collegegymfans.com/recruiting-news/item/16534-2028-2029-commits.html",
+      "source_name": "CollegeGymFans 2028-29 commits list",
+      "evidence": [
+        "committed | Texas State | CollegeGymFans 2028-29 commits list"
+      ]
+    },
+    {
+      "name": "Tess Hokanson",
+      "status": "signed",
+      "school": "BYU",
+      "source": "https://byucougars.com/news/2026/11/10/byu-adds-four-to-2027-gymnastics-signing-class",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | BYU | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | BYU | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Tiana Childress",
+      "status": "committed",
+      "school": "Penn State",
+      "source": "https://collegegymfans.com/recruiting-news/item/16534-2028-2029-commits.html",
+      "source_name": "CollegeGymFans 2028-29 commits list",
+      "evidence": [
+        "committed | Penn State | CollegeGymFans 2028-29 commits list"
+      ]
+    },
+    {
+      "name": "Tori Naccarato",
+      "status": "committed",
+      "school": "Auburn",
+      "source": "https://collegegymfans.com/recruiting-news/item/16534-2028-2029-commits.html",
+      "source_name": "CollegeGymFans 2028-29 commits list",
+      "evidence": [
+        "committed | Auburn | CollegeGymFans 2028-29 commits list"
+      ]
+    },
+    {
+      "name": "Trinity Wood",
+      "status": "committed",
+      "school": "Florida",
+      "source": "https://collegegymfans.com/recruiting-news/item/16534-2028-2029-commits.html",
+      "source_name": "CollegeGymFans 2028-29 commits list",
+      "evidence": [
+        "committed | Florida | CollegeGymFans 2028-29 commits list"
+      ]
+    },
+    {
+      "name": "Tylee Price",
+      "status": "signed",
+      "school": "Denver",
+      "source": "https://denverpioneers.com/news/2026/11/11/denver-gymnastics-signs-three-to-2027-28-roster",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | Denver | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | Denver | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Violet Kloiber",
+      "status": "signed",
+      "school": "Ohio State",
+      "source": "https://collegegymnews.com/2026/11/11/tracking-the-class-of-2027-signings/",
+      "source_name": "College Gym News Class of 2027 signing tracker (Confirmed; Team Post)",
+      "evidence": [
+        "committed | Ohio State | CollegeGymFans 2027-28 commits list",
+        "signed | Ohio State | College Gym News Class of 2027 signing tracker (Confirmed; Team Post)"
+      ]
+    },
+    {
+      "name": "Whitney Walker",
+      "status": "signed",
+      "school": "Illinois",
+      "source": "https://fightingillini.com/news/2026/11/11/illinois-womens-gymnastics-pens-five-in-class-of-2027-signing-class",
+      "source_name": "CollegeGymFans 2027-28 commits list (school signing release linked)",
+      "evidence": [
+        "signed | Illinois | CollegeGymFans 2027-28 commits list (school signing release linked)",
+        "signed | Illinois | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    },
+    {
+      "name": "Zoe Plummer",
+      "status": "signed",
+      "school": "Pittsburgh",
+      "source": "https://collegegymnews.com/2026/11/11/tracking-the-class-of-2027-signings/",
+      "source_name": "College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)",
+      "evidence": [
+        "signed | Pittsburgh | College Gym News Class of 2027 signing tracker (Confirmed; Team Post Release)"
+      ]
+    }
+  ]
+}

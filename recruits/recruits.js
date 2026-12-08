@@ -104,6 +104,36 @@
     return a.name.localeCompare(b.name);
   }
 
+  // Commitment badges (Dec 7, 2026): C = verbally committed, S = signed. The public file
+  // carries only the letter; school and source stay in the private list.
+  var STATUS = {
+    C: "Committed: verbally committed to a college program",
+    S: "Signed: signed with a college program"
+  };
+
+  function statusBadge(cs) {
+    if (cs !== "C" && cs !== "S") return null;
+    var badge = document.createElement("span");
+    badge.className = "rk-cs rk-cs-" + cs.toLowerCase();
+    badge.textContent = cs;
+    badge.setAttribute("role", "img");
+    badge.setAttribute("aria-label", STATUS[cs]);
+    badge.title = STATUS[cs];
+    return badge;
+  }
+
+  var MONTHS = ["January", "February", "March", "April", "May", "June", "July",
+    "August", "September", "October", "November", "December"];
+
+  // rankings.json "updated" is a YYYY-MM-DD date written in US Central time.
+  function formatDate(value) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(value || ""));
+    if (!m) return String(value || "");
+    var month = MONTHS[Number(m[2]) - 1];
+    if (!month) return String(value);
+    return month + " " + Number(m[3]) + ", " + m[1];
+  }
+
   function renderTable() {
     if (!data) return;
     var query = document.getElementById("rk-search").value.trim().toLowerCase();
@@ -120,6 +150,8 @@
       var name = document.createElement("td");
       name.className = "rk-name";
       name.textContent = athlete.name;
+      var badge = statusBadge(athlete.cs);
+      if (badge) name.appendChild(badge);
       var stars = document.createElement("td");
       stars.innerHTML = starHtml(athlete.stars);
       tr.appendChild(rank);
@@ -149,7 +181,7 @@
       (cover.athletes_published || 0) + " gymnasts are on the board. " +
       (cover.not_ranked || 0) + " are Not Ranked.</p>";
     var updated = document.getElementById("rk-updated");
-    if (data.updated) updated.textContent = "Updated " + data.updated + ".";
+    if (data.updated) updated.textContent = "Updated weekly · Last updated " + formatDate(data.updated);
   }
 
   function escapeText(value) {

@@ -242,3 +242,37 @@ class EventBoardTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CommitmentFlagTests(unittest.TestCase):
+    def test_commitments_file_is_valid(self):
+        import sys
+        sys.path.insert(0, str(HERE))
+        from pipeline import apply_commitments, load_commitments
+        from names import name_key
+
+        data = json.loads((HERE / "commitments.json").read_text())
+        for entry in data["entries"]:
+            self.assertIn(entry["status"], ("committed", "signed"))
+            self.assertTrue(entry.get("source", "").startswith("http"))
+            self.assertTrue(entry.get("school"))
+        flags = load_commitments()
+        self.assertTrue(flags)
+        self.assertTrue(set(flags.values()) <= {"C", "S"})
+        # A signing supersedes a commit.
+        rows = [{"rank": 1, "name": "Ada North", "stars": 5}, {"rank": 2, "name": "Bea South", "stars": 4}]
+        apply_commitments(rows, {name_key("Ada North"): "S"})
+        self.assertEqual(rows[0]["cs"], "S")
+        self.assertNotIn("cs", rows[1])
+        apply_commitments(rows, {})
+        self.assertNotIn("cs", rows[0])
+
+    def test_public_file_only_has_letter_flags(self):
+        public = json.loads((HERE.parents[1] / "recruits" / "rankings.json").read_text())
+        rows = list(public["athletes"])
+        for board in public.get("event_boards", {}).values():
+            rows.extend(board)
+        for row in rows:
+            self.assertTrue(set(row) <= {"rank", "name", "stars", "cs"})
+            if "cs" in row:
+                self.assertIn(row["cs"], ("C", "S"))

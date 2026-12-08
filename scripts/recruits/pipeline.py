@@ -2,7 +2,8 @@
 """Build the public recruit board from official USA Gymnastics result PDFs.
 
 Raw scores are written only under scripts/recruits/cache/, which is gitignored.
-recruits/rankings.json, the file the website loads, stores rank, name, and stars.
+recruits/rankings.json, the file the website loads, stores rank, name, and stars,
+plus a C (verbally committed) or S (signed) flag from scripts/recruits/commitments.json.
 
 Usage (from the repo root):
   python3 scripts/recruits/pipeline.py
@@ -15,7 +16,9 @@ import subprocess
 import sys
 import time
 import urllib.request
+from datetime import datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
@@ -251,11 +254,50 @@ def college_club_keys():
     return keys
 
 
+def central_today():
+    """The generated date in US Central time (the GitHub runner clock is UTC)."""
+    return datetime.now(ZoneInfo("America/Chicago")).strftime("%Y-%m-%d")
+
+
+COMMITMENTS = HERE / "commitments.json"
+
+
+def load_commitments():
+    """Private commitment list: {name_key: "C" | "S"}. School and source stay in that file."""
+    if not COMMITMENTS.exists():
+        return {}
+    data = json.loads(COMMITMENTS.read_text())
+    flags = {}
+    for entry in data.get("entries") or []:
+        status = (entry.get("status") or "").strip().lower()
+        if status not in ("committed", "signed"):
+            raise SystemExit(f"commitments.json: unknown status {status!r} for {entry.get('name')!r}")
+        key = name_key(entry.get("name") or "")
+        if not key:
+            continue
+        flag = "S" if status == "signed" else "C"
+        # A signing supersedes a commit.
+        if flags.get(key) != "S":
+            flags[key] = flag
+    return flags
+
+
+def apply_commitments(rows, flags):
+    """Add the one-letter "cs" flag next to rank, name, and stars. Nothing else is copied."""
+    for row in rows:
+        flag = flags.get(name_key(row["name"]))
+        if flag:
+            row["cs"] = flag
+        else:
+            row.pop("cs", None)
+    return rows
+
+
 def build_public(athletes, config, meets, scored, omitted, boards=None):
     published = len(athletes)
     not_ranked = sum(1 for a in athletes if a["stars"] == "NR")
     return {
-        "updated": time.strftime("%Y-%m-%d"),
+        "updated": central_today(),
         "coverage": {
             "summary": (
                 "Rankings use national-level competition results from 2023 through 2026 "
@@ -312,16 +354,20 @@ def assert_public_safe(payload):
                 walk(value, f"{path}[{i}]")
     walk(payload, "rankings")
     for athlete in payload["athletes"]:
-        extra = set(athlete) - {"rank", "name", "stars"}
+        extra = set(athlete) - {"rank", "name", "stars", "cs"}
         if extra:
             raise SystemExit(f"athlete has extra fields: {extra}")
+        if "cs" in athlete and athlete["cs"] not in ("C", "S"):
+            raise SystemExit(f"athlete has an unknown commitment flag: {athlete['cs']!r}")
     for label, board in (payload.get("event_boards") or {}).items():
         if label not in ("vault", "bars", "beam", "floor_exercise"):
             raise SystemExit(f"unknown event board {label}")
         for athlete in board:
-            extra = set(athlete) - {"rank", "name", "stars"}
+            extra = set(athlete) - {"rank", "name", "stars", "cs"}
             if extra:
                 raise SystemExit(f"event board athlete has extra fields: {extra}")
+            if "cs" in athlete and athlete["cs"] not in ("C", "S"):
+                raise SystemExit(f"event board athlete has an unknown commitment flag: {athlete['cs']!r}")
 
 
 def tier_counts(athletes):
@@ -372,6 +418,10 @@ def main():
     scored = score_people(perfs, config, class_rows, exact, by_last, college_club_keys())
     athletes, omitted = public_board(scored, config, exact)
     boards = event_boards(perfs, config, class_rows, exact, by_last, college_club_keys())
+    commitments = load_commitments()
+    apply_commitments(athletes, commitments)
+    for board in boards.values():
+        apply_commitments(board, commitments)
     payload = build_public(athletes, config, meets, scored, omitted, boards)
     assert_public_safe(payload)
     PUBLIC.parent.mkdir(parents=True, exist_ok=True)
