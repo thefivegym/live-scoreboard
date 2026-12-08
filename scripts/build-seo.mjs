@@ -172,7 +172,6 @@ ${jsonLd({ '@context': 'https://schema.org', '@graph': [ORG, crumbs(crumbList), 
         <a href="/scoreboard/">Scoreboard</a>
         <a href="/schedule/">Schedule</a>
         <a href="/how-scoring-works/">How Scoring Works</a>
-        <a href="/tickets-camps.html">Tickets &amp; Camps</a>
         <a href="/athlete-directory/">Athlete Directory</a>
         <a href="/pickem.html">Pick'em</a>
         <a href="/recap/">Week in Review</a>
@@ -187,7 +186,7 @@ ${jsonLd({ '@context': 'https://schema.org', '@graph': [ORG, crumbs(crumbList), 
 ${body}
 ${cta ? `<p class="seo-cta-row"><a class="seo-cta" href="${esc(cta.href)}">${esc(cta.label)} <span aria-hidden="true">→</span></a></p>` : ''}
 </article>
-<nav class="seo-hubs" aria-label="Explore"><a href="/">Live scoreboard</a><a href="/rankings/">Rankings</a><a href="/schedule/">2027 schedule</a><a href="/teams/">All teams</a><a href="/athlete-directory/">Athlete Directory</a><a href="/tickets-camps.html">Tickets &amp; camps</a><a href="/pickem.html">Pick'em</a><a href="/recap/">Week in review</a></nav>
+<nav class="seo-hubs" aria-label="Explore"><a href="/">Live scoreboard</a><a href="/rankings/">Rankings</a><a href="/schedule/">2027 schedule</a><a href="/teams/">All teams</a><a href="/athlete-directory/">Athlete Directory</a><a href="/pickem.html">Pick'em</a><a href="/recap/">Week in review</a></nav>
 </main>
 <footer class="site-footer">
   <div class="wrap">
@@ -848,7 +847,6 @@ const staticPages = [
   ['/', TODAY, '1.0'],
   ['/scoreboard/', TODAY, '0.9'],
   ['/athlete-directory/', directoryUpd || TODAY, '0.7'],
-  ['/tickets-camps.html', scheduleGen, '0.6'],
   ['/pickem.html', scheduleGen, '0.6'],
   ['/how-scoring-works/', TODAY, '0.6'],
   ['/recap/', TODAY, '0.5'],

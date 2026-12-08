@@ -836,7 +836,7 @@
     if (el.dayPage) el.dayPage.hidden = !dayView;
     if (el.meets) el.meets.hidden = hideHome;
     const hideWidgets = hideHome || !!state.team;
-    ['scoring-entry', 'pickem-entry', 'camps-entry', 'newsletter', 'fav-strip'].forEach(id => {
+    ['scoring-entry', 'pickem-entry', 'newsletter', 'fav-strip'].forEach(id => {
       const n = document.getElementById(id);
       if (n) n.hidden = hideWidgets;
     });
@@ -2788,37 +2788,7 @@
     return `<div class="profile-rank"><span class="rk-num">No. ${row.rank}</span>${move}<span class="rk-src">${esc(src)}${rank.date ? ' · ' + esc(shortDate(rank.date)) : ''}</span>${confBit}</div>`;
   }
 
-  async function shareCampsBoard(btn) {
-    const url = `${location.origin}${homePath()}`;
-    const title = 'The Five That Score — Live D1 Scoreboard';
-    const text = 'Live NCAA D1 women’s gymnastics scores, plus 2027 camp and season-ticket sign-up links.';
-    try {
-      if (navigator.share) {
-        await navigator.share({ title, text, url });
-        return;
-      }
-    } catch (err) {
-      if (err && err.name === 'AbortError') return;
-    }
-    const prev = btn ? btn.textContent : '';
-    try {
-      await navigator.clipboard.writeText(url);
-      if (btn) {
-        btn.textContent = 'Link copied';
-        setTimeout(() => { if (btn.textContent === 'Link copied') btn.textContent = prev; }, 1600);
-      }
-    } catch {
-      if (btn) btn.textContent = 'Copy failed';
-    }
-  }
   document.addEventListener('click', e => {
-    const campsShare = e.target.closest('[data-camps-share]');
-    if (campsShare) {
-      e.preventDefault();
-      e.stopPropagation();
-      shareCampsBoard(campsShare);
-      return;
-    }
     const confOpen = e.target.closest('[data-open-conf]');
     if (confOpen) {
       e.preventDefault();

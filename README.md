@@ -15,7 +15,7 @@ A static, no-build live scoreboard for NCAA Division I women's gymnastics, by
 - **Weekend Highs & 197+ Watch** sits under the Perfect 10s / AA hero: the latest weekend’s 197+ team scores and event highs (VT/UB/BB/FX), clickable to the meet. `?season=2026` previews last season; the 2027 preseason shows a clean empty state.
 - **Fan Polls** were removed from the home page. The Cloudflare Worker + D1 API at `https://live-scoreboard-polls.thefivegym.workers.dev` (`worker/`) still holds the stored vote data; new votes are rejected.
 - **The Pick'em Challenge** (`pickem.html`, linked from the scoreboard as “Play the Pick'em Challenge”): pick the winner of one meet from every D1 conference each weekend, plus every quad meet. 1 point per correct pick, plus 10 for a perfect week; tied or voided meets score 0 and do not count. Season leaderboard. Username + email sign-in (no password, no emailed link). Organizer-approved slates; weekly shoutout for the top scorer (no prizes). The API is a sibling Cloudflare Worker + D1 in `worker-pickem/` (see its README for local dev and deploy steps).
-- **2027 tickets & camps** (`tickets-camps.html`, linked from the home page card “Camps & season tickets”): season-ticket and college-camp sign-up links for all 61 NCAA D1 women’s programs, with conference filters. The header stays fixed while the school list scrolls.
+- **2027 tickets & camps**: removed from the site on Dec 8, 2026 (see "Tickets & Camps removed" below). `/tickets-camps.html` is a noindex redirect to `/`.
 - **Athlete Directory** (`/athlete-directory/`): every gymnast on a current D1 2026-27 roster, by team, with college accomplishments, a high score on each event, and a short highlight. The page is `athlete-directory/index.html`, rendered from `data/athletes.json`. Official school roster pages decide who is listed. A daily job adds a new name, moves a transfer (keeping her scores, accomplishments, and highlight), or removes someone who left. A failed or empty roster fetch does not wipe that school. Iowa State is not listed. Changes are appended to `data/athlete-directory-log.json`. If nobody was added, transferred, or removed, the page is left as it is.
 - **Every D1 meet for a day** (defaults to today in America/Chicago) as a card on the home page: teams, running team
   scores, LIVE / FINAL / UPCOMING badge, local start time, TV/stream badges when known, and an **Open meet** link.
@@ -89,7 +89,7 @@ data/giveaway.json                hand-edited Guess the 10s giveaway tallies (no
 giveaway/index.html, giveaway.js, giveaway-page.css  Guess the 10s giveaway page (linked from the Games page; not on the home page)
 pickem.html, pickem.js, pickem.css  The Pick'em Challenge page (API: worker-pickem/)
 athlete-directory/index.html, athlete-directory.css, data/athletes.json  D1 athlete directory
-tickets-camps.html, tickets-camps.js, tickets-camps.css  2027 season tickets and camp sign-up links
+tickets-camps.html                 noindex redirect to / (page and its js/css removed Dec 8, 2026)
 manifest.webmanifest, sw.js, icons/  PWA install + network-first service worker
 screenshots/                       preview screenshots (not needed for the site)
 ```
@@ -173,6 +173,18 @@ The Meet Standouts and Gymnast of the Week now go in The Five That Score Weekly 
 ## Guess the 10s giveaway
 
 `/giveaway/` (`giveaway/index.html`) is the Guess the 10s giveaway page, linked from the Games page (`/games/`); it is no longer its own site-menu item. It shows the giveaway card — rules, the guess range from `data/giveaway.json`, and the Enter on Instagram link to the pinned post, or the closed-state copy after entries close. The card is not on the home page. `?giveaway=open` or `?giveaway=closed` previews the CTA vs. closed copy. Entries stay open until January 1, 2027.
+
+## Tickets & Camps removed (Dec 8, 2026)
+
+At Zachary's request ("Remove tickets & camps completely") Tickets & Camps is gone from the site. The menu is now six items everywhere
+(static pages, `scripts/build-seo.mjs`, the `scripts/athlete-directory.mjs` template), in this order: Scoreboard (`/scoreboard/`),
+Schedule (`/schedule/`), How Scoring Works (`/how-scoring-works/`), Athlete Directory (`/athlete-directory/`), Pick'em (`/pickem.html`)
+and Week in Review (`/recap/`). Home (`/`) shows the same six cards.
+
+- `/tickets-camps.html` (also served as `/tickets-camps`) is a small noindex redirect page to `/`, in the same style as the other
+  cutback redirects. `/tickets/` and `/camps/` never existed.
+- `tickets-camps.js` and `tickets-camps.css` are deleted; the scoreboard "Camps & Season Tickets" promo card and its share button are gone.
+- The page is out of the sitemap. No workflow step built tickets or camps data.
 
 ## Site cutback (Dec 8, 2026)
 

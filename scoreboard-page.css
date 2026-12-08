@@ -3,5 +3,4 @@
 body.scoreboard-page .pickem-entry,
 body.scoreboard-page .newsletter-band,
 body.scoreboard-page .breaking-news,
-body.scoreboard-page .rc-entry,
-body.scoreboard-page .camps-entry { display: none !important; }
+body.scoreboard-page .rc-entry { display: none !important; }

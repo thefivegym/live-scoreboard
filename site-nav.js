@@ -54,7 +54,6 @@
     if (href === '/athlete-directory/') return path.indexOf('/athlete-directory') === 0;
     if (href === '/recap/') return /^\/recap(\/|\.html$|$)/.test(path);
     if (href === '/how-scoring-works/') return path.indexOf('/how-scoring-works') === 0;
-    if (href === '/tickets-camps.html') return /tickets-camps/.test(path);
     if (href === '/schedule/') return path.indexOf('/schedule') === 0;
     if (href === '/scoreboard/') return path.indexOf('/scoreboard') === 0;
     return false;
