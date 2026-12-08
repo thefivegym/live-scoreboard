@@ -29,7 +29,7 @@ test('formatChicago renders the instant in America/Chicago', () => {
 
 test('signup alert subject and body cover the required fields', () => {
   const msg = signupAlertMessage({
-    to: 'zflick12@gmail.com',
+    to: 'woosiecat26@gmail.com',
     displayName: 'GoDawgs',
     email: 'fan@example.com',
     signedUpAt,
@@ -80,7 +80,7 @@ test('deliverSignupAlert posts to Resend with the same from-address', async () =
   const f = stubFetch(200, { id: 'em_alert_1' });
   try {
     const r = await deliverSignupAlert(
-      { RESEND_API_KEY: KEY, SIGNUP_ALERT_TO: 'zflick12@gmail.com' },
+      { RESEND_API_KEY: KEY, SIGNUP_ALERT_TO: 'woosiecat26@gmail.com' },
       {
         displayName: 'GoDawgs',
         email: 'fan@example.com',
@@ -93,7 +93,7 @@ test('deliverSignupAlert posts to Resend with the same from-address', async () =
     assert.equal(f.calls.length, 1);
     const body = JSON.parse(f.calls[0].init.body);
     assert.equal(body.from, "Pick'em Challenge <support@thefivethatscore.com>");
-    assert.deepEqual(body.to, ['zflick12@gmail.com']);
+    assert.deepEqual(body.to, ['woosiecat26@gmail.com']);
     assert.equal(body.subject, "New Pick'em sign-up: GoDawgs");
   } finally { f.restore(); }
 });
@@ -113,7 +113,7 @@ test('a Resend failure is swallowed and does not throw', async () => {
   const f = stubFetch(500, { name: 'application_error', message: 'x' });
   try {
     const r = await deliverSignupAlert(
-      { RESEND_API_KEY: KEY, SIGNUP_ALERT_TO: 'zflick12@gmail.com' },
+      { RESEND_API_KEY: KEY, SIGNUP_ALERT_TO: 'woosiecat26@gmail.com' },
       { displayName: 'GoDawgs', email: 'fan@example.com', signedUpAt, playerCount: 1 },
     );
     assert.deepEqual(r, { delivered: false, error: 'send_failed' });
@@ -131,7 +131,7 @@ test('queueSignupAlert uses waitUntil and counts players in the background', asy
   };
   try {
     const task = queueSignupAlert(
-      { RESEND_API_KEY: KEY, SIGNUP_ALERT_TO: 'zflick12@gmail.com', DB: db },
+      { RESEND_API_KEY: KEY, SIGNUP_ALERT_TO: 'woosiecat26@gmail.com', DB: db },
       ctx,
       { displayName: 'GoDawgs', email: 'fan@example.com', signedUpAt, newsletterOptIn: true },
     );

@@ -37,7 +37,7 @@
     "NEWSLETTER_URL": "https://api.thefivethatscore.com",
     // Recipient for the new-player sign-up alert. Change this var to
     // retarget without a code edit. Empty string disables the alert.
-    "SIGNUP_ALERT_TO": "zflick12@gmail.com"
+    "SIGNUP_ALERT_TO": "woosiecat26@gmail.com"
   },
   // Secrets (never in this file): ADMIN_TOKEN, RESEND_API_KEY, NEWSLETTER_ADMIN_TOKEN.
   "observability": {
