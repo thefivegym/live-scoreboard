@@ -12,6 +12,7 @@ import {
   applyOfficialRosters, appendLog, logEntry, renderAthleteDirectory,
   DATA_PATH, PAGE_PATH, LOG_PATH, OFFICIAL_PATH,
 } from './athlete-directory.mjs';
+import { chicagoDay, STAMP_PATH } from './directory-refresh-due.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -27,11 +28,22 @@ if (!archive?.athletes) {
 }
 const snapshot = await readJson(join(ROOT, OFFICIAL_PATH));
 const result = applyOfficialRosters(archive, snapshot);
+// Daily-refresh stamp: lets the backup daily cron skip the roster and directory
+// steps once today's check has succeeded (see directory-refresh-due.mjs).
+async function recordRefresh() {
+  const now = new Date();
+  const stamp = { day: chicagoDay(now), at: now.toISOString(), timeZone: 'America/Chicago' };
+  await writeFile(join(ROOT, STAMP_PATH), JSON.stringify(stamp, null, 1) + '\n');
+  console.log(`Recorded athlete directory refresh for ${stamp.day} (Central).`);
+}
+
 if (!result.changed) {
   const why = result.reason === 'too-few-trusted-rosters'
     ? `only ${result.trusted} trusted school rosters, so nobody was added or removed`
     : (result.reason || 'no adds, transfers, or removals');
   console.log(`Athlete directory unchanged (${why}).`);
+  // A check that could not trust enough school rosters does not count as today's refresh.
+  if (result.reason !== 'too-few-trusted-rosters' && result.reason !== 'no-snapshot') await recordRefresh();
   process.exit(0);
 }
 
@@ -60,3 +72,4 @@ const entry = logEntry({
 await writeFile(join(ROOT, LOG_PATH), JSON.stringify(appendLog(log, entry), null, 1) + '\n');
 console.log(`Athlete directory: added ${result.added.length}, transferred ${result.transferred.length}, removed ${result.removed.length}.`);
 if (result.held.length) console.log(`Held ${result.held.length} schools whose roster fetch was missing, empty, or not trusted.`);
+await recordRefresh();
