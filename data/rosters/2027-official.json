@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-08T00:30:31.084Z",
+ "generated_at": "2026-12-10T01:29:33.360Z",
  "season": 2027,
  "source": "Official school athletics roster pages for the 2026-27 season. Membership source for the athlete directory. Road to Nationals is not used here. A team with ok:false must not add or remove gymnasts. Iowa State discontinued its program in March 2026 and is not a directory team.",
  "teams": {
@@ -582,89 +582,99 @@
    "name": "Arkansas",
    "ok": true,
    "discontinued": false,
-   "url": "https://arkansasrazorbacks.com/sport/w-gym/roster/",
-   "parser": "html",
+   "url": "https://arkansasrazorbacks.com/sports/w-gym/roster",
+   "parser": "sidearm-nuxt",
    "error": null,
    "athletes": [
     {
      "name": "Emma Slevin",
      "year": "Sr.",
-     "hometown": null
-    },
-    {
-     "name": "Giselle Guenther",
-     "year": "Fr.",
-     "hometown": null
+     "hometown": "Galway, Ireland"
     },
     {
      "name": "Sabrina Visconti",
      "year": "Fr.",
-     "hometown": null
-    },
-    {
-     "name": "Finley Scott",
-     "year": "Fr.",
-     "hometown": null
+     "hometown": "Revere, Mass."
     },
     {
      "name": "Tori Hess",
      "year": "Fr.",
-     "hometown": null
+     "hometown": "Mansfield, Mass."
     },
     {
-     "name": "Simone Brown",
+     "name": "Finley Scott",
      "year": "Fr.",
-     "hometown": null
+     "hometown": "Houston, Texas"
+    },
+    {
+     "name": "Giselle Guenther",
+     "year": "Fr.",
+     "hometown": "Mishawaka, Ind."
     },
     {
      "name": "Nyla Morabito",
      "year": "Sr.",
-     "hometown": null
+     "hometown": "Welland, Ontario"
+    },
+    {
+     "name": "Simone Brown",
+     "year": "Fr.",
+     "hometown": "Lake Wylie, SC"
+    },
+    {
+     "name": "Kaia Bochow",
+     "year": null,
+     "hometown": "Golden, Colo."
     },
     {
      "name": "Noelle Adams",
      "year": "Sr.",
-     "hometown": null
-    },
-    {
-     "name": "Madison Gustitus",
-     "year": "Jr.",
-     "hometown": null
+     "hometown": "Mesa, Ariz."
     },
     {
      "name": "Riley Jandorf",
      "year": "So.",
-     "hometown": null
+     "hometown": "Bentonville, Ark."
     },
     {
      "name": "Avery King",
      "year": "So.",
-     "hometown": null
+     "hometown": "Dallas, Texas"
     },
     {
-     "name": "Bradley Burton",
-     "year": "So.",
-     "hometown": null
-    },
-    {
-     "name": "Avalon Campbell",
-     "year": "So.",
-     "hometown": null
+     "name": "Madison Gustitus",
+     "year": "Jr.",
+     "hometown": "Chicago, Ill."
     },
     {
      "name": "Allison Cucci",
      "year": "So.",
-     "hometown": null
+     "hometown": "Rochester, NY"
+    },
+    {
+     "name": "Avalon Campbell",
+     "year": "So.",
+     "hometown": "Oceanside, Calif."
+    },
+    {
+     "name": "Bradley Burton",
+     "year": "So.",
+     "hometown": "Houston, Texas"
     },
     {
      "name": "Priscilla Park",
      "year": "Sr.",
-     "hometown": null
+     "hometown": "Atlanta, Ga."
     },
     {
      "name": "Hailey Klein",
      "year": "Sr.",
-     "hometown": null
+     "hometown": "Lake Forest, Ill."
+    },
+    {
+     "name": "Lauren Williams",
+     "year": null,
+     "hometown": "Rogers, Ark."
     }
    ]
   },
@@ -6170,11 +6180,6 @@
    "error": null,
    "athletes": [
     {
-     "name": "Mallory Simon",
-     "year": null,
-     "hometown": null
-    },
-    {
      "name": "Mikayla Brown",
      "year": "Sr.",
      "hometown": null
@@ -6257,6 +6262,11 @@
     {
      "name": "Danica Signarowski",
      "year": "Fr.",
+     "hometown": null
+    },
+    {
+     "name": "Mallory Simon",
+     "year": "Sr.",
      "hometown": null
     },
     {

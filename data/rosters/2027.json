@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-04T19:42:48.969Z",
+ "generated_at": "2026-12-10T01:29:33.365Z",
  "season": 2027,
  "teams": {
   "air-force": {
@@ -14843,7 +14843,7 @@
     {
      "id": 34333,
      "name": "Mallory Simon",
-     "year": "Fr.",
+     "year": "Sr.",
      "yearRaw": 1,
      "hometown": "Saint Clair, MI",
      "vt": null,
@@ -15441,6 +15441,6 @@
    }
   ],
   "school_added": 0,
-  "school_parsed": 1189
+  "school_parsed": 1191
  }
 }

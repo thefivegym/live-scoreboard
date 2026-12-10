@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-07T14:54:38.511Z",
+ "generated_at": "2026-12-10T01:31:33.980Z",
  "season": 2027,
  "source": "https://www.roadtonationals.com/api/women/schedule/2027/1; plus announced school schedules in data/announced/2027.json for meets RTN does not yet list",
  "meets": [
@@ -6214,7 +6214,7 @@
    "venue": null
   },
   {
-   "id": 33616,
+   "id": 33930,
    "date": "2027-03-06",
    "time_et": "18:00:00",
    "start_utc": "2027-03-06T23:00:00.000Z",
@@ -6223,7 +6223,8 @@
     "Temple"
    ],
    "away": [
-    "Maryland"
+    "Maryland",
+    "Southern Conn."
    ],
    "d1_teams": [
     "Temple",
@@ -6233,7 +6234,7 @@
    "stats_link": null,
    "video_link": null,
    "video_desc": null,
-   "rtn_url": "https://www.roadtonationals.com/results/schedule/women/meet/33616",
+   "rtn_url": "https://www.roadtonationals.com/results/schedule/women/meet/33930",
    "location": "Philadelphia, Pa.",
    "venue": "McGonigle Hall"
   },

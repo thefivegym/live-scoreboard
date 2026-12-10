@@ -1,22 +1,22 @@
 {
- "generated": "2026-12-04T19:42:49Z",
+ "generated": "2026-12-10T01:29:33Z",
  "season": 2027,
  "sources": {
   "roster": "/workspace/live-gym-scoreboard-feed/data/rosters/2027.json (generated 2026-11-29)",
   "bios": "Official school athlete bio pages, fetched Dec 3, 2026",
   "scores2026": "Virtius 2026 meet results (287 meets)",
-  "lastOfficialCheck": "2026-12-04T19:42:49.035Z"
+  "lastOfficialCheck": "2026-12-10T01:29:33.430Z"
  },
  "counts": {
   "teams": 61,
-  "athletes": 1189,
+  "athletes": 1191,
   "bioHighs": 545,
   "only2026": 173,
-  "noScores": 471,
+  "noScores": 473,
   "acc": 584,
   "hlBio": 580,
   "hlScore": 143,
-  "hlNone": 466
+  "hlNone": 468
  },
  "merged": [
   [
@@ -6183,6 +6183,56 @@
   {
    "team": "Arkansas",
    "teamSlug": "arkansas",
+   "name": "Kaia Bochow",
+   "year": null,
+   "hometown": "Golden, Colo.",
+   "rtnIds": [],
+   "altNames": [],
+   "bioUrl": null,
+   "highs": [
+    {
+     "event": "Vault",
+     "score": null,
+     "label": null,
+     "detail": null
+    },
+    {
+     "event": "Bars",
+     "score": null,
+     "label": null,
+     "detail": null
+    },
+    {
+     "event": "Beam",
+     "score": null,
+     "label": null,
+     "detail": null
+    },
+    {
+     "event": "Floor",
+     "score": null,
+     "label": null,
+     "detail": null
+    },
+    {
+     "event": "All-Around",
+     "score": null,
+     "label": null,
+     "detail": null
+    }
+   ],
+   "highsNote": "No college scores yet (incoming freshman).",
+   "accomplishments": [],
+   "highlight": "Incoming freshman on Arkansas's 2026-27 roster; no college competition yet.",
+   "highlightSource": null,
+   "highlightYear": null,
+   "scoreSources": [],
+   "bioHighsParse": null,
+   "lastName": "Bochow"
+  },
+  {
+   "team": "Arkansas",
+   "teamSlug": "arkansas",
    "name": "Simone Brown",
    "year": "Fr.",
    "hometown": "Lake Wylie, SC",
@@ -6990,6 +7040,56 @@
    "scoreSources": [],
    "bioHighsParse": null,
    "lastName": "Visconti"
+  },
+  {
+   "team": "Arkansas",
+   "teamSlug": "arkansas",
+   "name": "Lauren Williams",
+   "year": null,
+   "hometown": "Rogers, Ark.",
+   "rtnIds": [],
+   "altNames": [],
+   "bioUrl": null,
+   "highs": [
+    {
+     "event": "Vault",
+     "score": null,
+     "label": null,
+     "detail": null
+    },
+    {
+     "event": "Bars",
+     "score": null,
+     "label": null,
+     "detail": null
+    },
+    {
+     "event": "Beam",
+     "score": null,
+     "label": null,
+     "detail": null
+    },
+    {
+     "event": "Floor",
+     "score": null,
+     "label": null,
+     "detail": null
+    },
+    {
+     "event": "All-Around",
+     "score": null,
+     "label": null,
+     "detail": null
+    }
+   ],
+   "highsNote": "No college scores yet (incoming freshman).",
+   "accomplishments": [],
+   "highlight": "Incoming freshman on Arkansas's 2026-27 roster; no college competition yet.",
+   "highlightSource": null,
+   "highlightYear": null,
+   "scoreSources": [],
+   "bioHighsParse": null,
+   "lastName": "Williams"
   },
   {
    "team": "Auburn",
@@ -66385,5 +66485,5 @@
   }
  ],
  "rewriteNote": "Highlights and accomplishment bullets rewritten Dec. 3, 2026 into short factual lines (year, honor, event, score). Before/after audit: work/rewrite_audit.json.",
- "rosterChecked": "Dec. 4, 2026"
+ "rosterChecked": "Dec. 10, 2026"
 }
