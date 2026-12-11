@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-10T01:29:33.360Z",
+ "generated_at": "2026-12-11T08:41:34.641Z",
  "season": 2027,
  "source": "Official school athletics roster pages for the 2026-27 season. Membership source for the athlete directory. Road to Nationals is not used here. A team with ok:false must not add or remove gymnasts. Iowa State discontinued its program in March 2026 and is not a directory team.",
  "teams": {
@@ -969,7 +969,7 @@
     {
      "name": "Julia Krzywanski",
      "year": "Sr.",
-     "hometown": "Sarasota, Fla."
+     "hometown": "Augusta, Ga."
     },
     {
      "name": "Lorelei Necessary",
@@ -2906,11 +2906,6 @@
      "hometown": null
     },
     {
-     "name": "Camille Lund Rasmussen",
-     "year": "Jr.",
-     "hometown": null
-    },
-    {
      "name": "Kallie McCarthy",
      "year": "Fr.",
      "hometown": null
@@ -2922,6 +2917,11 @@
     },
     {
      "name": "Raphaëlle Perreault",
+     "year": "Jr.",
+     "hometown": null
+    },
+    {
+     "name": "Camille Rasmussen",
      "year": "Jr.",
      "hometown": null
     },
@@ -5992,7 +5992,7 @@
     {
      "name": "Olivia Choi",
      "year": null,
-     "hometown": " Issaquah, W.A."
+     "hometown": " Issaquah, Wash."
     },
     {
      "name": "Evelyn DeYoung",
@@ -6266,7 +6266,7 @@
     },
     {
      "name": "Mallory Simon",
-     "year": "Sr.",
+     "year": "Fr.",
      "hometown": null
     },
     {
