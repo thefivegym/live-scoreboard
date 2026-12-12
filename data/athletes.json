@@ -1,11 +1,11 @@
 {
- "generated": "2026-12-10T01:29:33Z",
+ "generated": "2026-12-12T08:57:23Z",
  "season": 2027,
  "sources": {
   "roster": "/workspace/live-gym-scoreboard-feed/data/rosters/2027.json (generated 2026-11-29)",
   "bios": "Official school athlete bio pages, fetched Dec 3, 2026",
   "scores2026": "Virtius 2026 meet results (287 meets)",
-  "lastOfficialCheck": "2026-12-10T01:29:33.430Z"
+  "lastOfficialCheck": "2026-12-12T08:57:23.260Z"
  },
  "counts": {
   "teams": 61,
@@ -11911,14 +11911,12 @@
   {
    "team": "Brown",
    "teamSlug": "brown",
-   "name": "Madeline Migliaro",
+   "name": "Maddie Migliero",
    "year": "Fr.",
-   "hometown": "Lynnfield, MA",
-   "rtnIds": [
-    33997
-   ],
+   "hometown": "Lynnfield, Mass.",
+   "rtnIds": [],
    "altNames": [],
-   "bioUrl": "https://brownbears.com/sports/womens-gymnastics/roster/madeline-migliaro/24311",
+   "bioUrl": null,
    "highs": [
     {
      "event": "Vault",
@@ -11958,7 +11956,7 @@
    "highlightYear": null,
    "scoreSources": [],
    "bioHighsParse": null,
-   "lastName": "Migliaro"
+   "lastName": "Migliero"
   },
   {
    "team": "Brown",
@@ -66485,5 +66483,5 @@
   }
  ],
  "rewriteNote": "Highlights and accomplishment bullets rewritten Dec. 3, 2026 into short factual lines (year, honor, event, score). Before/after audit: work/rewrite_audit.json.",
- "rosterChecked": "Dec. 10, 2026"
+ "rosterChecked": "Dec. 12, 2026"
 }

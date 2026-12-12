@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-11T08:41:34.651Z",
+ "generated_at": "2026-12-12T08:57:23.192Z",
  "season": 2027,
  "teams": {
   "air-force": {
@@ -2559,7 +2559,7 @@
   "brown": {
    "name": "Brown",
    "tid": 14,
-   "source": "Road to Nationals dashboard + official school roster",
+   "source": "Road to Nationals dashboard + official school roster + official school roster",
    "sourceUrl": "https://brownbears.com/roster.aspx?path=wgym",
    "athletes": [
     {
@@ -2699,6 +2699,17 @@
      "year": "So.",
      "yearRaw": 2,
      "hometown": "Chicago, IL",
+     "vt": null,
+     "ub": null,
+     "bb": null,
+     "fx": null,
+     "aa": null
+    },
+    {
+     "id": 10376,
+     "name": "Maddie Migliero",
+     "year": "Fr.",
+     "hometown": "Lynnfield, Mass.",
      "vt": null,
      "ub": null,
      "bb": null,
@@ -15404,7 +15415,7 @@
  },
  "coverage": {
   "teams": 62,
-  "athletes": 1241,
+  "athletes": 1242,
   "school_ok": 61,
   "school_failed": [
    {
@@ -15440,7 +15451,7 @@
     "error": "no roster parsed"
    }
   ],
-  "school_added": 0,
+  "school_added": 1,
   "school_parsed": 1191
  }
 }

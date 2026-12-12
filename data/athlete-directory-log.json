@@ -61,6 +61,33 @@
      "reason": "roster fetch failed"
     }
    ]
+  },
+  {
+   "date": "2026-12-12",
+   "at": "2026-12-12T08:57:23.260Z",
+   "added": [
+    {
+     "name": "Maddie Migliero",
+     "team": "Brown",
+     "teamSlug": "brown",
+     "year": "Fr."
+    }
+   ],
+   "transferred": [],
+   "removed": [
+    {
+     "name": "Madeline Migliaro",
+     "team": "Brown",
+     "teamSlug": "brown"
+    }
+   ],
+   "held": [
+    {
+     "team": "Utah State",
+     "teamSlug": "utah-state",
+     "reason": "roster fetch failed"
+    }
+   ]
   }
  ]
 }
