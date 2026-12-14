@@ -166,6 +166,8 @@ The Meet Standouts and Gymnast of the Week now go in The Five That Score Weekly 
 - `data/recap.json` and `scripts/add-recap.mjs` / `scripts/lib-recap*.mjs` are kept but unused by the build; do not use them to
   publish recap pages again without Zachary's OK.
 
+> **Ended Dec 14, 2026.** The Five That Score Weekly newsletter was shut down at Zachary's request: the sign-up forms, the Pick'em opt-in checkbox and the newsletter Worker routes/tables are gone. /newsletter/, /newsletter.html and /newsletter/archive/ now just redirect to the home page so old Instagram links keep working. The Worker at api.thefivethatscore.com now serves only the contact form, forgot-login, support-inbox forwarding and trivia sign-up alerts. The notes below are historical.
+
 ## Weekly newsletter sign-up page
 
 `/newsletter/` (`newsletter/index.html`) is a dedicated, mobile-first sign-up page for The Five That Score Weekly, meant for Instagram story links. `/newsletter.html` redirects there and keeps any query string (`?src=ig`). The form reuses `newsletter.js` and posts to the same `https://api.thefivethatscore.com/subscribe` endpoint as the home-page band (double opt-in, honeypot, identical success and error messages). Optional `?src=ig` is sent as the existing `source` field; anything else is left alone. The home-page band still defaults to `source=scoreboard`.
