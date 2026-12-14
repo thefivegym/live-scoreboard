@@ -30,24 +30,17 @@ export function formatChicago(isoOrNow) {
   }).format(d);
 }
 
-function newsletterLine(optIn) {
-  if (optIn === true || optIn === 1 || optIn === '1') return 'yes';
-  if (optIn === false || optIn === 0 || optIn === '0') return 'no';
-  return 'unknown';
-}
-
 export function alertRecipient(env) {
   return String((env && env.SIGNUP_ALERT_TO) || '').trim();
 }
 
-// payload: { displayName, email, signedUpAt, playerCount, newsletterOptIn, test? }
+// payload: { displayName, email, signedUpAt, playerCount, test? }
 export function signupAlertMessage(payload) {
   const name = cleanSubjectName(payload && payload.displayName);
   const email = String((payload && payload.email) || '').trim() || '(none)';
   const when = formatChicago(payload && payload.signedUpAt);
   const count = Number(payload && payload.playerCount);
   const countLabel = Number.isFinite(count) ? String(count) : 'unknown';
-  const opt = newsletterLine(payload && payload.newsletterOptIn);
   const test = !!(payload && payload.test);
   const subject = `${test ? '[Test] ' : ''}New Pick'em sign-up: ${name}`;
   const intro = test
@@ -60,7 +53,6 @@ export function signupAlertMessage(payload) {
     `Email: ${email}`,
     `Signed up: ${when} (${TZ})`,
     `Total players: ${countLabel}`,
-    `Newsletter opt-in: ${opt}`,
   ].join('\n');
   const html = [
     `<p>${escapeHtml(intro)}</p>`,
@@ -68,8 +60,7 @@ export function signupAlertMessage(payload) {
     `Display name: <strong>${escapeHtml(name)}</strong><br>`,
     `Email: ${escapeHtml(email)}<br>`,
     `Signed up: ${escapeHtml(when)} (${TZ})<br>`,
-    `Total players: ${escapeHtml(countLabel)}<br>`,
-    `Newsletter opt-in: ${escapeHtml(opt)}`,
+    `Total players: ${escapeHtml(countLabel)}`,
     '</p>',
   ].join('');
   return { to: payload && payload.to, subject, text, html };

@@ -34,13 +34,11 @@ test('signup alert subject and body cover the required fields', () => {
     email: 'fan@example.com',
     signedUpAt,
     playerCount: 3,
-    newsletterOptIn: true,
   });
   assert.equal(msg.subject, "New Pick'em sign-up: GoDawgs");
   assert.ok(msg.text.includes('Display name: GoDawgs'));
   assert.ok(msg.text.includes('Email: fan@example.com'));
   assert.ok(msg.text.includes('Total players: 3'));
-  assert.ok(msg.text.includes('Newsletter opt-in: yes'));
   assert.ok(msg.text.includes('America/Chicago'));
   assert.ok(msg.text.includes('10:15'));
   assert.ok(msg.html.includes('<strong>GoDawgs</strong>'));
@@ -54,12 +52,10 @@ test('test alerts prefix the subject and say no player was created', () => {
     email: 'test@example.com',
     signedUpAt,
     playerCount: 2,
-    newsletterOptIn: false,
     test: true,
   });
   assert.equal(msg.subject, "[Test] New Pick'em sign-up: Test Player");
   assert.match(msg.text, /No new player was created/);
-  assert.ok(msg.text.includes('Newsletter opt-in: no'));
 });
 
 test('HTML escapes a hostile display name', () => {
@@ -68,7 +64,6 @@ test('HTML escapes a hostile display name', () => {
     email: 'a&b@example.com',
     signedUpAt,
     playerCount: 1,
-    newsletterOptIn: 0,
   });
   assert.ok(msg.html.includes('&lt;script&gt;x&lt;/script&gt;'));
   assert.ok(msg.html.includes('a&amp;b@example.com'));
@@ -86,7 +81,6 @@ test('deliverSignupAlert posts to Resend with the same from-address', async () =
         email: 'fan@example.com',
         signedUpAt,
         playerCount: 3,
-        newsletterOptIn: false,
       },
     );
     assert.deepEqual(r, { delivered: true, provider: 'resend', messageId: 'em_alert_1' });
@@ -133,13 +127,12 @@ test('queueSignupAlert uses waitUntil and counts players in the background', asy
     const task = queueSignupAlert(
       { RESEND_API_KEY: KEY, SIGNUP_ALERT_TO: 'woosiecat26@gmail.com', DB: db },
       ctx,
-      { displayName: 'GoDawgs', email: 'fan@example.com', signedUpAt, newsletterOptIn: true },
+      { displayName: 'GoDawgs', email: 'fan@example.com', signedUpAt },
     );
     assert.equal(pending.length, 1);
     assert.equal(pending[0], task);
     await task;
     const body = JSON.parse(f.calls[0].init.body);
     assert.ok(body.text.includes('Total players: 4'));
-    assert.ok(body.text.includes('Newsletter opt-in: yes'));
   } finally { f.restore(); }
 });

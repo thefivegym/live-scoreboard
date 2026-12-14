@@ -185,7 +185,6 @@ async function route(request, env, ctx) {
         email: 'test@example.com',
         signedUpAt: nowIso(),
         playerCount: Number(row && row.n) || 0,
-        newsletterOptIn: false,
         test: true,
       });
       return {
