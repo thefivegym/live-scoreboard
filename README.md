@@ -204,6 +204,8 @@ Pick'em (`/pickem.html`) and Week in Review (`/recap/`, `recap.html`). Home (`/`
   is kept. Restore `recruits/` files from git (commit before the cutback) if the board ever comes back.
 - Week in Review is restored (see `data/recap.json`, `scripts/add-recap.mjs`): it is hand-curated, nothing builds stories automatically.
 
+> **Trivia ended Dec 14, 2026.** The Trivia app (trivia.thefivethatscore.com), its Worker and database were deleted at Zachary's request. trivia.thefivethatscore.com (any path) 301-redirects to the home page through a tiny redirect-only Worker named trivia-redirect, and /trivia/ (plus any /trivia/... path via 404.html) redirects home too, so old Instagram highlight links keep working. References to Trivia below are historical.
+
 ## Site menu, Athletes, Games and How Scoring Works (Dec 7, 2026) (superseded Dec 8, 2026)
 
 - **Menu order (approved by Zachary, Dec 7, 2026), 10 items everywhere** (static pages, the deploy-generated pages from
