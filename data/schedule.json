@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-13T07:06:50.722Z",
+ "generated_at": "2026-12-14T03:55:30.964Z",
  "today": "2026-12-13",
  "requested_season": 2027,
  "season": 2027,
@@ -318,7 +318,7 @@
    "video_desc": null,
    "rtn_url": "https://www.roadtonationals.com/results/schedule/women/meet/32882",
    "location": "East Lansing, Mich.",
-   "venue": null
+   "venue": "Jenison Field House"
   },
   {
    "id": 32886,
@@ -721,7 +721,7 @@
    "video_desc": null,
    "rtn_url": "https://www.roadtonationals.com/results/schedule/women/meet/32931",
    "location": "Fayetteville, Ark.",
-   "venue": "Bud Walton Arena"
+   "venue": null
   },
   {
    "id": 32947,
@@ -965,7 +965,7 @@
    "video_desc": null,
    "rtn_url": "https://www.roadtonationals.com/results/schedule/women/meet/32966",
    "location": "Pratt Recreation Center",
-   "venue": "McGonigle Hall"
+   "venue": null
   },
   {
    "id": 32970,
@@ -1781,7 +1781,7 @@
    "video_desc": null,
    "rtn_url": "https://www.roadtonationals.com/results/schedule/women/meet/33067",
    "location": "East Lansing, Mich.",
-   "venue": null
+   "venue": "Jenison Field House"
   },
   {
    "id": 33069,
@@ -2849,7 +2849,7 @@
    "video_desc": null,
    "rtn_url": "https://www.roadtonationals.com/results/schedule/women/meet/33191",
    "location": "Raleigh, N.C.",
-   "venue": "James T. Valvano Arena at William Neal Reynolds Coliseum"
+   "venue": "Reynolds Coliseum"
   },
   {
    "id": 33193,
@@ -3513,7 +3513,7 @@
    "video_desc": null,
    "rtn_url": "https://www.roadtonationals.com/results/schedule/women/meet/33262",
    "location": "East Lansing, Mich.",
-   "venue": null
+   "venue": "Breslin Center"
   },
   {
    "id": 33271,
@@ -3712,7 +3712,7 @@
    "video_desc": null,
    "rtn_url": "https://www.roadtonationals.com/results/schedule/women/meet/33305",
    "location": "East Lansing, Mich.",
-   "venue": null
+   "venue": "Jenison Field House"
   },
   {
    "id": 33307,
@@ -4774,7 +4774,7 @@
    "video_desc": null,
    "rtn_url": "https://www.roadtonationals.com/results/schedule/women/meet/33417",
    "location": "Fayetteville, Ark.",
-   "venue": "Bud Walton Arena"
+   "venue": null
   },
   {
    "id": 33405,
@@ -6026,7 +6026,7 @@
    "video_desc": null,
    "rtn_url": "https://www.roadtonationals.com/results/schedule/women/meet/33562",
    "location": "Bud Walton Arena",
-   "venue": "Bud Walton Arena"
+   "venue": null
   },
   {
    "id": 33564,
@@ -6343,7 +6343,7 @@
    "video_desc": null,
    "rtn_url": "https://www.roadtonationals.com/results/schedule/women/meet/33625",
    "location": "East Lansing, Mich.",
-   "venue": null
+   "venue": "Jenison Field House"
   },
   {
    "id": 33634,

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-13T07:04:49.794Z",
+ "generated_at": "2026-12-14T03:53:27.618Z",
  "season": 2027,
  "teams": {
   "air-force": {
@@ -8750,7 +8750,7 @@
   "new-hampshire": {
    "name": "New Hampshire",
    "tid": 42,
-   "source": "Road to Nationals dashboard",
+   "source": "Road to Nationals dashboard + official school roster",
    "sourceUrl": "http://www.unhwildcats.com/roster.aspx?path=wgym",
    "athletes": [
     {
@@ -8867,6 +8867,17 @@
      "year": "So.",
      "yearRaw": 2,
      "hometown": "Orlando, FL",
+     "vt": null,
+     "ub": null,
+     "bb": null,
+     "fx": null,
+     "aa": null
+    },
+    {
+     "id": 4006,
+     "name": "Kate Carollo",
+     "year": "Fr.",
+     "hometown": "Destin, Fla.",
      "vt": null,
      "ub": null,
      "bb": null,
@@ -15415,7 +15426,7 @@
  },
  "coverage": {
   "teams": 62,
-  "athletes": 1242,
+  "athletes": 1243,
   "school_ok": 61,
   "school_failed": [
    {
@@ -15451,7 +15462,7 @@
     "error": "no roster parsed"
    }
   ],
-  "school_added": 0,
+  "school_added": 1,
   "school_parsed": 1191
  }
 }

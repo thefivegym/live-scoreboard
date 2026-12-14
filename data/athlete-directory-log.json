@@ -88,6 +88,33 @@
      "reason": "roster fetch failed"
     }
    ]
+  },
+  {
+   "date": "2026-12-14",
+   "at": "2026-12-14T03:53:27.724Z",
+   "added": [
+    {
+     "name": "Kate Carollo",
+     "team": "New Hampshire",
+     "teamSlug": "new-hampshire",
+     "year": "Fr."
+    }
+   ],
+   "transferred": [],
+   "removed": [
+    {
+     "name": "Katherine Carollo",
+     "team": "New Hampshire",
+     "teamSlug": "new-hampshire"
+    }
+   ],
+   "held": [
+    {
+     "team": "Utah State",
+     "teamSlug": "utah-state",
+     "reason": "roster fetch failed"
+    }
+   ]
   }
  ]
 }

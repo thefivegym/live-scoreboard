@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-07T14:52:34.000Z",
+ "generated_at": "2026-12-14T03:52:47.000Z",
  "schools": [
   {
    "school": "Air Force",
@@ -64,10 +64,10 @@
   {
    "school": "Arkansas",
    "ok": true,
-   "url": "https://arkansasrazorbacks.com/sport/w-gym/schedule/",
-   "parser": "arkansas-html",
-   "title": "Schedule | Arkansas Razorbacks",
-   "season": null,
+   "url": "https://arkansasrazorbacks.com/sports/w-gym/schedule",
+   "parser": "ld+json",
+   "title": "Gymnastics 2026-27 - Arkansas Razorbacks",
+   "season": 2027,
    "n_raw": 15,
    "n_kept": 15,
    "error": null,
@@ -436,8 +436,8 @@
    "parser": "sidearm-nuxt",
    "title": "2027 Women's Gymnastics Schedule - Michigan State University Athletics",
    "season": 2027,
-   "n_raw": 12,
-   "n_kept": 12,
+   "n_raw": 17,
+   "n_kept": 17,
    "error": null,
    "http": 200
   },
@@ -556,8 +556,8 @@
    "parser": "sidearm-nuxt",
    "title": "2027 Women's Gymnastics Schedule - Oregon State University Athletics",
    "season": 2027,
-   "n_raw": 9,
-   "n_kept": 9,
+   "n_raw": 16,
+   "n_kept": 16,
    "error": null,
    "http": 200
   },
@@ -628,8 +628,8 @@
    "parser": "ld+json",
    "title": "2027 Gymnastics Schedule - Sacramento State",
    "season": 2027,
-   "n_raw": 21,
-   "n_kept": 21,
+   "n_raw": 23,
+   "n_kept": 23,
    "error": null,
    "http": 200
   },
@@ -803,7 +803,7 @@
   }
  ],
  "meet_count": 302,
- "raw_event_count": 985,
+ "raw_event_count": 999,
  "team_counts": {
   "Air Force": 13,
   "Alabama": 12,
@@ -846,7 +846,7 @@
   "Northern Illinois": 12,
   "Ohio State": 11,
   "Oklahoma": 12,
-  "Oregon State": 9,
+  "Oregon State": 10,
   "Penn State": 12,
   "Pennsylvania": 12,
   "Pittsburgh": 11,

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-06T13:13:40.693Z",
+ "generated_at": "2026-12-14T03:53:10.395Z",
  "source": "Official school athletics coaching staff / roster pages",
  "teams": {
   "air-force": {
@@ -10,7 +10,7 @@
     {
      "name": "Josh Loeser",
      "title": "Interim Head Coach",
-     "bio": "Josh Loeser, a USAG and conference coach of the year, is in his sixth season as the head coach of the Air Force men’s gymnastics team. The Falcons have soared to new heights under Loeser’s watch, accounting for the program’s first-ever NCAA champion and the team’s best national finish in more than 50 years.",
+     "bio": "Josh Loeser, a USAG and conference coach of the year as the head coach of the Air Force men’s gymnastics program, will oversee the women’s squad during the 2027 season. The men have soared to new height under Loeser’s watch, accounting for the program’s first-ever NCAA champion and the team’s best national finish in more than 50 years.",
      "role": "head"
     },
     {
@@ -147,8 +147,8 @@
   },
   "arkansas": {
    "name": "Arkansas",
-   "sourceUrl": "https://arkansasrazorbacks.com/sport/w-gym/roster/",
-   "parser": "html",
+   "sourceUrl": "https://arkansasrazorbacks.com/sports/w-gym/roster",
+   "parser": "wmt-nuxt",
    "coaches": [
     {
      "name": "Chris Brooks",
@@ -563,7 +563,7 @@
     {
      "name": "Madison McMullen",
      "title": "Assistant Coach",
-     "bio": "",
+     "bio": "Head Coach Hilary Steele appointed Madison McMullen as an Assistant Coach for the 2026-27 season, her first season as a coach for GW. McMullen competed four years for the Buff and Blue primarily on the bars and floor.",
      "role": "assistant"
     },
     {
@@ -1221,13 +1221,13 @@
     {
      "name": "Tanya Chaplin",
      "title": "Head Coach",
-     "bio": "National Team Competed in the 1983 World Championships in Budapest, Hungary Competed in the 1984 U.S. Olympic Trials USA GYMNASTICS Chair, USA Gymnastics Advisory Council (1996-98) Athlete Representative (1990-99) The 2027 season will be Tanya Chaplin's 29th leading Oregon State Gymnastics.",
+     "bio": "National Team Competed in the 1983 World Championships in Budapest, Hungary Competed in the 1984 U.S. Olympic Trials USA GYMNASTICS Chair, USA Gymnastics Advisory Council (1996-98) Athlete Representative (1990-99) The 2027 season will be Tanya Chaplin's 30th leading Oregon State Gymnastics.",
      "role": "head"
     },
     {
      "name": "Michael Chaplin",
      "title": "Associate Head Coach",
-     "bio": "Senior National Team 1987 World Championship team alternate 1987 Pac-10 Champion – Still Rings Two-year member of the U.S. Junior National Team Associate head coach Michael Chaplin will enter his 29th season coaching at Oregon State in 2027; after spending his first seven seasons at OSU as an assistant coach, Chaplin was elevated to associate head coach prior to the 2005 season and currently coaches the Beaver bars lineup.",
+     "bio": "Senior National Team 1987 World Championship team alternate 1987 Pac-10 Champion – Still Rings Two-year member of the U.S. Junior National Team Associate head coach Michael Chaplin will enter his 30th season coaching at Oregon State in 2027; after spending his first seven seasons at OSU as an assistant coach, Chaplin was elevated to associate head coach prior to the 2005 season and currently coaches the Beaver bars lineup.",
      "role": "assistant"
     },
     {
@@ -1606,25 +1606,25 @@
     {
      "name": "Janelle McDonald",
      "title": "The R.C. Rothman UCLA Head Gymnastics Coach",
-     "bio": "Follow @janel2001 on Instagram Janelle McDonald was named the new head coach of the UCLA Gymnastics team on May 9, 2022 and in the first three seasons has brought the Bruins back into national prominence with a 2025 NCAA runner-up finish and three conference titles. In 2025, UCLA’s first year in the Big Ten Conference, McDonald led the Bruins to big success.",
+     "bio": "Janelle McDonald was named the new head coach of the UCLA Gymnastics team on May 9, 2022 and in the first four seasons has brought the Bruins back into national prominence with a 2025 NCAA runner-up finish, three Top 5 finishes and five conference titles. In the last two seasons, McDonald has led UCLA to dominance in the Big Ten Conference.",
      "role": "head"
     },
     {
      "name": "BJ Das",
      "title": "Associate Head Coach",
-     "bio": "Follow @beejaydas on Instagram Professional choreographer and dancer BJ Das begins her seventh season on UCLA’s coaching staff and fourth as a full-time assistant after serving as the volunteer assistant coach from 2020-22. She was promoted to Associate Head Coach in June 2025.",
+     "bio": "Professional choreographer and dancer BJ Das begins her eighth season on UCLA’s coaching staff and fourth as a full-time assistant after serving as the volunteer assistant coach from 2020-22. She was promoted to Associate Head Coach in June 2025.",
      "role": "assistant"
     },
     {
      "name": "Lacy Dagen",
      "title": "Assistant Coach",
-     "bio": "Follow @lacy_dagen97 on Instagram Lacy Dagen begins her second season as an assistant coach for UCLA. In her first season with the Bruins, she helped lead UCLA to a NCAA runner-up finish and to Big Ten regular season and conference championship titles.",
+     "bio": "Lacy Dagen begins her third season as an assistant coach for UCLA. In her first two seasons with the Bruins, she helped lead UCLA to a NCAA runner-up finish and to Big Ten regular season and conference championship titles each year.",
      "role": "assistant"
     },
     {
      "name": "Mark Freeman",
      "title": "Assistant Coach",
-     "bio": "Follow @markfreeman1984 on Instagram After coaching on the men’s gymnastics side for eight years, Mark Freeman begins his second year as an assistant coach for the UCLA women. In his first year in Westwood, Freeman helped guide the Bruins to the Big Ten regular season and conference championship titles and to a second-place NCAA Championships finish.",
+     "bio": "Mark Freeman begins his third year as an assistant coach for the UCLA women after coaching on the men’s gymnastics side for eight years. In his first two years in Westwood, Freeman helped guide the Bruins to the Big Ten regular season and conference championship titles each year and to a second-place NCAA Championships finish in 2025.",
      "role": "assistant"
     },
     {
@@ -1842,6 +1842,6 @@
   "with_head_coach": 62,
   "teams_with_at_least_one_bio": 48,
   "coaches": 233,
-  "bios": 182
+  "bios": 183
  }
 }

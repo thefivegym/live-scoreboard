@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-07T14:52:34.000Z",
+ "generated_at": "2026-12-14T03:52:47.000Z",
  "season": 2027,
  "source": "announced school athletics schedules (Sidearm / WMT), scraped by scripts/scrape-announced-schedule",
  "meets": [
@@ -88,6 +88,39 @@
    ]
   },
   {
+   "id": "ann-2027-01-08-zou-to-the-lou",
+   "date": "2027-01-08",
+   "time_et": "19:30:00",
+   "start_utc": "2027-01-09T00:30:00.000Z",
+   "desc": "Zou to the Lou",
+   "home": [
+    "Missouri",
+    "Illinois",
+    "Nebraska",
+    "Iowa"
+   ],
+   "away": [],
+   "d1_teams": [
+    "Missouri",
+    "Illinois",
+    "Nebraska",
+    "Iowa"
+   ],
+   "virtius": null,
+   "stats_link": null,
+   "video_link": null,
+   "video_desc": null,
+   "rtn_url": null,
+   "location": "St. Charles, Mo.",
+   "venue": "Family Arena",
+   "sources": [
+    "https://fightingillini.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://hawkeyesports.com/sports/wgym/schedule",
+    "https://mutigers.com/sports/womens-gymnastics/schedule",
+    "https://huskers.com/sports/womens-gymnastics/schedule"
+   ]
+  },
+  {
    "id": "ann-2027-01-08-arkansas-tri-meet",
    "date": "2027-01-08",
    "time_et": "19:45:00",
@@ -113,7 +146,7 @@
    "location": "Fayetteville, Ark.",
    "venue": "Bud Walton Arena",
    "sources": [
-    "https://arkansasrazorbacks.com/sport/w-gym/schedule/",
+    "https://arkansasrazorbacks.com/sports/w-gym/schedule",
     "https://semoredhawks.com/sports/womens-gymnastics/schedule/2026-27",
     "https://wvusports.com/sports/womens-gymnastics/schedule/2026-27"
    ]
@@ -241,39 +274,6 @@
    ]
   },
   {
-   "id": "ann-2027-01-08-zou-to-the-lou",
-   "date": "2027-01-08",
-   "time_et": null,
-   "start_utc": null,
-   "desc": "Zou to the Lou",
-   "home": [
-    "Missouri",
-    "Iowa",
-    "Illinois",
-    "Nebraska"
-   ],
-   "away": [],
-   "d1_teams": [
-    "Missouri",
-    "Iowa",
-    "Illinois",
-    "Nebraska"
-   ],
-   "virtius": null,
-   "stats_link": null,
-   "video_link": null,
-   "video_desc": null,
-   "rtn_url": null,
-   "location": "St. Charles, Mo.",
-   "venue": "Family Arena",
-   "sources": [
-    "https://fightingillini.com/sports/womens-gymnastics/schedule/2026-27",
-    "https://huskers.com/sports/womens-gymnastics/schedule",
-    "https://hawkeyesports.com/sports/wgym/schedule",
-    "https://mutigers.com/sports/womens-gymnastics/schedule"
-   ]
-  },
-  {
    "id": "ann-2027-01-09-sprouts-farmer-s-market-collegiate-quad",
    "date": "2027-01-09",
    "time_et": "13:00:00",
@@ -393,7 +393,7 @@
    "video_desc": null,
    "rtn_url": null,
    "location": "East Lansing, Mich.",
-   "venue": null,
+   "venue": "Jenison Field House",
    "sources": [
     "https://msuspartans.com/sports/womens-gymnastics/schedule/2026-27",
     "https://gopack.com/sports/womens-gymnastics/schedule/2026-27"
@@ -830,10 +830,10 @@
    "video_desc": null,
    "rtn_url": null,
    "location": "Fayetteville, Ark.",
-   "venue": "Bud Walton Arena",
+   "venue": null,
    "sources": [
     "https://floridagators.com/sports/gymnastics/schedule/2026-27",
-    "https://arkansasrazorbacks.com/sport/w-gym/schedule/"
+    "https://arkansasrazorbacks.com/sports/w-gym/schedule"
    ]
   },
   {
@@ -865,6 +865,34 @@
     "https://broncosports.com/sports/womens-gymnastics/schedule/2026-27",
     "https://byucougars.com/sports/womens-gymnastics/schedule",
     "https://hornetsports.com/sports/womens-gymnastics/schedule"
+   ]
+  },
+  {
+   "id": "ann-2027-01-15-oregonstate-utahstate",
+   "date": "2027-01-15",
+   "time_et": "20:00:00",
+   "start_utc": "2027-01-16T01:00:00.000Z",
+   "desc": "",
+   "home": [
+    "Utah State"
+   ],
+   "away": [
+    "Oregon State"
+   ],
+   "d1_teams": [
+    "Utah State",
+    "Oregon State"
+   ],
+   "virtius": null,
+   "stats_link": null,
+   "video_link": null,
+   "video_desc": null,
+   "rtn_url": null,
+   "location": "Dee Glen Smith Spectrum",
+   "venue": null,
+   "sources": [
+    "https://osubeavers.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://utahstateaggies.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -920,33 +948,6 @@
    "sources": [
     "https://gophersports.com/sports/womens-gymnastics/schedule/2026-27",
     "https://huskers.com/sports/womens-gymnastics/schedule"
-   ]
-  },
-  {
-   "id": "ann-2027-01-15-oregonstate-utahstate",
-   "date": "2027-01-15",
-   "time_et": "21:00:00",
-   "start_utc": "2027-01-16T02:00:00.000Z",
-   "desc": "",
-   "home": [
-    "Utah State"
-   ],
-   "away": [
-    "Oregon State"
-   ],
-   "d1_teams": [
-    "Utah State",
-    "Oregon State"
-   ],
-   "virtius": null,
-   "stats_link": null,
-   "video_link": null,
-   "video_desc": null,
-   "rtn_url": null,
-   "location": "Dee Glen Smith Spectrum",
-   "venue": null,
-   "sources": [
-    "https://utahstateaggies.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -1085,7 +1086,7 @@
    "video_desc": null,
    "rtn_url": null,
    "location": "Pratt Recreation Center",
-   "venue": "McGonigle Hall",
+   "venue": null,
    "sources": [
     "https://www.liuathletics.com/sports/womens-gymnastics/schedule",
     "https://semoredhawks.com/sports/womens-gymnastics/schedule/2026-27",
@@ -1529,6 +1530,34 @@
    ]
   },
   {
+   "id": "ann-2027-01-22-arkansas-auburn",
+   "date": "2027-01-22",
+   "time_et": "01:00:00",
+   "start_utc": "2027-01-22T06:00:00.000Z",
+   "desc": "",
+   "home": [
+    "Auburn"
+   ],
+   "away": [
+    "Arkansas"
+   ],
+   "d1_teams": [
+    "Auburn",
+    "Arkansas"
+   ],
+   "virtius": null,
+   "stats_link": null,
+   "video_link": null,
+   "video_desc": null,
+   "rtn_url": null,
+   "location": "Auburn, Ala.",
+   "venue": null,
+   "sources": [
+    "https://auburntigers.com/sports/gymnastics/schedule",
+    "https://arkansasrazorbacks.com/sports/w-gym/schedule"
+   ]
+  },
+  {
    "id": "ann-2027-01-22-georgia-oklahoma",
    "date": "2027-01-22",
    "time_et": "16:30:00",
@@ -1554,6 +1583,39 @@
    "sources": [
     "https://georgiadogs.com/sports/womens-gymnastics/schedule/2026-27",
     "https://soonersports.com/sports/womens-gymnastics/schedule/2026-27"
+   ]
+  },
+  {
+   "id": "ann-2027-01-22-be-the-change-quad-meet",
+   "date": "2027-01-22",
+   "time_et": "17:30:00",
+   "start_utc": "2027-01-22T22:30:00.000Z",
+   "desc": "Be the Change Quad Meet",
+   "home": [],
+   "away": [
+    "Alabama",
+    "New Hampshire",
+    "Sacramento State",
+    "S.E. Missouri"
+   ],
+   "d1_teams": [
+    "Alabama",
+    "New Hampshire",
+    "Sacramento State",
+    "S.E. Missouri"
+   ],
+   "virtius": null,
+   "stats_link": null,
+   "video_link": null,
+   "video_desc": null,
+   "rtn_url": null,
+   "location": "Tuscaloosa, Ala.",
+   "venue": "Coleman Coliseum",
+   "sources": [
+    "https://rolltide.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://unhwildcats.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://semoredhawks.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://hornetsports.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -1638,39 +1700,6 @@
    "sources": [
     "https://clemsontigers.com/sports/gymnastics/schedule",
     "https://goheels.com/sports/womens-gymnastics/schedule/2026-27"
-   ]
-  },
-  {
-   "id": "ann-2027-01-22-be-the-change-quad-meet",
-   "date": "2027-01-22",
-   "time_et": "19:30:00",
-   "start_utc": "2027-01-23T00:30:00.000Z",
-   "desc": "Be the Change Quad Meet",
-   "home": [],
-   "away": [
-    "Alabama",
-    "New Hampshire",
-    "Sacramento State",
-    "S.E. Missouri"
-   ],
-   "d1_teams": [
-    "Alabama",
-    "New Hampshire",
-    "Sacramento State",
-    "S.E. Missouri"
-   ],
-   "virtius": null,
-   "stats_link": null,
-   "video_link": null,
-   "video_desc": null,
-   "rtn_url": null,
-   "location": "Tuscaloosa, Ala.",
-   "venue": "Coleman Coliseum",
-   "sources": [
-    "https://rolltide.com/sports/womens-gymnastics/schedule/2026-27",
-    "https://unhwildcats.com/sports/womens-gymnastics/schedule/2026-27",
-    "https://semoredhawks.com/sports/womens-gymnastics/schedule/2026-27",
-    "https://hornetsports.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -1810,34 +1839,6 @@
    "sources": [
     "https://broncosports.com/sports/womens-gymnastics/schedule/2026-27",
     "https://utahstateaggies.com/sports/womens-gymnastics/schedule"
-   ]
-  },
-  {
-   "id": "ann-2027-01-22-arkansas-auburn",
-   "date": "2027-01-22",
-   "time_et": "21:30:00",
-   "start_utc": "2027-01-23T02:30:00.000Z",
-   "desc": "",
-   "home": [
-    "Auburn"
-   ],
-   "away": [
-    "Arkansas"
-   ],
-   "d1_teams": [
-    "Auburn",
-    "Arkansas"
-   ],
-   "virtius": null,
-   "stats_link": null,
-   "video_link": null,
-   "video_desc": null,
-   "rtn_url": null,
-   "location": "Auburn, Ala.",
-   "venue": null,
-   "sources": [
-    "https://arkansasrazorbacks.com/sport/w-gym/schedule/",
-    "https://auburntigers.com/sports/gymnastics/schedule"
    ]
   },
   {
@@ -2038,8 +2039,8 @@
   {
    "id": "ann-2027-01-23-michiganstate-nebraska",
    "date": "2027-01-23",
-   "time_et": "20:00:00",
-   "start_utc": "2027-01-24T01:00:00.000Z",
+   "time_et": "19:00:00",
+   "start_utc": "2027-01-24T00:00:00.000Z",
    "desc": "",
    "home": [
     "Michigan State"
@@ -2057,7 +2058,7 @@
    "video_desc": null,
    "rtn_url": null,
    "location": "East Lansing, Mich.",
-   "venue": null,
+   "venue": "Jenison Field House",
    "sources": [
     "https://msuspartans.com/sports/womens-gymnastics/schedule/2026-27",
     "https://huskers.com/sports/womens-gymnastics/schedule"
@@ -2564,7 +2565,7 @@
    "venue": "Bud Walton Arena",
    "sources": [
     "https://rolltide.com/sports/womens-gymnastics/schedule/2026-27",
-    "https://arkansasrazorbacks.com/sport/w-gym/schedule/"
+    "https://arkansasrazorbacks.com/sports/w-gym/schedule"
    ]
   },
   {
@@ -2653,6 +2654,34 @@
    ]
   },
   {
+   "id": "ann-2027-01-29-oregonstate-southernutah",
+   "date": "2027-01-29",
+   "time_et": "19:30:00",
+   "start_utc": "2027-01-30T00:30:00.000Z",
+   "desc": "",
+   "home": [
+    "Southern Utah"
+   ],
+   "away": [
+    "Oregon State"
+   ],
+   "d1_teams": [
+    "Southern Utah",
+    "Oregon State"
+   ],
+   "virtius": null,
+   "stats_link": null,
+   "video_link": null,
+   "video_desc": null,
+   "rtn_url": null,
+   "location": "America First Event Center",
+   "venue": null,
+   "sources": [
+    "https://osubeavers.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://suutbirds.com/sports/womens-gymnastics/schedule"
+   ]
+  },
+  {
    "id": "ann-2027-01-29-airforce-ucdavis",
    "date": "2027-01-29",
    "time_et": "20:00:00",
@@ -2678,33 +2707,6 @@
    "sources": [
     "https://goairforcefalcons.com/sports/womens-gymnastics/schedule/2026-27",
     "https://ucdavisaggies.com/sports/womens-gymnastics/schedule"
-   ]
-  },
-  {
-   "id": "ann-2027-01-29-oregonstate-southernutah",
-   "date": "2027-01-29",
-   "time_et": "20:30:00",
-   "start_utc": "2027-01-30T01:30:00.000Z",
-   "desc": "",
-   "home": [
-    "Southern Utah"
-   ],
-   "away": [
-    "Oregon State"
-   ],
-   "d1_teams": [
-    "Southern Utah",
-    "Oregon State"
-   ],
-   "virtius": null,
-   "stats_link": null,
-   "video_link": null,
-   "video_desc": null,
-   "rtn_url": null,
-   "location": "America First Event Center",
-   "venue": null,
-   "sources": [
-    "https://suutbirds.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -3117,8 +3119,8 @@
    "location": "Lincoln, Neb. (Devaney Center)",
    "venue": null,
    "sources": [
-    "https://huskers.com/sports/womens-gymnastics/schedule",
-    "https://scarletknights.com/sports/womens-gymnastics/schedule/2026-27"
+    "https://scarletknights.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://huskers.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -3264,6 +3266,34 @@
    ]
   },
   {
+   "id": "ann-2027-02-05-arkansas-georgia",
+   "date": "2027-02-05",
+   "time_et": "01:00:00",
+   "start_utc": "2027-02-05T06:00:00.000Z",
+   "desc": "",
+   "home": [
+    "Georgia"
+   ],
+   "away": [
+    "Arkansas"
+   ],
+   "d1_teams": [
+    "Georgia",
+    "Arkansas"
+   ],
+   "virtius": null,
+   "stats_link": null,
+   "video_link": null,
+   "video_desc": null,
+   "rtn_url": null,
+   "location": "Athens, Ga.",
+   "venue": "Stegeman Coliseum",
+   "sources": [
+    "https://georgiadogs.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://arkansasrazorbacks.com/sports/w-gym/schedule"
+   ]
+  },
+  {
    "id": "ann-2027-02-05-northcarolina-northcarolinastate",
    "date": "2027-02-05",
    "time_et": "18:00:00",
@@ -3285,10 +3315,10 @@
    "video_desc": null,
    "rtn_url": null,
    "location": "Raleigh, N.C.",
-   "venue": "James T. Valvano Arena at William Neal Reynolds Coliseum",
+   "venue": "Reynolds Coliseum",
    "sources": [
-    "https://gopack.com/sports/womens-gymnastics/schedule/2026-27",
-    "https://goheels.com/sports/womens-gymnastics/schedule/2026-27"
+    "https://goheels.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://gopack.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -3315,8 +3345,8 @@
    "location": "Columbus, Ohio",
    "venue": "Covelli Center",
    "sources": [
-    "https://huskers.com/sports/womens-gymnastics/schedule",
-    "https://ohiostatebuckeyes.com/sports/womens-gymnastics/schedule/2026-27"
+    "https://ohiostatebuckeyes.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://huskers.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -3374,34 +3404,6 @@
    "sources": [
     "https://towsontigers.com/sports/womens-gymnastics/schedule",
     "https://yalebulldogs.com/sports/womens-gymnastics/schedule"
-   ]
-  },
-  {
-   "id": "ann-2027-02-05-arkansas-georgia",
-   "date": "2027-02-05",
-   "time_et": "19:00:00",
-   "start_utc": "2027-02-06T00:00:00.000Z",
-   "desc": "",
-   "home": [
-    "Georgia"
-   ],
-   "away": [
-    "Arkansas"
-   ],
-   "d1_teams": [
-    "Georgia",
-    "Arkansas"
-   ],
-   "virtius": null,
-   "stats_link": null,
-   "video_link": null,
-   "video_desc": null,
-   "rtn_url": null,
-   "location": "Athens, Ga.",
-   "venue": "Stegeman Coliseum",
-   "sources": [
-    "https://georgiadogs.com/sports/womens-gymnastics/schedule/2026-27",
-    "https://arkansasrazorbacks.com/sport/w-gym/schedule/"
    ]
   },
   {
@@ -3531,10 +3533,11 @@
    "start_utc": "2027-02-06T01:30:00.000Z",
    "desc": "",
    "home": [
-    "Arizona"
+    "Arizona",
+    "Oregon State"
    ],
    "away": [
-    "Oregon State"
+    "TBA"
    ],
    "d1_teams": [
     "Arizona",
@@ -3548,7 +3551,8 @@
    "location": "Tucson, Ariz.",
    "venue": null,
    "sources": [
-    "https://arizonawildcats.com/sports/womens-gymnastics/schedule/2026-27"
+    "https://arizonawildcats.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://osubeavers.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -3860,8 +3864,8 @@
    "sources": [
     "https://thesundevils.com/sports/gymnastics/schedule",
     "https://clemsontigers.com/sports/gymnastics/schedule",
-    "https://pittsburghpanthers.com/sports/womens-gymnastics/schedule/2026-27",
-    "https://ukathletics.com/sports/wgym/schedule/"
+    "https://ukathletics.com/sports/wgym/schedule/",
+    "https://pittsburghpanthers.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -4029,7 +4033,7 @@
    "video_desc": null,
    "rtn_url": null,
    "location": "East Lansing, Mich.",
-   "venue": null,
+   "venue": "Breslin Center",
    "sources": [
     "https://mgoblue.com/sports/womens-gymnastics/schedule/2026-27",
     "https://msuspartans.com/sports/womens-gymnastics/schedule/2026-27"
@@ -4187,6 +4191,35 @@
    ]
   },
   {
+   "id": "ann-2027-02-12-arkansas-utahstate",
+   "date": "2027-02-12",
+   "time_et": "01:00:00",
+   "start_utc": "2027-02-12T06:00:00.000Z",
+   "desc": "",
+   "home": [
+    "Texas Woman's",
+    "Arkansas"
+   ],
+   "away": [
+    "Utah State"
+   ],
+   "d1_teams": [
+    "Arkansas",
+    "Utah State"
+   ],
+   "virtius": null,
+   "stats_link": null,
+   "video_link": null,
+   "video_desc": null,
+   "rtn_url": null,
+   "location": "Kitty Magee Arena",
+   "venue": null,
+   "sources": [
+    "https://arkansasrazorbacks.com/sports/w-gym/schedule",
+    "https://utahstateaggies.com/sports/womens-gymnastics/schedule"
+   ]
+  },
+  {
    "id": "ann-2027-02-12-pennstate-ucla",
    "date": "2027-02-12",
    "time_et": "18:00:00",
@@ -4299,6 +4332,34 @@
    ]
   },
   {
+   "id": "ann-2027-02-12-michiganstate-washington",
+   "date": "2027-02-12",
+   "time_et": "19:00:00",
+   "start_utc": "2027-02-13T00:00:00.000Z",
+   "desc": "",
+   "home": [
+    "Michigan State"
+   ],
+   "away": [
+    "Washington"
+   ],
+   "d1_teams": [
+    "Michigan State",
+    "Washington"
+   ],
+   "virtius": null,
+   "stats_link": null,
+   "video_link": null,
+   "video_desc": null,
+   "rtn_url": null,
+   "location": "East Lansing, Mich.",
+   "venue": "Jenison Field House",
+   "sources": [
+    "https://msuspartans.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://gohuskies.com/sports/womens-gymnastics/schedule/2026-27"
+   ]
+  },
+  {
    "id": "ann-2027-02-12-northcarolina-northcarolinastate",
    "date": "2027-02-12",
    "time_et": "19:00:00",
@@ -4322,8 +4383,8 @@
    "location": "Chapel Hill, N.C.",
    "venue": "Carmichael Arena",
    "sources": [
-    "https://gopack.com/sports/womens-gymnastics/schedule/2026-27",
-    "https://goheels.com/sports/womens-gymnastics/schedule/2026-27"
+    "https://goheels.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://gopack.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -4352,35 +4413,6 @@
    "sources": [
     "https://utahutes.com/sports/womens-gymnastics/schedule/2026-27",
     "https://wvusports.com/sports/womens-gymnastics/schedule/2026-27"
-   ]
-  },
-  {
-   "id": "ann-2027-02-12-arkansas-utahstate",
-   "date": "2027-02-12",
-   "time_et": "20:00:00",
-   "start_utc": "2027-02-13T01:00:00.000Z",
-   "desc": "",
-   "home": [
-    "Texas Woman's",
-    "Arkansas"
-   ],
-   "away": [
-    "Utah State"
-   ],
-   "d1_teams": [
-    "Arkansas",
-    "Utah State"
-   ],
-   "virtius": null,
-   "stats_link": null,
-   "video_link": null,
-   "video_desc": null,
-   "rtn_url": null,
-   "location": "Kitty Magee Arena",
-   "venue": null,
-   "sources": [
-    "https://arkansasrazorbacks.com/sport/w-gym/schedule/",
-    "https://utahstateaggies.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -4613,34 +4645,6 @@
    ]
   },
   {
-   "id": "ann-2027-02-12-michiganstate-washington",
-   "date": "2027-02-12",
-   "time_et": null,
-   "start_utc": null,
-   "desc": "",
-   "home": [
-    "Michigan State"
-   ],
-   "away": [
-    "Washington"
-   ],
-   "d1_teams": [
-    "Michigan State",
-    "Washington"
-   ],
-   "virtius": null,
-   "stats_link": null,
-   "video_link": null,
-   "video_desc": null,
-   "rtn_url": null,
-   "location": "East Lansing, Mich.",
-   "venue": null,
-   "sources": [
-    "https://msuspartans.com/sports/womens-gymnastics/schedule/2026-27",
-    "https://gohuskies.com/sports/womens-gymnastics/schedule/2026-27"
-   ]
-  },
-  {
    "id": "ann-2027-02-13-brown",
    "date": "2027-02-13",
    "time_et": "14:00:00",
@@ -4803,6 +4807,37 @@
    ]
   },
   {
+   "id": "ann-2027-02-14-metroplex-challenge",
+   "date": "2027-02-14",
+   "time_et": "01:00:00",
+   "start_utc": "2027-02-14T06:00:00.000Z",
+   "desc": "Metroplex Challenge",
+   "home": [],
+   "away": [
+    "Boise State",
+    "Utah State",
+    "Arkansas",
+    "Texas Woman's"
+   ],
+   "d1_teams": [
+    "Boise State",
+    "Utah State",
+    "Arkansas"
+   ],
+   "virtius": null,
+   "stats_link": null,
+   "video_link": null,
+   "video_desc": null,
+   "rtn_url": null,
+   "location": "Fort Worth Convention Center",
+   "venue": null,
+   "sources": [
+    "https://broncosports.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://arkansasrazorbacks.com/sports/w-gym/schedule",
+    "https://utahstateaggies.com/sports/womens-gymnastics/schedule"
+   ]
+  },
+  {
    "id": "ann-2027-02-14-easternmichigan-illinoisstate-kentstate-semissouri",
    "date": "2027-02-14",
    "time_et": "12:00:00",
@@ -4947,37 +4982,6 @@
    "venue": "Lundholm Gymnasium",
    "sources": [
     "https://unhwildcats.com/sports/womens-gymnastics/schedule/2026-27"
-   ]
-  },
-  {
-   "id": "ann-2027-02-14-metroplex-challenge",
-   "date": "2027-02-14",
-   "time_et": "15:30:00",
-   "start_utc": "2027-02-14T20:30:00.000Z",
-   "desc": "Metroplex Challenge",
-   "home": [],
-   "away": [
-    "Boise State",
-    "Utah State",
-    "Arkansas",
-    "Texas Woman's"
-   ],
-   "d1_teams": [
-    "Boise State",
-    "Utah State",
-    "Arkansas"
-   ],
-   "virtius": null,
-   "stats_link": null,
-   "video_link": null,
-   "video_desc": null,
-   "rtn_url": null,
-   "location": "Fort Worth Convention Center",
-   "venue": null,
-   "sources": [
-    "https://broncosports.com/sports/womens-gymnastics/schedule/2026-27",
-    "https://arkansasrazorbacks.com/sport/w-gym/schedule/",
-    "https://utahstateaggies.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -5396,8 +5400,8 @@
    "location": "Lincoln, Neb.",
    "venue": null,
    "sources": [
-    "https://huskers.com/sports/womens-gymnastics/schedule",
-    "https://hawkeyesports.com/sports/wgym/schedule"
+    "https://hawkeyesports.com/sports/wgym/schedule",
+    "https://huskers.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -5505,9 +5509,9 @@
    "video_desc": null,
    "rtn_url": null,
    "location": "Fayetteville, Ark.",
-   "venue": "Bud Walton Arena",
+   "venue": null,
    "sources": [
-    "https://arkansasrazorbacks.com/sport/w-gym/schedule/",
+    "https://arkansasrazorbacks.com/sports/w-gym/schedule",
     "https://mutigers.com/sports/womens-gymnastics/schedule"
    ]
   },
@@ -5962,6 +5966,34 @@
    ]
   },
   {
+   "id": "ann-2027-02-26-arkansas-oklahoma",
+   "date": "2027-02-26",
+   "time_et": "01:00:00",
+   "start_utc": "2027-02-26T06:00:00.000Z",
+   "desc": "",
+   "home": [
+    "Oklahoma"
+   ],
+   "away": [
+    "Arkansas"
+   ],
+   "d1_teams": [
+    "Oklahoma",
+    "Arkansas"
+   ],
+   "virtius": null,
+   "stats_link": null,
+   "video_link": null,
+   "video_desc": null,
+   "rtn_url": null,
+   "location": "Norman, Okla.",
+   "venue": "Lloyd Noble Center",
+   "sources": [
+    "https://arkansasrazorbacks.com/sports/w-gym/schedule",
+    "https://soonersports.com/sports/womens-gymnastics/schedule/2026-27"
+   ]
+  },
+  {
    "id": "ann-2027-02-26-alabama-kentucky",
    "date": "2027-02-26",
    "time_et": "17:00:00",
@@ -6022,17 +6054,17 @@
    "start_utc": "2027-02-27T00:00:00.000Z",
    "desc": "Quad Meet at Clemson",
    "home": [
-    "Clemson",
-    "Auburn",
-    "Georgia"
+    "Clemson"
    ],
    "away": [
+    "Georgia",
+    "Auburn",
     "Pittsburgh"
    ],
    "d1_teams": [
     "Clemson",
-    "Auburn",
     "Georgia",
+    "Auburn",
     "Pittsburgh"
    ],
    "virtius": null,
@@ -6050,31 +6082,31 @@
    ]
   },
   {
-   "id": "ann-2027-02-26-arkansas-oklahoma",
+   "id": "ann-2027-02-26-boisestate-oregonstate",
    "date": "2027-02-26",
-   "time_et": "19:30:00",
-   "start_utc": "2027-02-27T00:30:00.000Z",
+   "time_et": "20:00:00",
+   "start_utc": "2027-02-27T01:00:00.000Z",
    "desc": "",
    "home": [
-    "Oklahoma"
+    "Boise State"
    ],
    "away": [
-    "Arkansas"
+    "Oregon State"
    ],
    "d1_teams": [
-    "Oklahoma",
-    "Arkansas"
+    "Boise State",
+    "Oregon State"
    ],
    "virtius": null,
    "stats_link": null,
    "video_link": null,
    "video_desc": null,
    "rtn_url": null,
-   "location": "Norman, Okla.",
-   "venue": "Lloyd Noble Center",
+   "location": "Boise, Idaho",
+   "venue": "ExtraMile Arena",
    "sources": [
-    "https://arkansasrazorbacks.com/sport/w-gym/schedule/",
-    "https://soonersports.com/sports/womens-gymnastics/schedule/2026-27"
+    "https://broncosports.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://osubeavers.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -6131,33 +6163,6 @@
    "sources": [
     "https://suutbirds.com/sports/womens-gymnastics/schedule",
     "https://gostanford.com/sports/womens-gymnastics/schedule"
-   ]
-  },
-  {
-   "id": "ann-2027-02-26-boisestate-oregonstate",
-   "date": "2027-02-26",
-   "time_et": "21:00:00",
-   "start_utc": "2027-02-27T02:00:00.000Z",
-   "desc": "",
-   "home": [
-    "Boise State"
-   ],
-   "away": [
-    "Oregon State"
-   ],
-   "d1_teams": [
-    "Boise State",
-    "Oregon State"
-   ],
-   "virtius": null,
-   "stats_link": null,
-   "video_link": null,
-   "video_desc": null,
-   "rtn_url": null,
-   "location": "Boise, Idaho",
-   "venue": "ExtraMile Arena",
-   "sources": [
-    "https://broncosports.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -6299,8 +6304,8 @@
    "sources": [
     "https://mgoblue.com/sports/womens-gymnastics/schedule/2026-27",
     "https://huskers.com/sports/womens-gymnastics/schedule",
-    "https://gohuskies.com/sports/womens-gymnastics/schedule/2026-27",
-    "https://gopsusports.com/sports/womens-gymnastics/schedule"
+    "https://gopsusports.com/sports/womens-gymnastics/schedule",
+    "https://gohuskies.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -6311,15 +6316,15 @@
    "desc": "Big Four Meet",
    "home": [
     "UCLA",
-    "Rutgers",
     "Ohio State",
+    "Rutgers",
     "Iowa"
    ],
    "away": [],
    "d1_teams": [
     "UCLA",
-    "Rutgers",
     "Ohio State",
+    "Rutgers",
     "Iowa"
    ],
    "virtius": null,
@@ -6597,19 +6602,18 @@
    ]
   },
   {
-   "id": "ann-2027-02-28-big-4-meet",
+   "id": "ann-2027-02-28-big-four-meet",
    "date": "2027-02-28",
    "time_et": "17:00:00",
    "start_utc": "2027-02-28T22:00:00.000Z",
-   "desc": "Big 4 Meet",
+   "desc": "Big Four Meet",
    "home": [
     "Michigan State"
    ],
    "away": [
     "Illinois",
     "Maryland",
-    "Minnesota",
-    "Big Four Meet"
+    "Minnesota"
    ],
    "d1_teams": [
     "Michigan State",
@@ -6880,16 +6884,16 @@
    "location": "Morgantown, W.Va.",
    "venue": "Hope Coliseum",
    "sources": [
-    "https://wvusports.com/sports/womens-gymnastics/schedule/2026-27",
-    "https://gopsusports.com/sports/womens-gymnastics/schedule"
+    "https://gopsusports.com/sports/womens-gymnastics/schedule",
+    "https://wvusports.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
-   "id": "ann-2027-03-05-airforce-michiganstate-westernmichigan",
+   "id": "ann-2027-03-05-western-michigan-tri-meet",
    "date": "2027-03-05",
    "time_et": "19:00:00",
    "start_utc": "2027-03-06T00:00:00.000Z",
-   "desc": "",
+   "desc": "Western Michigan Tri-Meet",
    "home": [
     "Western Michigan"
    ],
@@ -6965,9 +6969,9 @@
    "video_desc": null,
    "rtn_url": null,
    "location": "Bud Walton Arena",
-   "venue": "Bud Walton Arena",
+   "venue": null,
    "sources": [
-    "https://arkansasrazorbacks.com/sport/w-gym/schedule/"
+    "https://arkansasrazorbacks.com/sports/w-gym/schedule"
    ]
   },
   {
@@ -7311,6 +7315,34 @@
    ]
   },
   {
+   "id": "ann-2027-03-07-easternmichigan-michiganstate",
+   "date": "2027-03-07",
+   "time_et": "13:00:00",
+   "start_utc": "2027-03-07T18:00:00.000Z",
+   "desc": "",
+   "home": [
+    "Michigan State"
+   ],
+   "away": [
+    "Eastern Michigan"
+   ],
+   "d1_teams": [
+    "Michigan State",
+    "Eastern Michigan"
+   ],
+   "virtius": null,
+   "stats_link": null,
+   "video_link": null,
+   "video_desc": null,
+   "rtn_url": null,
+   "location": "East Lansing, Mich.",
+   "venue": "Jenison Field House",
+   "sources": [
+    "https://emueagles.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://msuspartans.com/sports/womens-gymnastics/schedule/2026-27"
+   ]
+  },
+  {
    "id": "ann-2027-03-07-washington-quad-meet",
    "date": "2027-03-07",
    "time_et": "13:00:00",
@@ -7325,6 +7357,7 @@
    "away": [
     "Arizona",
     "LIU",
+    "Oregon State",
     "Yale"
    ],
    "d1_teams": [
@@ -7334,6 +7367,7 @@
     "Towson",
     "Arizona",
     "LIU",
+    "Oregon State",
     "Yale"
    ],
    "virtius": null,
@@ -7348,6 +7382,7 @@
     "https://goredbirds.com/sports/womens-gymnastics/schedule",
     "https://www.liuathletics.com/sports/womens-gymnastics/schedule",
     "https://ohiostatebuckeyes.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://osubeavers.com/sports/womens-gymnastics/schedule/2026-27",
     "https://towsontigers.com/sports/womens-gymnastics/schedule",
     "https://gohuskies.com/sports/womens-gymnastics/schedule/2026-27",
     "https://yalebulldogs.com/sports/womens-gymnastics/schedule"
@@ -7414,8 +7449,8 @@
    "sources": [
     "https://gopack.com/sports/womens-gymnastics/schedule/2026-27",
     "https://pennathletics.com/sports/womens-gymnastics/schedule/2026-27",
-    "https://wvusports.com/sports/womens-gymnastics/schedule/2026-27",
-    "https://gopsusports.com/sports/womens-gymnastics/schedule"
+    "https://gopsusports.com/sports/womens-gymnastics/schedule",
+    "https://wvusports.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -7442,8 +7477,8 @@
    "location": "Lincoln, Neb.",
    "venue": null,
    "sources": [
-    "https://huskers.com/sports/womens-gymnastics/schedule",
-    "https://niuhuskies.com/sports/womens-gymnastics/schedule"
+    "https://niuhuskies.com/sports/womens-gymnastics/schedule",
+    "https://huskers.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -7560,34 +7595,6 @@
    ]
   },
   {
-   "id": "ann-2027-03-07-easternmichigan-michiganstate",
-   "date": "2027-03-07",
-   "time_et": null,
-   "start_utc": null,
-   "desc": "",
-   "home": [
-    "Michigan State"
-   ],
-   "away": [
-    "Eastern Michigan"
-   ],
-   "d1_teams": [
-    "Michigan State",
-    "Eastern Michigan"
-   ],
-   "virtius": null,
-   "stats_link": null,
-   "video_link": null,
-   "video_desc": null,
-   "rtn_url": null,
-   "location": "East Lansing, Mich.",
-   "venue": null,
-   "sources": [
-    "https://emueagles.com/sports/womens-gymnastics/schedule/2026-27",
-    "https://msuspartans.com/sports/womens-gymnastics/schedule/2026-27"
-   ]
-  },
-  {
    "id": "ann-2027-03-08-arizonastate-denver",
    "date": "2027-03-08",
    "time_et": "21:00:00",
@@ -7613,6 +7620,34 @@
    "sources": [
     "https://denverpioneers.com/sports/womens-gymnastics/schedule/2026-27",
     "https://thesundevils.com/sports/gymnastics/schedule"
+   ]
+  },
+  {
+   "id": "ann-2027-03-12-arkansas-kentucky",
+   "date": "2027-03-12",
+   "time_et": "01:00:00",
+   "start_utc": "2027-03-12T06:00:00.000Z",
+   "desc": "",
+   "home": [
+    "Kentucky"
+   ],
+   "away": [
+    "Arkansas"
+   ],
+   "d1_teams": [
+    "Kentucky",
+    "Arkansas"
+   ],
+   "virtius": null,
+   "stats_link": null,
+   "video_link": null,
+   "video_desc": null,
+   "rtn_url": null,
+   "location": "Lexington, Ky. | Historic Memorial Coliseum",
+   "venue": null,
+   "sources": [
+    "https://arkansasrazorbacks.com/sports/w-gym/schedule",
+    "https://ukathletics.com/sports/wgym/schedule/"
    ]
   },
   {
@@ -7649,11 +7684,11 @@
    ]
   },
   {
-   "id": "ann-2027-03-12-clemson-michiganstate-pennstate-westvirginia",
+   "id": "ann-2027-03-12-clemson-quad-meet",
    "date": "2027-03-12",
    "time_et": "19:00:00",
    "start_utc": "2027-03-13T00:00:00.000Z",
-   "desc": "",
+   "desc": "Clemson Quad Meet",
    "home": [
     "Clemson",
     "Michigan State",
@@ -7678,36 +7713,8 @@
    "sources": [
     "https://clemsontigers.com/sports/gymnastics/schedule",
     "https://msuspartans.com/sports/womens-gymnastics/schedule/2026-27",
-    "https://wvusports.com/sports/womens-gymnastics/schedule/2026-27",
-    "https://gopsusports.com/sports/womens-gymnastics/schedule"
-   ]
-  },
-  {
-   "id": "ann-2027-03-12-arkansas-kentucky",
-   "date": "2027-03-12",
-   "time_et": "19:00:00",
-   "start_utc": "2027-03-13T00:00:00.000Z",
-   "desc": "",
-   "home": [
-    "Kentucky"
-   ],
-   "away": [
-    "Arkansas"
-   ],
-   "d1_teams": [
-    "Kentucky",
-    "Arkansas"
-   ],
-   "virtius": null,
-   "stats_link": null,
-   "video_link": null,
-   "video_desc": null,
-   "rtn_url": null,
-   "location": "Lexington, Ky. | Historic Memorial Coliseum",
-   "venue": null,
-   "sources": [
-    "https://arkansasrazorbacks.com/sport/w-gym/schedule/",
-    "https://ukathletics.com/sports/wgym/schedule/"
+    "https://gopsusports.com/sports/womens-gymnastics/schedule",
+    "https://wvusports.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -8343,10 +8350,10 @@
     "Michigan",
     "Michigan State",
     "Minnesota",
-    "Nebraska",
     "Iowa",
     "Ohio State",
     "Rutgers",
+    "Nebraska",
     "Washington",
     "UCLA",
     "Session I",
@@ -8360,10 +8367,10 @@
     "Michigan",
     "Michigan State",
     "Minnesota",
-    "Nebraska",
     "Iowa",
     "Ohio State",
     "Rutgers",
+    "Nebraska",
     "Washington",
     "UCLA",
     "Penn State"
@@ -8381,10 +8388,10 @@
     "https://mgoblue.com/sports/womens-gymnastics/schedule/2026-27",
     "https://msuspartans.com/sports/womens-gymnastics/schedule/2026-27",
     "https://gophersports.com/sports/womens-gymnastics/schedule/2026-27",
-    "https://huskers.com/sports/womens-gymnastics/schedule",
     "https://hawkeyesports.com/sports/wgym/schedule",
     "https://ohiostatebuckeyes.com/sports/womens-gymnastics/schedule/2026-27",
     "https://scarletknights.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://huskers.com/sports/womens-gymnastics/schedule",
     "https://gohuskies.com/sports/womens-gymnastics/schedule/2026-27",
     "https://uclabruins.com/sports/womens-gymnastics/schedule",
     "https://gopsusports.com/sports/womens-gymnastics/schedule"
@@ -8443,6 +8450,48 @@
    "sources": [
     "https://niuhuskies.com/sports/womens-gymnastics/schedule",
     "https://ucdavisaggies.com/sports/womens-gymnastics/schedule"
+   ]
+  },
+  {
+   "id": "ann-2027-03-20-sec-championship",
+   "date": "2027-03-20",
+   "time_et": "01:00:00",
+   "start_utc": "2027-03-20T05:00:00.000Z",
+   "desc": "SEC Championship",
+   "home": [],
+   "away": [
+    "Arkansas",
+    "Alabama",
+    "Florida",
+    "Georgia",
+    "Oklahoma",
+    "Kentucky",
+    "Missouri"
+   ],
+   "d1_teams": [
+    "Arkansas",
+    "Alabama",
+    "Florida",
+    "Georgia",
+    "Oklahoma",
+    "Kentucky",
+    "Missouri"
+   ],
+   "virtius": null,
+   "stats_link": null,
+   "video_link": null,
+   "video_desc": null,
+   "rtn_url": null,
+   "location": "Tampa, Fla.",
+   "venue": "Benchmark International Arena",
+   "sources": [
+    "https://arkansasrazorbacks.com/sports/w-gym/schedule",
+    "https://rolltide.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://floridagators.com/sports/gymnastics/schedule/2026-27",
+    "https://georgiadogs.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://soonersports.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://ukathletics.com/sports/wgym/schedule/",
+    "https://mutigers.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -8536,10 +8585,37 @@
    ]
   },
   {
+   "id": "ann-2027-03-20-mountain-west-championship",
+   "date": "2027-03-20",
+   "time_et": "18:00:00",
+   "start_utc": "2027-03-20T22:00:00.000Z",
+   "desc": "Mountain West Championship",
+   "home": [],
+   "away": [
+    "Air Force",
+    "San Jose State"
+   ],
+   "d1_teams": [
+    "Air Force",
+    "San Jose State"
+   ],
+   "virtius": null,
+   "stats_link": null,
+   "video_link": null,
+   "video_desc": null,
+   "rtn_url": null,
+   "location": "USAFA, Colo.",
+   "venue": "Cadet West Gym - Gymnastics",
+   "sources": [
+    "https://goairforcefalcons.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://sjsuspartans.com/sports/womens-gymnastics/schedule"
+   ]
+  },
+  {
    "id": "ann-2027-03-20-eagl-championship",
    "date": "2027-03-20",
-   "time_et": "17:00:00",
-   "start_utc": "2027-03-20T21:00:00.000Z",
+   "time_et": "18:00:00",
+   "start_utc": "2027-03-20T22:00:00.000Z",
    "desc": "EAGL Championship",
    "home": [],
    "away": [
@@ -8569,33 +8645,6 @@
     "https://unhwildcats.com/sports/womens-gymnastics/schedule/2026-27",
     "https://owlsports.com/sports/womens-gymnastics/schedule/2026-27",
     "https://towsontigers.com/sports/womens-gymnastics/schedule"
-   ]
-  },
-  {
-   "id": "ann-2027-03-20-mountain-west-championship",
-   "date": "2027-03-20",
-   "time_et": "18:00:00",
-   "start_utc": "2027-03-20T22:00:00.000Z",
-   "desc": "Mountain West Championship",
-   "home": [],
-   "away": [
-    "Air Force",
-    "San Jose State"
-   ],
-   "d1_teams": [
-    "Air Force",
-    "San Jose State"
-   ],
-   "virtius": null,
-   "stats_link": null,
-   "video_link": null,
-   "video_desc": null,
-   "rtn_url": null,
-   "location": "USAFA, Colo.",
-   "venue": "Cadet West Gym - Gymnastics",
-   "sources": [
-    "https://goairforcefalcons.com/sports/womens-gymnastics/schedule/2026-27",
-    "https://sjsuspartans.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -8667,48 +8716,6 @@
    ]
   },
   {
-   "id": "ann-2027-03-20-sec-championship",
-   "date": "2027-03-20",
-   "time_et": null,
-   "start_utc": null,
-   "desc": "SEC Championship",
-   "home": [],
-   "away": [
-    "Alabama",
-    "Florida",
-    "Georgia",
-    "Oklahoma",
-    "Kentucky",
-    "Missouri",
-    "Arkansas"
-   ],
-   "d1_teams": [
-    "Alabama",
-    "Florida",
-    "Georgia",
-    "Oklahoma",
-    "Kentucky",
-    "Missouri",
-    "Arkansas"
-   ],
-   "virtius": null,
-   "stats_link": null,
-   "video_link": null,
-   "video_desc": null,
-   "rtn_url": null,
-   "location": "Tampa, Fla.",
-   "venue": "Benchmark International Arena",
-   "sources": [
-    "https://rolltide.com/sports/womens-gymnastics/schedule/2026-27",
-    "https://floridagators.com/sports/gymnastics/schedule/2026-27",
-    "https://georgiadogs.com/sports/womens-gymnastics/schedule/2026-27",
-    "https://soonersports.com/sports/womens-gymnastics/schedule/2026-27",
-    "https://ukathletics.com/sports/wgym/schedule/",
-    "https://mutigers.com/sports/womens-gymnastics/schedule",
-    "https://arkansasrazorbacks.com/sport/w-gym/schedule/"
-   ]
-  },
-  {
    "id": "ann-2027-03-20-gec-championship",
    "date": "2027-03-20",
    "time_et": null,
@@ -8757,16 +8764,16 @@
    "away": [
     "California",
     "Clemson",
-    "North Carolina State",
     "North Carolina",
+    "North Carolina State",
     "Pittsburgh",
     "Stanford"
    ],
    "d1_teams": [
     "California",
     "Clemson",
-    "North Carolina State",
     "North Carolina",
+    "North Carolina State",
     "Pittsburgh",
     "Stanford"
    ],
@@ -8780,8 +8787,8 @@
    "sources": [
     "https://calbears.com/sports/womens-gymnastics/schedule/2026-27",
     "https://clemsontigers.com/sports/gymnastics/schedule",
-    "https://gopack.com/sports/womens-gymnastics/schedule/2026-27",
     "https://goheels.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://gopack.com/sports/womens-gymnastics/schedule/2026-27",
     "https://pittsburghpanthers.com/sports/womens-gymnastics/schedule/2026-27",
     "https://gostanford.com/sports/womens-gymnastics/schedule"
    ]
