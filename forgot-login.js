@@ -5,8 +5,8 @@
   if (!form) return;
   var msg = document.getElementById('fl-msg');
   var btn = form.querySelector('.nl-btn');
-  var BACK = { pickem: '/pickem.html', newsletter: 'https://api.thefivethatscore.com/archive', trivia: 'https://trivia.thefivethatscore.com/login' };
-  var NAMES = { pickem: "Pick'em", newsletter: 'newsletter', trivia: 'Trivia' };
+  var BACK = { pickem: '/pickem.html', trivia: 'https://trivia.thefivethatscore.com/login' };
+  var NAMES = { pickem: "Pick'em", trivia: 'Trivia' };
   try {
     var g = new URLSearchParams(location.search).get('game');
     if (g && BACK[g]) form.game.value = g;

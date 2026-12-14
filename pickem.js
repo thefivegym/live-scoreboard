@@ -360,10 +360,9 @@
     ev.preventDefault();
     const email = $('#signin-email').value.trim();
     const displayName = $('#signin-name').value.trim() || undefined;
-    const newsletterOptIn = $('#signin-newsletter').checked === true;
     msg('#signin-msg', 'Signing in…');
     try {
-      const r = await api('/api/auth/email/start', { method: 'POST', body: { email, displayName, newsletterOptIn } });
+      const r = await api('/api/auth/email/start', { method: 'POST', body: { email, displayName } });
       session.set({ token: r.token, expiresAt: r.expiresAt });
       state.me = r.me;
       state.promptSignin = false;
