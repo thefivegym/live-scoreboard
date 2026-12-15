@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-14T07:12:36.651Z",
+ "generated_at": "2026-12-15T08:38:28.067Z",
  "season": 2027,
  "teams": {
   "air-force": {
@@ -7260,7 +7260,7 @@
   "maryland": {
    "name": "Maryland",
    "tid": 36,
-   "source": "Road to Nationals dashboard",
+   "source": "Road to Nationals dashboard + official school roster",
    "sourceUrl": "https://umterps.com/roster.aspx?path=gym",
    "athletes": [
     {
@@ -7413,6 +7413,17 @@
      "year": "Jr.",
      "yearRaw": 3,
      "hometown": "Seaford, NY",
+     "vt": null,
+     "ub": null,
+     "bb": null,
+     "fx": null,
+     "aa": null
+    },
+    {
+     "id": 6861,
+     "name": "Maddie Gershuny",
+     "year": "So.",
+     "hometown": "Milton, GA",
      "vt": null,
      "ub": null,
      "bb": null,
@@ -8791,7 +8802,7 @@
     },
     {
      "id": 32830,
-     "name": "Annie Challman",
+     "name": "Anne Challman",
      "year": "Sr.",
      "yearRaw": 4,
      "hometown": "Lewisburg, PA",
@@ -15426,7 +15437,7 @@
  },
  "coverage": {
   "teams": 62,
-  "athletes": 1243,
+  "athletes": 1244,
   "school_ok": 61,
   "school_failed": [
    {
@@ -15462,7 +15473,7 @@
     "error": "no roster parsed"
    }
   ],
-  "school_added": 0,
-  "school_parsed": 1191
+  "school_added": 1,
+  "school_parsed": 1190
  }
 }

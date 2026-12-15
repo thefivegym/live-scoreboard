@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-14T03:53:27.611Z",
+ "generated_at": "2026-12-15T08:38:28.061Z",
  "season": 2027,
  "source": "Official school athletics roster pages for the 2026-27 season. Membership source for the athlete directory. Road to Nationals is not used here. A team with ok:false must not add or remove gymnasts. Iowa State discontinued its program in March 2026 and is not a directory team.",
  "teams": {
@@ -730,11 +730,6 @@
      "name": "Sophia Bell",
      "year": null,
      "hometown": "Blue Springs, Mo."
-    },
-    {
-     "name": "Alex Irvine",
-     "year": null,
-     "hometown": "Roseville, Calif."
     },
     {
      "name": "Katelyn Jong",
@@ -3096,7 +3091,7 @@
      "hometown": "Hugo, MN"
     },
     {
-     "name": "Madeline Gershuny",
+     "name": "Maddie Gershuny",
      "year": "So.",
      "hometown": "Milton, GA"
     },
@@ -3711,7 +3706,7 @@
      "hometown": "Destin, Fla."
     },
     {
-     "name": "Annie Challman",
+     "name": "Anne Challman",
      "year": "Sr.",
      "hometown": "Lewisburg, Pa."
     },
@@ -3783,7 +3778,7 @@
     {
      "name": "Whitney Torchia",
      "year": "Fr.",
-     "hometown": "Charleston, S.C."
+     "hometown": "Huger, S.C."
     },
     {
      "name": "Ellie Trygstad",

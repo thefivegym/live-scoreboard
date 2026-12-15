@@ -115,6 +115,38 @@
      "reason": "roster fetch failed"
     }
    ]
+  },
+  {
+   "date": "2026-12-15",
+   "at": "2026-12-15T08:38:28.140Z",
+   "added": [
+    {
+     "name": "Maddie Gershuny",
+     "team": "Maryland",
+     "teamSlug": "maryland",
+     "year": "So."
+    }
+   ],
+   "transferred": [],
+   "removed": [
+    {
+     "name": "Alex Irvine",
+     "team": "Auburn",
+     "teamSlug": "auburn"
+    },
+    {
+     "name": "Madeline Gershuny",
+     "team": "Maryland",
+     "teamSlug": "maryland"
+    }
+   ],
+   "held": [
+    {
+     "team": "Utah State",
+     "teamSlug": "utah-state",
+     "reason": "roster fetch failed"
+    }
+   ]
   }
  ]
 }

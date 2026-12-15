@@ -1,20 +1,20 @@
 {
- "generated": "2026-12-14T03:53:27Z",
+ "generated": "2026-12-15T08:38:28Z",
  "season": 2027,
  "sources": {
   "roster": "/workspace/live-gym-scoreboard-feed/data/rosters/2027.json (generated 2026-11-29)",
   "bios": "Official school athlete bio pages, fetched Dec 3, 2026",
   "scores2026": "Virtius 2026 meet results (287 meets)",
-  "lastOfficialCheck": "2026-12-14T03:53:27.724Z"
+  "lastOfficialCheck": "2026-12-15T08:38:28.140Z"
  },
  "counts": {
   "teams": 61,
-  "athletes": 1191,
-  "bioHighs": 545,
+  "athletes": 1190,
+  "bioHighs": 544,
   "only2026": 173,
   "noScores": 473,
-  "acc": 584,
-  "hlBio": 580,
+  "acc": 583,
+  "hlBio": 579,
   "hlScore": 143,
   "hlNone": 468
  },
@@ -7788,67 +7788,6 @@
    ],
    "bioHighsParse": "labeled",
    "lastName": "Huff"
-  },
-  {
-   "team": "Auburn",
-   "teamSlug": "auburn",
-   "name": "Alex Irvine",
-   "year": "Sr.",
-   "hometown": "Roseville, CA",
-   "rtnIds": [
-    32576
-   ],
-   "altNames": [],
-   "bioUrl": "https://auburntigers.com/sports/gymnastics/roster/player/alex-irvine",
-   "highs": [
-    {
-     "event": "Vault",
-     "score": 9.85,
-     "label": "Career high",
-     "detail": "Official school bio"
-    },
-    {
-     "event": "Bars",
-     "score": 9.95,
-     "label": "Career high",
-     "detail": "Official school bio; matched March 13, 2026 (Auburn vs Missouri)"
-    },
-    {
-     "event": "Beam",
-     "score": 9.925,
-     "label": "Career high",
-     "detail": "Official school bio"
-    },
-    {
-     "event": "Floor",
-     "score": 9.825,
-     "label": "Career high",
-     "detail": "Official school bio; matched March 13, 2026 (Auburn vs Missouri)"
-    },
-    {
-     "event": "All-Around",
-     "score": null,
-     "label": null,
-     "detail": null
-    }
-   ],
-   "highsNote": null,
-   "accomplishments": [
-    "2026 All-SEC",
-    "2026 SEC Academic Honor Roll",
-    "2026 Event title — 9.900 at Arkansas.",
-    "2025 Career best: 9.950.",
-    "2025 Bars title (shared) — 9.925 at Alabama.",
-    "2025 NCAA Regional Semifinal (9.925)."
-   ],
-   "highlight": "2026 Career best: 9.950.",
-   "highlightSource": "bio",
-   "highlightYear": null,
-   "scoreSources": [
-    "team"
-   ],
-   "bioHighsParse": "labeled",
-   "lastName": "Irvine"
   },
   {
    "team": "Auburn",
@@ -31285,14 +31224,12 @@
   {
    "team": "Maryland",
    "teamSlug": "maryland",
-   "name": "Madeline Gershuny",
+   "name": "Maddie Gershuny",
    "year": "So.",
    "hometown": "Milton, GA",
-   "rtnIds": [
-    33577
-   ],
+   "rtnIds": [],
    "altNames": [],
-   "bioUrl": "https://umterps.com/sports/womens-gymnastics/roster/madeline-gershuny/16554",
+   "bioUrl": null,
    "highs": [
     {
      "event": "Vault",
@@ -31325,9 +31262,9 @@
      "detail": null
     }
    ],
-   "highsNote": "No college scores on record (official bio lists none and no 2026 meet scores were found).",
+   "highsNote": "No college scores on record.",
    "accomplishments": [],
-   "highlight": "No college highlight listed on the official bio, and no 2026 meet scores on record.",
+   "highlight": "On Maryland's 2026-27 roster; no college scores or honors on file yet.",
    "highlightSource": null,
    "highlightYear": null,
    "scoreSources": [],
@@ -66481,5 +66418,5 @@
   }
  ],
  "rewriteNote": "Highlights and accomplishment bullets rewritten Dec. 3, 2026 into short factual lines (year, honor, event, score). Before/after audit: work/rewrite_audit.json.",
- "rosterChecked": "Dec. 14, 2026"
+ "rosterChecked": "Dec. 15, 2026"
 }
