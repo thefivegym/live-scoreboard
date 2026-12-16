@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-15T08:38:28.067Z",
+ "generated_at": "2026-12-16T08:10:18.644Z",
  "season": 2027,
  "teams": {
   "air-force": {
@@ -10975,7 +10975,7 @@
   "pittsburgh": {
    "name": "Pittsburgh",
    "tid": 51,
-   "source": "Road to Nationals dashboard + official school roster",
+   "source": "Road to Nationals dashboard + official school roster + official school roster",
    "sourceUrl": "https://pittsburghpanthers.com/sports/womens-gymnastics/roster",
    "athletes": [
     {
@@ -11068,6 +11068,17 @@
      "year": "Fr.",
      "yearRaw": 1,
      "hometown": "Lake Tapps, WA",
+     "vt": null,
+     "ub": null,
+     "bb": null,
+     "fx": null,
+     "aa": null
+    },
+    {
+     "id": 7437,
+     "name": "Jada Vergie",
+     "year": "Fr.",
+     "hometown": "Calgary, Alberta, Canada",
      "vt": null,
      "ub": null,
      "bb": null,
@@ -15437,7 +15448,7 @@
  },
  "coverage": {
   "teams": 62,
-  "athletes": 1244,
+  "athletes": 1245,
   "school_ok": 61,
   "school_failed": [
    {
@@ -15474,6 +15485,6 @@
    }
   ],
   "school_added": 1,
-  "school_parsed": 1190
+  "school_parsed": 1191
  }
 }

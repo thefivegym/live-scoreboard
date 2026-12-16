@@ -1,22 +1,22 @@
 {
- "generated": "2026-12-15T08:38:28Z",
+ "generated": "2026-12-16T08:10:18Z",
  "season": 2027,
  "sources": {
   "roster": "/workspace/live-gym-scoreboard-feed/data/rosters/2027.json (generated 2026-11-29)",
   "bios": "Official school athlete bio pages, fetched Dec 3, 2026",
   "scores2026": "Virtius 2026 meet results (287 meets)",
-  "lastOfficialCheck": "2026-12-15T08:38:28.140Z"
+  "lastOfficialCheck": "2026-12-16T08:10:18.721Z"
  },
  "counts": {
   "teams": 61,
-  "athletes": 1190,
+  "athletes": 1191,
   "bioHighs": 544,
   "only2026": 173,
-  "noScores": 473,
+  "noScores": 474,
   "acc": 583,
   "hlBio": 579,
   "hlScore": 143,
-  "hlNone": 468
+  "hlNone": 469
  },
  "merged": [
   [
@@ -31224,7 +31224,7 @@
   {
    "team": "Maryland",
    "teamSlug": "maryland",
-   "name": "Maddie Gershuny",
+   "name": "Madeline Gershuny",
    "year": "So.",
    "hometown": "Milton, GA",
    "rtnIds": [],
@@ -47782,6 +47782,56 @@
    ],
    "bioHighsParse": "labeled",
    "lastName": "Todd"
+  },
+  {
+   "team": "Pittsburgh",
+   "teamSlug": "pittsburgh",
+   "name": "Jada Vergie",
+   "year": "Fr.",
+   "hometown": "Calgary, Alberta, Canada",
+   "rtnIds": [],
+   "altNames": [],
+   "bioUrl": null,
+   "highs": [
+    {
+     "event": "Vault",
+     "score": null,
+     "label": null,
+     "detail": null
+    },
+    {
+     "event": "Bars",
+     "score": null,
+     "label": null,
+     "detail": null
+    },
+    {
+     "event": "Beam",
+     "score": null,
+     "label": null,
+     "detail": null
+    },
+    {
+     "event": "Floor",
+     "score": null,
+     "label": null,
+     "detail": null
+    },
+    {
+     "event": "All-Around",
+     "score": null,
+     "label": null,
+     "detail": null
+    }
+   ],
+   "highsNote": "No college scores yet (incoming freshman).",
+   "accomplishments": [],
+   "highlight": "Incoming freshman on Pittsburgh's 2026-27 roster; no college competition yet.",
+   "highlightSource": null,
+   "highlightYear": null,
+   "scoreSources": [],
+   "bioHighsParse": null,
+   "lastName": "Vergie"
   },
   {
    "team": "Pittsburgh",
@@ -66418,5 +66468,5 @@
   }
  ],
  "rewriteNote": "Highlights and accomplishment bullets rewritten Dec. 3, 2026 into short factual lines (year, honor, event, score). Before/after audit: work/rewrite_audit.json.",
- "rosterChecked": "Dec. 15, 2026"
+ "rosterChecked": "Dec. 16, 2026"
 }

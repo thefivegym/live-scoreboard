@@ -147,6 +147,39 @@
      "reason": "roster fetch failed"
     }
    ]
+  },
+  {
+   "date": "2026-12-16",
+   "at": "2026-12-16T08:10:18.721Z",
+   "added": [
+    {
+     "name": "Madeline Gershuny",
+     "team": "Maryland",
+     "teamSlug": "maryland",
+     "year": "So."
+    },
+    {
+     "name": "Jada Vergie",
+     "team": "Pittsburgh",
+     "teamSlug": "pittsburgh",
+     "year": "Fr."
+    }
+   ],
+   "transferred": [],
+   "removed": [
+    {
+     "name": "Maddie Gershuny",
+     "team": "Maryland",
+     "teamSlug": "maryland"
+    }
+   ],
+   "held": [
+    {
+     "team": "Utah State",
+     "teamSlug": "utah-state",
+     "reason": "roster fetch failed"
+    }
+   ]
   }
  ]
 }
