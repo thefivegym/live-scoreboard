@@ -85,10 +85,13 @@ body.home-page {
 }
 
 /* Gymnastic Community strip: logo cards under the widgets on Home.
-   Two cards sit side by side when they fit, and wrap on very narrow screens. */
+   One line that never wraps: a continuous marquee moving left to right.
+   The track holds 8 identical groups (the first is the real one; the other 7 are
+   aria-hidden duplicates), so shifting it right by exactly one group loops seamlessly.
+   7 groups x ~3 cards always cover the widest desktop screens. */
 .gc-strip {
   margin: 22px 0 0;
-  padding: 18px 2px 4px;
+  padding: 18px 0 4px;
   border-top: 1px solid var(--line);
 }
 .gc-label {
@@ -99,21 +102,49 @@ body.home-page {
   letter-spacing: .02em;
   color: var(--muted);
 }
+.gc-marquee {
+  overflow: hidden;
+  /* room for the hover lift and focus outline, clipped sideways only */
+  padding: 6px 0;
+  margin: -6px 0;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 28px, #000 calc(100% - 28px), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 28px, #000 calc(100% - 28px), transparent 100%);
+}
 .gc-track {
   display: flex;
-  flex-wrap: wrap;
-  align-items: stretch;
-  justify-content: center;
-  gap: 12px 16px;
+  flex-wrap: nowrap;
+  width: max-content;
+  animation: gc-scroll-rtl 40s linear infinite;
+  will-change: transform;
 }
+.gc-group {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  flex: 0 0 auto;
+  gap: 12px;
+  padding-right: 12px;
+}
+/* Left to right: start one group to the left and slide back to 0. */
+@keyframes gc-scroll-rtl {
+  from { transform: translateX(-12.5%); }
+  to { transform: translateX(0); }
+}
+/* Hover pause only on devices with a real pointer: after a tap, phones keep :hover
+   stuck on the tapped element, which would leave the marquee paused. */
+@media (hover: hover) {
+  .gc-marquee:hover .gc-track { animation-play-state: paused; }
+}
+.gc-marquee:focus-within .gc-track,
+.gc-marquee.gc-touch .gc-track { animation-play-state: paused; }
 .gc-logo {
-  flex: 1 1 150px;
+  flex: 0 0 auto;
+  width: 220px;
   display: flex;
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
   min-width: 0;
-  max-width: 280px;
   padding: 10px 14px;
   background: #fff;
   border: 1px solid var(--line);
@@ -138,6 +169,18 @@ body.home-page {
   object-fit: contain;
 }
 @media (min-width: 600px) {
-  .gc-logo { padding: 12px 18px; }
+  .gc-group { gap: 16px; padding-right: 16px; }
+  .gc-logo { width: 280px; padding: 12px 18px; }
   .gc-logo img { height: 92px; }
+}
+/* Reduced motion: no animation; one static line the visitor can swipe sideways. */
+@media (prefers-reduced-motion: reduce) {
+  .gc-marquee {
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+  }
+  .gc-track { animation: none; transform: none; }
+  .gc-group[aria-hidden="true"] { display: none; }
 }
