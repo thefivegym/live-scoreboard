@@ -194,3 +194,10 @@ html.is-site-nav-open .tc-scroll { overflow: hidden; }
 
 /* Discreet per-page visit counter in the footer (added by site-nav.js) */
 .site-footer .page-visits { margin-top: 10px; font-size: .72rem; color: var(--muted); opacity: .8; font-variant-numeric: tabular-nums; }
+
+/* D1 Gym Recruits logo: first item in the site footer (added Dec 15, 2026) */
+.site-footer .footer-d1gr { margin: 0 0 10px; line-height: 0; }
+.site-footer .footer-d1gr a { display: inline-block; line-height: 0; border-radius: 50%; text-decoration: none; }
+.site-footer .footer-d1gr a:focus-visible { outline: 2px solid var(--accent, #d4af37); outline-offset: 3px; }
+.site-footer .footer-d1gr img { display: inline-block; width: 40px; height: 40px; vertical-align: middle; }
+@media (max-width: 480px) { .site-footer .footer-d1gr img { width: 36px; height: 36px; } }

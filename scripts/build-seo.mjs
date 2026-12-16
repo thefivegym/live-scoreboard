@@ -145,7 +145,7 @@ ${published ? `<meta property="article:published_time" content="${published}">\n
 <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
 <link rel="stylesheet" href="/styles.css?v=20261205a">
 <link rel="stylesheet" href="/seo.css?v=${V}">
-<link rel="stylesheet" href="/site-nav.css?v=20261205a">
+<link rel="stylesheet" href="/site-nav.css?v=20261215a">
 ${css.map(c => `<link rel="stylesheet" href="${c}">`).join('\n')}
 ${jsonLd({ '@context': 'https://schema.org', '@graph': [ORG, crumbs(crumbList), ...ld] })}
 </head>
@@ -190,6 +190,7 @@ ${cta ? `<p class="seo-cta-row"><a class="seo-cta" href="${esc(cta.href)}">${esc
 </main>
 <footer class="site-footer">
   <div class="wrap">
+    <p class="footer-d1gr"><a href="https://www.d1gymrecruits.com" target="_blank" rel="noopener"><img src="/assets/d1-gym-recruits-logo.png" alt="D1 Gym Recruits" width="40" height="40" loading="lazy" decoding="async"></a></p>
     <p>Built by The Five That Score · <a href="https://www.instagram.com/TheFiveThatScore/" target="_blank" rel="noopener">Instagram</a> · <a href="https://x.com/FiveThatScore" target="_blank" rel="noopener">X</a></p>
     <p>Schedules and scores courtesy of <a href="https://www.roadtonationals.com" target="_blank" rel="noopener">Road to Nationals</a> and <a href="https://virti.us" target="_blank" rel="noopener">Virtius</a>. Unofficial fan project; always confirm with official results.</p>
   </div>
