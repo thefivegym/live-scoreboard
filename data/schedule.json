@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-16T08:12:19.475Z",
- "today": "2026-12-16",
+ "generated_at": "2026-12-17T17:15:22.220Z",
+ "today": "2026-12-17",
  "requested_season": 2027,
  "season": 2027,
  "season_published": true,
  "note": null,
  "source": "https://www.roadtonationals.com/api/women/schedule/2027/1; plus announced school schedules in data/announced/2027.json for meets RTN does not yet list",
  "d1_team_source": "https://www.roadtonationals.com/api/women/results/2026/12/0/5 (Road to Nationals national team rankings, rows with div = \"Div I\")",
- "meet_count": 314,
+ "meet_count": 313,
  "first_date": "2027-01-08",
  "last_date": "2027-04-10",
  "next_date": "2027-01-08",
@@ -1370,6 +1370,30 @@
    "venue": "McGonigle Hall"
   },
   {
+   "id": 33059,
+   "date": "2027-01-22",
+   "time_et": "18:00:00",
+   "start_utc": "2027-01-22T23:00:00.000Z",
+   "desc": "",
+   "home": [
+    "Washington"
+   ],
+   "away": [
+    "Ohio State"
+   ],
+   "d1_teams": [
+    "Washington",
+    "Ohio State"
+   ],
+   "virtius": null,
+   "stats_link": null,
+   "video_link": null,
+   "video_desc": null,
+   "rtn_url": "https://www.roadtonationals.com/results/schedule/women/meet/33059",
+   "location": "Seattle, Wash.",
+   "venue": null
+  },
+  {
    "id": 33019,
    "date": "2027-01-22",
    "time_et": "19:00:00",
@@ -1614,34 +1638,6 @@
    "venue": null
   },
   {
-   "id": "ann-2027-01-22-ohiostate-washington",
-   "date": "2027-01-22",
-   "time_et": "22:00:00",
-   "start_utc": "2027-01-23T03:00:00.000Z",
-   "desc": "",
-   "home": [
-    "Washington"
-   ],
-   "away": [
-    "Ohio State"
-   ],
-   "d1_teams": [
-    "Washington",
-    "Ohio State"
-   ],
-   "virtius": null,
-   "stats_link": null,
-   "video_link": null,
-   "video_desc": null,
-   "rtn_url": null,
-   "location": "Seattle, Wash.",
-   "venue": null,
-   "sources": [
-    "https://ohiostatebuckeyes.com/sports/womens-gymnastics/schedule/2026-27",
-    "https://gohuskies.com/sports/womens-gymnastics/schedule/2026-27"
-   ]
-  },
-  {
    "id": 33057,
    "date": "2027-01-23",
    "time_et": "17:00:00",
@@ -1712,28 +1708,6 @@
    "rtn_url": "https://www.roadtonationals.com/results/schedule/women/meet/33065",
    "location": "Raleigh, N.C.",
    "venue": "James T. Valvano Arena at William Neal Reynolds Coliseum"
-  },
-  {
-   "id": 33059,
-   "date": "2027-01-23",
-   "time_et": "18:00:00",
-   "start_utc": "2027-01-23T23:00:00.000Z",
-   "desc": "",
-   "home": [
-    "Washington"
-   ],
-   "away": [
-    "Ohio State"
-   ],
-   "d1_teams": [
-    "Washington",
-    "Ohio State"
-   ],
-   "virtius": null,
-   "stats_link": null,
-   "video_link": null,
-   "video_desc": null,
-   "rtn_url": "https://www.roadtonationals.com/results/schedule/women/meet/33059"
   },
   {
    "id": 33063,

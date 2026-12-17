@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T08:10:18.644Z",
+ "generated_at": "2026-12-17T17:13:21.664Z",
  "season": 2027,
  "teams": {
   "air-force": {
@@ -7035,7 +7035,7 @@
   "lsu": {
    "name": "LSU",
    "tid": 34,
-   "source": "Road to Nationals dashboard",
+   "source": "Road to Nationals dashboard + official school roster",
    "sourceUrl": "https://lsusports.net/sports/womens-gymnastics/roster",
    "athletes": [
     {
@@ -7200,6 +7200,17 @@
      "year": "Fr.",
      "yearRaw": 1,
      "hometown": "Lee's Summit, MO",
+     "vt": null,
+     "ub": null,
+     "bb": null,
+     "fx": null,
+     "aa": null
+    },
+    {
+     "id": null,
+     "name": "Myla Ruck",
+     "year": null,
+     "hometown": "Hartland, Wisc.",
      "vt": null,
      "ub": null,
      "bb": null,
@@ -15448,7 +15459,7 @@
  },
  "coverage": {
   "teams": 62,
-  "athletes": 1245,
+  "athletes": 1246,
   "school_ok": 61,
   "school_failed": [
    {
@@ -15485,6 +15496,6 @@
    }
   ],
   "school_added": 1,
-  "school_parsed": 1191
+  "school_parsed": 1192
  }
 }

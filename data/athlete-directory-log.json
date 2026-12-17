@@ -180,6 +180,27 @@
      "reason": "roster fetch failed"
     }
    ]
+  },
+  {
+   "date": "2026-12-17",
+   "at": "2026-12-17T17:13:21.720Z",
+   "added": [
+    {
+     "name": "Myla Ruck",
+     "team": "LSU",
+     "teamSlug": "lsu",
+     "year": null
+    }
+   ],
+   "transferred": [],
+   "removed": [],
+   "held": [
+    {
+     "team": "Utah State",
+     "teamSlug": "utah-state",
+     "reason": "roster fetch failed"
+    }
+   ]
   }
  ]
 }

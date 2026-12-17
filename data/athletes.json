@@ -1,22 +1,22 @@
 {
- "generated": "2026-12-16T08:10:18Z",
+ "generated": "2026-12-17T17:13:21Z",
  "season": 2027,
  "sources": {
   "roster": "/workspace/live-gym-scoreboard-feed/data/rosters/2027.json (generated 2026-11-29)",
   "bios": "Official school athlete bio pages, fetched Dec 3, 2026",
   "scores2026": "Virtius 2026 meet results (287 meets)",
-  "lastOfficialCheck": "2026-12-16T08:10:18.721Z"
+  "lastOfficialCheck": "2026-12-17T17:13:21.720Z"
  },
  "counts": {
   "teams": 61,
-  "athletes": 1191,
+  "athletes": 1192,
   "bioHighs": 544,
   "only2026": 173,
-  "noScores": 474,
+  "noScores": 475,
   "acc": 583,
   "hlBio": 579,
   "hlScore": 143,
-  "hlNone": 469
+  "hlNone": 470
  },
  "merged": [
   [
@@ -30560,6 +30560,56 @@
    ],
    "bioHighsParse": "labeled",
    "lastName": "Roberts"
+  },
+  {
+   "team": "LSU",
+   "teamSlug": "lsu",
+   "name": "Myla Ruck",
+   "year": null,
+   "hometown": "Hartland, Wisc.",
+   "rtnIds": [],
+   "altNames": [],
+   "bioUrl": null,
+   "highs": [
+    {
+     "event": "Vault",
+     "score": null,
+     "label": null,
+     "detail": null
+    },
+    {
+     "event": "Bars",
+     "score": null,
+     "label": null,
+     "detail": null
+    },
+    {
+     "event": "Beam",
+     "score": null,
+     "label": null,
+     "detail": null
+    },
+    {
+     "event": "Floor",
+     "score": null,
+     "label": null,
+     "detail": null
+    },
+    {
+     "event": "All-Around",
+     "score": null,
+     "label": null,
+     "detail": null
+    }
+   ],
+   "highsNote": "No college scores yet (incoming freshman).",
+   "accomplishments": [],
+   "highlight": "Incoming freshman on LSU's 2026-27 roster; no college competition yet.",
+   "highlightSource": null,
+   "highlightYear": null,
+   "scoreSources": [],
+   "bioHighsParse": null,
+   "lastName": "Ruck"
   },
   {
    "team": "LSU",
@@ -66468,5 +66518,5 @@
   }
  ],
  "rewriteNote": "Highlights and accomplishment bullets rewritten Dec. 3, 2026 into short factual lines (year, honor, event, score). Before/after audit: work/rewrite_audit.json.",
- "rosterChecked": "Dec. 16, 2026"
+ "rosterChecked": "Dec. 17, 2026"
 }
