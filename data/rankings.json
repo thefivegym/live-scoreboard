@@ -10402,14 +10402,267 @@
   },
   "2027": {
    "preseason": {
-    "status": "upcoming",
+    "status": "published",
     "label": "Preseason Coaches Poll",
     "source": "WCGA / CGA preseason coaches poll",
-    "source_url": "https://usagym.org/college/national-rankings/",
+    "source_url": "https://usagym.org/college/national-rankings/010127-2/",
     "date": null,
-    "message": "Preseason poll coming soon",
-    "note": "The WCGA/CGA 2027 preseason coaches poll is typically released in mid-December. It had not been published as of 2026-12-18.",
-    "teams": []
+    "title": "2027 Collegiate Gymnastics Rankings - Preseason",
+    "teams": [
+     {
+      "rank": 1,
+      "name": "Oklahoma",
+      "points": 1679,
+      "first_place": 36,
+      "conference": "SEC"
+     },
+     {
+      "rank": 2,
+      "name": "LSU",
+      "points": 1637,
+      "first_place": 6,
+      "conference": "SEC"
+     },
+     {
+      "rank": 3,
+      "name": "Florida",
+      "points": 1551,
+      "first_place": 3,
+      "conference": "SEC"
+     },
+     {
+      "rank": 4,
+      "name": "Georgia",
+      "points": 1492,
+      "first_place": 0,
+      "conference": "SEC"
+     },
+     {
+      "rank": 5,
+      "name": "UCLA",
+      "points": 1463,
+      "first_place": 1,
+      "conference": "Big Ten"
+     },
+     {
+      "rank": 6,
+      "name": "Utah",
+      "points": 1426,
+      "first_place": 1,
+      "conference": "Big 12"
+     },
+     {
+      "rank": 7,
+      "name": "Alabama",
+      "points": 1407,
+      "first_place": 0,
+      "conference": "SEC"
+     },
+     {
+      "rank": 8,
+      "name": "Stanford",
+      "points": 1320,
+      "first_place": 0,
+      "conference": "ACC"
+     },
+     {
+      "rank": 9,
+      "name": "Missouri",
+      "points": 1290,
+      "first_place": 0,
+      "conference": "SEC"
+     },
+     {
+      "rank": 10,
+      "name": "Arkansas",
+      "points": 1217,
+      "first_place": 0,
+      "conference": "SEC"
+     },
+     {
+      "rank": 11,
+      "name": "Minnesota",
+      "points": 1183,
+      "first_place": 0,
+      "conference": "Big Ten"
+     },
+     {
+      "rank": 12,
+      "name": "Clemson",
+      "points": 1182,
+      "first_place": 0,
+      "conference": "ACC"
+     },
+     {
+      "rank": 13,
+      "name": "Michigan",
+      "points": 1145,
+      "first_place": 0,
+      "conference": "Big Ten"
+     },
+     {
+      "rank": 14,
+      "name": "Kentucky",
+      "points": 973,
+      "first_place": 0,
+      "conference": "SEC"
+     },
+     {
+      "rank": 15,
+      "name": "Auburn",
+      "points": 938,
+      "first_place": 0,
+      "conference": "SEC"
+     },
+     {
+      "rank": 16,
+      "name": "Iowa",
+      "points": 891,
+      "first_place": 0,
+      "conference": "Big Ten"
+     },
+     {
+      "rank": 17,
+      "name": "Michigan State",
+      "points": 884,
+      "first_place": 0,
+      "conference": "Big Ten"
+     },
+     {
+      "rank": 18,
+      "name": "Denver",
+      "points": 800,
+      "first_place": 0,
+      "conference": "Big 12"
+     },
+     {
+      "rank": 19,
+      "name": "California",
+      "points": 788,
+      "first_place": 0,
+      "conference": "ACC"
+     },
+     {
+      "rank": 20,
+      "name": "North Carolina",
+      "points": 780,
+      "first_place": 0,
+      "conference": "ACC"
+     },
+     {
+      "rank": 21,
+      "name": "Nebraska",
+      "points": 708,
+      "first_place": 0,
+      "conference": "Big Ten"
+     },
+     {
+      "rank": 22,
+      "name": "Oregon State",
+      "points": 664,
+      "first_place": 0,
+      "conference": "PAC-12"
+     },
+     {
+      "rank": 23,
+      "name": "Ohio State",
+      "points": 610,
+      "first_place": 0,
+      "conference": "Big Ten"
+     },
+     {
+      "rank": 24,
+      "name": "Penn State",
+      "points": 547,
+      "first_place": 0,
+      "conference": "Big Ten"
+     },
+     {
+      "rank": 25,
+      "name": "North Carolina State",
+      "points": 542,
+      "first_place": 0,
+      "conference": "ACC"
+     },
+     {
+      "rank": 26,
+      "name": "Maryland",
+      "points": 512,
+      "first_place": 0,
+      "conference": "Big Ten"
+     },
+     {
+      "rank": 27,
+      "name": "BYU",
+      "points": 505,
+      "first_place": 0,
+      "conference": "Big 12"
+     },
+     {
+      "rank": 28,
+      "name": "Utah State",
+      "points": 487,
+      "first_place": 0,
+      "conference": "MW"
+     },
+     {
+      "rank": 29,
+      "name": "Arizona State",
+      "points": 458,
+      "first_place": 0,
+      "conference": "Big 12"
+     },
+     {
+      "rank": 30,
+      "name": "Southern Utah",
+      "points": 413,
+      "first_place": 0,
+      "conference": "MPSF"
+     },
+     {
+      "rank": 31,
+      "name": "Arizona",
+      "points": 330,
+      "first_place": 0,
+      "conference": "Big 12"
+     },
+     {
+      "rank": 32,
+      "name": "Washington",
+      "points": 329,
+      "first_place": 0,
+      "conference": "Big Ten"
+     },
+     {
+      "rank": 33,
+      "name": "Rutgers",
+      "points": 290,
+      "first_place": 0,
+      "conference": "Big Ten"
+     },
+     {
+      "rank": 34,
+      "name": "Central Michigan",
+      "points": 148,
+      "first_place": 0,
+      "conference": "MAC"
+     },
+     {
+      "rank": 35,
+      "name": "Boise State",
+      "points": 147,
+      "first_place": 0,
+      "conference": "MW"
+     },
+     {
+      "rank": 36,
+      "name": "Illinois",
+      "points": 143,
+      "first_place": 0,
+      "conference": "Big Ten"
+     }
+    ],
+    "also_receiving": []
    },
    "current": null,
    "weeks": [],
