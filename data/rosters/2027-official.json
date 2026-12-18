@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T17:13:21.659Z",
+ "generated_at": "2026-12-18T16:46:04.458Z",
  "season": 2027,
  "source": "Official school athletics roster pages for the 2026-27 season. Membership source for the athlete directory. Road to Nationals is not used here. A team with ok:false must not add or remove gymnasts. Iowa State discontinued its program in March 2026 and is not a directory team.",
  "teams": {
@@ -1830,11 +1830,6 @@
      "name": "Kaitlynd Kastl",
      "year": "So.",
      "hometown": "Dallas, Texas"
-    },
-    {
-     "name": "Rory Liegl",
-     "year": "Fr.",
-     "hometown": "San Antonio, Texas"
     },
     {
      "name": "Michelle Lin",

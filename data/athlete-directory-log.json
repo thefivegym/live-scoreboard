@@ -201,6 +201,26 @@
      "reason": "roster fetch failed"
     }
    ]
+  },
+  {
+   "date": "2026-12-18",
+   "at": "2026-12-18T16:46:04.528Z",
+   "added": [],
+   "transferred": [],
+   "removed": [
+    {
+     "name": "Rory Liegl",
+     "team": "Denver",
+     "teamSlug": "denver"
+    }
+   ],
+   "held": [
+    {
+     "team": "Utah State",
+     "teamSlug": "utah-state",
+     "reason": "roster fetch failed"
+    }
+   ]
   }
  ]
 }
