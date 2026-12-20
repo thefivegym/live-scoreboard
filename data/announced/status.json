@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-14T03:52:47.000Z",
+ "generated_at": "2026-12-20T17:24:24.000Z",
  "schools": [
   {
    "school": "Air Force",
@@ -183,15 +183,15 @@
   },
   {
    "school": "Cornell",
-   "ok": false,
-   "url": null,
-   "parser": null,
-   "title": null,
-   "season": null,
+   "ok": true,
+   "url": "https://cornellbigred.com/sports/womens-gymnastics/schedule/2026-27/",
+   "parser": "none",
+   "title": "2026-27 Women's Gymnastics Schedule - Cornell University Athletics",
+   "season": 2027,
    "n_raw": 0,
    "n_kept": 0,
    "error": "HTTP Error 404: Not Found",
-   "http": null,
+   "http": 200,
    "tried": [
     "https://cornellbigred.com/sports/womens-gymnastics/schedule/2026-27 -> 200",
     "https://cornellbigred.com/sports/womens-gymnastics/schedule/2026-27/ -> 200",
@@ -215,7 +215,7 @@
    "ok": true,
    "url": "https://denverpioneers.com/sports/womens-gymnastics/schedule/2026-27",
    "parser": "sidearm-nuxt",
-   "title": "2027 Gymnastics Schedule - University of Denver Athletics",
+   "title": "2027 #18 Gymnastics Schedule - University of Denver Athletics",
    "season": 2027,
    "n_raw": 12,
    "n_kept": 12,
@@ -580,8 +580,8 @@
    "parser": "ld+json",
    "title": "2026-27 Women's Gymnastics Schedule - University of Pennsylvania Athletics",
    "season": 2027,
-   "n_raw": 9,
-   "n_kept": 9,
+   "n_raw": 17,
+   "n_kept": 17,
    "error": null,
    "http": 200
   },
@@ -676,8 +676,8 @@
    "parser": "sidearm-nuxt",
    "title": "2027 Women's Gymnastics Schedule - Temple",
    "season": 2027,
-   "n_raw": 31,
-   "n_kept": 31,
+   "n_raw": 32,
+   "n_kept": 32,
    "error": null,
    "http": 200
   },
@@ -803,7 +803,7 @@
   }
  ],
  "meet_count": 302,
- "raw_event_count": 999,
+ "raw_event_count": 1008,
  "team_counts": {
   "Air Force": 13,
   "Alabama": 12,
@@ -811,7 +811,7 @@
   "Arizona": 12,
   "Arizona State": 12,
   "Arkansas": 12,
-  "Auburn": 12,
+  "Auburn": 13,
   "Ball State": 12,
   "Boise State": 11,
   "Bowling Green": 12,

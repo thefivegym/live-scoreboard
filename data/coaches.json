@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-14T03:53:10.395Z",
+ "generated_at": "2026-12-20T17:24:46.415Z",
  "source": "Official school athletics coaching staff / roster pages",
  "teams": {
   "air-force": {
@@ -22,7 +22,7 @@
     {
      "name": "Lt Col Jessa Liegl",
      "title": "Assistant Coach",
-     "bio": "",
+     "bio": "Liegl joined the Air Force women’s gymnastics coaching staff in November 2026. Liegl is a lieutenant colonel stationed at the United States Air Force Academy.",
      "role": "assistant"
     }
    ]
@@ -855,7 +855,7 @@
     {
      "name": "Brett Nelligan",
      "title": "Head Gymnastics Coach",
-     "bio": "Brett Nelligan enters his 17th season as head coach of the Terrapins in 2025-26. After growing up in College Park and with the GymTerps, Nelligan became the fourth head coach in program history on May 1, 2009, following the retirement of his father, Bob Nelligan.",
+     "bio": "Brett Nelligan enters his 18th season as head coach of the Terrapins in 2026-27. After growing up in College Park and with the GymTerps, Nelligan became the fourth head coach in program history on May 1, 2009, following the retirement of his father, Bob Nelligan.",
      "role": "head"
     },
     {
@@ -1842,6 +1842,6 @@
   "with_head_coach": 62,
   "teams_with_at_least_one_bio": 48,
   "coaches": 233,
-  "bios": 183
+  "bios": 184
  }
 }

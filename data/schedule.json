@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-20T16:09:33.749Z",
+ "generated_at": "2026-12-20T17:26:59.892Z",
  "today": "2026-12-20",
  "requested_season": 2027,
  "season": 2027,
@@ -7,7 +7,7 @@
  "note": null,
  "source": "https://www.roadtonationals.com/api/women/schedule/2027/1; plus announced school schedules in data/announced/2027.json for meets RTN does not yet list",
  "d1_team_source": "https://www.roadtonationals.com/api/women/results/2026/12/0/5 (Road to Nationals national team rankings, rows with div = \"Div I\")",
- "meet_count": 313,
+ "meet_count": 312,
  "first_date": "2027-01-08",
  "last_date": "2027-04-10",
  "next_date": "2027-01-08",
@@ -1414,7 +1414,7 @@
    "video_link": null,
    "video_desc": null,
    "rtn_url": "https://www.roadtonationals.com/results/schedule/women/meet/33019",
-   "location": "DeKalb, Ill.",
+   "location": "Convocation Center",
    "venue": "NIU Convocation Center"
   },
   {
@@ -2508,7 +2508,7 @@
    "video_link": null,
    "video_desc": null,
    "rtn_url": "https://www.roadtonationals.com/results/schedule/women/meet/33144",
-   "location": "DeKalb, IL",
+   "location": "Convocation Center",
    "venue": null
   },
   {
@@ -3022,7 +3022,7 @@
    "video_link": null,
    "video_desc": null,
    "rtn_url": "https://www.roadtonationals.com/results/schedule/women/meet/33206",
-   "location": "USAF Academy, CO",
+   "location": "USAF Academy, Colo.",
    "venue": "Cadet West Gym - Gymnastics"
   },
   {
@@ -4231,7 +4231,7 @@
    "video_link": null,
    "video_desc": null,
    "rtn_url": "https://www.roadtonationals.com/results/schedule/women/meet/33352",
-   "location": "DeKalb, Ill.",
+   "location": "Convocation Center",
    "venue": null
   },
   {
@@ -5576,7 +5576,7 @@
    "video_link": null,
    "video_desc": null,
    "rtn_url": "https://www.roadtonationals.com/results/schedule/women/meet/33526",
-   "location": "DeKalb, Ill.",
+   "location": "Convocation Center",
    "venue": null
   },
   {
@@ -7202,34 +7202,6 @@
    "rtn_url": "https://www.roadtonationals.com/results/schedule/women/meet/33722",
    "location": "Athens, Ga.",
    "venue": "Stegeman Coliseum"
-  },
-  {
-   "id": "ann-2027-03-19-northernillinois-ucdavis",
-   "date": "2027-03-19",
-   "time_et": null,
-   "start_utc": null,
-   "desc": "",
-   "home": [],
-   "away": [
-    "Northern Illinois",
-    "Mountain West Conference",
-    "UC Davis"
-   ],
-   "d1_teams": [
-    "Northern Illinois",
-    "UC Davis"
-   ],
-   "virtius": null,
-   "stats_link": null,
-   "video_link": null,
-   "video_desc": null,
-   "rtn_url": null,
-   "location": "Colorado Springs, Colo.",
-   "venue": null,
-   "sources": [
-    "https://niuhuskies.com/sports/womens-gymnastics/schedule",
-    "https://ucdavisaggies.com/sports/womens-gymnastics/schedule"
-   ]
   },
   {
    "id": 33751,

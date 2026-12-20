@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-14T03:52:47.000Z",
+ "generated_at": "2026-12-20T17:24:24.000Z",
  "season": 2027,
  "source": "announced school athletics schedules (Sidearm / WMT), scraped by scripts/scrape-announced-schedule",
  "meets": [
@@ -130,13 +130,13 @@
     "Arkansas"
    ],
    "away": [
-    "S.E. Missouri",
-    "West Virginia"
+    "West Virginia",
+    "S.E. Missouri"
    ],
    "d1_teams": [
     "Arkansas",
-    "S.E. Missouri",
-    "West Virginia"
+    "West Virginia",
+    "S.E. Missouri"
    ],
    "virtius": null,
    "stats_link": null,
@@ -1703,6 +1703,34 @@
    ]
   },
   {
+   "id": "ann-2027-01-22-bowlinggreen-northernillinois",
+   "date": "2027-01-22",
+   "time_et": "19:00:00",
+   "start_utc": "2027-01-23T00:00:00.000Z",
+   "desc": "",
+   "home": [
+    "Northern Illinois"
+   ],
+   "away": [
+    "Bowling Green"
+   ],
+   "d1_teams": [
+    "Northern Illinois",
+    "Bowling Green"
+   ],
+   "virtius": null,
+   "stats_link": null,
+   "video_link": null,
+   "video_desc": null,
+   "rtn_url": null,
+   "location": "Convocation Center",
+   "venue": "NIU Convocation Center",
+   "sources": [
+    "https://bgsufalcons.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://niuhuskies.com/sports/womens-gymnastics/schedule"
+   ]
+  },
+  {
    "id": "ann-2027-01-22-kentucky-lsu",
    "date": "2027-01-22",
    "time_et": "19:45:00",
@@ -1894,34 +1922,6 @@
    "sources": [
     "https://ohiostatebuckeyes.com/sports/womens-gymnastics/schedule/2026-27",
     "https://gohuskies.com/sports/womens-gymnastics/schedule/2026-27"
-   ]
-  },
-  {
-   "id": "ann-2027-01-22-bowlinggreen-northernillinois",
-   "date": "2027-01-22",
-   "time_et": null,
-   "start_utc": null,
-   "desc": "",
-   "home": [
-    "Northern Illinois"
-   ],
-   "away": [
-    "Bowling Green"
-   ],
-   "d1_teams": [
-    "Northern Illinois",
-    "Bowling Green"
-   ],
-   "virtius": null,
-   "stats_link": null,
-   "video_link": null,
-   "video_desc": null,
-   "rtn_url": null,
-   "location": "DeKalb, Ill.",
-   "venue": "NIU Convocation Center",
-   "sources": [
-    "https://bgsufalcons.com/sports/womens-gymnastics/schedule/2026-27",
-    "https://niuhuskies.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -2226,6 +2226,7 @@
    "location": "Philadelphia, Pa.",
    "venue": null,
    "sources": [
+    "https://pennathletics.com/sports/womens-gymnastics/schedule/2026-27",
     "https://owlsports.com/sports/womens-gymnastics/schedule/2026-27",
     "https://towsontigers.com/sports/womens-gymnastics/schedule",
     "https://tribeathletics.com/sports/womens-gymnastics/schedule/2026-27"
@@ -2902,6 +2903,32 @@
    ]
   },
   {
+   "id": "ann-2027-01-30-northernillinois",
+   "date": "2027-01-30",
+   "time_et": "19:00:00",
+   "start_utc": "2027-01-31T00:00:00.000Z",
+   "desc": "",
+   "home": [
+    "Northern Illinois"
+   ],
+   "away": [
+    "University of Wisconsin-Eau Claire"
+   ],
+   "d1_teams": [
+    "Northern Illinois"
+   ],
+   "virtius": null,
+   "stats_link": null,
+   "video_link": null,
+   "video_desc": null,
+   "rtn_url": null,
+   "location": "Convocation Center",
+   "venue": null,
+   "sources": [
+    "https://niuhuskies.com/sports/womens-gymnastics/schedule"
+   ]
+  },
+  {
    "id": "ann-2027-01-30-byu-denver",
    "date": "2027-01-30",
    "time_et": "21:00:00",
@@ -2927,32 +2954,6 @@
    "sources": [
     "https://denverpioneers.com/sports/womens-gymnastics/schedule/2026-27",
     "https://byucougars.com/sports/womens-gymnastics/schedule"
-   ]
-  },
-  {
-   "id": "ann-2027-01-30-northernillinois",
-   "date": "2027-01-30",
-   "time_et": null,
-   "start_utc": null,
-   "desc": "",
-   "home": [
-    "Northern Illinois"
-   ],
-   "away": [
-    "University of Wisconsin-Eau Claire"
-   ],
-   "d1_teams": [
-    "Northern Illinois"
-   ],
-   "virtius": null,
-   "stats_link": null,
-   "video_link": null,
-   "video_desc": null,
-   "rtn_url": null,
-   "location": "DeKalb, IL",
-   "venue": null,
-   "sources": [
-    "https://niuhuskies.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -3294,6 +3295,36 @@
    ]
   },
   {
+   "id": "ann-2027-02-05-semo-quad-meet",
+   "date": "2027-02-05",
+   "time_et": "16:30:00",
+   "start_utc": "2027-02-05T21:30:00.000Z",
+   "desc": "SEMO Quad Meet",
+   "home": [
+    "S.E. Missouri"
+   ],
+   "away": [
+    "Alaska",
+    "Texas Woman's",
+    "UW-Stout"
+   ],
+   "d1_teams": [
+    "S.E. Missouri",
+    "Alaska"
+   ],
+   "virtius": null,
+   "stats_link": null,
+   "video_link": null,
+   "video_desc": null,
+   "rtn_url": null,
+   "location": "Cape Girardeau, Mo.",
+   "venue": "Houck Field House",
+   "sources": [
+    "https://goseawolves.com/sports/womens-gymnastics/schedule",
+    "https://semoredhawks.com/sports/womens-gymnastics/schedule/2026-27"
+   ]
+  },
+  {
    "id": "ann-2027-02-05-northcarolina-northcarolinastate",
    "date": "2027-02-05",
    "time_et": "18:00:00",
@@ -3439,36 +3470,6 @@
    ]
   },
   {
-   "id": "ann-2027-02-05-semo-quad-meet",
-   "date": "2027-02-05",
-   "time_et": "19:30:00",
-   "start_utc": "2027-02-06T00:30:00.000Z",
-   "desc": "SEMO Quad Meet",
-   "home": [
-    "S.E. Missouri"
-   ],
-   "away": [
-    "Alaska",
-    "Texas Woman's",
-    "UW-Stout"
-   ],
-   "d1_teams": [
-    "S.E. Missouri",
-    "Alaska"
-   ],
-   "virtius": null,
-   "stats_link": null,
-   "video_link": null,
-   "video_desc": null,
-   "rtn_url": null,
-   "location": "Cape Girardeau, Mo.",
-   "venue": "Houck Field House",
-   "sources": [
-    "https://goseawolves.com/sports/womens-gymnastics/schedule",
-    "https://semoredhawks.com/sports/womens-gymnastics/schedule/2026-27"
-   ]
-  },
-  {
    "id": "ann-2027-02-05-auburn-lsu",
    "date": "2027-02-05",
    "time_et": "20:00:00",
@@ -3518,7 +3519,7 @@
    "video_link": null,
    "video_desc": null,
    "rtn_url": null,
-   "location": "USAF Academy, CO",
+   "location": "USAF Academy, Colo.",
    "venue": "Cadet West Gym - Gymnastics",
    "sources": [
     "https://goairforcefalcons.com/sports/womens-gymnastics/schedule/2026-27",
@@ -3533,11 +3534,10 @@
    "start_utc": "2027-02-06T01:30:00.000Z",
    "desc": "",
    "home": [
-    "Arizona",
-    "Oregon State"
+    "Arizona"
    ],
    "away": [
-    "TBA"
+    "Oregon State"
    ],
    "d1_teams": [
     "Arizona",
@@ -3896,6 +3896,34 @@
    ]
   },
   {
+   "id": "ann-2027-02-07-alaska-semissouri",
+   "date": "2027-02-07",
+   "time_et": "11:00:00",
+   "start_utc": "2027-02-07T16:00:00.000Z",
+   "desc": "",
+   "home": [
+    "S.E. Missouri"
+   ],
+   "away": [
+    "Alaska"
+   ],
+   "d1_teams": [
+    "S.E. Missouri",
+    "Alaska"
+   ],
+   "virtius": null,
+   "stats_link": null,
+   "video_link": null,
+   "video_desc": null,
+   "rtn_url": null,
+   "location": "Cape Girardeau, Mo.",
+   "venue": "Houck Field House",
+   "sources": [
+    "https://goseawolves.com/sports/womens-gymnastics/schedule",
+    "https://semoredhawks.com/sports/womens-gymnastics/schedule/2026-27"
+   ]
+  },
+  {
    "id": "ann-2027-02-07-ball-state-tri",
    "date": "2027-02-07",
    "time_et": "13:00:00",
@@ -4037,34 +4065,6 @@
    "sources": [
     "https://mgoblue.com/sports/womens-gymnastics/schedule/2026-27",
     "https://msuspartans.com/sports/womens-gymnastics/schedule/2026-27"
-   ]
-  },
-  {
-   "id": "ann-2027-02-07-alaska-semissouri",
-   "date": "2027-02-07",
-   "time_et": "14:00:00",
-   "start_utc": "2027-02-07T19:00:00.000Z",
-   "desc": "",
-   "home": [
-    "S.E. Missouri"
-   ],
-   "away": [
-    "Alaska"
-   ],
-   "d1_teams": [
-    "S.E. Missouri",
-    "Alaska"
-   ],
-   "virtius": null,
-   "stats_link": null,
-   "video_link": null,
-   "video_desc": null,
-   "rtn_url": null,
-   "location": "Cape Girardeau, Mo.",
-   "venue": "Houck Field House",
-   "sources": [
-    "https://goseawolves.com/sports/womens-gymnastics/schedule",
-    "https://semoredhawks.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -4985,6 +4985,37 @@
    ]
   },
   {
+   "id": "ann-2027-02-14-northern-illinois-tri-meet",
+   "date": "2027-02-14",
+   "time_et": "14:00:00",
+   "start_utc": "2027-02-14T19:00:00.000Z",
+   "desc": "Northern Illinois Tri-Meet",
+   "home": [
+    "Northern Illinois"
+   ],
+   "away": [
+    "Air Force",
+    "Central Michigan"
+   ],
+   "d1_teams": [
+    "Northern Illinois",
+    "Air Force",
+    "Central Michigan"
+   ],
+   "virtius": null,
+   "stats_link": null,
+   "video_link": null,
+   "video_desc": null,
+   "rtn_url": null,
+   "location": "Convocation Center",
+   "venue": null,
+   "sources": [
+    "https://goairforcefalcons.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://cmuchippewas.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://niuhuskies.com/sports/womens-gymnastics/schedule"
+   ]
+  },
+  {
    "id": "ann-2027-02-14-elevate-the-stage",
    "date": "2027-02-14",
    "time_et": "16:00:00",
@@ -5048,37 +5079,6 @@
     "https://ballstatesports.com/sports/womens-gymnastics/schedule/2026-27",
     "https://denverpioneers.com/sports/womens-gymnastics/schedule/2026-27",
     "https://owlsports.com/sports/womens-gymnastics/schedule/2026-27"
-   ]
-  },
-  {
-   "id": "ann-2027-02-14-northern-illinois-tri-meet",
-   "date": "2027-02-14",
-   "time_et": null,
-   "start_utc": null,
-   "desc": "Northern Illinois Tri-Meet",
-   "home": [
-    "Northern Illinois"
-   ],
-   "away": [
-    "Air Force",
-    "Central Michigan"
-   ],
-   "d1_teams": [
-    "Northern Illinois",
-    "Air Force",
-    "Central Michigan"
-   ],
-   "virtius": null,
-   "stats_link": null,
-   "video_link": null,
-   "video_desc": null,
-   "rtn_url": null,
-   "location": "DeKalb, Ill.",
-   "venue": null,
-   "sources": [
-    "https://goairforcefalcons.com/sports/womens-gymnastics/schedule/2026-27",
-    "https://cmuchippewas.com/sports/womens-gymnastics/schedule/2026-27",
-    "https://niuhuskies.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -6506,7 +6506,7 @@
    "video_link": null,
    "video_desc": null,
    "rtn_url": null,
-   "location": "DeKalb, Ill.",
+   "location": "Convocation Center",
    "venue": null,
    "sources": [
     "https://goredbirds.com/sports/womens-gymnastics/schedule",
@@ -7426,17 +7426,17 @@
    "start_utc": "2027-03-07T19:00:00.000Z",
    "desc": "",
    "home": [
-    "Penn State"
+    "Penn State",
+    "Pennsylvania"
    ],
    "away": [
     "North Carolina State",
-    "Pennsylvania",
     "West Virginia"
    ],
    "d1_teams": [
     "Penn State",
-    "North Carolina State",
     "Pennsylvania",
+    "North Carolina State",
     "West Virginia"
    ],
    "virtius": null,
@@ -7653,8 +7653,8 @@
   {
    "id": "ann-2027-03-12-towson-quad",
    "date": "2027-03-12",
-   "time_et": "18:00:00",
-   "start_utc": "2027-03-12T23:00:00.000Z",
+   "time_et": "17:00:00",
+   "start_utc": "2027-03-12T22:00:00.000Z",
    "desc": "Towson Quad",
    "home": [
     "Towson",
@@ -7680,6 +7680,7 @@
    "sources": [
     "https://gwsports.com/sports/womens-gymnastics/schedule/2026-27",
     "https://umterps.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://pennathletics.com/sports/womens-gymnastics/schedule/2026-27",
     "https://towsontigers.com/sports/womens-gymnastics/schedule"
    ]
   },
@@ -7691,16 +7692,16 @@
    "desc": "Clemson Quad Meet",
    "home": [
     "Clemson",
-    "Michigan State",
-    "West Virginia"
+    "West Virginia",
+    "Michigan State"
    ],
    "away": [
     "Penn State"
    ],
    "d1_teams": [
     "Clemson",
-    "Michigan State",
     "West Virginia",
+    "Michigan State",
     "Penn State"
    ],
    "virtius": null,
@@ -8425,34 +8426,6 @@
    ]
   },
   {
-   "id": "ann-2027-03-19-northernillinois-ucdavis",
-   "date": "2027-03-19",
-   "time_et": null,
-   "start_utc": null,
-   "desc": "",
-   "home": [],
-   "away": [
-    "Northern Illinois",
-    "Mountain West Conference",
-    "UC Davis"
-   ],
-   "d1_teams": [
-    "Northern Illinois",
-    "UC Davis"
-   ],
-   "virtius": null,
-   "stats_link": null,
-   "video_link": null,
-   "video_desc": null,
-   "rtn_url": null,
-   "location": "Colorado Springs, Colo.",
-   "venue": null,
-   "sources": [
-    "https://niuhuskies.com/sports/womens-gymnastics/schedule",
-    "https://ucdavisaggies.com/sports/womens-gymnastics/schedule"
-   ]
-  },
-  {
    "id": "ann-2027-03-20-sec-championship",
    "date": "2027-03-20",
    "time_et": "01:00:00",
@@ -8464,6 +8437,7 @@
     "Alabama",
     "Florida",
     "Georgia",
+    "Auburn",
     "Oklahoma",
     "Kentucky",
     "Missouri"
@@ -8473,6 +8447,7 @@
     "Alabama",
     "Florida",
     "Georgia",
+    "Auburn",
     "Oklahoma",
     "Kentucky",
     "Missouri"
@@ -8489,6 +8464,7 @@
     "https://rolltide.com/sports/womens-gymnastics/schedule/2026-27",
     "https://floridagators.com/sports/gymnastics/schedule/2026-27",
     "https://georgiadogs.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://auburntigers.com/sports/gymnastics/schedule",
     "https://soonersports.com/sports/womens-gymnastics/schedule/2026-27",
     "https://ukathletics.com/sports/wgym/schedule/",
     "https://mutigers.com/sports/womens-gymnastics/schedule"
@@ -8791,6 +8767,35 @@
     "https://gopack.com/sports/womens-gymnastics/schedule/2026-27",
     "https://pittsburghpanthers.com/sports/womens-gymnastics/schedule/2026-27",
     "https://gostanford.com/sports/womens-gymnastics/schedule"
+   ]
+  },
+  {
+   "id": "ann-2027-03-20-northernillinois-ucdavis",
+   "date": "2027-03-20",
+   "time_et": null,
+   "start_utc": null,
+   "desc": "",
+   "home": [
+    "Northern Illinois",
+    "UC Davis"
+   ],
+   "away": [
+    "Mountain West Conference"
+   ],
+   "d1_teams": [
+    "Northern Illinois",
+    "UC Davis"
+   ],
+   "virtius": null,
+   "stats_link": null,
+   "video_link": null,
+   "video_desc": null,
+   "rtn_url": null,
+   "location": "Colorado Springs, Colo.",
+   "venue": null,
+   "sources": [
+    "https://niuhuskies.com/sports/womens-gymnastics/schedule",
+    "https://ucdavisaggies.com/sports/womens-gymnastics/schedule"
    ]
   }
  ]
