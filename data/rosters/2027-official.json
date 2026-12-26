@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25T17:43:10.057Z",
+ "generated_at": "2026-12-26T16:51:41.404Z",
  "season": 2027,
  "source": "Official school athletics roster pages for the 2026-27 season. Membership source for the athlete directory. Road to Nationals is not used here. A team with ok:false must not add or remove gymnasts. Iowa State discontinued its program in March 2026 and is not a directory team.",
  "teams": {
@@ -907,7 +907,7 @@
    "name": "Boise State",
    "ok": true,
    "discontinued": false,
-   "url": "https://broncosports.com/sports/womens-gymnastics/roster?view=2",
+   "url": "https://broncosports.com/sports/womens-gymnastics/roster",
    "parser": "sidearm-nuxt",
    "error": null,
    "athletes": [
