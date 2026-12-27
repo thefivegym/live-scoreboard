@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-20T17:24:24.000Z",
+ "generated_at": "2026-12-27T18:08:51.000Z",
  "schools": [
   {
    "school": "Air Force",
@@ -592,8 +592,8 @@
    "parser": "sidearm-nuxt",
    "title": "2027 Women's Gymnastics Schedule - Pitt Panthers #H2P",
    "season": 2027,
-   "n_raw": 15,
-   "n_kept": 15,
+   "n_raw": 16,
+   "n_kept": 16,
    "error": null,
    "http": 200
   },
@@ -803,7 +803,7 @@
   }
  ],
  "meet_count": 302,
- "raw_event_count": 1008,
+ "raw_event_count": 1009,
  "team_counts": {
   "Air Force": 13,
   "Alabama": 12,

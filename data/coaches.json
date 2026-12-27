@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-20T17:24:46.415Z",
+ "generated_at": "2026-12-27T18:09:17.234Z",
  "source": "Official school athletics coaching staff / roster pages",
  "teams": {
   "air-force": {
@@ -29,7 +29,7 @@
   },
   "alabama": {
    "name": "Alabama",
-   "sourceUrl": "https://rolltide.com/sports/womens-gymnastics/coaches",
+   "sourceUrl": "https://rolltide.com/sports/womens-gymnastics/coaches/",
    "parser": "sidearm-nuxt",
    "coaches": [
     {
@@ -812,31 +812,31 @@
     {
      "name": "Jay Clark",
      "title": "Head Coach",
-     "bio": "Jay Clark, the leader of the LSU Gymnastics program, wrapped up his sixth season as the Head Coach of the Tigers in 2026, which culminated in the program’s third trip to the NCAA Championship Final under his tenure and a finish as NCAA National Runner-Up. A native of Roswell, Georgia, Clark was tabbed as the third head coach in program history in August 2021 following the retirement of former coach D-D Breaux.",
+     "bio": "Jay Clark enters his seventh season as head coach of the LSU Gymnastics program and 15th season overall with the Tigers in 2027. Clark wrapped up his sixth season at the helm in 2026, guiding the program to its third NCAA Championship Final appearance under his leadership and a national runner-up finish.",
      "role": "head"
     },
     {
      "name": "Courtney McCool Griffeth",
      "title": "Associate Head Coach",
-     "bio": "Courtney McCool Griffeth, a 2004 Olympian and NCAA Champion, enters her fourth season as an assistant coach for the LSU Gymnastics program under head coach Jay Clark in 2025. McCool Griffeth primarily leads the floor squad, who was the best in the nation in 2024.",
+     "bio": "Courtney McCool Griffeth, a 2004 Olympian and NCAA Champion, enters her sixth season on the LSU Gymnastics coaching staff under head coach Jay Clark in 2027. McCool Griffeth serves as associate head coach for the Tigers and primarily oversees the floor exercise.",
      "role": "assistant"
     },
     {
      "name": "Garrett Griffeth",
      "title": "Associate Head Coach / Recruiting Coordinator",
-     "bio": "In 2025, Garrett Griffeth will enter his fourth season as assistant coach for the LSU Gymnastics program under head coach Jay Clark. This past season, t he Tigers finished the regular season ranked No. 2 in the country on vault with their NQS of 49.510 and placed in the top five for all 12 weeks of competition in 2024.",
+     "bio": "Garrett Griffeth enters his sixth season on the LSU Gymnastics coaching staff under head coach Jay Clark in 2027. Griffeth serves as associate head coach and recruiting coordinator for the Tigers while primarily overseeing the LSU vault squad.",
      "role": "assistant"
     },
     {
      "name": "Haleigh Bryant",
      "title": "Assistant Coach",
-     "bio": "LSU Gymnastics Head Coach Jay Clark announced Haleigh Bryant as the program’s newest assistant coach on July 15, 2025. One of the most accomplished gymnasts in LSU and NCAA history, Bryant will stay in Baton Rouge in a new role following a decorated collegiate career that cemented her legacy among the sport’s all-time greats.",
+     "bio": "One of the most decorated gymnasts in LSU and NCAA history, Haleigh Bryant enters her second season as an assistant coach for the LSU Gymnastics program in 2027 after being named to head coach Jay Clark’s coaching staff on July 15, 2025. She primarily oversees the LSU beam squad.",
      "role": "assistant"
     },
     {
      "name": "Emily Innes",
      "title": "Graduate Student Coach",
-     "bio": "",
+     "bio": "Emily Innes enters her first season as a graduate student coach for the LSU Gymnastics program in 2027 following the conclusion of her collegiate gymnastics career with the Tigers in 2026. Innes transferred to LSU for her final season in 2026, where she competed in every meet for the Tigers during the program's NCAA national runner-up season.",
      "role": "assistant"
     },
     {
@@ -1842,6 +1842,6 @@
   "with_head_coach": 62,
   "teams_with_at_least_one_bio": 48,
   "coaches": 233,
-  "bios": 184
+  "bios": 185
  }
 }

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-20T17:24:24.000Z",
+ "generated_at": "2026-12-27T18:08:51.000Z",
  "season": 2027,
  "source": "announced school athletics schedules (Sidearm / WMT), scraped by scripts/scrape-announced-schedule",
  "meets": [
@@ -634,11 +634,11 @@
    ]
   },
   {
-   "id": "ann-2027-01-10-georgewashington-pennstate-pittsburgh",
+   "id": "ann-2027-01-10-penn-state-quad-meet",
    "date": "2027-01-10",
    "time_et": "14:00:00",
    "start_utc": "2027-01-10T19:00:00.000Z",
-   "desc": "",
+   "desc": "Penn State Quad Meet",
    "home": [
     "Penn State"
    ],
@@ -6631,8 +6631,8 @@
    "sources": [
     "https://fightingillini.com/sports/womens-gymnastics/schedule/2026-27",
     "https://umterps.com/sports/womens-gymnastics/schedule/2026-27",
-    "https://msuspartans.com/sports/womens-gymnastics/schedule/2026-27",
-    "https://gophersports.com/sports/womens-gymnastics/schedule/2026-27"
+    "https://gophersports.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://msuspartans.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -8349,8 +8349,8 @@
     "Illinois",
     "Maryland",
     "Michigan",
-    "Michigan State",
     "Minnesota",
+    "Michigan State",
     "Iowa",
     "Ohio State",
     "Rutgers",
@@ -8366,8 +8366,8 @@
     "Illinois",
     "Maryland",
     "Michigan",
-    "Michigan State",
     "Minnesota",
+    "Michigan State",
     "Iowa",
     "Ohio State",
     "Rutgers",
@@ -8387,8 +8387,8 @@
     "https://fightingillini.com/sports/womens-gymnastics/schedule/2026-27",
     "https://umterps.com/sports/womens-gymnastics/schedule/2026-27",
     "https://mgoblue.com/sports/womens-gymnastics/schedule/2026-27",
-    "https://msuspartans.com/sports/womens-gymnastics/schedule/2026-27",
     "https://gophersports.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://msuspartans.com/sports/womens-gymnastics/schedule/2026-27",
     "https://hawkeyesports.com/sports/wgym/schedule",
     "https://ohiostatebuckeyes.com/sports/womens-gymnastics/schedule/2026-27",
     "https://scarletknights.com/sports/womens-gymnastics/schedule/2026-27",
