@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-18T16:46:04.468Z",
+ "generated_at": "2026-12-28T21:29:45.293Z",
  "season": 2027,
  "teams": {
   "air-force": {
@@ -823,7 +823,7 @@
   "arizona": {
    "name": "Arizona",
    "tid": 4,
-   "source": "Road to Nationals dashboard + official school roster",
+   "source": "Road to Nationals dashboard + official school roster + official school roster",
    "sourceUrl": "https://arizonawildcats.com/sports/womens-gymnastics/roster",
    "athletes": [
     {
@@ -1047,6 +1047,17 @@
      "year": "Jr.",
      "yearRaw": 3,
      "hometown": "Gig Harbor, WA",
+     "vt": null,
+     "ub": null,
+     "bb": null,
+     "fx": null,
+     "aa": null
+    },
+    {
+     "id": 9827,
+     "name": "Skylar Draser",
+     "year": "Sr.",
+     "hometown": "South Huntington, N.Y.",
      "vt": null,
      "ub": null,
      "bb": null,
@@ -15459,7 +15470,7 @@
  },
  "coverage": {
   "teams": 62,
-  "athletes": 1246,
+  "athletes": 1247,
   "school_ok": 61,
   "school_failed": [
    {
@@ -15495,7 +15506,7 @@
     "error": "no roster parsed"
    }
   ],
-  "school_added": 0,
-  "school_parsed": 1191
+  "school_added": 1,
+  "school_parsed": 1192
  }
 }

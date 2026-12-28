@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-27T18:09:31.443Z",
+ "generated_at": "2026-12-28T21:29:45.288Z",
  "season": 2027,
  "source": "Official school athletics roster pages for the 2026-27 season. Membership source for the athlete directory. Road to Nationals is not used here. A team with ok:false must not add or remove gymnasts. Iowa State discontinued its program in March 2026 and is not a directory team.",
  "teams": {
@@ -380,6 +380,11 @@
      "name": "Sophie Derr",
      "year": "Sr.",
      "hometown": "Frisco, Texas"
+    },
+    {
+     "name": "Skylar Draser",
+     "year": "Sr.",
+     "hometown": "South Huntington, N.Y."
     },
     {
      "name": "Lacey Gardner",

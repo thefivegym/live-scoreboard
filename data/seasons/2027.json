@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-20T17:26:59.888Z",
+ "generated_at": "2026-12-28T21:31:48.187Z",
  "season": 2027,
  "source": "https://www.roadtonationals.com/api/women/schedule/2027/1; plus announced school schedules in data/announced/2027.json for meets RTN does not yet list",
  "meets": [
@@ -6190,8 +6190,8 @@
   {
    "id": 33930,
    "date": "2027-03-06",
-   "time_et": "18:00:00",
-   "start_utc": "2027-03-06T23:00:00.000Z",
+   "time_et": "16:00:00",
+   "start_utc": "2027-03-06T21:00:00.000Z",
    "desc": "",
    "home": [
     "Temple"

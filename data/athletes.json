@@ -1,22 +1,22 @@
 {
- "generated": "2026-12-18T16:46:04Z",
+ "generated": "2026-12-28T21:29:45Z",
  "season": 2027,
  "sources": {
   "roster": "/workspace/live-gym-scoreboard-feed/data/rosters/2027.json (generated 2026-11-29)",
   "bios": "Official school athlete bio pages, fetched Dec 3, 2026",
   "scores2026": "Virtius 2026 meet results (287 meets)",
-  "lastOfficialCheck": "2026-12-18T16:46:04.528Z"
+  "lastOfficialCheck": "2026-12-28T21:29:45.361Z"
  },
  "counts": {
   "teams": 61,
-  "athletes": 1191,
+  "athletes": 1192,
   "bioHighs": 544,
   "only2026": 173,
-  "noScores": 474,
+  "noScores": 475,
   "acc": 583,
   "hlBio": 579,
   "hlScore": 143,
-  "hlNone": 469
+  "hlNone": 470
  },
  "merged": [
   [
@@ -4071,6 +4071,56 @@
    ],
    "bioHighsParse": "labeled",
    "lastName": "Derr"
+  },
+  {
+   "team": "Arizona",
+   "teamSlug": "arizona",
+   "name": "Skylar Draser",
+   "year": "Sr.",
+   "hometown": "South Huntington, N.Y.",
+   "rtnIds": [],
+   "altNames": [],
+   "bioUrl": null,
+   "highs": [
+    {
+     "event": "Vault",
+     "score": null,
+     "label": null,
+     "detail": null
+    },
+    {
+     "event": "Bars",
+     "score": null,
+     "label": null,
+     "detail": null
+    },
+    {
+     "event": "Beam",
+     "score": null,
+     "label": null,
+     "detail": null
+    },
+    {
+     "event": "Floor",
+     "score": null,
+     "label": null,
+     "detail": null
+    },
+    {
+     "event": "All-Around",
+     "score": null,
+     "label": null,
+     "detail": null
+    }
+   ],
+   "highsNote": "No college scores on record.",
+   "accomplishments": [],
+   "highlight": "On Arizona's 2026-27 roster; no college scores or honors on file yet.",
+   "highlightSource": null,
+   "highlightYear": null,
+   "scoreSources": [],
+   "bioHighsParse": null,
+   "lastName": "Draser"
   },
   {
    "team": "Arizona",
@@ -66466,5 +66516,5 @@
   }
  ],
  "rewriteNote": "Highlights and accomplishment bullets rewritten Dec. 3, 2026 into short factual lines (year, honor, event, score). Before/after audit: work/rewrite_audit.json.",
- "rosterChecked": "Dec. 18, 2026"
+ "rosterChecked": "Dec. 28, 2026"
 }

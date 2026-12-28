@@ -221,6 +221,27 @@
      "reason": "roster fetch failed"
     }
    ]
+  },
+  {
+   "date": "2026-12-28",
+   "at": "2026-12-28T21:29:45.361Z",
+   "added": [
+    {
+     "name": "Skylar Draser",
+     "team": "Arizona",
+     "teamSlug": "arizona",
+     "year": "Sr."
+    }
+   ],
+   "transferred": [],
+   "removed": [],
+   "held": [
+    {
+     "team": "Utah State",
+     "teamSlug": "utah-state",
+     "reason": "roster fetch failed"
+    }
+   ]
   }
  ]
 }
