@@ -1,22 +1,22 @@
 {
- "generated": "2026-12-28T21:29:45Z",
+ "generated": "2026-12-30T18:26:55Z",
  "season": 2027,
  "sources": {
   "roster": "/workspace/live-gym-scoreboard-feed/data/rosters/2027.json (generated 2026-11-29)",
   "bios": "Official school athlete bio pages, fetched Dec 3, 2026",
   "scores2026": "Virtius 2026 meet results (287 meets)",
-  "lastOfficialCheck": "2026-12-28T21:29:45.361Z"
+  "lastOfficialCheck": "2026-12-30T18:26:55.577Z"
  },
  "counts": {
   "teams": 61,
-  "athletes": 1192,
+  "athletes": 1193,
   "bioHighs": 544,
   "only2026": 173,
-  "noScores": 475,
+  "noScores": 476,
   "acc": 583,
   "hlBio": 579,
   "hlScore": 143,
-  "hlNone": 470
+  "hlNone": 471
  },
  "merged": [
   [
@@ -304,12 +304,6 @@
    "name": "Ahnna Kalmes",
    "year": "So.",
    "reason": "Transferred: listed on the official Temple roster (kept under Temple)."
-  },
-  {
-   "team": "Ohio State",
-   "name": "Ava Jackson",
-   "year": "So.",
-   "reason": "On the Road to Nationals 2027 list but not on the official 2026-27 school roster page (fetched Dec 3, 2026) or any other D1 roster page."
   },
   {
    "team": "Towson",
@@ -59534,6 +59528,56 @@
   {
    "team": "Utah",
    "teamSlug": "utah",
+   "name": "Ava Jackson",
+   "year": "So.",
+   "hometown": "Riverton, Utah",
+   "rtnIds": [],
+   "altNames": [],
+   "bioUrl": null,
+   "highs": [
+    {
+     "event": "Vault",
+     "score": null,
+     "label": null,
+     "detail": null
+    },
+    {
+     "event": "Bars",
+     "score": null,
+     "label": null,
+     "detail": null
+    },
+    {
+     "event": "Beam",
+     "score": null,
+     "label": null,
+     "detail": null
+    },
+    {
+     "event": "Floor",
+     "score": null,
+     "label": null,
+     "detail": null
+    },
+    {
+     "event": "All-Around",
+     "score": null,
+     "label": null,
+     "detail": null
+    }
+   ],
+   "highsNote": "No college scores on record.",
+   "accomplishments": [],
+   "highlight": "On Utah's 2026-27 roster; no college scores or honors on file yet.",
+   "highlightSource": null,
+   "highlightYear": null,
+   "scoreSources": [],
+   "bioHighsParse": null,
+   "lastName": "Jackson"
+  },
+  {
+   "team": "Utah",
+   "teamSlug": "utah",
    "name": "Zoe Johnson",
    "year": "Jr.",
    "hometown": "Durham, NC",
@@ -66516,5 +66560,5 @@
   }
  ],
  "rewriteNote": "Highlights and accomplishment bullets rewritten Dec. 3, 2026 into short factual lines (year, honor, event, score). Before/after audit: work/rewrite_audit.json.",
- "rosterChecked": "Dec. 28, 2026"
+ "rosterChecked": "Dec. 30, 2026"
 }

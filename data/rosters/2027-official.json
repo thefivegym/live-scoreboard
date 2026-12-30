@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28T21:29:45.288Z",
+ "generated_at": "2026-12-30T18:26:55.504Z",
  "season": 2027,
  "source": "Official school athletics roster pages for the 2026-27 season. Membership source for the athlete directory. Road to Nationals is not used here. A team with ok:false must not add or remove gymnasts. Iowa State discontinued its program in March 2026 and is not a directory team.",
  "teams": {
@@ -2077,7 +2077,7 @@
    "name": "George Washington",
    "ok": true,
    "discontinued": false,
-   "url": "https://gwsports.com/sports/womens-gymnastics/roster",
+   "url": "https://gwsports.com/sports/womens-gymnastics/roster?view=2",
    "parser": "sidearm-nuxt",
    "error": null,
    "athletes": [
@@ -5894,6 +5894,11 @@
      "name": "Léonie Gervais",
      "year": "Fr.",
      "hometown": "Trois-Rivières, Quebec, Canada"
+    },
+    {
+     "name": "Ava Jackson",
+     "year": "So.",
+     "hometown": "Riverton, Utah"
     },
     {
      "name": "Zoe Johnson",

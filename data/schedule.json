@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30T15:01:26.133Z",
+ "generated_at": "2026-12-30T18:28:56.124Z",
  "today": "2026-12-30",
  "requested_season": 2027,
  "season": 2027,
@@ -652,30 +652,6 @@
    "venue": "Stroh Center"
   },
   {
-   "id": 32927,
-   "date": "2027-01-15",
-   "time_et": "19:30:00",
-   "start_utc": "2027-01-16T00:30:00.000Z",
-   "desc": "",
-   "home": [
-    "Alabama"
-   ],
-   "away": [
-    "Auburn"
-   ],
-   "d1_teams": [
-    "Alabama",
-    "Auburn"
-   ],
-   "virtius": null,
-   "stats_link": null,
-   "video_link": null,
-   "video_desc": null,
-   "rtn_url": "https://www.roadtonationals.com/results/schedule/women/meet/32927",
-   "location": "Tuscaloosa, Ala.",
-   "venue": "Coleman Coliseum"
-  },
-  {
    "id": 32929,
    "date": "2027-01-15",
    "time_et": "19:45:00",
@@ -746,6 +722,30 @@
    "rtn_url": "https://www.roadtonationals.com/results/schedule/women/meet/32947",
    "location": "N Stadium Dr, Baton Rouge, LA 70802",
    "venue": null
+  },
+  {
+   "id": 32927,
+   "date": "2027-01-15",
+   "time_et": "20:45:00",
+   "start_utc": "2027-01-16T01:45:00.000Z",
+   "desc": "",
+   "home": [
+    "Alabama"
+   ],
+   "away": [
+    "Auburn"
+   ],
+   "d1_teams": [
+    "Alabama",
+    "Auburn"
+   ],
+   "virtius": null,
+   "stats_link": null,
+   "video_link": null,
+   "video_desc": null,
+   "rtn_url": "https://www.roadtonationals.com/results/schedule/women/meet/32927",
+   "location": "Tuscaloosa, Ala.",
+   "venue": "Coleman Coliseum"
   },
   {
    "id": 32934,

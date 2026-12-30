@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T18:48:49.128Z",
+ "generated_at": "2026-12-30T18:26:55.509Z",
  "season": 2027,
  "teams": {
   "air-force": {
@@ -13837,7 +13837,7 @@
   "utah": {
    "name": "Utah",
    "tid": 69,
-   "source": "Road to Nationals dashboard + official school roster",
+   "source": "Road to Nationals dashboard + official school roster + official school roster",
    "sourceUrl": "http://www.utahutes.com/roster.aspx?path=wgym",
    "athletes": [
     {
@@ -13858,6 +13858,17 @@
      "year": "Gr.",
      "yearRaw": 4,
      "hometown": "Frisco, TX",
+     "vt": null,
+     "ub": null,
+     "bb": null,
+     "fx": null,
+     "aa": null
+    },
+    {
+     "id": 7843,
+     "name": "Ava Jackson",
+     "year": "So.",
+     "hometown": "Riverton, Utah",
      "vt": null,
      "ub": null,
      "bb": null,
@@ -15470,7 +15481,7 @@
  },
  "coverage": {
   "teams": 62,
-  "athletes": 1247,
+  "athletes": 1248,
   "school_ok": 61,
   "school_failed": [
    {
@@ -15506,7 +15517,7 @@
     "error": "no roster parsed"
    }
   ],
-  "school_added": 0,
-  "school_parsed": 1192
+  "school_added": 1,
+  "school_parsed": 1193
  }
 }

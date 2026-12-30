@@ -242,6 +242,27 @@
      "reason": "roster fetch failed"
     }
    ]
+  },
+  {
+   "date": "2026-12-30",
+   "at": "2026-12-30T18:26:55.577Z",
+   "added": [
+    {
+     "name": "Ava Jackson",
+     "team": "Utah",
+     "teamSlug": "utah",
+     "year": "So."
+    }
+   ],
+   "transferred": [],
+   "removed": [],
+   "held": [
+    {
+     "team": "Utah State",
+     "teamSlug": "utah-state",
+     "reason": "roster fetch failed"
+    }
+   ]
   }
  ]
 }
