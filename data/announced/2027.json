@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-27T18:08:51.000Z",
+ "generated_at": "2026-12-30T14:59:16.000Z",
  "season": 2027,
  "source": "announced school athletics schedules (Sidearm / WMT), scraped by scripts/scrape-announced-schedule",
  "meets": [
@@ -452,9 +452,10 @@
    "video_link": null,
    "video_desc": null,
    "rtn_url": null,
-   "location": "Ithaca, NY",
+   "location": "Newman Arena at Bartels Hall",
    "venue": null,
    "sources": [
+    "https://cornellbigred.com/sports/womens-gymnastics/schedule/2026-27",
     "https://yalebulldogs.com/sports/womens-gymnastics/schedule"
    ]
   },
@@ -553,15 +554,15 @@
    "desc": "Terrapin Quad",
    "home": [],
    "away": [
-    "LIU",
-    "Centenary College",
     "Maryland",
-    "Temple"
+    "Temple",
+    "LIU",
+    "Centenary College"
    ],
    "d1_teams": [
-    "LIU",
     "Maryland",
-    "Temple"
+    "Temple",
+    "LIU"
    ],
    "virtius": null,
    "stats_link": null,
@@ -571,8 +572,8 @@
    "location": "College Park, MD",
    "venue": "XFINITY Center",
    "sources": [
-    "https://www.liuathletics.com/sports/womens-gymnastics/schedule",
     "https://umterps.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://www.liuathletics.com/sports/womens-gymnastics/schedule",
     "https://owlsports.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
@@ -1122,6 +1123,37 @@
    ]
   },
   {
+   "id": "ann-2027-01-17-lindsey-ferris-invitational",
+   "date": "2027-01-17",
+   "time_et": "13:00:00",
+   "start_utc": "2027-01-17T18:00:00.000Z",
+   "desc": "Lindsey Ferris Invitational",
+   "home": [],
+   "away": [
+    "Cornell",
+    "George Washington",
+    "Brockport",
+    "William & Mary"
+   ],
+   "d1_teams": [
+    "Cornell",
+    "George Washington",
+    "William & Mary"
+   ],
+   "virtius": null,
+   "stats_link": null,
+   "video_link": null,
+   "video_desc": null,
+   "rtn_url": null,
+   "location": "Washington, D.C.",
+   "venue": "Charles E. Smith Center",
+   "sources": [
+    "https://cornellbigred.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://gwsports.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://tribeathletics.com/sports/womens-gymnastics/schedule/2026-27"
+   ]
+  },
+  {
    "id": "ann-2027-01-17-eastern-michigan-quad-meet",
    "date": "2027-01-17",
    "time_et": "13:00:00",
@@ -1152,36 +1184,6 @@
     "https://ballstatesports.com/sports/womens-gymnastics/schedule/2026-27",
     "https://cmuchippewas.com/sports/womens-gymnastics/schedule/2026-27",
     "https://emueagles.com/sports/womens-gymnastics/schedule/2026-27"
-   ]
-  },
-  {
-   "id": "ann-2027-01-17-lindsey-ferris-invitational",
-   "date": "2027-01-17",
-   "time_et": "13:00:00",
-   "start_utc": "2027-01-17T18:00:00.000Z",
-   "desc": "Lindsey Ferris Invitational",
-   "home": [],
-   "away": [
-    "George Washington",
-    "Brockport",
-    "William & Mary",
-    "Cornell"
-   ],
-   "d1_teams": [
-    "George Washington",
-    "William & Mary",
-    "Cornell"
-   ],
-   "virtius": null,
-   "stats_link": null,
-   "video_link": null,
-   "video_desc": null,
-   "rtn_url": null,
-   "location": "Washington, D.C.",
-   "venue": "Charles E. Smith Center",
-   "sources": [
-    "https://gwsports.com/sports/womens-gymnastics/schedule/2026-27",
-    "https://tribeathletics.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -1893,7 +1895,8 @@
    "location": "Alaska Airlines Center (aux gym)",
    "venue": null,
    "sources": [
-    "https://goseawolves.com/sports/womens-gymnastics/schedule"
+    "https://goseawolves.com/sports/womens-gymnastics/schedule",
+    "https://cornellbigred.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -2398,7 +2401,8 @@
    "location": "Alaska Airlines Center (aux gym)",
    "venue": null,
    "sources": [
-    "https://goseawolves.com/sports/womens-gymnastics/schedule"
+    "https://goseawolves.com/sports/womens-gymnastics/schedule",
+    "https://cornellbigred.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -3780,6 +3784,34 @@
    ]
   },
   {
+   "id": "ann-2027-02-06-cornell-williammary",
+   "date": "2027-02-06",
+   "time_et": "18:00:00",
+   "start_utc": "2027-02-06T23:00:00.000Z",
+   "desc": "",
+   "home": [
+    "Cornell"
+   ],
+   "away": [
+    "William & Mary"
+   ],
+   "d1_teams": [
+    "Cornell",
+    "William & Mary"
+   ],
+   "virtius": null,
+   "stats_link": null,
+   "video_link": null,
+   "video_desc": null,
+   "rtn_url": null,
+   "location": "Newman Arena at Bartels Hall",
+   "venue": null,
+   "sources": [
+    "https://cornellbigred.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://tribeathletics.com/sports/womens-gymnastics/schedule/2026-27"
+   ]
+  },
+  {
    "id": "ann-2027-02-06-iowa-maryland",
    "date": "2027-02-06",
    "time_et": "18:00:00",
@@ -3844,14 +3876,14 @@
    "home": [],
    "away": [
     "Arizona State",
-    "Kentucky",
     "Clemson",
+    "Kentucky",
     "Pittsburgh"
    ],
    "d1_teams": [
     "Arizona State",
-    "Kentucky",
     "Clemson",
+    "Kentucky",
     "Pittsburgh"
    ],
    "virtius": null,
@@ -3864,35 +3896,8 @@
    "sources": [
     "https://thesundevils.com/sports/gymnastics/schedule",
     "https://clemsontigers.com/sports/gymnastics/schedule",
-    "https://ukathletics.com/sports/wgym/schedule/",
-    "https://pittsburghpanthers.com/sports/womens-gymnastics/schedule/2026-27"
-   ]
-  },
-  {
-   "id": "ann-2027-02-06-cornell-williammary",
-   "date": "2027-02-06",
-   "time_et": null,
-   "start_utc": null,
-   "desc": "",
-   "home": [
-    "Cornell"
-   ],
-   "away": [
-    "William & Mary"
-   ],
-   "d1_teams": [
-    "Cornell",
-    "William & Mary"
-   ],
-   "virtius": null,
-   "stats_link": null,
-   "video_link": null,
-   "video_desc": null,
-   "rtn_url": null,
-   "location": "Ithaca, N.Y.",
-   "venue": null,
-   "sources": [
-    "https://tribeathletics.com/sports/womens-gymnastics/schedule/2026-27"
+    "https://pittsburghpanthers.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://ukathletics.com/sports/wgym/schedule/"
    ]
   },
   {
@@ -4063,8 +4068,8 @@
    "location": "East Lansing, Mich.",
    "venue": "Breslin Center",
    "sources": [
-    "https://mgoblue.com/sports/womens-gymnastics/schedule/2026-27",
-    "https://msuspartans.com/sports/womens-gymnastics/schedule/2026-27"
+    "https://msuspartans.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://mgoblue.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -4678,9 +4683,11 @@
    "desc": "Empire State Collegiate Championship (Brockport, Cornell, Cortland, Utica and Ithaca)",
    "home": [],
    "away": [
+    "Cornell",
     "LIU"
    ],
    "d1_teams": [
+    "Cornell",
     "LIU"
    ],
    "virtius": null,
@@ -4691,6 +4698,7 @@
    "location": "Tuttle North Gymnastics Center",
    "venue": null,
    "sources": [
+    "https://cornellbigred.com/sports/womens-gymnastics/schedule/2026-27",
     "https://www.liuathletics.com/sports/womens-gymnastics/schedule"
    ]
   },
@@ -5763,6 +5771,7 @@
    "location": "Pratt Recreation Center",
    "venue": null,
    "sources": [
+    "https://cornellbigred.com/sports/womens-gymnastics/schedule/2026-27",
     "https://www.liuathletics.com/sports/womens-gymnastics/schedule"
    ]
   },
@@ -6304,8 +6313,8 @@
    "sources": [
     "https://mgoblue.com/sports/womens-gymnastics/schedule/2026-27",
     "https://huskers.com/sports/womens-gymnastics/schedule",
-    "https://gopsusports.com/sports/womens-gymnastics/schedule",
-    "https://gohuskies.com/sports/womens-gymnastics/schedule/2026-27"
+    "https://gohuskies.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://gopsusports.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -6370,6 +6379,39 @@
    ]
   },
   {
+   "id": "ann-2027-02-28-ivy-league-championship",
+   "date": "2027-02-28",
+   "time_et": "02:30:00",
+   "start_utc": "2027-02-28T07:30:00.000Z",
+   "desc": "Ivy League Championship",
+   "home": [],
+   "away": [
+    "Brown",
+    "Cornell",
+    "Pennsylvania",
+    "Yale"
+   ],
+   "d1_teams": [
+    "Brown",
+    "Cornell",
+    "Pennsylvania",
+    "Yale"
+   ],
+   "virtius": null,
+   "stats_link": null,
+   "video_link": null,
+   "video_desc": null,
+   "rtn_url": null,
+   "location": "Providence, R.I.",
+   "venue": "Pizzitola Sports Center",
+   "sources": [
+    "https://brownbears.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://cornellbigred.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://pennathletics.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://yalebulldogs.com/sports/womens-gymnastics/schedule"
+   ]
+  },
+  {
    "id": "ann-2027-02-28-ballstate-westernmichigan",
    "date": "2027-02-28",
    "time_et": "13:00:00",
@@ -6395,38 +6437,6 @@
    "sources": [
     "https://ballstatesports.com/sports/womens-gymnastics/schedule/2026-27",
     "https://wmubroncos.com/sports/womens-gymnastics/schedule"
-   ]
-  },
-  {
-   "id": "ann-2027-02-28-ivy-classic",
-   "date": "2027-02-28",
-   "time_et": "13:00:00",
-   "start_utc": "2027-02-28T18:00:00.000Z",
-   "desc": "Ivy Classic",
-   "home": [],
-   "away": [
-    "Brown",
-    "Cornell",
-    "Pennsylvania",
-    "Yale"
-   ],
-   "d1_teams": [
-    "Brown",
-    "Cornell",
-    "Pennsylvania",
-    "Yale"
-   ],
-   "virtius": null,
-   "stats_link": null,
-   "video_link": null,
-   "video_desc": null,
-   "rtn_url": null,
-   "location": "Providence, R.I.",
-   "venue": "Pizzitola Sports Center",
-   "sources": [
-    "https://brownbears.com/sports/womens-gymnastics/schedule/2026-27",
-    "https://pennathletics.com/sports/womens-gymnastics/schedule/2026-27",
-    "https://yalebulldogs.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -6631,8 +6641,8 @@
    "sources": [
     "https://fightingillini.com/sports/womens-gymnastics/schedule/2026-27",
     "https://umterps.com/sports/womens-gymnastics/schedule/2026-27",
-    "https://gophersports.com/sports/womens-gymnastics/schedule/2026-27",
-    "https://msuspartans.com/sports/womens-gymnastics/schedule/2026-27"
+    "https://msuspartans.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://gophersports.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -7311,6 +7321,7 @@
    "venue": "Memorial Athletic and Convocation Center",
    "sources": [
     "https://ballstatesports.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://cornellbigred.com/sports/womens-gymnastics/schedule/2026-27",
     "https://kentstatesports.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
@@ -7716,6 +7727,32 @@
     "https://msuspartans.com/sports/womens-gymnastics/schedule/2026-27",
     "https://gopsusports.com/sports/womens-gymnastics/schedule",
     "https://wvusports.com/sports/womens-gymnastics/schedule/2026-27"
+   ]
+  },
+  {
+   "id": "ann-2027-03-12-cornell",
+   "date": "2027-03-12",
+   "time_et": "19:00:00",
+   "start_utc": "2027-03-13T00:00:00.000Z",
+   "desc": "",
+   "home": [
+    "West Chester"
+   ],
+   "away": [
+    "Cornell"
+   ],
+   "d1_teams": [
+    "Cornell"
+   ],
+   "virtius": null,
+   "stats_link": null,
+   "video_link": null,
+   "video_desc": null,
+   "rtn_url": null,
+   "location": "West Chester, PA",
+   "venue": null,
+   "sources": [
+    "https://cornellbigred.com/sports/womens-gymnastics/schedule/2026-27"
    ]
   },
   {
@@ -8312,16 +8349,16 @@
    "start_utc": "2027-03-14T21:00:00.000Z",
    "desc": "Stanford Quad Meet",
    "home": [
+    "Washington",
     "Sacramento State",
     "Stanford",
-    "Washington",
     "Arizona State"
    ],
    "away": [],
    "d1_teams": [
+    "Washington",
     "Sacramento State",
     "Stanford",
-    "Washington",
     "Arizona State"
    ],
    "virtius": null,
@@ -8348,9 +8385,9 @@
    "away": [
     "Illinois",
     "Maryland",
+    "Michigan State",
     "Michigan",
     "Minnesota",
-    "Michigan State",
     "Iowa",
     "Ohio State",
     "Rutgers",
@@ -8365,9 +8402,9 @@
    "d1_teams": [
     "Illinois",
     "Maryland",
+    "Michigan State",
     "Michigan",
     "Minnesota",
-    "Michigan State",
     "Iowa",
     "Ohio State",
     "Rutgers",
@@ -8386,9 +8423,9 @@
    "sources": [
     "https://fightingillini.com/sports/womens-gymnastics/schedule/2026-27",
     "https://umterps.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://msuspartans.com/sports/womens-gymnastics/schedule/2026-27",
     "https://mgoblue.com/sports/womens-gymnastics/schedule/2026-27",
     "https://gophersports.com/sports/womens-gymnastics/schedule/2026-27",
-    "https://msuspartans.com/sports/womens-gymnastics/schedule/2026-27",
     "https://hawkeyesports.com/sports/wgym/schedule",
     "https://ohiostatebuckeyes.com/sports/womens-gymnastics/schedule/2026-27",
     "https://scarletknights.com/sports/womens-gymnastics/schedule/2026-27",
@@ -8468,6 +8505,46 @@
     "https://soonersports.com/sports/womens-gymnastics/schedule/2026-27",
     "https://ukathletics.com/sports/wgym/schedule/",
     "https://mutigers.com/sports/womens-gymnastics/schedule"
+   ]
+  },
+  {
+   "id": "ann-2027-03-20-gymnastics-east-conference-championships",
+   "date": "2027-03-20",
+   "time_et": "12:00:00",
+   "start_utc": "2027-03-20T16:00:00.000Z",
+   "desc": "Gymnastics East Conference Championships",
+   "home": [],
+   "away": [
+    "Brown",
+    "Bridgeport",
+    "Cornell",
+    "Pennsylvania",
+    "Southern Conn.",
+    "West Chester",
+    "William & Mary",
+    "Yale",
+    "Gymnastics East Conference"
+   ],
+   "d1_teams": [
+    "Brown",
+    "Cornell",
+    "Pennsylvania",
+    "William & Mary",
+    "Yale"
+   ],
+   "virtius": null,
+   "stats_link": null,
+   "video_link": null,
+   "video_desc": null,
+   "rtn_url": null,
+   "location": "New Haven, Conn. (hosted by SCSU)",
+   "venue": null,
+   "sources": [
+    "https://brownbears.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://cornellbigred.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://pennathletics.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://tribeathletics.com/sports/womens-gymnastics/schedule/2026-27",
+    "https://yalebulldogs.com/sports/womens-gymnastics/schedule"
    ]
   },
   {
@@ -8689,45 +8766,6 @@
     "https://thesundevils.com/sports/gymnastics/schedule",
     "https://wvusports.com/sports/womens-gymnastics/schedule/2026-27",
     "https://utahutes.com/sports/womens-gymnastics/schedule/2026-27"
-   ]
-  },
-  {
-   "id": "ann-2027-03-20-gec-championship",
-   "date": "2027-03-20",
-   "time_et": null,
-   "start_utc": null,
-   "desc": "GEC Championship",
-   "home": [],
-   "away": [
-    "Brown",
-    "Bridgeport",
-    "Cornell",
-    "Pennsylvania",
-    "Southern Conn.",
-    "West Chester",
-    "William & Mary",
-    "Yale",
-    "Gymnastics East Conference"
-   ],
-   "d1_teams": [
-    "Brown",
-    "Cornell",
-    "Pennsylvania",
-    "William & Mary",
-    "Yale"
-   ],
-   "virtius": null,
-   "stats_link": null,
-   "video_link": null,
-   "video_desc": null,
-   "rtn_url": null,
-   "location": "New Haven, Conn. (hosted by SCSU)",
-   "venue": null,
-   "sources": [
-    "https://brownbears.com/sports/womens-gymnastics/schedule/2026-27",
-    "https://pennathletics.com/sports/womens-gymnastics/schedule/2026-27",
-    "https://tribeathletics.com/sports/womens-gymnastics/schedule/2026-27",
-    "https://yalebulldogs.com/sports/womens-gymnastics/schedule"
    ]
   },
   {

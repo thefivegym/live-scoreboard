@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-27T18:08:51.000Z",
+ "generated_at": "2026-12-30T14:59:16.000Z",
  "schools": [
   {
    "school": "Air Force",
@@ -184,31 +184,14 @@
   {
    "school": "Cornell",
    "ok": true,
-   "url": "https://cornellbigred.com/sports/womens-gymnastics/schedule/2026-27/",
-   "parser": "none",
+   "url": "https://cornellbigred.com/sports/womens-gymnastics/schedule/2026-27",
+   "parser": "ld+json",
    "title": "2026-27 Women's Gymnastics Schedule - Cornell University Athletics",
    "season": 2027,
-   "n_raw": 0,
-   "n_kept": 0,
-   "error": "HTTP Error 404: Not Found",
-   "http": 200,
-   "tried": [
-    "https://cornellbigred.com/sports/womens-gymnastics/schedule/2026-27 -> 200",
-    "https://cornellbigred.com/sports/womens-gymnastics/schedule/2026-27/ -> 200",
-    "https://cornellbigred.com/sports/gymnastics/schedule/2026-27 -> 200",
-    "https://cornellbigred.com/sports/gymnastics/schedule/2026-27/ -> 200",
-    "https://cornellbigred.com/sports/wgym/schedule/2026-27 -> 200",
-    "https://cornellbigred.com/sports/wgym/schedule/2026-27/ -> 200",
-    "https://cornellbigred.com/sports/w-gym/schedule/2026-27 -> 200",
-    "https://cornellbigred.com/sports/w-gym/schedule/2026-27/ -> 200",
-    "https://cornellbigred.com/sport/w-gym/schedule/2026-27 -> 404",
-    "https://cornellbigred.com/sport/w-gym/schedule/2026-27/ -> 404",
-    "https://cornellbigred.com/sports/womens-gymnastics/schedule -> 200",
-    "https://cornellbigred.com/sports/gymnastics/schedule -> 200",
-    "https://cornellbigred.com/sports/wgym/schedule -> 200",
-    "https://cornellbigred.com/sports/w-gym/schedule -> 200",
-    "https://cornellbigred.com/sport/w-gym/schedule/ -> 404"
-   ]
+   "n_raw": 11,
+   "n_kept": 11,
+   "error": null,
+   "http": 200
   },
   {
    "school": "Denver",
@@ -592,8 +575,8 @@
    "parser": "sidearm-nuxt",
    "title": "2027 Women's Gymnastics Schedule - Pitt Panthers #H2P",
    "season": 2027,
-   "n_raw": 16,
-   "n_kept": 16,
+   "n_raw": 17,
+   "n_kept": 17,
    "error": null,
    "http": 200
   },
@@ -802,8 +785,8 @@
    "http": 200
   }
  ],
- "meet_count": 302,
- "raw_event_count": 1009,
+ "meet_count": 303,
+ "raw_event_count": 1021,
  "team_counts": {
   "Air Force": 13,
   "Alabama": 12,
@@ -820,7 +803,7 @@
   "California": 11,
   "Central Michigan": 11,
   "Clemson": 12,
-  "Cornell": 9,
+  "Cornell": 11,
   "Denver": 12,
   "Eastern Michigan": 11,
   "Florida": 11,

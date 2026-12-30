@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-29T18:50:50.067Z",
- "today": "2026-12-29",
+ "generated_at": "2026-12-30T15:01:26.133Z",
+ "today": "2026-12-30",
  "requested_season": 2027,
  "season": 2027,
  "season_published": true,
@@ -368,7 +368,7 @@
    "video_link": null,
    "video_desc": null,
    "rtn_url": "https://www.roadtonationals.com/results/schedule/women/meet/32889",
-   "location": "Ithaca, NY",
+   "location": "Newman Arena at Bartels Hall",
    "venue": null
   },
   {
@@ -3263,7 +3263,7 @@
    "video_link": null,
    "video_desc": null,
    "rtn_url": "https://www.roadtonationals.com/results/schedule/women/meet/33235",
-   "location": "Ithaca, N.Y.",
+   "location": "Newman Arena at Bartels Hall",
    "venue": null
   },
   {
@@ -6646,7 +6646,9 @@
    "stats_link": null,
    "video_link": null,
    "video_desc": null,
-   "rtn_url": "https://www.roadtonationals.com/results/schedule/women/meet/33671"
+   "rtn_url": "https://www.roadtonationals.com/results/schedule/women/meet/33671",
+   "location": "West Chester, PA",
+   "venue": null
   },
   {
    "id": 33675,
