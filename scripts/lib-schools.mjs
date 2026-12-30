@@ -29,7 +29,6 @@ export const SITES = {
   'Illinois': { site: 'fightingillini.com' },
   'Illinois State': { site: 'goredbirds.com' },
   'Iowa': { site: 'hawkeyesports.com', bases: ['/sports/wgym/'] },
-  'Iowa State': { site: 'cyclones.com' },
   'Kent State': { site: 'kentstatesports.com' },
   'Kentucky': { site: 'ukathletics.com', bases: ['/sports/wgym/', '/sports/gymnastics/'] },
   'LIU': { site: 'liuathletics.com' },

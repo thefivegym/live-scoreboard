@@ -22,6 +22,7 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { mergeVirtiusHighs } from './build-rosters.mjs';
+import { isIowaState, removeDiscontinuedRankings } from './lib-discontinued.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DATA = join(ROOT, 'data');
@@ -236,6 +237,8 @@ function officialNameMap(officialNames) {
 function normalizeTeamName(raw, officialMap) {
   const cleaned = String(raw || '').replace(/\s+/g, ' ').trim();
   if (!cleaned) return '';
+  // Keep Iowa State distinct from Iowa so 2027+ rankings can exclude it.
+  if (isIowaState(cleaned)) return 'Iowa State';
   const k = nameKey(cleaned);
   if (officialMap.has(k)) return officialMap.get(k);
   if (NAME_ALIASES[k]) {
@@ -1066,6 +1069,16 @@ async function buildSeasonStats() {
     const rtnSup = await loadRtnSupplement(season, meets);
     for (const { key, session } of rtnSup) { cache.sessions[key] = session; seasonSessions[key] = session; }
     if (rtnSup.length) log(`  RTN supplement: ${rtnSup.length} meet(s) from stored results (${rtnSup.map(x => x.key).join(', ')})`);
+    if (Number(season) >= 2027) {
+      for (const [key, s] of Object.entries(seasonSessions)) {
+        const clean = { ...s };
+        for (const k of ['perfect10s', 'allArounds', 'teamScores', 'eventHighs', 'eventScores', 'gymnastScores']) {
+          if (Array.isArray(s[k])) clean[k] = s[k].filter(x => !x || !isIowaState(x.team));
+        }
+        seasonSessions[key] = clean;
+        if (cache.sessions[key]) cache.sessions[key] = clean;
+      }
+    }
     const summary = summarizeSeason(seasonSessions);
     const n197 = summary.weekends.reduce((n, w) => n + w.team197.length, 0);
     log(`  perfect 10s: ${summary.perfect10s.length}; AA performances: ${summary.allArounds.length}; event scores: ${(summary.eventScores || []).length}; AA high: ${summary.allAroundHigh.score ?? 'none'}${summary.allAroundHigh.tied.length ? ' (' + summary.allAroundHigh.tied.map(t => t.athlete).join(', ') + ')' : ''}; weekends: ${summary.weekends.length} (${n197} scores of 197+)`);
@@ -1091,7 +1104,19 @@ async function buildSeasonStats() {
     const rosterPath = join(DATA, 'rosters', `${season}.json`);
     const roster = await readJson(rosterPath);
     if (!roster || !roster.teams) continue;
+    let removed = false;
+    if (season >= 2027) {
+      for (const [slug, t] of Object.entries(roster.teams)) {
+        if (isIowaState(slug) || isIowaState(t)) {
+          if (roster.coverage && typeof roster.coverage.teams === 'number') roster.coverage.teams--;
+          if (roster.coverage && typeof roster.coverage.athletes === 'number') roster.coverage.athletes -= (t.athletes || []).length;
+          delete roster.teams[slug];
+          removed = true;
+        }
+      }
+    }
     const { rosterFile, updated } = mergeVirtiusHighs(roster, cache.sessions, { season });
+    if (removed && !updated) await writeJsonIfChanged(rosterPath, rosterFile, ['generated_at']);
     if (updated) {
       rosterFile.generated_at = new Date().toISOString();
       rosterFile.coverage = { ...(rosterFile.coverage || {}), virtius_highs_merged: updated };
@@ -1158,6 +1183,7 @@ async function buildRankings() {
         if (fin) seasons[yr] = { ...block, final: fin };
       }
     }
+    removeDiscontinuedRankings(seasons);
     await writeJsonIfChanged(path, {
       generated_at: existing.generated_at || new Date().toISOString(),
       source: existing.source || 'WCGA preseason coaches poll (when published); in season, Road to Nationals weekly NQS; after championships, RTN final standings (GET /api/women/finalresults/{year})',
@@ -1283,6 +1309,7 @@ async function buildRankings() {
   }
 
   await dropUnstartedRtn(seasons, today);
+  removeDiscontinuedRankings(seasons);
   await writeJsonIfChanged(path, {
     generated_at: new Date().toISOString(),
     source: 'WCGA preseason coaches poll (when published); in season, Road to Nationals weekly NQS; after championships, RTN final standings (GET /api/women/finalresults/{year}, Div I)',

@@ -524,7 +524,6 @@ export function renderAthleteDirectory(archive, conferences = {}) {
     <p>${esc(sourcesParagraph(archive))}</p>
     <h3>Roster notes</h3>
     <ul>
-      <li>Iowa State is not listed. Iowa State discontinued women's gymnastics in March 2026. Its gymnasts who transferred are listed with their new teams.</li>
       ${excl}
     </ul>
     <p>Duplicate entries merged (same gymnast listed under two spellings):</p>

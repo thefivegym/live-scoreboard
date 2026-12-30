@@ -59,6 +59,14 @@ def cleanup_meets(meets):
         homes = set(m["home"])
         m["away"] = [t for t in m["away"] if t not in homes]
         m["d1_teams"] = [t for t in (m["home"] + m["away"]) if t in D1_SET]
+        discontinued = lambda t: bool(re.fullmatch(r"iowa[ _.-]*st(?:ate)?(?: cyclones)?|isu", str(t).strip(), re.I))
+        if any(discontinued(t) for t in m["home"] + m["away"]):
+            for field in ("home", "away", "d1_teams"):
+                m[field] = [t for t in m[field] if not discontinued(t)]
+            if len(set(m["home"] + m["away"])) < 2:
+                continue
+            if re.search(r"iowa[ _.-]*st(?:ate)?\b|\bISU\b", m.get("desc") or "", re.I):
+                m["desc"] = ""
         desc = m.get("desc") or ""
         if PROMO_DESC.search(desc):
             m["desc"] = ""

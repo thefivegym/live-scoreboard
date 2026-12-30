@@ -15,6 +15,7 @@ import {
   SITES, candidateUrls, politeFetch, mapPool,
   parseNuxt, nuxtResolve, stripTags, isNotFoundPage, pageTitle,
 } from './lib-schools.mjs';
+import { isIowaState } from './lib-discontinued.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DATA = join(ROOT, 'data');
@@ -376,7 +377,7 @@ async function scrapeTeam(team) {
 
 async function main() {
   const meta = await readJson(join(DATA, 'team-meta.json'));
-  const teams = (meta && meta.teams) || [];
+  const teams = ((meta && meta.teams) || []).filter(t => !t.discontinued && !isIowaState(t) && !isIowaState(t.slug));
   log(`Scraping official coaching staff pages for ${teams.length} teams (concurrency ${CONCURRENCY})…`);
   const results = await mapPool(teams, CONCURRENCY, async team => {
     try {

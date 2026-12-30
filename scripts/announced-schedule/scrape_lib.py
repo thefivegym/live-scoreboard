@@ -60,7 +60,6 @@ SITES = {
   "Illinois": {"site": "fightingillini.com"},
   "Illinois State": {"site": "goredbirds.com"},
   "Iowa": {"site": "hawkeyesports.com", "paths": ["/sports/wgym/schedule/"]},
-  "Iowa State": {"site": "cyclones.com"},
   "Kent State": {"site": "kentstatesports.com"},
   "Kentucky": {"site": "ukathletics.com", "paths": ["/sports/wgym/schedule/", "/sports/gymnastics/schedule/"]},
   "LIU": {"site": "liuathletics.com"},
@@ -112,7 +111,9 @@ DEFAULT_PATHS = [
 ]
 
 with open(os.path.join(REPO, "data/d1-teams.json"), encoding="utf-8") as f:
-    D1_TEAMS = [t["name"] for t in json.load(f)["teams"]]
+    D1_TEAMS = [t["name"] for t in json.load(f)["teams"] if t["name"] != "Iowa State"]
+# Iowa State is no longer scraped. Its aliases remain so cleanup can identify
+# and remove it if another school's schedule lists it as an opponent.
 D1_SET = set(D1_TEAMS)
 
 SCHOOL_TZ = {

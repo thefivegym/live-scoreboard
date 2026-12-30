@@ -692,37 +692,6 @@
     }
    ]
   },
-  "iowa-state": {
-   "name": "Iowa State",
-   "sourceUrl": "https://cyclones.com/sports/womens-gymnastics/coaches",
-   "parser": "sidearm-nuxt",
-   "coaches": [
-    {
-     "name": "Ashley Miles Greig",
-     "title": "Head Coach",
-     "bio": "Audio Pronunciation: Greeg Four-time NCAA champion Ashley Miles Greig was named the eighth head coach in the history of the Iowa State women's gymnastics program on April 26, 2023. She led the program until the university discontinued it, a decision announced on March 3, 2026. 2026 Iowa State opened its 2026 campaign posting its lowest score since 1999 as it earned a 191.325 in a loss at No. 7 Missouri.",
-     "role": "head"
-    },
-    {
-     "name": "Jazmyn Estrella",
-     "title": "Assistant Coach",
-     "bio": "Estrella was hired as an assistant gymnastics coach on June 9, 2025, and was with the program until it was discontinued on March 3, 2026. Prior to Iowa State Estrella, a former collegiate gymnast at both Utah State (2017-18) and Temple (2019-20), spent time coaching at both Temple (2023) and the University of New Hampshire (2024-25).",
-     "role": "assistant"
-    },
-    {
-     "name": "Mary Wise",
-     "title": "Assistant Coach",
-     "bio": "Wise was hired as an assistant gymnastics coach on June 9, 2025, and was with the program until it was discontinued on March 3, 2026. Prior to Iowa State Wise worked as a coach/consultant/director of various gymnastics organizations over the past 20 years.",
-     "role": "assistant"
-    },
-    {
-     "name": "Ragan Smith",
-     "title": "Assistant Coach",
-     "bio": "Smith was hired as an assistant gymnastics coach on June 30, 2025, and was with the program until it was discontinued on March 3, 2026. Prior to Iowa State Ragan Smith was a five-time NCAA All-American with Oklahoma (2020-24) where she also spent time as a student coach (2025).",
-     "role": "assistant"
-    }
-   ]
-  },
   "kent-state": {
    "name": "Kent State",
    "sourceUrl": "https://kentstatesports.com/sports/womens-gymnastics/coaches",
@@ -1836,12 +1805,12 @@
   }
  },
  "coverage": {
-  "teams": 62,
-  "ok": 62,
+  "teams": 61,
+  "ok": 61,
   "failed": [],
-  "with_head_coach": 62,
-  "teams_with_at_least_one_bio": 48,
-  "coaches": 233,
-  "bios": 185
+  "with_head_coach": 61,
+  "teams_with_at_least_one_bio": 47,
+  "coaches": 229,
+  "bios": 181
  }
 }

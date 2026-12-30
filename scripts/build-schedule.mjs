@@ -19,6 +19,7 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { HISTORICAL_IOWA_STATE, isIowaState, isDiscontinued, removeDiscontinuedFromMeets } from './lib-discontinued.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DATA = join(ROOT, 'data');
@@ -92,6 +93,15 @@ const seasonFor = ymd => { const [y, m] = ymd.split('-').map(Number); return m >
 // Source: RTN national team rankings, GET /api/women/results/{year}/{week}/0/5 (the data behind
 // roadtonationals.com/results/standings), each row has div: "Div I" | "Div II" | "Div III".
 async function loadD1Teams(season, force) {
+  const list = await loadD1TeamsRaw(season, force);
+  const teams = list.teams.filter(t => !isIowaState(t));
+  if (teams.length === list.teams.length) return list;
+  const out = { ...list, teams };
+  await writeJsonIfChanged(join(DATA, 'd1-teams.json'), out);
+  return out;
+}
+
+async function loadD1TeamsRaw(season, force) {
   const file = join(DATA, 'd1-teams.json');
   const existing = await readJson(file);
   const fresh = existing && (Date.now() - new Date(existing.generated_at).getTime()) < 20 * 3600e3;
@@ -109,7 +119,7 @@ async function loadD1Teams(season, force) {
         season: yr,
         week,
         source: `${RTN}/results/${yr}/${week}/0/5 (Road to Nationals national team rankings, rows with div = "Div I")`,
-        teams: rows.map(r => ({ tid: r.tid, name: decode(r.name), conference: decode(r.con) })).sort((a, b) => a.name.localeCompare(b.name)),
+        teams: rows.map(r => ({ tid: r.tid, name: decode(r.name), conference: decode(r.con) })).filter(t => !isIowaState(t)).sort((a, b) => a.name.localeCompare(b.name)),
       };
       await writeJsonIfChanged(file, out);
       return out;
@@ -127,12 +137,22 @@ function validSeason(sched, season) {
   return keys.length > 0 && keys.every(k => seasonFor(k) === season);
 }
 
-function normalizeSchedule(sched, d1Set, overrides) {
+function normalizeSchedule(sched, d1Set, overrides, season = 2027) {
+  if (Number(season) <= 2026) {
+    // Iowa State competed in 2026 and earlier; retain those historical meets.
+    d1Set = new Set([...d1Set, HISTORICAL_IOWA_STATE.name]);
+    overrides = { ...overrides, exclude: overrides.exclude.filter(t => !isIowaState(t)) };
+  } else {
+    overrides = { ...overrides, exclude: [...overrides.exclude, HISTORICAL_IOWA_STATE.name] };
+  }
   const meets = [];
   for (const [date, day] of Object.entries(sched)) {
     for (const m of day.meets || []) {
-      const home = splitTeams(m.home_teams), away = splitTeams(m.away_teams);
+      const originalHome = splitTeams(m.home_teams), originalAway = splitTeams(m.away_teams);
+      const home = originalHome.filter(t => !isDiscontinued(t, season));
+      const away = originalAway.filter(t => !isDiscontinued(t, season));
       const teams = [...home, ...away];
+      if ([...originalHome, ...originalAway].some(t => isDiscontinued(t, season)) && new Set(teams).size < 2) continue;
       const isD1 = t => (d1Set.has(t) || overrides.include.includes(t)) && !overrides.exclude.includes(t);
       if (!teams.some(isD1)) continue;
       const d = m.d || date;
@@ -199,7 +219,15 @@ async function buildResults(meets, dates) {
     try {
       const r = await rtnGet(`/meetresults/${m.id}`);
       if (!r?.teams?.length) { log(`  ${m.id}: no results yet`); continue; }
-      await writeJsonIfChanged(file, normalizeResults(m, r));
+      const normalized = normalizeResults(m, r);
+      if (seasonFor(m.date) >= 2027) {
+        normalized.teams = normalized.teams.filter(t => !isIowaState(t));
+        for (const k of Object.keys(normalized.leaderboards)) {
+          normalized.leaderboards[k] = normalized.leaderboards[k].filter(g => !isIowaState(g.team));
+        }
+        if (isIowaState(normalized.host)) normalized.host = '';
+      }
+      await writeJsonIfChanged(file, normalized);
     } catch (e) { log(`  ${m.id}: ${e.message}`); }
   }
 }
@@ -290,8 +318,9 @@ async function main() {
   let note = null;
 
   if (published) {
-    meets = normalizeSchedule(raw, d1Set, overrides);
-    meets = mergeRtnWithAnnounced(meets, announced?.meets || []);
+    meets = normalizeSchedule(raw, d1Set, overrides, season);
+    meets = mergeRtnWithAnnounced(meets, removeDiscontinuedFromMeets(announced?.meets || [], season));
+    meets = removeDiscontinuedFromMeets(meets, season);
     source = `${RTN}/schedule/${season}/1`;
     if (announced?.meets?.length) {
       source += `; plus announced school schedules in data/announced/${season}.json for meets RTN does not yet list`;
@@ -306,7 +335,7 @@ async function main() {
       log(`  using ${announced.meets.length} announced school-site meets for ${season}`);
       usedSeason = season;
       published = false;
-      meets = announced.meets;
+      meets = removeDiscontinuedFromMeets(announced.meets, season);
       source = announced.source || `data/announced/${season}.json`;
       note = `The ${season} dates are from official school schedules. Road to Nationals has not published the ${season} schedule yet, so Virtius scoring links will appear when they do.`;
       await writeJsonIfChanged(join(DATA, 'seasons', `${season}.json`), {
@@ -323,14 +352,14 @@ async function main() {
         raw = null; log('  using cached season file');
       }
       if (raw) {
-        meets = normalizeSchedule(raw, d1Set, overrides);
+        meets = removeDiscontinuedFromMeets(normalizeSchedule(raw, d1Set, overrides, usedSeason), usedSeason);
         await writeJsonIfChanged(join(DATA, 'seasons', `${usedSeason}.json`), {
           generated_at: new Date().toISOString(), season: usedSeason,
           source: `${RTN}/schedule/${usedSeason}/1`, meets,
         });
         source = `${RTN}/schedule/${usedSeason}/1`;
       } else {
-        meets = (await readJson(join(DATA, 'seasons', `${usedSeason}.json`))).meets;
+        meets = removeDiscontinuedFromMeets((await readJson(join(DATA, 'seasons', `${usedSeason}.json`))).meets, usedSeason);
         source = `${RTN}/schedule/${usedSeason}/1`;
       }
       note = `Road to Nationals has not published the ${season} schedule yet; showing the ${usedSeason} season.`;

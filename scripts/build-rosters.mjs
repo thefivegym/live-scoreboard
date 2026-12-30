@@ -18,6 +18,7 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { UA, SITES, candidateUrls, politeFetch, mapPool } from './lib-schools.mjs';
+import { isIowaState } from './lib-discontinued.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DATA = join(ROOT, 'data');
@@ -492,6 +493,9 @@ function mergeSchoolInto(rtnTeam, school, { preferSchoolYear = true } = {}) {
 }
 
 async function writeRosterFile(season, teamsMap, extra) {
+  if (Number(season) >= 2027) {
+    teamsMap = Object.fromEntries(Object.entries(teamsMap).filter(([slug, t]) => !isIowaState(slug) && !isIowaState(t)));
+  }
   const p = join(DATA, 'rosters', `${season}.json`);
   const athletes = Object.values(teamsMap).reduce((n, t) => n + (t.athletes || []).length, 0);
   const payload = {
@@ -511,13 +515,14 @@ async function writeRosterFile(season, teamsMap, extra) {
 
 // Raw official-school parse, separate from the RTN merge in 2027.json.
 // The athlete directory uses this file. ok:false or an empty list must not
-// delete that school's gymnasts. Iowa State is marked discontinued.
+// delete that school's gymnasts. Discontinued programs are excluded.
 async function writeOfficialSnapshot(teams) {
+  teams = Object.fromEntries(Object.entries(teams).filter(([slug, t]) => !isIowaState(slug) && !isIowaState(t)));
   const p = join(DATA, 'rosters', '2027-official.json');
   const payload = {
     generated_at: new Date().toISOString(),
     season: 2027,
-    source: 'Official school athletics roster pages for the 2026-27 season. Membership source for the athlete directory. Road to Nationals is not used here. A team with ok:false must not add or remove gymnasts. Iowa State discontinued its program in March 2026 and is not a directory team.',
+    source: 'Official school athletics roster pages for the 2026-27 season. Membership source for the athlete directory. Road to Nationals is not used here. A team with ok:false must not add or remove gymnasts.',
     teams,
   };
   const changed = await writeJsonIfChanged(p, payload);
@@ -635,8 +640,8 @@ export function mergeVirtiusHighs(rosterFile, sessions, { season, teamNameOf } =
 
 async function main() {
   const meta = await readJson(join(DATA, 'team-meta.json'));
-  const teams = (meta && meta.teams) || [];
-  if (teams.length !== 62) log(`warn: expected 62 D1 teams, found ${teams.length}`);
+  const teams = ((meta && meta.teams) || []).filter(t => !t.discontinued && !isIowaState(t) && !isIowaState(t.slug));
+  if (teams.length !== 61) log(`warn: expected 61 D1 teams, found ${teams.length}`);
   await mkdir(CACHE, { recursive: true });
 
   const schoolsOnly = !!args['schools-only'];
@@ -648,6 +653,17 @@ async function main() {
   if (!schoolsOnly) {
     log('Fetching 2026 RTN dashboards + season highs…');
     const a = await fetchRtnSeason(teams, 2026);
+    // Preserve the historical Iowa State roster when rebuilding 2026.
+    const historical = r2026.teams?.['iowa-state'];
+    if (historical) {
+      a.out['iowa-state'] = historical;
+      a.out = Object.fromEntries(Object.entries(a.out).sort(([, x], [, y]) => x.name.localeCompare(y.name)));
+      const athletes = historical.athletes || [];
+      a.coverage.teams++;
+      a.coverage.athletes += athletes.length;
+      a.coverage.withYear += athletes.filter(x => x.year).length;
+      a.coverage.withAnyHigh += athletes.filter(x => x.vt != null || x.ub != null || x.bb != null || x.fx != null || x.aa != null).length;
+    }
     r2026 = { teams: a.out };
     await writeRosterFile(2026, a.out, { ...a.coverage, highs_source: 'Road to Nationals rostermain/{year}/{tid}/2' });
 

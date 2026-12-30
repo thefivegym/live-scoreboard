@@ -75,7 +75,7 @@ scripts/build-athlete-directory.mjs   render athlete-directory/index.html from d
 scripts/build-coaches.mjs          coaching staff names, titles, and 1–2 sentence official bios
 scripts/lib-schools.mjs            official athletics site map shared by the school scrapers
 .github/workflows/update.yml       scheduled data refresh + Pages deploy
-data/coaches.json                  coaching staff for all 62 D1 programs
+data/coaches.json                  coaching staff for all 61 D1 programs
 data/rosters/{year}.json           roster, class year, and event season highs
 data/schedule.json                 current (or latest published) season, D1 meets only
 data/seasons/{year}.json           per-season archive (used for browsing past seasons and demo)

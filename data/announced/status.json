@@ -290,35 +290,6 @@
    "http": 200
   },
   {
-   "school": "Iowa State",
-   "ok": false,
-   "url": null,
-   "parser": null,
-   "title": null,
-   "season": null,
-   "n_raw": 0,
-   "n_kept": 0,
-   "error": "HTTP Error 404: Page Not Found",
-   "http": null,
-   "tried": [
-    "https://cyclones.com/sports/womens-gymnastics/schedule/2026-27 -> 200",
-    "https://cyclones.com/sports/womens-gymnastics/schedule/2026-27/ -> 200",
-    "https://cyclones.com/sports/gymnastics/schedule/2026-27 -> 200",
-    "https://cyclones.com/sports/gymnastics/schedule/2026-27/ -> 200",
-    "https://cyclones.com/sports/wgym/schedule/2026-27 -> 200",
-    "https://cyclones.com/sports/wgym/schedule/2026-27/ -> 200",
-    "https://cyclones.com/sports/w-gym/schedule/2026-27 -> 200",
-    "https://cyclones.com/sports/w-gym/schedule/2026-27/ -> 200",
-    "https://cyclones.com/sport/w-gym/schedule/2026-27 -> 404",
-    "https://cyclones.com/sport/w-gym/schedule/2026-27/ -> 404",
-    "https://cyclones.com/sports/womens-gymnastics/schedule -> 200",
-    "https://cyclones.com/sports/gymnastics/schedule -> 200",
-    "https://cyclones.com/sports/wgym/schedule -> 200",
-    "https://cyclones.com/sports/w-gym/schedule -> 200",
-    "https://cyclones.com/sport/w-gym/schedule/ -> 404"
-   ]
-  },
-  {
    "school": "Kent State",
    "ok": true,
    "url": "https://kentstatesports.com/sports/womens-gymnastics/schedule/2026-27",
@@ -812,7 +783,6 @@
   "Illinois": 11,
   "Illinois State": 12,
   "Iowa": 11,
-  "Iowa State": 0,
   "Kent State": 10,
   "Kentucky": 11,
   "LIU": 12,
@@ -851,9 +821,7 @@
   "William & Mary": 10,
   "Yale": 11
  },
- "missing_teams": [
-  "Iowa State"
- ],
+ "missing_teams": [],
  "low_teams": [],
  "high_teams": [],
  "first_date": "2027-01-08",

@@ -1,7 +1,7 @@
 {
  "generated_at": "2026-12-30T18:26:55.504Z",
  "season": 2027,
- "source": "Official school athletics roster pages for the 2026-27 season. Membership source for the athlete directory. Road to Nationals is not used here. A team with ok:false must not add or remove gymnasts. Iowa State discontinued its program in March 2026 and is not a directory team.",
+ "source": "Official school athletics roster pages for the 2026-27 season. Membership source for the athlete directory. Road to Nationals is not used here. A team with ok:false must not add or remove gymnasts.",
  "teams": {
   "air-force": {
    "name": "Air Force",
@@ -2592,15 +2592,6 @@
      "hometown": "Vacaville, California"
     }
    ]
-  },
-  "iowa-state": {
-   "name": "Iowa State",
-   "ok": false,
-   "discontinued": true,
-   "url": "https://cyclones.com/sports/womens-gymnastics/roster",
-   "parser": "sidearm-nuxt",
-   "error": "Iowa State discontinued women's gymnastics in March 2026",
-   "athletes": []
   },
   "kent-state": {
    "name": "Kent State",

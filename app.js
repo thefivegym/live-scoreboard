@@ -1547,6 +1547,10 @@
       teamSearch.setAttribute('aria-expanded', 'false');
     }
     await Promise.all([loadMain(), loadTeams()]);
+    if (slug === 'iowa-state') {
+      window.location.replace('/teams/');
+      return;
+    }
     const team = state.d1.bySlug.get(slug);
     if (!team) {
       el.status.textContent = 'That team was not found.';

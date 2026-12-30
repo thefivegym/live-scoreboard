@@ -8,6 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as RC from './lib-recap.mjs';
+import { isIowaState, removeDiscontinuedFromMeets, removeDiscontinuedRankings } from './lib-discontinued.mjs';
 import { loadResvg, makeCardRenderer } from './lib-recap-card.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -43,13 +44,13 @@ const slugify = s => String(s || '').toLowerCase().normalize('NFKD').replace(/[\
 const write = (rel, text) => { const f = path.join(ROOT, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, text); };
 
 // ---------- data ----------
-const teamMeta = rd('data/team-meta.json').teams;
+const teamMeta = rd('data/team-meta.json').teams.filter(t => !t.discontinued && !isIowaState(t) && !isIowaState(t.slug));
 const teamByName = new Map(teamMeta.map(t => [t.name, t]));
 const coaches = exists('data/coaches.json') ? rd('data/coaches.json').teams || {} : {};
-const rankings = exists('data/rankings.json') ? rd('data/rankings.json').seasons || {} : {};
+const rankings = removeDiscontinuedRankings(exists('data/rankings.json') ? rd('data/rankings.json').seasons || {} : {});
 const scheduleGen = (rd('data/schedule.json').generated_at || '').slice(0, 10) || TODAY;
 const seasons = {};
-for (const y of [2026, 2027]) if (exists(`data/seasons/${y}.json`)) { const j = rd(`data/seasons/${y}.json`); seasons[y] = { meets: j.meets || [], gen: (j.generated_at || '').slice(0, 10) || scheduleGen }; }
+for (const y of [2026, 2027]) if (exists(`data/seasons/${y}.json`)) { const j = rd(`data/seasons/${y}.json`); seasons[y] = { meets: removeDiscontinuedFromMeets(j.meets || [], y), gen: (j.generated_at || '').slice(0, 10) || scheduleGen }; }
 const vcache = exists('data/virtius-score-cache.json') ? rd('data/virtius-score-cache.json').sessions || {} : {};
 const scoresByMeetId = new Map();      // String(meet_id) -> [{team, score}]
 for (const s of Object.values(vcache)) {
@@ -713,6 +714,26 @@ ${teamSchedTop}`;
   }));
   teamSchedCount++;
   sitemap.push({ loc: `/schedule/${t.slug}/`, lastmod: scheduleGen, priority: '0.6' });
+}
+
+// Retired Iowa State pages redirect to the current lists and are omitted from the sitemap.
+for (const [from, to, label] of [
+  ['teams/iowa-state/index.html', '/teams/', 'All teams'],
+  ['schedule/iowa-state/index.html', '/schedule/', '2027 schedule'],
+]) {
+  write(from, `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${label} | The Five That Score</title>
+<link rel="canonical" href="${SITE}${to}">
+<meta http-equiv="refresh" content="0;url=${to}">
+<meta name="robots" content="noindex, follow">
+</head>
+<body><p>This page has moved. <a href="${to}">Continue to ${label}</a></p></body>
+</html>
+`);
 }
 
 // Rankings: newest published list (2027 weekly/preseason once available, else 2026 final standings).

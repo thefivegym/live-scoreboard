@@ -218,15 +218,6 @@
    "color2": "#FFCD00"
   },
   {
-   "name": "Iowa State",
-   "tid": 30,
-   "conference": "Big 12",
-   "slug": "iowa-state",
-   "abbr": "ISU",
-   "color": "#C8102E",
-   "color2": "#F1BE48"
-  },
-  {
    "name": "Kent State",
    "tid": 32,
    "conference": "MAC",
@@ -558,6 +549,21 @@
    "abbr": "YALE",
    "color": "#00356B",
    "color2": "#FFFFFF"
+  }
+ ],
+ "discontinued_teams": [
+  {
+   "name": "Iowa State",
+   "tid": 30,
+   "conference": "Big 12",
+   "slug": "iowa-state",
+   "abbr": "ISU",
+   "color": "#C8102E",
+   "color2": "#F1BE48",
+   "discontinued": true,
+   "discontinued_on": "2026-03-03",
+   "last_season": 2026,
+   "source": "https://cyclones.com/news/2026/3/3/gymnastics-iowa-state-to-reimagine-womens-sports-lineup"
   }
  ]
 }
