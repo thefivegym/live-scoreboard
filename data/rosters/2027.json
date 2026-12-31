@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30T18:26:55.509Z",
+ "generated_at": "2026-12-31T18:42:17.508Z",
  "season": 2027,
  "teams": {
   "air-force": {
@@ -15275,7 +15275,7 @@
  "coverage": {
   "teams": 61,
   "athletes": 1230,
-  "school_ok": 61,
+  "school_ok": 60,
   "school_failed": [
    {
     "name": "Utah State",
@@ -15310,7 +15310,7 @@
     "error": "no roster parsed"
    }
   ],
-  "school_added": 1,
-  "school_parsed": 1193
+  "school_added": 0,
+  "school_parsed": 1175
  }
 }
