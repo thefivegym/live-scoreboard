@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-31T18:42:17.508Z",
+ "generated_at": "2027-01-02T17:24:02.123Z",
  "season": 2027,
  "teams": {
   "air-force": {
@@ -9796,7 +9796,7 @@
   "oklahoma": {
    "name": "Oklahoma",
    "tid": 47,
-   "source": "Road to Nationals dashboard + official school roster",
+   "source": "Road to Nationals dashboard + official school roster + official school roster",
    "sourceUrl": "https://soonersports.com/roster.aspx?path=wgym",
    "athletes": [
     {
@@ -9865,6 +9865,17 @@
      "year": "Jr.",
      "yearRaw": 3,
      "hometown": "Ham Lake, MN",
+     "vt": null,
+     "ub": null,
+     "bb": null,
+     "fx": null,
+     "aa": null
+    },
+    {
+     "id": 4184,
+     "name": "Evey Lowe",
+     "year": "Fr.",
+     "hometown": "Blue Springs, Mo.",
      "vt": null,
      "ub": null,
      "bb": null,
@@ -15274,7 +15285,7 @@
  },
  "coverage": {
   "teams": 61,
-  "athletes": 1230,
+  "athletes": 1231,
   "school_ok": 60,
   "school_failed": [
    {
@@ -15310,7 +15321,7 @@
     "error": "no roster parsed"
    }
   ],
-  "school_added": 0,
+  "school_added": 1,
   "school_parsed": 1175
  }
 }

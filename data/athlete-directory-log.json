@@ -263,6 +263,33 @@
      "reason": "roster fetch failed"
     }
    ]
+  },
+  {
+   "date": "2027-01-02",
+   "at": "2027-01-02T17:24:02.201Z",
+   "added": [
+    {
+     "name": "Evey Lowe",
+     "team": "Oklahoma",
+     "teamSlug": "oklahoma",
+     "year": "Fr."
+    }
+   ],
+   "transferred": [],
+   "removed": [
+    {
+     "name": "Eveylynn Lowe",
+     "team": "Oklahoma",
+     "teamSlug": "oklahoma"
+    }
+   ],
+   "held": [
+    {
+     "team": "Utah State",
+     "teamSlug": "utah-state",
+     "reason": "roster fetch failed"
+    }
+   ]
   }
  ]
 }

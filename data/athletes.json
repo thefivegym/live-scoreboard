@@ -1,11 +1,11 @@
 {
- "generated": "2026-12-30T18:26:55Z",
+ "generated": "2027-01-02T17:24:02Z",
  "season": 2027,
  "sources": {
   "roster": "/workspace/live-gym-scoreboard-feed/data/rosters/2027.json (generated 2026-11-29)",
   "bios": "Official school athlete bio pages, fetched Dec 3, 2026",
   "scores2026": "Virtius 2026 meet results (287 meets)",
-  "lastOfficialCheck": "2026-12-30T18:26:55.577Z"
+  "lastOfficialCheck": "2027-01-02T17:24:02.201Z"
  },
  "counts": {
   "teams": 61,
@@ -42915,14 +42915,12 @@
   {
    "team": "Oklahoma",
    "teamSlug": "oklahoma",
-   "name": "Eveylynn Lowe",
+   "name": "Evey Lowe",
    "year": "Fr.",
-   "hometown": "Blue Springs, No",
-   "rtnIds": [
-    34194
-   ],
+   "hometown": "Blue Springs, Mo.",
+   "rtnIds": [],
    "altNames": [],
-   "bioUrl": "https://soonersports.com/sports/womens-gymnastics/roster/eveylynn-lowe/21078",
+   "bioUrl": null,
    "highs": [
     {
      "event": "Vault",
@@ -66452,5 +66450,5 @@
   }
  ],
  "rewriteNote": "Highlights and accomplishment bullets rewritten Dec. 3, 2026 into short factual lines (year, honor, event, score). Before/after audit: work/rewrite_audit.json.",
- "rosterChecked": "Dec. 30, 2026"
+ "rosterChecked": "Jan. 2, 2027"
 }
